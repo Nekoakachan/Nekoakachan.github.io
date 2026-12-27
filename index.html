@@ -221,13 +221,38 @@ footer{border-top:1px solid #ffffff17;color:#7896b8;font-size:12px;padding:22px 
 <div class="page" id="resources"><a class="back" href="#" onclick="showHome();return false">← Trang chủ</a><div class="tag">SPINNING TOOLBOX</div><h1>Tài nguyên</h1><p class="pageintro">Thuật ngữ, mẹo luyện tập, danh sách trick và những liên kết hữu ích cho cộng đồng Pen Spinning.</p></div>
 <div class="page" id="showcase"><a class="back" href="#" onclick="showHome();return false">← Trang chủ</a><div class="tag">YOUR STYLE / YOUR FLOW</div><h1>Showcase</h1><p class="pageintro">Khu vực clip combo, video cá nhân và những màn quay bút nổi bật.</p></div>
 </main><footer><div class="wrap">© NEKOOKENAKACHAN • PEN SPINNING — Learn the move. Find your flow.</div></footer>
-<script>function renderRoute(id,scroll=true){const page=document.getElementById(id);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));if(page&&page.classList.contains('page')){document.getElementById('home').style.display='none';page.classList.add('active')}else{document.getElementById('home').style.display='block'}if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
-function showPage(id){if(!document.getElementById(id)||!document.getElementById(id).classList.contains('page'))return;renderRoute(id);history.pushState({page:id},'','#'+id)}
-function showHome(){renderRoute('home');history.pushState({page:'home'},'','#home')}
-function syncRoute(){const id=location.hash.slice(1);renderRoute(id||'home',false)}
-window.addEventListener('popstate',syncRoute);
-window.addEventListener('DOMContentLoaded',syncRoute);
-syncRoute();</script>
+<script>
+function activatePage(id, doScroll=true){
+  const home=document.getElementById('home');
+  const pages=document.querySelectorAll('.page');
+  const target=document.getElementById(id);
+  pages.forEach(p=>{p.classList.remove('active');p.style.display='none';});
+  if(target && target.classList.contains('page')){
+    home.style.display='none';
+    target.classList.add('active');
+    target.style.display='block';
+  }else{
+    home.style.display='block';
+  }
+  if(doScroll) window.scrollTo({top:0,behavior:'auto'});
+}
+function showPage(id){
+  if(!document.getElementById(id) || !document.getElementById(id).classList.contains('page')) return;
+  activatePage(id);
+  history.pushState({page:id},'', '#'+id);
+}
+function showHome(){
+  activatePage('home');
+  history.pushState({page:'home'},'', '#home');
+}
+function routeFromHash(){
+  const id=decodeURIComponent(location.hash.replace(/^#/,'')) || 'home';
+  activatePage(id,false);
+}
+window.addEventListener('DOMContentLoaded',routeFromHash);
+window.addEventListener('popstate',routeFromHash);
+routeFromHash();
+</script>
 
 <script>
 function playVideo(id,title){document.getElementById('basic-iframe').src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';document.getElementById('playing-title').textContent='Đang phát: '+title;document.getElementById('basic-player').scrollIntoView({behavior:'smooth',block:'start'});}
