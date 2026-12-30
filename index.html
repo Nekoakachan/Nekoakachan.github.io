@@ -72,7 +72,7 @@ footer{border-top:1px solid #ffffff17;color:#7896b8;font-size:12px;padding:22px 
 .hand-schematic span{position:absolute;display:block;background:linear-gradient(145deg,#8dc9ff,#4677a8);border:1px solid #b8e6ff66}
 .palm{width:70px;height:80px;left:28px;top:48px;border-radius:28px 24px 22px 20px}
 .finger{width:17px;border-radius:14px;top:10px}.f1{height:65px;left:30px}.f2{height:77px;left:49px;top:2px}.f3{height:60px;left:68px;top:16px}
-.thumb{width:25px;height:52px;left:9px;top:56px;border-radius:20px;transform:rotate(-35deg)}
+.hand-schematic .thumb{width:25px;height:52px;left:9px;top:56px;border-radius:20px;transform:rotate(-35deg)}
 .wrist{width:58px;height:48px;left:36px;top:112px;border-radius:10px 10px 20px 20px}
 .pen-detailed{position:absolute;width:230px;height:16px;left:50%;top:45%;transform:translate(-50%,-50%) rotate(-38deg);border-radius:20px;background:linear-gradient(90deg,#162b49 0%,#60d8ff 18%,#effaff 26%,#2780dc 44%,#142a48 63%,#9beaff 84%,#152d4c 100%);box-shadow:0 0 25px #55cfff88;z-index:2}
 .pen-detailed span{position:absolute;display:block}
@@ -261,7 +261,7 @@ footer{border-top:1px solid #ffffff17;color:#7896b8;font-size:12px;padding:22px 
 <div class="page" id="resources"><a class="back" href="#" onclick="showHome();return false">← Trang chủ</a><div class="tag">SPINNING TOOLBOX</div><h1>Tài nguyên</h1><p class="pageintro">Thuật ngữ, mẹo luyện tập, danh sách trick và những liên kết hữu ích cho cộng đồng Pen Spinning.</p></div>
 <div class="page" id="showcase"><a class="back" href="#" onclick="showHome();return false">← Trang chủ</a><div class="tag">YOUR STYLE / YOUR FLOW</div><h1>Showcase</h1><p class="pageintro">Khu vực clip combo, video cá nhân và những màn quay bút nổi bật.</p></div>
 </section></div></main><footer><div class="wrap">© NEKOOKENAKACHAN • PEN SPINNING — Learn the move. Find your flow.</div></footer>
-<script>function showPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});history.pushState({page:id},'', '#'+id)}function showHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'});history.pushState({},'','#home')}function openPageFromHash(){let id=location.hash.slice(1);if(document.getElementById(id)&&document.getElementById(id).classList.contains('page')){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';}}
+<script>function showPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});try{history.pushState({page:id},'', '#'+id)}catch(e){}}function showHome(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo({top:0,behavior:'smooth'});try{history.pushState({},'','#home')}catch(e){}}function openPageFromHash(){let id=location.hash.slice(1);if(document.getElementById(id)&&document.getElementById(id).classList.contains('page')){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}else{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('home').style.display='block';}}
 window.addEventListener('popstate',openPageFromHash);
 window.addEventListener('DOMContentLoaded',openPageFromHash);</script>
 <script>
@@ -331,4 +331,5 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
+<script>(()=>{const m=document.querySelector('main');document.querySelectorAll('.page').forEach(x=>m.appendChild(x));})();</script>
 </body></html>
