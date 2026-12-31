@@ -1,6 +1,6 @@
 (() => {
   // Paste your deployed Cloudflare Worker URL here after setup.
-  const AI_ENDPOINT = https://neko-ai.neko-kuro026.workers.dev";
+  const AI_ENDPOINT = "https://neko-ai.neko-kuro026.workers.dev";
   const $ = (s) => document.querySelector(s);
   const launcher = document.createElement("button");
   launcher.id = "neko-ai-launcher";
