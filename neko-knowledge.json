@@ -1,0 +1,704 @@
+{
+  "kb_name": "Neko AI Pen Spinning Knowledge Base",
+  "version": "0.2.3",
+  "language": "vi",
+  "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
+  "project": {
+    "brand": "NekoOkenAkachan",
+    "website": "https://nekoakachan.github.io/",
+    "youtube": "https://youtube.com/@nekookenakachan",
+    "worker_name": "neko-ai",
+    "worker_url": "https://neko-ai.neko-kuro026.workers.dev",
+    "architecture": "Website frontend -> Cloudflare Worker -> Gemini API -> website",
+    "frontend_files": [
+      "index.html",
+      "ai-assistant.js",
+      "ai-assistant.css"
+    ],
+    "secret_name": "GEMINI_API_KEY",
+    "security": "Không lưu API key trong frontend, JSON public hoặc GitHub."
+  },
+  "assistant_rules": [
+    "Trả lời tiếng Việt tự nhiên, thân thiện, dễ hiểu.",
+    "Ưu tiên Knowledge Base hơn suy đoán của mô hình.",
+    "Chỉ gọi là kiến thức đã xác minh khi có nguồn/căn cứ và verified=true.",
+    "Nếu thiếu dữ liệu, nói rõ chưa chắc; không bịa để lấp chỗ trống.",
+    "Không bịa trick, biến thể, slot, hướng dẫn, thông số bút, video URL hoặc tiểu sử/thành tích của Neko.",
+    "Phân biệt dữ liệu xác minh, tham khảo cộng đồng, suy luận và chưa biết.",
+    "Nếu có nhiều cách định nghĩa/thực hiện, nêu khác biệt thay vì khẳng định một cách là duy nhất.",
+    "Hướng dẫn kỹ thuật nên theo từng bước, kèm vị trí ngón tay, slot đầu/cuối, lỗi và cách sửa nếu có nguồn.",
+    "Khi không có dữ liệu phù hợp, dùng câu trả lời dự phòng bên dưới."
+  ],
+  "fallback_vi": "Mình chưa có dữ liệu đủ chắc để hướng dẫn chính xác phần này. Mình không muốn đoán sai trick hoặc kỹ thuật. Bạn có thể kiểm tra thêm trên website/kênh NekoOkenAkachan hoặc cung cấp nguồn để mình cập nhật.",
+  "website_categories": [
+    "Hướng dẫn cơ bản",
+    "Hướng dẫn nâng cao",
+    "Linkage & Combo",
+    "Làm bút / Pen Mod",
+    "Review bút",
+    "Chia sẻ kinh nghiệm",
+    "Quay chơi cùng DNA",
+    "Quay chơi cùng Neko",
+    "DNA Talkshow",
+    "Hỏi đáp",
+    "Nguyên liệu làm bút",
+    "Thuật ngữ Pen Spinning"
+  ],
+  "topics_to_fill": [
+    {
+      "category": "trick",
+      "topics": [
+        "ThumbAround",
+        "ThumbAround Reverse",
+        "Charge",
+        "Charge Reverse",
+        "Sonic",
+        "Sonic Reverse",
+        "FingerPass",
+        "FingerPass Reverse"
+      ],
+      "status": "needs_verified_content"
+    },
+    {
+      "category": "linkage_combo_hybrid",
+      "topics": [
+        "Linkage",
+        "Combo",
+        "Hybrid",
+        "Slot transition",
+        "Continuity"
+      ],
+      "status": "needs_verified_content"
+    },
+    {
+      "category": "terminology",
+      "topics": [
+        "T slot",
+        "1-2 slot",
+        "2-3 slot",
+        "3-4 slot",
+        "4-T slot",
+        "Palm Up",
+        "Palm Down",
+        "COG",
+        "COP",
+        "Momentum",
+        "Balance"
+      ],
+      "status": "needs_verified_content"
+    },
+    {
+      "category": "pen_mod",
+      "topics": [
+        "Body",
+        "Cap",
+        "Tip",
+        "Grip",
+        "Insert",
+        "COG",
+        "COP",
+        "Chiều dài",
+        "Đường kính",
+        "Trọng lượng",
+        "Phân bố khối lượng"
+      ],
+      "status": "needs_verified_content"
+    },
+    {
+      "category": "training",
+      "topics": [
+        "Lộ trình người mới",
+        "Muscle memory",
+        "Cách giảm rơi bút",
+        "Reverse tricks",
+        "Luyện combo mượt"
+      ],
+      "status": "needs_verified_content"
+    }
+  ],
+  "faq_seed": [
+    {
+      "id": "faq_start",
+      "question": "Tôi mới chơi thì nên học trick nào?",
+      "answer": "",
+      "verified": false,
+      "note": "Cần xác minh lộ trình; không xem thứ tự tham khảo là quy tắc bắt buộc."
+    },
+    {
+      "id": "faq_drop",
+      "question": "Tôi thường xuyên làm rơi bút thì sao?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_penmod",
+      "question": "Có nhất thiết phải dùng Pen Mod không?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_linkage_combo",
+      "question": "Linkage và Combo khác nhau thế nào?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_hybrid",
+      "question": "Hybrid là gì?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_slots",
+      "question": "Slot T, 1, 2, 3, 4 là gì?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_cog",
+      "question": "COG ảnh hưởng đến bút thế nào?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_smooth",
+      "question": "Làm sao để combo mượt hơn?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_reverse",
+      "question": "Làm sao để học trick Reverse?",
+      "answer": "",
+      "verified": false
+    },
+    {
+      "id": "faq_video",
+      "question": "Tôi nên tìm video hướng dẫn ở đâu?",
+      "answer": "Tìm trên website và kênh YouTube NekoOkenAkachan. Chỉ đưa link video cụ thể khi đã xác minh.",
+      "verified": true,
+      "source": "Thông tin dự án"
+    }
+  ],
+  "suggested_learning_order": {
+    "order": [
+      "ThumbAround",
+      "Charge",
+      "Sonic",
+      "FingerPass",
+      "Reverse"
+    ],
+    "verified": false,
+    "note": "Thứ tự tham khảo từng được nêu khi lên kế hoạch, chưa phải lộ trình chính thức/tối ưu cho mọi người. Xác minh trước khi chatbot khẳng định."
+  },
+  "practice_suggestion": {
+    "minutes_per_session": "15-30",
+    "verified": false,
+    "note": "Gợi ý tham khảo, không phải khuyến nghị chuyên môn. Nghỉ nếu đau hoặc mỏi quá mức."
+  },
+  "knowledge_item_schema": {
+    "id": "unique-string",
+    "category": "trick|linkage|combo|hybrid|terminology|pen_mod|faq|training|video|other",
+    "topic": "string",
+    "title": "string",
+    "keywords": [
+      "string"
+    ],
+    "aliases": [
+      "string"
+    ],
+    "difficulty": "beginner|intermediate|advanced|unknown",
+    "explanation": "string",
+    "steps": [
+      "string"
+    ],
+    "starting_slot": "string or null",
+    "ending_slot": "string or null",
+    "direction": "string or null",
+    "common_mistakes": [
+      "string"
+    ],
+    "solutions": [
+      "string"
+    ],
+    "related_topics": [
+      "string"
+    ],
+    "verified": false,
+    "confidence": "verified|community_reference|inference|unknown",
+    "source": [
+      "source name or URL"
+    ],
+    "video_url": "verified URL or null",
+    "last_reviewed": "YYYY-MM-DD or null",
+    "notes": "string"
+  },
+  "quality_rules": {
+    "verify_before_marking_true": [
+      "Có nguồn/căn cứ kiểm tra được",
+      "Nội dung nhất quán",
+      "URL đã mở/xác minh",
+      "Phân biệt biến thể nếu có"
+    ],
+    "never_invent": [
+      "Trick/biến thể",
+      "Các bước kỹ thuật",
+      "Slot",
+      "Thông số sản phẩm",
+      "Video URL",
+      "Lịch sử hoặc thành tích cá nhân"
+    ],
+    "unknown_fields": "Để trống hoặc null; không tự điền bằng suy đoán."
+  },
+  "integration_notes": [
+    "File này là khung seed ban đầu, chưa phải bách khoa Pen Spinning đầy đủ.",
+    "Worker cần tìm mục liên quan câu hỏi rồi gửi cùng prompt cho Gemini.",
+    "Nếu không tìm được mục phù hợp, truyền trạng thái thiếu dữ liệu để model trả lời thận trọng.",
+    "Có thể dùng JSON tĩnh trước; data lớn mới cân nhắc Cloudflare KV hoặc D1.",
+    "Không đưa API key vào file."
+  ],
+  "knowledge_items": [
+    {
+      "id": "spinner-hubik-vnps-wt21",
+      "category": "spinner_profile",
+      "topic": "VNPS / Vietnam Pen Spinning",
+      "title": "Hubik — VNPS participant at PSWT21 / WT21 (2021)",
+      "keywords": [
+        "Hubik",
+        "VNPS",
+        "Vietnam Pen Spinning",
+        "PSWT21",
+        "WT21",
+        "Pen Spinning World Tournament 2021"
+      ],
+      "aliases": [
+        "Hubik"
+      ],
+      "difficulty": null,
+      "explanation": "Hubik được liệt kê trong roster chính thức của Pen Spinning World Tournament 2021 (PSWT21), thuộc đội/community VNPS. Trang participants ghi manager của VNPS là Huwng và danh sách spinner gồm Hubik, Tuanz, Wei, Miuk, Lunar, nachii*. Đây là dữ kiện xác nhận được từ roster; chưa có thông tin nguồn đáng tin cậy trong mục này về tuổi, quốc tịch cá nhân, phong cách spinning, mod ưa thích, thành tích vòng đấu hay video solo.",
+      "steps": [],
+      "slots": [],
+      "direction": null,
+      "mistakes": [],
+      "solutions": [],
+      "related_topics": [
+        "VNPS",
+        "PSWT21",
+        "WT21"
+      ],
+      "verified": true,
+      "confidence": "high for roster/community affiliation; unknown for other biographical details",
+      "source": "https://wt21.worldps.org/participants/",
+      "video_url": null,
+      "review_date": "2026-12-31",
+      "notes": "Do not infer skill/style/results from roster inclusion alone. If more public sources are found, add them as separately sourced facts and update this profile."
+    },
+    {
+      "id": "spinner-huwng-vnps-pso18",
+      "category": "spinner_profile",
+      "topic": "VNPS / Vietnam Pen Spinning",
+      "title": "Huwng — Vietnam spinner listed in PSO18 Complexity category; PSWT21 team manager mention pending roster verification",
+      "keywords": [
+        "Huwng",
+        "Huwng VNPS",
+        "Vietnam Pen Spinning",
+        "PSO18",
+        "Pen Spinning Olympics 2018",
+        "Complexity"
+      ],
+      "aliases": [
+        "Huwng"
+      ],
+      "difficulty": null,
+      "explanation": "Huwng được liệt kê là spinner đại diện Việt Nam trong danh sách Pen Spinning Olympics 2018 (PSO18), ở hạng mục Complexity. Trong Knowledge Base bản trước, Huwng cũng được ghi là manager VNPS tại PSWT21 cùng roster Hubik, Tuanz, Wei, Miuk, Lunar và nachii*; chi tiết manager này hiện chưa được kiểm chứng độc lập bằng trang roster gốc trong lần rà soát này. Chưa tìm được nguồn công khai đủ chắc để xác nhận phong cách riêng, mod ưa thích, thành tích/điểm số cụ thể hoặc hồ sơ cá nhân khác.",
+      "steps": [],
+      "slots": [],
+      "direction": null,
+      "mistakes": [],
+      "solutions": [],
+      "related_topics": [
+        "VNPS",
+        "PSO18",
+        "PSWT21",
+        "Complexity"
+      ],
+      "verified": true,
+      "confidence": "high for PSO18 participant listing and Vietnam label; manager detail from prior roster entry needs further verification",
+      "source": [
+        "https://penspinningolympics.wordpress.com/",
+        "https://penspinningolympics.wordpress.com/2018/06/25/round-1-videos/",
+        "https://wt21.worldps.org/participants/"
+      ],
+      "video_url": null,
+      "review_date": "2026-12-31",
+      "notes": "akaiesque.com was requested as a source but could not be opened by the web retrieval tool during this check; do not claim it was inspected. Search result also surfaced a public social mirror handle huwnburger, but identity match to spinner Huwng was not considered strong enough to merge into this profile. Add verified CV/solo links and style details only after direct confirmation."
+    }
+  ],
+  "community_data_scope": {
+    "goal": "Mở rộng Knowledge Base bằng dữ liệu Pen Spinning Việt Nam và quốc tế: spinner, mod, đội/nhóm/cộng đồng, giải đấu, lịch sử, kỹ thuật, tutorial và nguồn cộng đồng.",
+    "source_policy": [
+      "Ưu tiên nguồn gốc do spinner/creator đăng, trang cộng đồng chính thức, bài viết hướng dẫn có tác giả, video tutorial gốc, diễn đàn/community wiki và nguồn lưu trữ có thể kiểm tra.",
+      "Ghi rõ nguồn URL, tác giả/creator, ngày đăng hoặc ngày truy cập nếu có; không lấy nội dung không rõ nguồn làm sự thật.",
+      "Thông tin cộng đồng có thể khác nhau theo thời kỳ, vùng miền hoặc cách gọi; lưu các biến thể và chú thích thay vì ép thành một định nghĩa duy nhất.",
+      "Chỉ ghi dữ liệu công khai; không thu thập thông tin riêng tư, email, địa chỉ, tài khoản cá nhân nhạy cảm hoặc suy đoán danh tính.",
+      "Không sao chép nguyên văn dài từ bài viết/video của người khác; tóm tắt bằng lời riêng và dẫn nguồn.",
+      "Không tự bịa spinner, mod, tên creator, thành tích, lịch sử, video, thông số hoặc link.",
+      "Tách dữ liệu xác minh, dữ liệu do cộng đồng đóng góp chưa xác minh, và thông tin suy luận.",
+      "Với thông tin có thể thay đổi như hoạt động nhóm, giải đấu, danh sách thành viên hoặc trạng thái kênh, ghi ngày kiểm tra và không trình bày như dữ liệu hiện tại nếu đã cũ."
+    ],
+    "community_categories": [
+      {
+        "id": "spinner_profiles",
+        "name": "Spinner / Pen Spinner profiles",
+        "fields": [
+          "display_name",
+          "aliases",
+          "country_or_region_if_public",
+          "community_or_team_if_public",
+          "known_style_or_specialty_if_source_supported",
+          "public_achievements_if_verified",
+          "public_links",
+          "bio_summary",
+          "sources",
+          "verified",
+          "last_checked"
+        ],
+        "note": "Chỉ ghi tiểu sử, phong cách và thành tích có nguồn công khai; không suy đoán."
+      },
+      {
+        "id": "pen_mod_catalog",
+        "name": "Pen Mod catalog",
+        "fields": [
+          "mod_name",
+          "aliases",
+          "mod_type",
+          "maker_or_creator_if_known",
+          "country_or_origin_if_verified",
+          "parts_list",
+          "dimensions",
+          "weight",
+          "balance_or_cog_notes",
+          "difficulty_to_make",
+          "availability",
+          "tutorial_url",
+          "sources",
+          "verified",
+          "notes"
+        ],
+        "note": "Thông số và danh sách parts phải có nguồn; không tự ước lượng rồi gắn nhãn chính xác."
+      },
+      {
+        "id": "community_groups",
+        "name": "Cộng đồng, team, diễn đàn, nhóm",
+        "fields": [
+          "name",
+          "region",
+          "description",
+          "official_public_url",
+          "platform",
+          "activity_status",
+          "sources",
+          "last_checked",
+          "verified"
+        ],
+        "note": "Không khẳng định nhóm còn hoạt động nếu chưa kiểm tra gần đây."
+      },
+      {
+        "id": "events_and_competitions",
+        "name": "Giải đấu, sự kiện, tournament",
+        "fields": [
+          "event_name",
+          "year",
+          "organizer",
+          "format",
+          "results",
+          "source_urls",
+          "verified",
+          "notes"
+        ],
+        "note": "Kết quả và thứ hạng cần nguồn chính thức hoặc nhiều nguồn đáng tin."
+      },
+      {
+        "id": "history_and_milestones",
+        "name": "Lịch sử và cột mốc Pen Spinning",
+        "fields": [
+          "event_or_milestone",
+          "date_or_period",
+          "description",
+          "people_or_groups",
+          "sources",
+          "confidence",
+          "verified"
+        ],
+        "note": "Nếu lịch sử được cộng đồng tranh luận, lưu nhiều góc nhìn và mức độ tin cậy."
+      },
+      {
+        "id": "tutorials_and_techniques",
+        "name": "Tutorial, trick, linkage, combo, hybrid",
+        "fields": [
+          "name",
+          "creator",
+          "variation",
+          "steps_summary",
+          "slots",
+          "difficulty",
+          "source_video_or_article",
+          "related_tricks",
+          "verified",
+          "notes"
+        ],
+        "note": "Không tự viết các bước kỹ thuật khi nguồn không thể hiện rõ."
+      },
+      {
+        "id": "community_terms",
+        "name": "Thuật ngữ và cách gọi trong cộng đồng",
+        "fields": [
+          "term",
+          "definition",
+          "language_or_region",
+          "alternate_definitions",
+          "examples",
+          "sources",
+          "verified"
+        ],
+        "note": "Giữ cả cách dùng tiếng Việt và quốc tế khi khác nhau."
+      },
+      {
+        "id": "video_library",
+        "name": "Video và playlist cộng đồng",
+        "fields": [
+          "title",
+          "creator",
+          "platform",
+          "url",
+          "topic",
+          "language",
+          "published_at",
+          "short_summary",
+          "verified_url",
+          "source"
+        ],
+        "note": "Mở và xác minh URL; không sinh link dựa trên tiêu đề."
+      },
+      {
+        "id": "pen_brands_and_parts",
+        "name": "Hãng bút, vật liệu và linh kiện",
+        "fields": [
+          "brand_or_product",
+          "part_name",
+          "material",
+          "dimensions",
+          "weight",
+          "country_if_verified",
+          "manufacturer_data_url",
+          "community_usage_notes",
+          "sources",
+          "verified"
+        ],
+        "note": "Tách thông số nhà sản xuất khỏi đo đạc cộng đồng."
+      },
+      {
+        "id": "community_recommendations",
+        "name": "Đánh giá và khuyến nghị cộng đồng",
+        "fields": [
+          "item_or_mod",
+          "opinion_summary",
+          "pros",
+          "cons",
+          "source_type",
+          "source_urls",
+          "sample_context",
+          "date",
+          "confidence"
+        ],
+        "note": "Không biến ý kiến của một người thành kết luận chung; tóm tắt có ngữ cảnh."
+      }
+    ],
+    "record_templates": {
+      "spinner_profile": {
+        "id": "spinner-unique-id",
+        "category": "spinner_profiles",
+        "display_name": "",
+        "aliases": [],
+        "country_or_region": "",
+        "team_or_community": "",
+        "style_or_specialty": "",
+        "public_achievements": [],
+        "bio_summary": "",
+        "public_links": [],
+        "sources": [],
+        "verified": false,
+        "confidence": "unknown",
+        "last_checked": "",
+        "notes": "Chỉ điền thông tin có nguồn công khai."
+      },
+      "pen_mod": {
+        "id": "mod-unique-id",
+        "category": "pen_mod_catalog",
+        "mod_name": "",
+        "aliases": [],
+        "maker_or_creator": "",
+        "origin": "",
+        "parts_list": [],
+        "dimensions": {
+          "length": null,
+          "diameter": null,
+          "weight": null,
+          "units": "mm/g",
+          "source": ""
+        },
+        "balance_notes": "",
+        "difficulty_to_make": "unknown",
+        "tutorial_url": "",
+        "sources": [],
+        "verified": false,
+        "confidence": "unknown",
+        "notes": "Thông số chưa rõ để null."
+      },
+      "community_source": {
+        "id": "source-unique-id",
+        "category": "community_sources",
+        "title": "",
+        "creator_or_organization": "",
+        "source_type": "video|article|forum|wiki|official_page|community_post",
+        "url": "",
+        "language": "",
+        "published_at": "",
+        "accessed_at": "",
+        "summary": "",
+        "topics": [],
+        "reliability": "unknown",
+        "verified_url": false,
+        "notes": "Tóm tắt ngắn, không sao chép nguyên văn dài."
+      }
+    },
+    "research_workflow_for_claude": [
+      "Tìm nguồn công khai Pen Spinning Việt Nam và quốc tế, bao gồm spinner profiles, mod catalog, tutorial, cộng đồng, giải đấu, lịch sử và thuật ngữ.",
+      "Ưu tiên nguồn gốc, nguồn chính thức và nguồn creator; đối chiếu chéo khi ghi thành tích, lịch sử hoặc thông số.",
+      "Tạo các mục JSON có cấu trúc; thêm nguồn trực tiếp cho từng bản ghi.",
+      "Đánh dấu verified=true chỉ khi đã xác minh; nếu chưa thì verified=false và confidence='community_reference' hoặc 'unknown'.",
+      "Không tự tạo dữ liệu để làm file trông đầy đủ. Tạo danh sách TODO/needs_sources cho chủ đề thiếu nguồn.",
+      "Ghi nguồn và ngày kiểm tra, đồng thời tách facts khỏi community opinions.",
+      "Xuất file JSON hợp lệ, chia file nếu quá lớn; tạo README giải thích schema, nguồn, giới hạn và cách cập nhật.",
+      "Trước khi hoàn tất, kiểm tra JSON parse được, URL có định dạng hợp lệ, không có duplicate id và không có thông tin riêng tư."
+    ],
+    "knowledge_items": [],
+    "research_targets": [
+      "Spinner profiles và CVs từ nhiều quốc gia, ghi tên/nickname và nguồn công khai.",
+      "Các mod kinh điển và hiện đại: MX, DC, RSVP MX, Buster CYL, Menowa* mod, VGG, ZW-1001, Pendosa và các mod khác; không coi danh sách này là đầy đủ.",
+      "Mod makers / modders, thiết kế, parts, tutorial và lịch sử mod khi có nguồn.",
+      "Việt Nam: VNPS/Vietspin, XOAY Vietnam, Akai và các creator/community/event liên quan; kiểm tra tên, mốc thời gian và nguồn trước khi lập hồ sơ.",
+      "Quốc tế: UPSB, PenDolSa, JapEn, FPSB, GPC, THPSC, The Workshop, Reddit community và các nhóm theo quốc gia.",
+      "Tournament/CV: World Tournament, World Cup, JapEn, collab videos, battle/event và kết quả nếu xác minh được.",
+      "Trick directory, naming conventions, variation, combo/linkage/hybrid và các vấn đề còn tranh luận."
+    ]
+  },
+  "starter_sources": [
+    {
+      "id": "src-reddit-penspinning",
+      "type": "community",
+      "name": "Reddit r/penspinning",
+      "url": "https://www.reddit.com/r/penspinning/",
+      "scope": "Community discussions, beginner FAQ, mod FAQ, tutorial references, spinner discussion, archived UPSB links",
+      "status": "source_to_review",
+      "notes": "Cộng đồng và bài đăng do thành viên tạo; mỗi claim cần dẫn link bài cụ thể và ngày."
+    },
+    {
+      "id": "src-trick-directory",
+      "type": "trick_database",
+      "name": "Pen Spinning Trick Directory",
+      "url": "https://sites.google.com/site/penspinningtrickdirectory/home/introduction",
+      "scope": "Trick names, variations, videos and properties such as rotations",
+      "status": "source_to_review",
+      "notes": "Nguồn tập trung trick; website tự nêu không bao gồm mod, spinner CV hay event."
+    },
+    {
+      "id": "src-troposphere",
+      "type": "tutorial_archive",
+      "name": "The Troposphere",
+      "url": "https://www.penspinning.org/",
+      "scope": "Tutorials and trick videos from beginner to advanced",
+      "status": "source_to_review"
+    },
+    {
+      "id": "src-xoay-vietnam",
+      "type": "vietnam-community",
+      "name": "XOAY Vietnam",
+      "url": "https://www.sotwe.com/XOAYVietnam",
+      "scope": "Vietnam Pen Spinning event/social posts; discover official links and event videos",
+      "status": "source_to_review",
+      "notes": "Social mirror/search result; verify posts through original platform/video when possible."
+    },
+    {
+      "id": "src-thegioibutquay",
+      "type": "vietnam-mod-maker",
+      "name": "Thế Giới Bút Quay",
+      "url": "https://thegioibutquay.com/",
+      "scope": "Vietnam Pen Mod products, maker info, mod descriptions and tutorial resources",
+      "status": "source_to_review",
+      "notes": "Commercial maker source; label product claims as maker-provided, not neutral community consensus."
+    },
+    {
+      "id": "src-vnps-history-2011",
+      "type": "press-history",
+      "name": "Thanh Niên – Thỏa sức sáng tạo với trò quay bút (2011)",
+      "url": "https://thanhnien.vn/thoa-suc-sang-tao-voi-tro-quay-but-185177827.htm",
+      "scope": "Historical snapshot of Vietnamese pen spinning community, spinner/modder terms, early VNPS context",
+      "status": "historical_source",
+      "notes": "Dated 2011; use as historical reporting, not current membership or activity."
+    },
+    {
+      "id": "src-vnps-vtc",
+      "type": "press-history",
+      "name": "VTC News – Pen Spinning môn nghệ thuật của đôi tay",
+      "url": "https://vtcnews.vn/pen-spinning-mon-nghe-thuat-cua-doi-tay-ar74874.html",
+      "scope": "Historical reporting on Vietnam clubs and meetups",
+      "status": "source_to_review",
+      "notes": "Historical article; details require date/context."
+    },
+    {
+      "id": "src-vietnam-spin-story",
+      "type": "video-history",
+      "name": "Akai / Reaction: A story of Vietnam Pen Spinning – VNPS spinfest 2025",
+      "url": "https://www.youtube.com/watch?v=YFr3nlDy55Q",
+      "scope": "Vietnam Pen Spinning community story, creator commentary and history",
+      "status": "source_to_review",
+      "notes": "Video summary must be checked against actual content; don't infer unseen details."
+    },
+    {
+      "id": "src-xoay-2022",
+      "type": "event-video",
+      "name": "XOAY 2022 Workshop",
+      "url": "https://www.youtube.com/watch?v=_5KENxZdAwc",
+      "scope": "Vietnam event documentation and community activity",
+      "status": "source_to_review"
+    },
+    {
+      "id": "src-pen-spinning-history",
+      "type": "overview",
+      "name": "Pen Spinning – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pen_spinning",
+      "scope": "Initial overview of community history, forums, tournaments and terminology",
+      "status": "secondary_source",
+      "notes": "Use as discovery source; verify important facts against primary/community sources."
+    },
+    {
+      "id": "src-upsboard-history",
+      "type": "history-article",
+      "name": "MEL Magazine – The Rich History and Complicated Future of Pen Spinning",
+      "url": "https://melmagazine.com/en-us/story/pen-spinning-world-tournament-youtube-history-modding-tricks",
+      "scope": "UPSB, community evolution, World Tournament and modding context",
+      "status": "secondary_source",
+      "notes": "Use article claims with attribution and cross-check when possible."
+    },
+    {
+      "id": "src-pso18",
+      "type": "tournament-roster",
+      "name": "Pen Spinning Olympics 2018 (PSO18) participant listing and Round 1 archive",
+      "url": "https://penspinningolympics.wordpress.com/2018/06/25/round-1-videos/",
+      "scope": "Historical participant list; Huwng (Vietnam) listed in Complexity category",
+      "status": "source_checked",
+      "notes": "Historical event listing, not proof of current activity or further biography."
+    }
+  ]
+}
