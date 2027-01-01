@@ -65,6 +65,14 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 .line[aria-expanded=true]{color:var(--acc)}
 .more{padding:0 2px 18px}
 .doc pre{max-height:320px;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font:14px/1.5 'IBM Plex Mono',ui-monospace,Menlo,monospace;white-space:pre-wrap}
+#picker{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pick{display:flex;align-items:center;margin:5px 0 14px}.pick span{min-width:0;margin-left:12px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.pick .btn{flex:none}
+.fl{font-weight:500;font-size:14px;margin:0}
+.vers{margin:0 0 14px;padding:0;list-style:none;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.vers li{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--line)}.vers li:first-child{border-top:0}
+.vers div{min-width:0;margin-right:10px}.vers b{font-weight:600}.vers p{margin:0;font-size:14px}.vers .sub{margin:0}
+.vers .btn{flex:none;font-size:14px;padding:9px 10px}.vers .acts{flex:none;display:flex;margin:0 -8px 0 0}
+.new{margin:0 0 14px;padding:14px 12px;border:1px solid var(--acc);border-radius:4px;background:var(--panel)}.new p{margin:0 0 10px;font-weight:600}
 .empty{margin:14px 0 0;padding:22px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted)}
 .where{margin-top:22px;color:var(--muted);font-size:14px;max-width:65ch}
 .cloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}.cloud span{margin-right:12px}.cloud .row{margin-left:-12px}.cloud .btn{font-size:14px}
@@ -104,16 +112,20 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
       <label>Nhóm (không bắt buộc)<input id="f-group" maxlength="60" autocomplete="off" placeholder="Ví dụ: LISP, Bản vẽ, Hồ sơ"></label>
       <label>Link (không bắt buộc)<input id="f-url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Link Google Drive, iCloud…"></label>
       <label>Ghi chú hoặc code (không bắt buộc)<textarea id="f-text" autocapitalize="off" spellcheck="false"></textarea></label>
-      <div class="row"><button class="btn main" type="submit">Lưu</button><button class="btn" id="cancel" type="button">Huỷ</button></div>
+      <p class="fl" id="f-fl">File Excel, LISP… (không bắt buộc)</p>
+      <div class="pick"><button class="btn" id="f-pick" type="button">Chọn file</button><span id="f-file"></span></div>
+      <label id="f-nl" hidden>Ghi chú cho bản này (không bắt buộc)<input id="f-note" maxlength="200" autocomplete="off" placeholder="Ví dụ: sửa lỗi dim bị lệch"></label>
+      <div class="row"><button class="btn main" id="f-save" type="submit">Lưu</button><button class="btn" id="cancel" type="button">Huỷ</button></div>
     </form>
 
     <div class="box" id="move" hidden>
       <h2>Sao lưu và chuyển sang máy khác</h2>
-      <p class="sub" style="margin:0 0 12px">Chép đoạn dưới đây rồi cất đi, hoặc gửi sang máy kia, dán vào ô này và bấm Nhập vào.</p>
+      <p class="sub" style="margin:0 0 12px">Chép đoạn dưới đây rồi cất đi, hoặc gửi sang máy kia, dán vào ô này và bấm Nhập vào. Bản sao lưu này không gồm file đã up, file chuyển máy bằng đăng nhập đồng bộ.</p>
       <label>Dữ liệu sao lưu<textarea id="m-text" autocapitalize="off" spellcheck="false"></textarea></label>
       <div class="row"><button class="btn main" id="m-copy" type="button">Chép</button><button class="btn" id="m-clear" type="button">Xoá ô để dán</button><button class="btn" id="m-in" type="button">Nhập vào</button><button class="btn" id="m-close" type="button">Đóng</button></div>
     </div>
 
+    <input id="picker" type="file" tabindex="-1" aria-hidden="true">
     <input id="q" type="search" placeholder="Tìm trong tài liệu" aria-label="Tìm trong tài liệu" autocomplete="off">
     <p id="say" role="status"></p>
     <div id="list"></div>
@@ -137,7 +149,7 @@ var typed='',docs=[],editing=null,opened={};
 function setOpen(v){try{v?sessionStorage.setItem(OPEN,'1'):sessionStorage.removeItem(OPEN)}catch(e){}}
 function isOpen(){try{return sessionStorage.getItem(OPEN)==='1'}catch(e){return false}}
 function dots(){var d=$('dots').children;for(var i=0;i<4;i++)d[i].className=i<typed.length?'on':''}
-function show(open){$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){load();draw();cloudUi();sync()}window.scrollTo(0,0)}
+function show(open){$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){load();draw();cloudUi();loadFiles().then(draw,function(){say('Trình duyệt này không cho lưu file.')}).then(sync)}window.scrollTo(0,0)}
 function press(k){
   if(k==='back')typed=typed.slice(0,-1);
   else if(typed.length<4){typed+=k;$('pin-msg').textContent=''}
@@ -157,7 +169,7 @@ document.addEventListener('keydown',function(e){
   if($('lock').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('back');
 });
-$('relock').onclick=function(){setOpen(false);closeForm();closeLogin();$('move').hidden=true;$('m-text').value='';$('q').value='';say('');show(false)};
+$('relock').onclick=function(){setOpen(false);fresh=null;opened={};closeForm();closeLogin();$('move').hidden=true;$('m-text').value='';$('q').value='';say('');show(false)};
 
 /* Dữ liệu */
 var hide;function say(t){clearTimeout(hide);$('say').textContent=t;if(t)hide=setTimeout(function(){$('say').textContent=''},5000)}
@@ -195,33 +207,126 @@ function copy(text,box){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){say('Đã chép.')},old);else old();
 }
 
+/* File và phiên bản. Mỗi lần up là một bản mới, không ghi đè bản cũ. Nội dung nằm trong IndexedDB của máy */
+var FMAX=10*1024*1024,PART=700*1024,files=[],fresh=null,picked=null,onPick=null,dbp=null;
+function db(){
+  if(!dbp){dbp=new Promise(function(ok,no){
+    var r=indexedDB.open('neko-workspace-files',1);
+    r.onupgradeneeded=function(){r.result.createObjectStore('meta',{keyPath:'id'});r.result.createObjectStore('data')};
+    r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)};
+  });dbp.catch(function(){dbp=null})}
+  return dbp;
+}
+function tx(mode,fn){return db().then(function(d){return new Promise(function(ok,no){
+  var t=d.transaction(['meta','data'],mode),out=fn(t.objectStore('meta'),t.objectStore('data'));
+  t.oncomplete=function(){ok(out&&out.result)};t.onabort=t.onerror=function(){no(t.error||new Error('storage'))};
+})})}
+function loadFiles(){return tx('readonly',function(m){return m.getAll()}).then(function(a){files=a||[]})}
+function putFile(m,bytes){return tx('readwrite',function(a,b){a.put(m);if(bytes)b.put(bytes,m.id);if(m.del)b.delete(m.id)}).then(function(){files=files.filter(function(x){return x.id!==m.id}).concat(m)})}
+function versions(id){return files.filter(function(m){return m.doc===id&&!m.del}).sort(function(a,b){return b.at-a.at})}
+function readFile(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=function(){no(new Error('read'))};r.readAsArrayBuffer(f)})}
+function addVersion(id,f,note){
+  return readFile(f).then(function(buf){
+    var v=0,at=Date.now();files.forEach(function(m){if(m.doc===id){v=Math.max(v,m.v);at=Math.max(at,m.at+1)}});
+    return putFile({id:newId(),doc:id,name:f.name,note:note.trim(),at:at,size:buf.byteLength,n:Math.ceil(buf.byteLength/PART),v:v+1,up:''},buf);
+  });
+}
+function dropFile(m){var x={};for(var k in m)x[k]=m[k];x.del=true;return putFile(x)}
+function choose(fn){onPick=fn;$('picker').value='';$('picker').click()}
+$('picker').onchange=function(){
+  var f=this.files&&this.files[0];if(!f||!onPick)return;
+  if(!f.size){say('File này trống, không có gì để lưu.');return}
+  if(f.size>FMAX){say('File nặng '+size(f.size)+', tối đa 10 MB.');return}
+  onPick(f);
+};
+function size(n){return n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB'}
+function when(t){var x=new Date(t),m=x.getMinutes();return day(t)+' '+x.getHours()+':'+(m<10?'0':'')+m}
+function fetchBytes(m){
+  return tx('readonly',function(a,b){return b.get(m.id)}).then(function(buf){
+    if(buf)return buf;
+    var a=account();if(!a)throw new Error('login');
+    return getToken(a).then(function(id){
+      var all=new Uint8Array(m.size),pos=0;
+      function next(i){
+        if(i>=m.n){if(pos!==m.size)throw new Error('broken');return putFile(m,all.buffer).then(function(){return all.buffer},function(){return all.buffer})}
+        return post(STORE+ROOT+'/users/'+a.uid+'/files/'+m.id+'/parts/'+i,null,{Authorization:'Bearer '+id},90000).then(function(j){
+          var b=atob(j.fields.data.bytesValue);if(pos+b.length>m.size)throw new Error('broken');
+          for(var k=0;k<b.length;k++)all[pos++]=b.charCodeAt(k);return next(i+1);
+        });
+      }
+      return next(0);
+    });
+  });
+}
+function download(m,latest,b){
+  b.disabled=true;b.textContent='Đang tải…';
+  fetchBytes(m).then(function(buf){
+    // Bản cũ thêm số phiên bản vào tên để không lẫn với bản mới
+    var name=latest?m.name:m.name.replace(/(\.[^.]*)?$/,function(x){return'_v'+m.v+x});
+    var u=URL.createObjectURL(new Blob([buf],{type:'application/octet-stream'})),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},60000);
+  }).catch(function(e){say(e.message==='login'?'File này nằm trên Firebase, đăng nhập để tải.':e.message==='broken'||e.http===404?'File trên Firebase không đủ dữ liệu, thử lại từ máy đã up.':'Chưa tải được, kiểm tra mạng rồi thử lại.')})
+  .then(function(){b.disabled=false;b.textContent='Tải về'});
+}
+function versionList(d){
+  var vs=versions(d.id),ul=el('ul','vers');
+  vs.forEach(function(m,i){
+    var li=el('li'),t=el('div'),p=el('p'),r=el('div','acts');
+    p.appendChild(el('b','','v'+m.v+(i?'':' (mới nhất)')));p.appendChild(document.createTextNode(' '+m.name));t.appendChild(p);
+    if(m.note)t.appendChild(el('p','',m.note));
+    t.appendChild(el('p','sub',when(m.at)+', '+size(m.size)));
+    var g=btn('Tải về',function(b){download(m,!i,b)}),x=btn('Xoá',function(b){sure(b,'btn text',function(){
+      dropFile(m).then(function(){say('Đã xoá v'+m.v+' của “'+d.name+'”.');draw();sync()},noRoom)})});
+    g.className=x.className='btn text';g.setAttribute('aria-label','Tải về v'+m.v);r.appendChild(g);r.appendChild(x);
+    li.appendChild(t);li.appendChild(r);ul.appendChild(li);
+  });
+  return ul;
+}
+function newVersion(d){
+  var f=el('form','new'),l=el('label','','Ghi chú cho bản này (không bắt buộc)'),n=el('input'),r=el('div','row'),s=el('button','btn main','Lưu bản mới');
+  f.appendChild(el('p','',fresh.file.name+', '+size(fresh.file.size)));
+  n.maxLength=200;n.value=fresh.note;n.placeholder='Ví dụ: sửa lỗi dim bị lệch';n.oninput=function(){fresh.note=n.value};l.appendChild(n);f.appendChild(l);
+  s.type='submit';r.appendChild(s);r.appendChild(btn('Huỷ',function(){fresh=null;draw()}));f.appendChild(r);
+  f.onsubmit=function(e){e.preventDefault();if(s.disabled)return;s.disabled=true;
+    addVersion(d.id,fresh.file,fresh.note).then(function(){fresh=null;say('Đã lưu v'+versions(d.id)[0].v+' của “'+d.name+'”.');draw();sync()},function(x){s.disabled=false;noRoom(x)})};
+  return f;
+}
+function noRoom(e){say(e&&e.message==='read'?'Không đọc được file, chọn lại nhé.':'Chưa lưu được: trình duyệt hết chỗ hoặc đang chặn lưu file.')}
+function sure(b,cls,fn){
+  if(b.sure){fn();return}
+  b.sure=true;b.textContent='Bấm lại để xoá';b.className=cls+' warn';setTimeout(function(){b.sure=false;b.textContent='Xoá';b.className=cls},4000);
+}
+
 /* Danh sách */
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
 function btn(text,fn){var b=el('button','btn',text);b.type='button';b.onclick=function(){fn(b)};return b}
 function plain(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase()}
 function day(t){if(!t)return'';var x=new Date(t);return x.getDate()+'/'+(x.getMonth()+1)+'/'+x.getFullYear()}
+function last(d){var v=versions(d.id)[0];return Math.max(d.at,v?v.at:0)}
 function draw(){
   var q=plain($('q').value.trim()),list=$('list');list.textContent='';
-  var hit=live().filter(function(d){return!q||plain(d.name+' '+d.group+' '+d.text+' '+d.url).indexOf(q)>=0})
-    .sort(function(a,b){return b.at-a.at});
+  var hit=live().filter(function(d){return!q||plain(d.name+' '+d.group+' '+d.text+' '+d.url+' '+versions(d.id).map(function(m){return m.name+' '+m.note}).join(' ')).indexOf(q)>=0})
+    .sort(function(a,b){return last(b)-last(a)});
   hit.forEach(function(d){
     var c=el('article','doc'),h=el('h3'),b=el('button','line'),m=el('div','more');
-    b.type='button';b.appendChild(el('span','',d.name));b.appendChild(el('small','',d.group||day(d.at)));
+    b.type='button';b.appendChild(el('span','',d.name));b.appendChild(el('small','',(versions(d.id)[0]?'v'+versions(d.id)[0].v+(d.group?', ':''):'')+(d.group||(versions(d.id)[0]?'':day(d.at)))));
     m.id='m-'+d.id;m.hidden=!opened[d.id];b.setAttribute('aria-controls',m.id);b.setAttribute('aria-expanded',String(!m.hidden));
     b.onclick=function(){opened[d.id]=m.hidden;m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))};
     h.appendChild(b);c.appendChild(h);c.appendChild(m);if(d.text)m.appendChild(el('pre','',d.text));
+    if(versions(d.id).length)m.appendChild(versionList(d));if(fresh&&fresh.doc===d.id)m.appendChild(newVersion(d));
     var r=el('div','row');
     if(d.url){var a=el('a','btn','Mở link');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';r.appendChild(a)}
     if(d.text)r.appendChild(btn('Chép',function(){copy(d.text)}));
+    r.appendChild(btn(versions(d.id).length?'Up bản mới':'Up file',function(){choose(function(f){fresh={doc:d.id,file:f,note:''};opened[d.id]=true;draw()})}));
     r.appendChild(btn('Sửa',function(){openForm(d)}));
     r.appendChild(btn('Xoá',function(b){
-      if(!b.sure){b.sure=true;b.textContent='Bấm lại để xoá';b.className='btn warn';setTimeout(function(){b.sure=false;b.textContent='Xoá';b.className='btn'},4000);return}
-      load();if(save(without(d.id).concat(clean({id:d.id,del:true,at:stamp(d.id)})))){if(editing===d.id)closeForm();say('Đã xoá “'+d.name+'”.');draw();sync()}
-    }));
+      sure(b,'btn',function(){
+      load();if(save(without(d.id).concat(clean({id:d.id,del:true,at:stamp(d.id)})))){if(editing===d.id)closeForm();say('Đã xoá “'+d.name+'”.');Promise.all(versions(d.id).map(dropFile)).catch(function(){}).then(function(){draw();sync()})}
+    })}));
     m.appendChild(r);list.appendChild(c);
   });
   $('empty').hidden=hit.length>0;
-  $('empty').textContent=live().length?'Không tìm thấy tài liệu nào khớp.':'Chưa có tài liệu nào. Bấm “Thêm tài liệu” để lưu link, ghi chú hoặc code LISP.';
+  $('empty').textContent=live().length?'Không tìm thấy tài liệu nào khớp.':'Chưa có tài liệu nào. Bấm “Thêm tài liệu” để lưu file, link, ghi chú hoặc code LISP.';
 }
 $('q').oninput=draw;
 
@@ -230,9 +335,13 @@ function openForm(d){
   editing=d?d.id:null;$('move').hidden=true;$('form').hidden=false;say('');
   $('form-title').textContent=d?'Sửa tài liệu':'Thêm tài liệu';
   $('f-name').value=d?d.name:'';$('f-group').value=d?d.group:'';$('f-url').value=d?d.url:'';$('f-text').value=d?d.text:'';
+  showPicked(null);
+  $('f-fl').textContent=d&&versions(d.id).length?'Up bản mới (không bắt buộc)':'File Excel, LISP… (không bắt buộc)';
   $('form').scrollIntoView();$('f-name').focus();
 }
-function closeForm(){$('form').hidden=true;$('form').reset();editing=null}
+function showPicked(f){picked=f;$('f-file').textContent=f?f.name+', '+size(f.size):'Tối đa 10 MB';$('f-pick').textContent=f?'Chọn file khác':'Chọn file';$('f-nl').hidden=!f;if(!f)$('f-note').value=''}
+$('f-pick').onclick=function(){choose(function(f){showPicked(f);if(!$('f-name').value.trim())$('f-name').value=f.name.replace(/\.[^.]*$/,'')})};
+function closeForm(){showPicked(null);$('form').hidden=true;$('form').reset();editing=null}
 $('add').onclick=function(){openForm(null)};
 $('cancel').onclick=closeForm;
 $('form').noValidate=true;
@@ -244,7 +353,10 @@ $('form').onsubmit=function(e){
   if($('f-text').value.length>MAX){say('Ghi chú dài quá, tối đa '+MAX.toLocaleString('vi')+' ký tự.');return}
   load();
   var d={id:editing||newId(),name:name,group:$('f-group').value.trim(),url:url,text:$('f-text').value,at:editing?stamp(editing):Date.now()};
-  if(save(without(d.id).concat(d))){closeForm();$('q').value='';say('Đã lưu “'+name+'”.');draw();sync()}
+  if(!save(without(d.id).concat(d)))return;
+  var f=picked,note=$('f-note').value;editing=d.id;$('f-save').disabled=true;
+  (f?addVersion(d.id,f,note):Promise.resolve()).then(function(){if(f)opened[d.id]=true;closeForm();$('q').value='';say('Đã lưu “'+name+'”.')},noRoom)
+    .then(function(){$('f-save').disabled=false;draw();sync()});
 };
 
 /* Sao lưu */
@@ -275,7 +387,7 @@ function cloudUi(msg){
   $('where').textContent=a?'Tài liệu được lưu trên máy này và trong tài khoản Firebase của bạn.'
     :'Danh sách này chỉ lưu trong trình duyệt của máy đang dùng, máy khác sẽ không thấy. Safari có thể tự xoá nếu lâu không mở trang, nên hãy đăng nhập để đồng bộ hoặc bấm Sao lưu.';
 }
-function post(url,body,headers){
+function post(url,body,headers,ms){
   var h=headers||{};if(body)h['Content-Type']=typeof body==='string'?'application/x-www-form-urlencoded':'application/json';
   var ask=fetch(url,{method:body?'POST':'GET',headers:h,body:body?(typeof body==='string'?body:JSON.stringify(body)):undefined})
     .then(function(r){return r.text().then(function(t){
@@ -283,7 +395,7 @@ function post(url,body,headers){
       if(r.ok)return j;
       var x=(Array.isArray(j)?j[0]:j).error||{},e=new Error(x.message||'HTTP '+r.status);e.http=r.status;e.status=x.status||'';throw e;
     })});
-  return Promise.race([ask,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},20000)})]);
+  return Promise.race([ask,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},ms||20000)})]);
 }
 function signIn(email,pass){
   return post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API,{email:email,password:pass,returnSecureToken:true}).then(function(j){
@@ -329,6 +441,50 @@ function once(a){
     return push(a,id,up).then(function(){return big});
   })});
 }
+/* File trên Firestore: users/{uid}/files/{bản} giữ thông tin, /parts/{số} giữ nội dung cắt khúc vì mỗi document tối đa 1 MB */
+function b64(buf){var a=new Uint8Array(buf),t='';for(var i=0;i<a.length;i+=8192)t+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(t)}
+function metaWrite(a,m){return{update:{name:ROOT+'/users/'+a.uid+'/files/'+m.id,fields:{doc:{stringValue:m.doc},name:{stringValue:m.del?'':m.name},note:{stringValue:m.del?'':m.note},
+  at:{integerValue:String(m.at)},size:{integerValue:String(m.size)},n:{integerValue:String(m.n)},v:{integerValue:String(m.v)},del:{booleanValue:!!m.del}}}}}
+function pullFiles(a,id,page,out){
+  return post(STORE+ROOT+'/users/'+a.uid+'/files?pageSize=300'+(page?'&pageToken='+encodeURIComponent(page):''),null,{Authorization:'Bearer '+id}).then(function(j){
+    (j.documents||[]).forEach(function(x){
+      var f=x.fields||{},s=function(k){return f[k]&&f[k].stringValue||''},n=function(k){return Number(f[k]&&f[k].integerValue)||0},k=x.name.split('/').pop();
+      out[k]={id:k,doc:s('doc'),name:s('name'),note:s('note'),at:n('at'),size:n('size'),n:n('n'),v:n('v'),del:!!(f.del&&f.del.booleanValue),up:a.uid};
+    });
+    return j.nextPageToken?pullFiles(a,id,j.nextPageToken,out):out;
+  });
+}
+function each(list,fn){return list.reduce(function(p,x,i){return p.then(function(){return fn(x,i)})},Promise.resolve())}
+function same(a){var now=account();if(!now||now.uid!==a.uid)throw new Error('switched')}
+function syncFiles(a){
+  var far,changed=false;
+  return loadFiles().then(function(){return getToken(a)}).then(function(id){return pullFiles(a,id,'',{})}).then(function(x){
+    same(a);far=x;var by={};files.forEach(function(m){by[m.id]=m});
+    return each(Object.keys(far),function(k){var l=by[k],r=far[k];if(!l||(r.del&&!l.del)){changed=true;return putFile(r)}if(l.up!==a.uid&&!l.del){l.up=a.uid;return putFile(l)}});
+  }).then(function(){
+    var gone={};docs.forEach(function(d){if(d.del)gone[d.id]=1});
+    return each(files.filter(function(m){return gone[m.doc]&&!m.del}),function(m){changed=true;return dropFile(m)});
+  }).then(function(){
+    if(changed&&!$('work').hidden)draw();
+    return each(files.filter(function(m){return m.del&&far[m.id]&&!far[m.id].del}),function(m){
+      var w=[metaWrite(a,m)];for(var i=0;i<m.n;i++)w.push({delete:ROOT+'/users/'+a.uid+'/files/'+m.id+'/parts/'+i});
+      return getToken(a).then(function(id){return post(STORE+ROOT+':commit',{writes:w},{Authorization:'Bearer '+id})});
+    });
+  }).then(function(){
+    var up=files.filter(function(m){return!m.del&&!far[m.id]&&m.up!==a.uid});
+    return each(up,function(m,i){return tx('readonly',function(x,b){return b.get(m.id)}).then(function(buf){
+      if(!buf)return;
+      var parts=[];for(var p=0;p<m.n;p++)parts.push(p);
+      // Nội dung lên trước, thông tin lên sau, để máy khác không thấy file dở dang
+      return each(parts,function(p){
+        same(a);cloudUi('Đang đưa file lên '+(i+1)+'/'+up.length+(m.n>1?' ('+Math.round(p/m.n*100)+'%)':'')+'…');
+        return getToken(a).then(function(id){return post(STORE+ROOT+':commit',{writes:[{update:{name:ROOT+'/users/'+a.uid+'/files/'+m.id+'/parts/'+p,fields:{data:{bytesValue:b64(buf.slice(p*PART,(p+1)*PART))}}}}]},{Authorization:'Bearer '+id},90000)});
+      }).then(function(){return getToken(a)}).then(function(id){return post(STORE+ROOT+':commit',{writes:[metaWrite(a,m)]},{Authorization:'Bearer '+id})}).then(function(){
+        var now=files.filter(function(x){return x.id===m.id})[0];if(now&&!now.del){now.up=a.uid;return putFile(now)}again=true;
+      });
+    })});
+  });
+}
 function sync(){
   var a=account();if(!a)return;
   if(busy){again=true;return}
@@ -338,7 +494,12 @@ function sync(){
     if(e.http===401){token=null;return once(a)}
     if(conflict(e))return once(a);
     throw e;
-  }).then(function(big){
+  }).then(function(big){return syncFiles(a).then(function(){return big},function(e){
+    if(e.http===403)return'Tài liệu đã đồng bộ, file thì chưa: cần sửa quy tắc (Rules) trong Firebase';
+    if(e.http===429)return'Firebase hết lượt hoặc hết chỗ miễn phí, file vẫn còn trên máy này';
+    return'Tài liệu đã đồng bộ, file thì chưa, vẫn còn trên máy này';
+  })}).then(function(big){
+    if(typeof big==='string')return big;
     var t=new Date(),m=t.getMinutes();
     return big?big+' tài liệu quá dài, chỉ lưu trên máy này':'Đã đồng bộ lúc '+t.getHours()+':'+(m<10?'0':'')+m;
   },function(e){
