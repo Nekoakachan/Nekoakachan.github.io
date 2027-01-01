@@ -197,7 +197,7 @@ body[data-tab=cad] #vCode {
 #chk.bad {
   color: var(--err);
 }
-#run {
+#demo {
   flex: 1;
 }
 #scr {
@@ -300,6 +300,32 @@ canvas {
   color: #fff;
   font-size: 14px;
   padding: 0 4px;
+}
+#cap {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  max-width: calc(100% - 130px);
+  background: #e5354c;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.rep {
+  font-weight: 400;
+  font-size: 14px;
+}
+.rep p {
+  margin: 4px 0;
+}
+.rep .n b {
+  color: var(--err);
+}
+#ask.rp {
+  max-height: 34vh;
 }
 @media (max-width: 899px) {
   #log {
@@ -440,10 +466,10 @@ dialog:not([open]) {
   <div class="row"><select id="sample" aria-label="LISP ví dụ"><option value="">LISP ví dụ</option></select><button id="clear">Xóa</button><label class="btn" tabindex="0">Mở file .lsp<input id="flsp" type="file" hidden></label></div>
   <div id="ed"><div id="gut" aria-hidden="true">1</div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Mã LISP" placeholder="Dán mã LISP vào đây"></textarea></div>
   <div id="chk" role="status"></div>
-  <div class="row"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="run" class="go">Chạy</button></div>
+  <div class="row"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="demo" class="go">Xem demo</button><button id="run">Chạy tay</button></div>
 </section>
 <section id="vCad">
-  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div><div id="pal" hidden></div></div>
+  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div><div id="pal" hidden></div><div id="cap" role="status" hidden></div></div>
   <div class="row" id="grp" role="toolbar" aria-label="Nhóm lệnh vẽ"></div>
   <div id="log" role="log"></div>
   <div id="ask"></div>
@@ -459,7 +485,9 @@ Nhập liệu: getpoint, getdist, getstring, getkword, initget, entsel, ssget c�
 Đối tượng: entget, entmake, entmod, tblsearch, block có thuộc tính, xdata.
 Visual LISP: vla-get, vla-put, vla-add, vlax-curve, vlax-for, safearray.
 Ghi và đọc file chữ (csv, txt): nội dung hiện trong khung kết quả.</p>
-<h3>Tự vẽ hình để thử LISP</h3><p>Sang mục Bản vẽ, bấm Vẽ, Dim, Sửa hoặc Khác rồi chọn lệnh. Vẽ xong mới bấm Chạy thì hình vẫn còn, LISP chạy ngay trên hình đó. Muốn đổi sang bản vẽ khác thì chọn lại ô Nền, muốn xóa sạch thì bấm Xóa hết.
+<h3>Demo tự chạy</h3><p>Dán LISP vào khung, mở file .lsp hoặc chọn LISP ví dụ là trang tự chạy thử từng lệnh: con trỏ tự chọn đối tượng, tự kéo, tự gõ. Các giá trị là do trang đoán, xem ở phần Đã tự nhập khi demo xong. Lệnh nào đoán không ra thì báo chưa chạy hết.
+Chạm vào bản vẽ lúc demo đang chạy là tự làm tiếp bằng tay. Muốn tự làm từ đầu thì bấm Chạy tay. Nếu đã tự vẽ hình thì demo chạy trên bản sao của hình đó.</p>
+<h3>Tự vẽ hình để thử LISP</h3><p>Sang mục Bản vẽ, bấm Vẽ, Dim, Sửa hoặc Khác rồi chọn lệnh. Vẽ xong mới bấm Chạy tay thì hình vẫn còn, LISP chạy ngay trên hình đó. Muốn đổi sang bản vẽ khác thì chọn lại ô Nền, muốn xóa sạch thì bấm Xóa hết.
 Hình chỉ nằm trong trang đang mở, tải lại trang là mất.</p>
 <h3>Dùng chuột và bàn phím</h3><p>Chuột trái: chọn điểm, chọn đối tượng, kéo để quét khung (trái sang phải là Window, phải sang trái là Crossing). Giữ Shift để bỏ chọn.
 Chuột phải, Enter hoặc phím cách: như Enter. Khi không có lệnh nào chạy thì lặp lại lệnh vừa rồi.
@@ -3365,7 +3393,7 @@ class Cad extends Lisp {
     this.stack.length = 0;
     this.calls.length = 0;
     this.steps = 0;
-    this.deadline = Date.now() + 6e3;
+    this.deadline = Date.now() + (this.limit || 6e3);
     this.init = null;
     this.active = null;
     try {
@@ -6169,7 +6197,7 @@ var _a;
     const v = normal(code.value), c = $("chk");
     c.className = "";
     if (!v.trim()) {
-      c.textContent = "Dán mã LISP vào khung rồi bấm Chạy.";
+      c.textContent = "Dán mã LISP vào khung, trang tự chạy demo.";
       return;
     }
     try {
@@ -6193,13 +6221,35 @@ var _a;
     } catch {
     }
   };
-  code.oninput = edited;
+  let len0 = 0;
+  code.oninput = () => {
+    const n = code.value.length, add2 = n - len0;
+    len0 = n;
+    edited();
+    if (add2 >= 60 && add2 >= n * 0.8) auto();
+  };
+  let autoT = 0;
+  const auto = () => {
+    clearTimeout(autoT);
+    autoT = setTimeout(() => {
+      if ($("chk").className !== "bad" && /\(/.test(code.value)) {
+        try {
+          const rd = new Reader(normal(code.value));
+          while (rd.read() !== void 0) ;
+        } catch {
+          return;
+        }
+        demo();
+      }
+    }, 300);
+  };
   code.onscroll = () => {
     $("gut").scrollTop = code.scrollTop;
   };
   const setCode = (s) => {
     code.value = s.replace(/\r\n?/g, "\n");
     code.scrollTop = code.scrollLeft = 0;
+    len0 = code.value.length;
     edited();
   };
   const jump = (n) => {
@@ -6218,7 +6268,10 @@ var _a;
   $("sample").onchange = (e) => {
     const v = e.target.value;
     e.target.value = "";
-    if (v) setCode(SAMPLES[v]);
+    if (v) {
+      setCode(SAMPLES[v]);
+      auto();
+    }
   };
   $("clear").onclick = () => {
     setCode("");
@@ -6242,6 +6295,7 @@ var _a;
       return;
     }
     setCode(await readFile(f));
+    auto();
   };
   document.querySelector("label.btn").onkeydown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -6314,13 +6368,14 @@ var _a;
     zoomSeen = 0;
   };
   const KEEP = ["ents", "tables", "next", "vars", "files", "enames", "dicts", "ldata", "last", "prev", "zoom", "env"];
+  const dup = (o) => ({ ...o, ents: new Map(o.ents), vars: { ...o.vars }, files: new Map(o.files), env: { ...o.env }, tables: Object.fromEntries(Object.entries(o.tables).map(([k, m]) => [k, new Map(m)])) });
   const grab = () => {
     const o = {};
     for (const k of KEEP) o[k] = cad[k];
-    return o;
+    return dup(o);
   }, count = () => cad ? [...cad.model()].length : 0;
   const adopt = (o) => {
-    Object.assign(cad, o);
+    Object.assign(cad, dup(o));
     zoomSeen = cad.zoom;
     drawn = true;
   };
@@ -6329,6 +6384,12 @@ var _a;
     return v === "auto" ? /ssget|entsel|boundary|ssname/i.test(code.value) ? "demo" : "blank" : v;
   };
   const run = () => {
+    clearTimeout(autoT);
+    endDemo();
+    D = { on: false, res: null, speed: D.speed };
+    load0(null);
+  };
+  const load0 = (dm) => {
     const src = normal(code.value);
     if (!src.trim()) {
       box("Chưa có mã", "Dán mã LISP vào khung trước đã.");
@@ -6343,15 +6404,16 @@ var _a;
       need = null;
       if (c.need) cad.back(cad.base);
     }
-    const own = drawn && count() ? grab() : null, keep = own && !baseDirty;
+    const own = dm ? dm.own || null : demoOwn || (drawn && count() ? grab() : null), keep = own && (dm || !baseDirty);
+    demoOwn = null;
     if (own && !keep) saved = own;
     baseDirty = false;
     newCad();
     if (keep) adopt(own);
     else drawn = false;
-    const k = keep ? "" : baseKind();
+    const k = keep ? "" : dm && $("base").value !== "dxf" ? /ssget|entsel|boundary|ssname|entnext|entlast|tblsearch|vlax-for/i.test(src) ? "demo" : baseKind() : baseKind();
     if (k === "demo") {
-      const r = cad.loadCode(DEMO);
+      const r = cad.loadCode(DEMO + (dm ? "\n" + sampleFor(src) : ""));
       cad.out = [];
       if (r.err) console.error(r.err);
     }
@@ -6369,7 +6431,7 @@ var _a;
     const n0 = cad.next;
     done(cad.loadCode(src), true);
     if (!keep) fit();
-    if (!need && !err) {
+    if (!dm && !need && !err) {
       const c = cad.commands();
       if (c.length === 1) exec(c[0]);
     }
@@ -6379,6 +6441,7 @@ var _a;
     var _a2;
     s = s.trim() || lastCmd;
     if (!s) return;
+    if (!D.on) D.res = null;
     if (recall[recall.length - 1] !== s) recall.push(s);
     ri = recall.length;
     const expr = /^[(!]/.test(s), u = s.replace(/^['_.]+/, "").toUpperCase(), own = !expr && ((_a2 = syms.get("C:" + u)) == null ? void 0 : _a2.v);
@@ -6502,18 +6565,18 @@ var _a;
     for (const c of s) if (need == null ? void 0 : need.gr) answer(c);
   };
   const grKeys = () => {
-    const src = code.value.replace(/;.*$/gm, ""), set = /* @__PURE__ */ new Set(), add = (n) => {
+    const src = code.value.replace(/;.*$/gm, ""), set = /* @__PURE__ */ new Set(), add2 = (n) => {
       n = +n;
       if (n >= 97 && n <= 122) n -= 32;
       if (n >= 65 && n <= 90) set.add(String.fromCharCode(n));
     };
     let m;
-    for (const re = /'\(\s*(\d+(?:\s+\d+)*)\s*\)/g; m = re.exec(src); ) m[1].split(/\s+/).forEach(add);
-    for (const re = /\((?:=|eq|equal)\s+(?:\([^()]*\)|[^()\s]+)\s+(\d+)\s*\)/g; m = re.exec(src); ) add(m[1]);
+    for (const re = /'\(\s*(\d+(?:\s+\d+)*)\s*\)/g; m = re.exec(src); ) m[1].split(/\s+/).forEach(add2);
+    for (const re = /\((?:=|eq|equal)\s+(?:\([^()]*\)|[^()\s]+)\s+(\d+)\s*\)/g; m = re.exec(src); ) add2(m[1]);
     const lb = {}, t = cad.out.slice(-12).map((o) => o.s || "").join("");
     for (const re = /(?:^|[\s|,\[(\/])([A-Za-z])\s*=\s*([^\s|,;\])]+)/g; m = re.exec(t); ) {
       lb[m[1].toUpperCase()] = m[2];
-      add(m[1].charCodeAt(0));
+      add2(m[1].charCodeAt(0));
     }
     return [...set].slice(0, 8).map((c) => [c, lb[c] ? "".concat(c, ": ").concat(lb[c]) : c]);
   };
@@ -6533,7 +6596,10 @@ var _a;
         cad.out.push({ k: "e", e });
       }
     }
-    if (r.done && !load && native) drawn = true;
+    if (r.done && !load && native) {
+      drawn = true;
+      demoOwn = null;
+    }
     if (r.done && !load && cad.out.length && !(native && mouse)) {
       const t = {};
       let n = 0;
@@ -6601,6 +6667,7 @@ var _a;
     for (const b of $("grp").children) b.setAttribute("aria-expanded", false);
   };
   const start = (c) => {
+    endDemo();
     closePal();
     if (!cad) {
       newCad();
@@ -6673,6 +6740,25 @@ var _a;
       b.onclick = f;
       C.append(b);
     };
+    A.className = "";
+    if (D.on) {
+      demoPanel(A, C, chip);
+      return;
+    }
+    if (!need && D.res) {
+      demoReport(A);
+      A.className = "rp";
+      chip("Xem lại demo", demo, "go");
+      if (demoOwn) chip("Trả lại hình trước demo", () => {
+        history.push(cad.snap());
+        adopt(demoOwn);
+        demoOwn = null;
+        D.res = null;
+        rebuild();
+        panel();
+        fit();
+      });
+    }
     if (need == null ? void 0 : need.gr) {
       A.append(document.createTextNode(need.mv ? "LISP đang chạy theo con trỏ" : "LISP đang chờ bấm chuột hoặc phím"), el("small", "", mouse ? "Di chuột để dời, bấm trái hoặc gõ phím theo LISP" : "Kéo một ngón để dời, chạm là bấm chuột. Hai ngón để zoom."));
       chip("Bấm chuột", () => grClick(grp || [view.x, view.y, 0]), "go");
@@ -6716,7 +6802,7 @@ var _a;
       $("inp").inputMode = need.k === "int" ? "numeric" : "text";
     } else if (cad) {
       const c = cad.commands();
-      A.append(document.createTextNode(c.length ? "Chọn lệnh để chạy" : "Gõ lệnh hoặc biểu thức LISP"));
+      if (!D.res) A.append(document.createTextNode(c.length ? "Chọn lệnh để chạy" : "Gõ lệnh hoặc biểu thức LISP"));
       for (const k of c) chip(k, () => exec(k), "go");
       if (picks.length) {
         chip("Xóa (".concat(picks.length, ")"), () => exec("ERASE"));
@@ -6745,11 +6831,15 @@ var _a;
       $("inp").placeholder = "LINE, hoặc (+ 1 2)";
       $("inp").inputMode = "text";
     } else {
-      A.append(document.createTextNode("Vẽ hình bằng các nút bên trên, hoặc bấm Chạy để nạp LISP"));
+      A.append(document.createTextNode("Vẽ hình bằng các nút bên trên, hoặc bấm Chạy tay để nạp LISP"));
       chip("Chạy", run, "go");
     }
   };
   const submit = () => {
+    if (D.on) {
+      endDemo();
+      return;
+    }
     const i = $("inp"), v = i.value, t = v.trim();
     i.value = "";
     if (pan) {
@@ -6800,6 +6890,15 @@ var _a;
     var _a2, _b;
     const t = e.target, I = $("inp"), K = e.key;
     if ($("dlg").open || e.isComposing || K === "Process") return;
+    if (D.on) {
+      if (K === "Escape") endDemo();
+      else if (K === " " && t.tagName !== "BUTTON" && t !== code) {
+        e.preventDefault();
+        D.paused = !D.paused;
+        panel();
+      }
+      return;
+    }
     if (K === "Escape") {
       if (t === I) I.value = "";
       setPan(false);
@@ -6951,14 +7050,14 @@ var _a;
       cx.clip("evenodd");
       const xs = q.f.flat().map(toS), x0 = Math.max(0, Math.min(...xs.map((a) => a[0]))), x1 = Math.min(W, Math.max(...xs.map((a) => a[0]))), y0 = Math.max(0, Math.min(...xs.map((a) => a[1]))), y1 = Math.min(H, Math.max(...xs.map((a) => a[1])));
       cx.lineWidth = 0.8;
-      const st = Math.max(4, q.pat.s * view.s), D = Math.hypot(x1 - x0, y1 - y0);
-      if (D > 0) for (const a of q.pat.x ? [q.pat.a, q.pat.a + Math.PI / 2] : [q.pat.a]) {
+      const st = Math.max(4, q.pat.s * view.s), D2 = Math.hypot(x1 - x0, y1 - y0);
+      if (D2 > 0) for (const a of q.pat.x ? [q.pat.a, q.pat.a + Math.PI / 2] : [q.pat.a]) {
         const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, u = Math.cos(a), v = -Math.sin(a), o = toS([0, 0]), off = (-v * (o[0] - mx) + u * (o[1] - my)) % st;
         cx.beginPath();
-        for (let k = -Math.ceil(D / 2 / st) - 1; k <= D / 2 / st + 1; k++) {
+        for (let k = -Math.ceil(D2 / 2 / st) - 1; k <= D2 / 2 / st + 1; k++) {
           const g = k * st + off, px = mx - v * g, py = my + u * g;
-          cx.moveTo(px - u * D, py - v * D);
-          cx.lineTo(px + u * D, py + v * D);
+          cx.moveTo(px - u * D2, py - v * D2);
+          cx.lineTo(px + u * D2, py + v * D2);
         }
         cx.stroke();
       }
@@ -7184,6 +7283,17 @@ var _a;
         cx.fillStyle = "#fff";
         cx.fillRect(s[0] - 4, s[1] - 4, 8, 8);
       }
+    }
+    if (ripple) {
+      const k = (performance.now() - ripple) / 450;
+      if (k < 1 && mouse) {
+        cx.strokeStyle = "rgba(229,53,76,".concat(1 - k, ")");
+        cx.lineWidth = 3;
+        cx.beginPath();
+        cx.arc(mouse[0], mouse[1], 6 + 22 * k, 0, 7);
+        cx.stroke();
+        draw();
+      } else ripple = 0;
     }
     if (hover == null ? void 0 : hover.k) glyph(hover.k, toS(hover.p));
     if (hover) cross();
@@ -7449,6 +7559,11 @@ var _a;
   cv.onpointerdown = (e) => {
     if (document.activeElement && document.activeElement !== $("inp")) document.activeElement.blur();
     lastType = e.pointerType;
+    if (D.on) {
+      endDemo();
+      moved = true;
+      return;
+    }
     try {
       cv.setPointerCapture(e.pointerId);
     } catch {
@@ -7465,6 +7580,7 @@ var _a;
     } else moved = true;
   };
   cv.onpointermove = (e) => {
+    if (D.on) return;
     if (e.pointerType === "mouse") {
       mmove(e);
       return;
@@ -7495,6 +7611,7 @@ var _a;
     draw();
   };
   cv.onpointerup = (e) => {
+    if (D.on) return;
     if (e.pointerType === "mouse") {
       mup(e);
       return;
@@ -7509,7 +7626,7 @@ var _a;
     md = null;
   };
   cv.onpointerleave = (e) => {
-    if (e.pointerType === "mouse" && !md) {
+    if (e.pointerType === "mouse" && !md && !D.on) {
       mouse = null;
       draw();
     }
@@ -7528,6 +7645,493 @@ var _a;
     draw();
   };
   $("run").onclick = run;
+  $("demo").onclick = () => demo();
+  const ASCII = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  const WORDS = [["DIMENSION", /\bdims?\b|dimension|kich thuoc/], ["LWPOLYLINE", /p-?lines?\b|polyline|da tuyen|khep kin|bien\b/], ["INSERT", /\bblocks?\b|\bkhoi\b/], ["HATCH", /hatch|mat cat vat lieu/], ["CIRCLE", /circle|duong tron|hinh tron|vong tron/], ["ARC", /\barcs?\b|\bcung\b/], ["MTEXT", /mtext/], ["TEXT", /\btexts?\b|\bchu\b|\bso lieu\b/], ["SPLINE", /spline/], ["ELLIPSE", /ellipse|elip/], ["LINE", /\blines?\b|duong thang|doan thang|\btim\b|\btruc\b/]];
+  const VNAME = { DIMENSION: "DIM", LWPOLYLINE: "PLINE", INSERT: "BLOCK" };
+  const typesIn = (s) => {
+    const t = ASCII(s);
+    return WORDS.map(([k, r]) => [k, t.search(r)]).filter((x) => x[1] >= 0).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  };
+  const sampleFor = (src) => {
+    let s = "", y = 0;
+    const q = (t) => JSON.stringify(t), lit = (src.match(/"(?:\\.|[^"\\])*"/g) || []).map((x) => x.slice(1, -1).toUpperCase()).filter((x) => /^[A-Z0-9*,_ ]+$/.test(x)), has = (t) => lit.some((x) => x.split(",").some((y2) => y2.replace(/\*/g, "") === t)), add2 = (f2) => {
+      s += f2(200, y) + "\n";
+      y += 22;
+    };
+    if (has("MTEXT")) add2((x, y2) => '(entmake \'((0 . "MTEXT") (100 . "AcDbEntity") (100 . "AcDbMText") (10 '.concat(x, " ").concat(y2 + 10, ' 0) (40 . 4.0) (41 . 60.0) (71 . 1) (1 . "GHI CHU 1")))'));
+    if (has("HATCH")) add2((x, y2) => '(command "rectang" \'('.concat(x, " ").concat(y2, ") '(").concat(x + 30, " ").concat(y2 + 16, ')) (command "-hatch" \'(').concat(x + 15, " ").concat(y2 + 8, ') "")'));
+    if (has("SPLINE")) add2((x, y2) => '(command "spline" \'('.concat(x, " ").concat(y2, ") '(").concat(x + 12, " ").concat(y2 + 14, ") '(").concat(x + 30, " ").concat(y2 + 4, ') "" "" "")'));
+    if (has("ELLIPSE")) add2((x, y2) => '(command "ellipse" \'('.concat(x, " ").concat(y2 + 8, ") '(").concat(x + 30, " ").concat(y2 + 8, ") 6)"));
+    if (has("POINT")) add2((x, y2) => '(command "point" \'('.concat(x, " ").concat(y2 + 5, ')) (command "point" \'(').concat(x + 14, " ").concat(y2 + 9, "))"));
+    if (has("LEADER")) add2((x, y2) => '(command "leader" \'('.concat(x, " ").concat(y2, ") '(").concat(x + 15, " ").concat(y2 + 12, ') "" "GHI CHU" "")'));
+    const near = [];
+    for (const re = /\(ssget/gi, m = []; m[0] = re.exec(src); ) near.push(src.slice(m[0].index, m[0].index + 400));
+    const f = near.join("\n"), pick = (c) => {
+      const r = /* @__PURE__ */ new Set();
+      let m;
+      for (const re = new RegExp("\\(\\s*(?:".concat(c, "\\s+\\.|cons\\s+").concat(c, ')\\s+"([^"]+)"'), "g"); m = re.exec(f); ) r.add(m[1].split(",")[0].replace(/[*~]/g, "") || "A1");
+      return [...r].slice(0, 4);
+    };
+    for (const l of pick(8)) if (!/^(0|TUONG|TRUC|CHU|KICHTHUOC)$/i.test(l)) add2((x, y2) => '(command "-layer" "m" '.concat(q(l), ' "") (command "rectang" \'(').concat(x, " ").concat(y2, ") '(").concat(x + 24, " ").concat(y2 + 14, ')) (command "line" \'(').concat(x + 30, " ").concat(y2, ") '(").concat(x + 50, " ").concat(y2 + 14, ') "") (command "text" \'(').concat(x + 4, " ").concat(y2 + 5, ') 4 0 "12") (setvar "clayer" "0")'));
+    if (/INSERT/i.test(f)) {
+      for (const b of pick(2)) if (!/^COT$/i.test(b)) add2((x, y2) => '(entmake (list \'(0 . "BLOCK") (cons 2 '.concat(q(b), ') \'(70 . 0) \'(10 0 0 0))) (entmake \'((0 . "CIRCLE") (8 . "0") (10 0 0 0) (40 . 6.0))) (entmake \'((0 . "ENDBLK"))) (command "-insert" ').concat(q(b), " '(").concat(x + 8, " ").concat(y2 + 8, ') 1 1 0) (command "-insert" ').concat(q(b), " '(").concat(x + 28, " ").concat(y2 + 8, ") 1 1 0)"));
+    }
+    return s;
+  };
+  let D = { on: false, res: null }, demoOwn = null, ripple = 0;
+  const STOP = {}, cap = (t) => {
+    $("cap").hidden = !t;
+    $("cap").textContent = t || "";
+  };
+  const sleep = async (ms) => {
+    const d = D;
+    let t = 0;
+    for (; ; ) {
+      if (D !== d || !d.on) throw STOP;
+      if (d.skip) throw "SKIP";
+      if (!d.paused) {
+        if (t >= ms) return;
+        t += 25 * d.speed;
+      }
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  };
+  const endDemo = () => {
+    if (!D.on) return;
+    D.on = false;
+    $("inp").readOnly = false;
+    $("inp").value = "";
+    cap("");
+    mouse = null;
+    hover = null;
+    gm = null;
+    cv.style.cursor = "";
+    if (cad) panel();
+    draw();
+  };
+  const globals = () => {
+    const m = /* @__PURE__ */ new Map();
+    for (const y of syms.values()) if (y.v !== null && !(y.v instanceof Subr)) m.set(y.n, y.v);
+    return m;
+  };
+  const changedVar = (a) => {
+    const b = globals(), r = [];
+    for (const [k, v] of b) {
+      const w = a.get(k);
+      if (w !== v && !(w !== void 0 && typeof v !== "function" && prin1(w) === prin1(v))) r.push(k);
+    }
+    return r;
+  };
+  const peek = (a) => {
+    const I = cad.inputs, n = I.length, ents = new Map(cad.ents), z = cad.zoomTo, o0 = cad.out.length, res = { s: -1 };
+    cad.limit = 500;
+    try {
+      I.push(a);
+      cad.back(cad.base);
+      const r = cad.resume(), ch = cad.ents.size !== ents.size || [...cad.ents].some(([k, v]) => {
+        const w = ents.get(k);
+        return !w || w !== v && (w.x !== v.x || w.d.length !== v.d.length || w.d.some((p, i) => p[0] !== v.d[i][0] || prin1(p[1]) !== prin1(v.d[i][1])));
+      });
+      if (r.bad) res.s = -1;
+      else if (r.err) {
+        res.s = 0;
+        res.err = r.err;
+      } else if (r.need) {
+        res.need = r.need;
+        res.s = ch || r.need.k !== need.k || r.need.msg !== need.msg ? 4 : 2;
+      } else res.s = ch ? 5 : D.g0 && changedVar(D.g0).length || cad.out.slice(o0).some((x) => x.k !== "i" && /\S/.test(x.s || "")) ? 3 : 1;
+    } catch (x) {
+      console.error(x);
+    }
+    I.length = n;
+    cad.back(cad.base);
+    cad.resume();
+    cad.zoomTo = z;
+    cad.limit = 0;
+    return res;
+  };
+  const best = (L) => {
+    let b = null;
+    for (const c of L) {
+      const r = peek(c.a);
+      if (!b || r.s > b.r.s) b = { c, r };
+      if (r.s >= 4) break;
+    }
+    return b && b.r.s >= 0 ? b.c : null;
+  };
+  const onEnt = (e) => {
+    const P = cad.prims(e), c = [];
+    for (const q of P) if (q.t !== void 0) {
+      const v = cad.primPts(q);
+      c.push(mul(add(v[0], v[2]), 0.5));
+    }
+    for (const q of P) if (q.l) for (let i = 0; i + 1 < q.l.length; i++) for (const k of [0.5, 0.3, 0.72]) c.push(add(q.l[i], mul(sub(q.l[i + 1], q.l[i]), k)));
+    for (const q of P) if (q.dot) c.push(q.dot);
+    else if (q.f) c.push(q.f[0][0]);
+    const ok = c.slice(0, 40).find((p) => {
+      const r = cad.pickAt(p, 6 / view.s);
+      return r && r.e.h === e.h;
+    });
+    return ok || c[0] || null;
+  };
+  const ask0 = () => (need.msg || "").trim() || cad.out.slice(-3).map((o) => o.s || "").join("").trim().split("\n").pop();
+  const choose = () => {
+    const m = ask0(), t = ASCII(m), df = (m.match(/<([^<>]*)>\s*[:?]?\s*$/) || m.match(/<([^<>]*)>/) || [])[1], typed = (v2) => ({ a: v2, typed: v2, t: "gõ ".concat(v2) }), enter = { a: "", typed: "", t: df !== void 0 ? "Enter (lấy mặc định ".concat(df, ")") : "Enter" };
+    const k = need.k, model = [...cad.model()].filter((e) => cad.visible(e)), src = code.value;
+    if (k === "ent" || k === "sel") {
+      const el_ = need.flt ? model.filter(need.flt) : model;
+      if (!el_.length) return { none: need.flt ? "bản vẽ không có đối tượng đúng bộ lọc mà LISP tìm" : "bản vẽ chưa có đối tượng nào" };
+      const order = [.../* @__PURE__ */ new Set([...typesIn(m), ...typesIn((src.match(/"[A-Z*,]{3,}"/g) || []).join(" ")), "LWPOLYLINE", "LINE", "TEXT", "CIRCLE", "INSERT", "DIMENSION", "ARC", ...el_.map((e) => e.t)])], rk = (e) => order.indexOf(e.t), used = D.used;
+      if (k === "ent" || need.one) {
+        const L = [];
+        for (const ty of order) {
+          const c = el_.filter((e2) => e2.t === ty), e = c.find((e2) => !used.has(e2.h)) || c[0], p = e && onEnt(e);
+          if (p) L.push({ a: { p, sel: [e.h] }, p, h: e.h, t: "chọn ".concat(VNAME[ty] || ty) });
+        }
+        return best(L.slice(0, 9));
+      }
+      const G = [];
+      for (const ty of order) {
+        const c = el_.filter((e) => e.t === ty);
+        if (c.length) G.push(c.slice(0, 3));
+      }
+      if (need.flt && G.length > 1) G.unshift(el_.slice().sort((a, b) => rk(a) - rk(b)).filter((e, i, A) => A.findIndex((x) => x.t === e.t) === i).slice(0, 4));
+      return best(G.slice(0, 8).map((g) => ({ a: { sel: g.map((e) => e.h) }, es: g, t: "chọn ".concat(g.length, " đối tượng (").concat([...new Set(g.map((e) => VNAME[e.t] || e.t))].join(", "), ")") })));
+    }
+    const opt = (m.match(/\[([^\]]+\/[^\]]+)\]/) || [])[1];
+    if (k === "kw") {
+      const L = df !== void 0 ? [enter] : [];
+      return best([...L, ...(need.kw || []).map(typed)]);
+    }
+    if (k === "pt") {
+      const n = D.pts++, bb = cad.bbox(model), b = need.base, at = (x, y) => ({ a: { p: [x, y, 0] }, p: [x, y, 0], t: "bấm điểm ".concat(+x.toFixed(1), ",").concat(+y.toFixed(1)) });
+      let L;
+      if (b) {
+        const v2 = /goc|corner|doi dien|opposite/.test(t) ? [45, 30] : [[50, 0], [0, 35], [-30, 0], [25, 20]][n % 4];
+        L = [at(b[0] + v2[0], b[1] + v2[1]), at(b[0] + 30, b[1] - 25)];
+      } else if (bb && /trong|ben trong|inside|internal|vung|phong|region/.test(t)) L = [[100, 56], [100, 12], [12, 12], [12, 70]].slice(n % 3).concat([[100, 56]]).map((p) => at(...p));
+      else if (!D.blank && bb && /dat|ghi|chen|insert|place|vi tri|position|location|bang/.test(t)) L = [at(bb[0][0] + 20 + 45 * (n % 4), bb[0][1] - 18), at(20, 20)];
+      else if (!D.blank && bb && /bat dau|dau|first|start|goc|diem|point|base|from|to|cuoi|second|next/.test(t)) L = [[0, 0], [70, 0], [120, 0], [120, 80]].slice(n % 4).concat([[0, 0]]).map((p) => at(...p));
+      else L = [[25, 25], [95, 25], [95, 70], [40, 75]].slice(n % 4).concat([[60, 50]]).map((p) => at(...p));
+      return best(L);
+    }
+    if (k === "str") {
+      const L = df !== void 0 ? [enter] : [];
+      if (/\by\s*\/\s*n\b|yes/.test(t)) L.push(typed("Y"));
+      else if (/\bc\s*\/\s*k\b/.test(t)) L.push(typed("C"));
+      else if (opt) L.push(...opt.split("/").map((s) => typed(s.trim())));
+      if (/layer|lop/.test(t)) L.push(typed("TUONG"));
+      if (/block|khoi/.test(t)) L.push(typed("COT"));
+      if (/file|tap tin/.test(t)) L.push(typed("thu.txt"));
+      if (/\bso\b|number|gia tri|value/.test(t)) L.push(typed("10"));
+      return best([...L, typed("ABC"), typed("1"), enter]);
+    }
+    const v = k === "ang" || /\bgoc\b|angle|rotat|xoay/.test(t) ? [45, 90] : /ty le|ti le|scale/.test(t) ? [2, 100] : /cao chu|chieu cao chu|text height|height/.test(t) ? [5, 2.5] : /ban kinh|radius/.test(t) ? [10, 5] : /so luong|so bac|bao nhieu|count|number of|\bso\b/.test(t) ? [5, 3] : [10, 5, 1];
+    const dn = df !== void 0 && /^\s*-?[\d.]+\s*$/.test(df) ? [typed(String(+df * 2 || 1))] : [];
+    return best([...df !== void 0 ? [enter] : [], ...dn, ...v.map((x) => typed(String(x))), ...(need.kw || []).slice(0, 2).map(typed), enter]);
+  };
+  const glide = async (p, drag2) => {
+    let s = toS(p);
+    if (s[0] < 8 || s[1] < 8 || s[0] > W - 8 || s[1] > H - 8) {
+      view.x += (p[0] - view.x) * 0.6;
+      view.y += (p[1] - view.y) * 0.6;
+      s = toS(p);
+      if (s[0] < 8 || s[1] < 8 || s[0] > W - 8 || s[1] > H - 8) {
+        view.x = p[0];
+        view.y = p[1];
+      }
+      sync();
+      s = toS(p);
+    }
+    const a = mouse || [W / 2, H / 2], N = Math.max(8, Math.min(26, Math.round(Math.hypot(s[0] - a[0], s[1] - a[1]) / 12)));
+    for (let i = 1; i <= N; i++) {
+      const k = i / N, e = k * k * (3 - 2 * k), bow = drag2 ? Math.sin(k * Math.PI) * 14 : 0;
+      mouse = [a[0] + (s[0] - a[0]) * e + bow, a[1] + (s[1] - a[1]) * e];
+      if ((need == null ? void 0 : need.gr) && need.mv) {
+        gm = null;
+        grMove(toW(...mouse));
+      }
+      draw();
+      await sleep(25);
+    }
+  };
+  const zoomOn = async (es) => {
+    const b = cad.bbox(es);
+    if (!b) return;
+    const w = b[1][0] - b[0][0], h = b[1][1] - b[0][1], s1 = Math.min((W - 40) / Math.max(w * 1.5, 55), (H - 40) / Math.max(h * 1.5, 55)), c = mul(add(b[0], b[1]), 0.5);
+    if (s1 < view.s * 1.25) return;
+    const v = { ...view }, m = mouse && toW(...mouse);
+    for (let i = 1; i <= 14; i++) {
+      const k = i / 14, e = k * k * (3 - 2 * k);
+      view = { x: v.x + (c[0] - v.x) * e, y: v.y + (c[1] - v.y) * e, s: v.s * Math.pow(s1 / v.s, e) };
+      sync();
+      if (m) mouse = toS(m);
+      draw();
+      await sleep(25);
+    }
+    mouse = [Math.min(W, Math.max(0, mouse ? mouse[0] : W / 2)), Math.min(H, Math.max(0, mouse ? mouse[1] : H / 2))];
+  };
+  const tick = () => {
+    ripple = performance.now();
+    draw();
+  };
+  const typeIn = async (s) => {
+    const I = $("inp");
+    I.value = "";
+    for (const c of s) {
+      I.value += c;
+      await sleep(110);
+    }
+    await sleep(350);
+    I.value = "";
+  };
+  const clampS = (p) => {
+    const s = toS(p);
+    return toW(Math.min(W - 24, Math.max(24, s[0])), Math.min(H - 24, Math.max(24, s[1])));
+  };
+  const playGr = async (note) => {
+    const from = D.at || [view.x, view.y, 0], bb = cad.bbox([...cad.model()]) || [[0, 0, 0], [100, 80, 0]], c = mul(add(bb[0], bb[1]), 0.5), l = d2(from, c) || 1, u = l > 1 ? [(from[0] - c[0]) / l, (from[1] - c[1]) / l] : [1, 0], R0 = 60 / view.s;
+    let keys = grKeys().filter((k) => !/thoat|quit|exit|cancel|huy|esc/i.test(ASCII(k[1]))), n = 0;
+    while (need == null ? void 0 : need.gr) {
+      if (++n > 5) return false;
+      if (need.mv) {
+        const sg = n % 2 ? 1 : -1, k = 1 + n * 0.25;
+        cap("Kéo chuột");
+        await glide(clampS([from[0] + (u[0] * k - u[1] * 0.35 * sg) * R0, from[1] + (u[1] * k + u[0] * 0.35 * sg) * R0, 0]), true);
+        if (n === 1) note("kéo chuột");
+        await sleep(500);
+      }
+      for (const [ch, lb] of n === 1 ? keys : []) {
+        if (!(need == null ? void 0 : need.gr)) break;
+        const r = peek(ch);
+        if (!r.need || !r.need.gr) continue;
+        cap("Gõ phím ".concat(lb));
+        note("phím ".concat(ch));
+        answer(ch);
+        await sleep(900);
+      }
+      if (!(need == null ? void 0 : need.gr)) break;
+      const sp = n % 2 === 0 && /\b32\b/.test(code.value);
+      cap(sp ? "Gõ phím cách" : "Bấm chuột");
+      note(sp ? "phím cách" : "bấm chuột");
+      tick();
+      await sleep(250);
+      if (sp) answer(" ");
+      else done(cad.answer({ p: toW(...mouse || [W / 2, H / 2]) }));
+      await sleep(700);
+    }
+    return true;
+  };
+  const closeBox = async () => {
+    if ($("dlg").open) {
+      await sleep(1900);
+      if ($("dlg").open) $("dlg").close();
+    }
+  };
+  const playNeed = async (r) => {
+    const cnt = {}, note = (s) => {
+      if (r.in.length < 14) r.in.push(s);
+    };
+    let tot = 0, same = 0;
+    while (need) {
+      await closeBox();
+      if (!need) break;
+      if (++tot > 45) {
+        r.stuck = "LISP hỏi mãi không dứt";
+        break;
+      }
+      if (need.gr) {
+        if (!await playGr(note)) {
+          r.stuck = "LISP vẫn chờ chuột hoặc phím, t không biết phím nào để kết thúc";
+          break;
+        }
+        continue;
+      }
+      const key = need.k + ASCII(ask0()).replace(/[\d.]+/g, "#");
+      cnt[key] = (cnt[key] || 0) + 1;
+      await sleep(650);
+      if (!need || need.gr) continue;
+      let c = cnt[key] > 3 ? { a: "", typed: "", t: "Enter để kết thúc" } : choose();
+      if (cnt[key] > 5) {
+        r.stuck = "LISP hỏi lại hoài một câu";
+        break;
+      }
+      if (!c || c.none) {
+        r.stuck = c && c.none || 'không đoán được nên nhập gì cho "'.concat(ask0().slice(0, 80), '"');
+        break;
+      }
+      cap(c.t[0].toUpperCase() + c.t.slice(1));
+      note(c.t);
+      if (c.es) {
+        await zoomOn(c.es);
+        for (const e of c.es) {
+          const p = onEnt(e);
+          if (p) {
+            await glide(p);
+            tick();
+          }
+          picks = [...picks, e.h];
+          draw();
+          await sleep(260);
+        }
+        cap("Enter để chọn xong");
+        await sleep(400);
+      } else if (c.p) {
+        if (c.h) {
+          await zoomOn([cad.live(c.h)]);
+          c.p = c.a.p = onEnt(cad.live(c.h));
+        }
+        await glide(c.p);
+        tick();
+        await sleep(250);
+        if (c.h) D.used.add(c.h);
+        D.at = c.p;
+      } else await typeIn(c.typed);
+      answer(c.a);
+      await sleep(350);
+    }
+    await closeBox();
+  };
+  const judge = (r, before, o0) => {
+    const o = cad.out.slice(o0), w = o.filter((x) => x.k === "w").map((x) => x.s.trim()), now = cad.ents, ch = now.size !== before.size || [...now].some(([k, v]) => before.get(k) !== v), al = o.filter((x) => x.k === "a").pop(), txt = (al ? al.s : o.filter((x) => x.k !== "i" && x.k !== "w" && x.k !== "e" && /\S/.test(x.s || "")).map((x) => x.s).join("")).trim().split("\n").pop(), va = changedVar(D.g0);
+    if (err) {
+      r.ok = false;
+      r.msg = "lỗi: ".concat(err.msg).concat(err.line ? " (dòng ".concat(err.line, ")") : "").concat(r.in.length ? ". Có thể do LISP, cũng có thể do giá trị t tự chọn" : "");
+    } else if (r.stuck) {
+      r.ok = false;
+      r.msg = "chưa chạy hết: ".concat(r.stuck);
+    } else if (w.length) {
+      r.ok = false;
+      r.msg = "chạy tới cuối nhưng có chỗ tool chưa hỗ trợ: ".concat(w[0].slice(0, 120));
+    } else if (ch) {
+      r.ok = true;
+      r.msg = "chạy hết, bản vẽ có thay đổi";
+    } else if (va.length) {
+      r.ok = true;
+      r.msg = "chạy hết, chỉ đổi thông số ".concat(va.slice(0, 3).join(", ").toLowerCase());
+    } else if (txt) {
+      r.ok = true;
+      r.msg = 'chạy hết, không đổi bản vẽ, chỉ báo "'.concat(txt.slice(0, 90), '"');
+    } else {
+      r.ok = false;
+      r.msg = "chạy hết nhưng không thấy thay đổi gì";
+    }
+  };
+  const demo = async () => {
+    clearTimeout(autoT);
+    const src = normal(code.value);
+    if (!src.trim()) {
+      box("Chưa có mã", "Dán mã LISP vào khung trước đã.");
+      return;
+    }
+    endDemo();
+    if (src !== code.value) {
+      code.value = src;
+      edited();
+    }
+    const own = demoOwn || (drawn && count() ? grab() : null), d = D = { on: true, paused: false, speed: D.speed || 1, res: [], used: /* @__PURE__ */ new Set(), pts: 0, i: 0, n: 0 };
+    $("inp").readOnly = true;
+    closePal();
+    try {
+      load0(own ? { own } : { demo: true });
+      demoOwn = own;
+      drawn = false;
+      const names = cad.commands();
+      d.n = names.length;
+      d.at = null;
+      d.blank = !count();
+      panel();
+      cap(names.length ? "LISP có ".concat(names.length, " lệnh: ").concat(names.slice(0, 8).join(", ")) : "LISP không có lệnh, chạy thẳng");
+      const one = async (name, go) => {
+        const r = { name, in: [], ok: false, msg: "" }, before = new Map(cad.ents), o0 = cad.out.length;
+        d.g0 = globals();
+        d.cmd = name;
+        d.pts = 0;
+        d.at = null;
+        try {
+          await go();
+          await playNeed(r);
+        } catch (x) {
+          if (x !== "SKIP") throw x;
+          d.skip = false;
+          r.stuck = "m bấm qua lệnh kế";
+        }
+        const e0 = err;
+        if (need) {
+          done(cad.answer(Cad.ESC));
+          if (need) {
+            cad.back(cad.base);
+            need = null;
+          }
+          err = e0;
+        }
+        judge(r, before, Math.min(o0, cad.out.length));
+        d.res.push(r);
+        panel();
+      };
+      if (need || err || !names.length) {
+        d.i = 1;
+        d.n = Math.max(1, names.length + 1);
+        await one("Nạp LISP", () => sleep(600));
+      }
+      if (!err || names.length) for (const c of names) {
+        await sleep(900);
+        d.i++;
+        cap("Gõ lệnh ".concat(c));
+        err = null;
+        await one(c, async () => {
+          mouse = mouse || [W / 2, H / 2];
+          panel();
+          await typeIn(c);
+          exec(c);
+          await sleep(300);
+        });
+        await sleep(900);
+        fit();
+        await sleep(700);
+      }
+      endDemo();
+      say("Demo xong. Các giá trị nhập là do trang tự chọn.");
+      panel();
+      setTimeout(fit, 80);
+    } catch (x) {
+      if (x !== STOP) {
+        console.error(x);
+        if (D === d) {
+          d.res.push({ name: "Demo", ok: false, in: [], msg: "trang gặp lỗi khi chạy demo" });
+          endDemo();
+        }
+      }
+    }
+  };
+  const demoPanel = (A, C, chip) => {
+    A.append(document.createTextNode("Demo đang tự chạy".concat(D.cmd ? ": ".concat(D.cmd, " (").concat(D.i, "/").concat(D.n, ")") : "")), el("small", "", need && !need.gr ? ask0().slice(0, 160) : "Trang tự chọn giá trị để nhập. Chạm vào bản vẽ để tự làm tiếp."));
+    chip(D.paused ? "Chạy tiếp" : "Tạm dừng", () => {
+      D.paused = !D.paused;
+      panel();
+    }, "go");
+    chip(D.speed > 1 ? "Chậm lại" : "Nhanh hơn", () => {
+      D.speed = D.speed > 1 ? 1 : 2.5;
+      panel();
+    });
+    chip("Lệnh kế", () => {
+      D.paused = false;
+      D.skip = true;
+    });
+    chip("Tự làm tiếp", endDemo);
+  };
+  const demoReport = (A) => {
+    if (!D.res || !D.res.length) return;
+    const b = el("div", "rep");
+    for (const r of D.res) {
+      const p = el("p", r.ok ? "y" : "n");
+      p.append(el("b", "", "".concat(r.ok ? "✓" : "✗", " ").concat(r.name)), document.createTextNode(": " + r.msg + "."));
+      if (r.in.length) p.append(el("small", "", "Đã tự nhập: " + r.in.join(", ")));
+      b.append(p);
+    }
+    A.append(b);
+  };
   const hot = (_a = window.claude) == null ? void 0 : _a.hot;
   hot == null ? void 0 : hot.snapshot(() => ({ code: code.value, tab: document.body.dataset.tab, base: $("base").value === "dxf" ? "auto" : $("base").value }));
   const boot = (d) => {
