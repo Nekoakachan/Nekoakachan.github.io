@@ -62,7 +62,7 @@ const TYPES=[
 ['add11','Trưởng thêm bậc 11','1 3 5 11','',6,3,'add4'],
 ['m(add11)','Thứ thêm bậc 11','1 b3 5 11','',6,3,'madd11 madd4'],
 ['add#11','Trưởng Lydian','1 3 5 #11','',6.5,3,''],
-['m(b6)','Thứ thêm bậc 6 giáng','1 b3 5 b6','',8,3,'mb6'],
+['m(b6)','Thứ thêm bậc 6 giáng','1 b3 5 b6','',12,3,'mb6'],
 ['sus2sus4','Treo kép','1 2 4 5','',6,3,'sus24'],
 ].map(([sym,vi,d,omit,rank,level,alias])=>{const degs=d.split(' ').map(deg),om=omit?omit.split(' '):[];return{sym,vi,degs,rank,level,alias:alias?alias.split(' '):[],pcs:new Set(degs.map(x=>x.pc)),omit:new Set(degs.filter(x=>om.includes(x.s)).map(x=>x.pc))}});
 const type=s=>TYPES.find(t=>t.sym===s);
@@ -113,6 +113,17 @@ function detect(midi){
   if(up.size>2)for(const r of up){const ints=new Set([...up].map(p=>mod(p-r)));for(const t of TYPES)if(t.rank<=4&&t.pcs.size==ints.size&&[...ints].every(i=>t.pcs.has(i)))out.push(build(r,t,bass,{miss:[],cost:11+t.rank*1.5+(up.size>3?2:0)}))}
   out.sort((a,b)=>a.cost-b.cost);const seen=new Set;
   return out.filter(c=>!seen.has(c.name)&&seen.add(c.name)&&c.cost<=out[0].cost+16)}
+/* Đọc một thế bấm. Dây trầm buông nằm dưới nốt gốc thường chỉ kêu kèm, nên 032000 vẫn gọi là Cmaj7 chứ không phải Cmaj7/E.
+   slash: giữ nguyên tên có nốt trầm. Tên đầu có low khi nốt trầm là dây buông kèm; hush là các dây nên tắt để ra một tên gọn hơn */
+function read(s,t,slash){
+  const on=q=>q.map((f,i)=>f<0?-1:t.m[i]+f).filter(m=>m>=0),full=detect(on(s));if(!full.length||slash||full[0].bass==full[0].root&&full[0].type.rank<7)return full;
+  const all=new Set(on(s).map(mod)),q=s.slice(),off=[];let best=null;
+  for(let i=0;i<6&&s[i]<=0;i++){if(s[i]<0)continue;q[i]=-1;off.push(i);const c=detect(on(q))[0];
+    if(c&&c.bass==c.root&&!c.type.odd&&(!best||c.cost<best.c.cost))best={c,off:off.slice(),same:new Set(on(q).map(mod)).size==all.size}}
+  if(!best)return full;
+  if(best.same&&best.c.cost<full[0].cost)return[{...best.c,low:{name:full[0].bassName,off:best.off}},...full];
+  if(!best.same&&best.c.cost+3<=full[0].cost)full[0].hush={name:best.c.name,off:best.off};
+  return full}
 /* bậc và tên của một nốt trong hợp âm c */
 function role(c,pc){const i=mod(pc-c.root),d=c.type.degs.find(x=>x.pc==i);return d?{deg:d.s,note:spell(c.rootName,d),in:true}:{deg:ANY[i].s,note:spell(c.rootName,ANY[i]),in:false}}
 const GAPS=['Đồng âm','Quãng 2 thứ','Quãng 2 trưởng','Quãng 3 thứ','Quãng 3 trưởng','Quãng 4 đúng','Quãng 3 cung (tritone)','Quãng 5 đúng','Quãng 6 thứ','Quãng 6 trưởng','Quãng 7 thứ','Quãng 7 trưởng'];
@@ -201,6 +212,6 @@ const STRANGE=[
 ['3x345x','G13','Jazz, hợp làm hợp âm át dẫn về C.'],
 ].map(([s,nick,say])=>({s:shape(s),nick,say}));
 
-const api={mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,role,fingers,voicings,parse,shape,text,rootName};
+const api={mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
 if(typeof module!='undefined')module.exports=api;else window.Guitar=api;
 })();
