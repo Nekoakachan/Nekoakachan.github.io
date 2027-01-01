@@ -1,6 +1,6 @@
 {
  "kb_name": "Neko AI Pen Spinning Knowledge Base",
- "version": "0.6.0",
+ "version": "0.6.1",
  "language": "vi",
  "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
  "project": {
@@ -2249,7 +2249,7 @@
    "aliases": [
     "Pilot G3"
    ],
-   "info": "Thân bút: Thân cho mod một đầu.",
+   "info": "Thân bút: Thân cho mod một đầu. Bút bán sẵn dùng làm mod. Có trong: G3 mod, Akai DC, ArmaG3ddon Mod, Dongza's Mod, Nia Mod, F1r3Fly's G3 Mod, Megas G3 Mod, Flexible Mx, GJH, G2 Mx, Colorgel HAMMX, Coulomb G3 Mod, dAmi G3 Mod.",
    "source": "https://penmodding.pm/tutorials",
    "verified": false
   },
@@ -2260,7 +2260,7 @@
     "Pentel RSVP",
     "RSVP"
    ],
-   "info": "Thân bút: Thân của RSVP MX.",
+   "info": "Thân bút: Thân của RSVP MX. Bút bán sẵn dùng làm mod. Có trong: RSVP MX, RSVP MSXA, RSVP.Kt, AITU's Mx Extend, Badtzu Mx, Mx², DragonFly Mod.",
    "source": "https://penmodding.pm/tutorials",
    "verified": false
   },
@@ -2271,7 +2271,7 @@
     "Crayola SuperTips",
     "SuperTips"
    ],
-   "info": "Thân bút: Thân của Buster CYL, Ivan.",
+   "info": "Thân bút: Thân của Buster CYL, Ivan. Bút bán sẵn dùng làm mod. Có trong: Buster CYL, Ivan Mod (Buster CYL V2), CYL 83 Mod.",
    "source": "https://penmodding.pm/tutorials",
    "verified": false
   },
@@ -2282,7 +2282,7 @@
     "Dong-A Comssa",
     "Comssa"
    ],
-   "info": "Thân bút: Thân, nắp và backplug.",
+   "info": "Thân bút: Thân, nắp và backplug. Bút bán sẵn dùng làm mod. Có trong: Comssa, RSVP MSXA, Buster CYL, Akai DC, Everchix Comssa, Inverse Com.ssa.",
    "source": "https://penmodding.pm/tutorials",
    "verified": false
   },
@@ -2293,7 +2293,7 @@
     "Nitoms Stalogy",
     "Stalogy"
    ],
-   "info": "Thân bút: Thân cho mod hai đầu.",
+   "info": "Thân bút: Thân cho mod hai đầu. Bút bán sẵn dùng làm mod. Có trong: Akai DC, KakoGreen Grip Aviaire (KG GA).",
    "source": "https://penmodding.pm/tutorials",
    "verified": false
   },
@@ -4008,6 +4008,206 @@
    "aliases": [],
    "info": "Loại: mod một đầu.",
    "source": "https://penmodding.pm/archives/2917",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pentel HGG",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: RSVP MX, RSVP MSXA, Dongza's Mod, Everchix Comssa, HGG Mod, Nia Mod, Technica Vx, Yo Mx², AITU's Mx Extend, F1r3Fly's G3 Mod, Megas G3 Mod, Mx², Colorgel SGX, Flexible Mx, GJH.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Uni-ball Signo",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Waterfall, Marvy Marker (Rushon), Clear Killergel, Dongza's Mod, Emboss Mod, Fr.Gt, Flying Panda Mod, G2 Vortex, HIFIBall Bic, Inverse Com.ssa, Joey's DC Mod, Joshin Ballsign, Le Mod Blanc (LMB), Namae Pen Mod, Nautilus Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pilot Dr. Grip",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Waterfall, Ivan Mod (Buster CYL V2), Dr. KT, Ballsign Mod, Clear Killergel, Colorgel.Kt, Meteor Pen Mod (bản 2–3 Meteor), Dr.Matic, Gold Angel Pen Mod, HyperSign, Invisible Mod, Inverse Com.ssa, J-Vic DC, KZZN Emboss Mod, Le Mod Blanc (LMB).",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pilot G2",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Akai DC, Fr.Gt, Frat MX2, G2 Vortex, Joey's DC Mod, KakoGreen Grip Aviaire (KG GA), Le Mod Blanc (LMB), Meteor Pen Mod, PapeR Mx, Plastylo, Technica Vx, Yo Mx², F1r3Fly's G3 Mod, G2 Mx, Colorgel HAMMX.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Sailor Gel",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Dr. KT, Akai DC, Clear Killergel, Meteor Pen Mod (bản 2–3 Meteor), Invisible Mod, Le Mod Blanc (LMB), Majora CYL, Namae Pen Mod, RSVP.Kt, ZT Mod, White Bonkura Kt, CYL 83 Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Dong-A Anyball",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: RSVP MSXA, ArmaG3ddon Mod, Clear Killergel, Emboss Mod, Everchix Comssa, Joshin Ballsign, Kagami DC, Nia Mod, Flexible Mx, Colorgel HAMMX.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Flexgrip",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Clear Killergel, Grip Maniac, HyperSign, PapeR Mx, RSVP.Kt, Badtzu Mx, Colorgel SGX, Hggpotax, DragonFly Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Reynolds",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Waterfall, Fr.Gt, Flying Panda Mod, PapeR Mx, Rey.As, Yo Mx², Hggpotax.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Color Twin",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Kagami DC, Majora CYL, MaKiN.KT, Nautilus Mod, CT Mx.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Zebra Hyper Jell",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: HyperSign, Megas G3 Mod, Coulomb G3 Mod, CT Mx, dAmi G3 Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pilot G1",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Invisible Mod, Namae Pen Mod, Yo Mx², CPG1.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pilot Super Grip",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Ballsign Mod, Everchix Comssa, Kagami DC, KZZN Emboss Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Zebra Airfit",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Buster CYL, Ivan Mod (Buster CYL V2), Air.Ms, Majora CYL.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Bic Round Stic",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: J-Vic DC, KakoGreen Grip Aviaire (KG GA), ZT Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Jimnie Gel",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: ArmaG3ddon Mod, Megas G3 Mod, HGGel Mx.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Faber-Castell Grip Matic",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Dr.Matic, F1r3Fly's G3 Mod, CT Mx.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Super Pirat",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Waterfall, Frat MX2, Gold Angel Pen Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Stabilo",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Plastylo, Rey.As.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pilot Hi-Tec-C",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Meteor Pen Mod, Coulomb G3 Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Keityo",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Dr. KT, RSVP.Kt.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Emboss Dual Pen",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Emboss Mod, KZZN Emboss Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Sakura Ballsign",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Ballsign Mod, Joshin Ballsign.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Bút gôm Ulmann",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Colorgel.Kt, Le Mod Blanc (LMB).",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Zebra Telescopic",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: J-Vic DC, ZT Mod.",
+   "source": "https://penmodding.pm/index",
+   "verified": true
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Bic Crystal",
+   "aliases": [],
+   "info": "Bút bán sẵn dùng làm mod. Có trong: Badtzu Mx.",
+   "source": "https://penmodding.pm/index",
    "verified": true
   }
  ]
