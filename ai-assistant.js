@@ -36,7 +36,7 @@
       return { v, score: hit * 10 - extra * 5 + (v.category === "Hướng dẫn cơ bản" ? 2 : 0), hit };
     }).filter(x => x.hit).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.v);
   }
-  function addData(box, q) {
+  function addData(box, q, full) {
     const n = " " + norm(q).replace(/[^a-z0-9.]+/g, " ") + " ";
     const has = k => n.includes(" " + norm(k).replace(/[^a-z0-9.]+/g, " ").trim() + " ");
     let hits = data.filter(d => [d.name, ...d.aliases].some(has));
@@ -44,13 +44,13 @@
     hits = hits.filter(d => !hits.some(o => o !== d && o.name.length > d.name.length && norm(o.name).includes(norm(d.name))));
     hits.slice(0, 3).forEach(d => {
       const p = document.createElement("div"), a = document.createElement("a");
-      p.textContent = "📚 " + d.name + ": " + d.info;
-      a.href = d.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Nguồn ↗";
+      p.textContent = full ? "📚 " + d.name + ": " + d.info + " " : "";
+      a.href = d.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = full ? "Nguồn ↗" : "📚 Nguồn: " + d.name + " ↗";
       p.style.marginTop = "8px"; p.append(a); box.append(p);
     });
   }
-  function addVideos(box, q) {
-    addData(box, q);
+  function addVideos(box, q, full) {
+    addData(box, q, full);
     related(q).forEach(v => {
       const a = document.createElement("a");
       a.href = v.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "▶ " + v.title;
@@ -103,10 +103,24 @@
     a.href = "https://m.me/nekookenakachan"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "💬 Nhắn trực tiếp cho Neko";
     box.append(a);
   }
+  function confirmed(q) {
+    const n = norm(q);
+    if (!/\bdna\b/.test(n) || /video|clip|talkshow|quay choi/.test(n)) return null;
+    if (!/la gi|la ai|nhom|team|thanh lap|lap|gom|thanh vien|gioi thieu|ve dna|biet/.test(n)) return null;
+    return data.find(d => d.type === "nhom" && d.name === "DNA" && d.verified);
+  }
   $("#neko-ai-form").addEventListener("submit", async e => {
     e.preventDefault();
     const text = input.value.trim();
     if (!text || send.disabled) return;
+    const known = confirmed(text);
+    if (known) {
+      add(text, "user"); input.value = "";
+      add(known.info, "bot");
+      history.push({role:"user",content:text},{role:"assistant",content:known.info});
+      history = history.slice(-8);
+      return;
+    }
     add(text, "user"); input.value = ""; send.disabled = true; send.textContent = "…";
     const waiting = add("Đang suy nghĩ…", "bot");
     try {
@@ -131,7 +145,7 @@
     } catch (err) {
       waiting.textContent = "Chưa kết nối được AI: " + err.message + "\n\nBạn thử lại sau ít phút nhé.";
       addContact(waiting, text);
-      addVideos(waiting, text);
+      addVideos(waiting, text, true);
     } finally { send.disabled = false; send.textContent = "Gửi"; if (!touch.matches) input.focus(); }
   });
 })();
