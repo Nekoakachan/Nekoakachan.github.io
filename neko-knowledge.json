@@ -1,6 +1,6 @@
 {
  "kb_name": "Neko AI Pen Spinning Knowledge Base",
- "version": "0.4.0",
+ "version": "0.5.0",
  "language": "vi",
  "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
  "project": {
@@ -2231,73 +2231,6 @@
   },
   {
    "type": "spinner_cong_dong",
-   "name": "Hideaki Kondoh",
-   "aliases": [
-    "kondoh"
-   ],
-   "info": "Người Nhật, lập một trong những website quay bút đầu tiên năm 1997.",
-   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
-   "verified": false
-  },
-  {
-   "type": "spinner_cong_dong",
-   "name": "Kam (Fernando Kuo)",
-   "aliases": [
-    "kam"
-   ],
-   "info": "Lập trang Pentix (2000) và góp phần lập diễn đàn UPSB. Tác giả mod RSVP MX.",
-   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
-   "verified": false
-  },
-  {
-   "type": "spinner_cong_dong",
-   "name": "Bonkura",
-   "aliases": [],
-   "info": "Toshikazu Nagai, spinner JEB nổi tiếng (1985–2007), gắn với JapEn 1st, 2nd và mod Bonkura KT.",
-   "source": "https://wiki.fenspinner.net/index.php/Bonkura",
-   "verified": false
-  },
-  {
-   "type": "spinner_cong_dong",
-   "name": "Spinnerpeem",
-   "aliases": [
-    "peem"
-   ],
-   "info": "Spinner Thái Lan, vô địch World Tournament 2009. Gắn với mod Buster CYL.",
-   "source": "https://wiki.fenspinner.net/index.php/Pen_Spinning_World_Champion",
-   "verified": false
-  },
-  {
-   "type": "spinner_cong_dong",
-   "name": "Trần Nhật Châu",
-   "aliases": [
-    "chautran",
-    "chau tran"
-   ],
-   "info": "Spinner Việt Nam (ChauTran), được coi là người tiên phong phong trào quay bút ở Việt Nam khoảng 2008.",
-   "source": "https://vi.wikipedia.org/wiki/Quay_b%C3%BAt",
-   "verified": false
-  },
-  {
-   "type": "spinner_cong_dong",
-   "name": "Nhà vô địch World Tournament",
-   "aliases": [
-    "vo dich",
-    "world tournament",
-    "spinner noi tieng",
-    "kth",
-    "s777",
-    "sutomo",
-    "menowa",
-    "sirapob",
-    "i.suk"
-   ],
-   "info": "2007 KTH; 2009 Spinnerpeem; 2011 S777; 2013 Sutomo; 2015 Menowa*; 2017 Sirapob; 2019–2021 i.suk.",
-   "source": "https://wiki.fenspinner.net/index.php/Pen_Spinning_World_Champion",
-   "verified": false
-  },
-  {
-   "type": "spinner_cong_dong",
    "name": "Cộng đồng quốc tế",
    "aliases": [
     "upsb",
@@ -2308,30 +2241,6 @@
    ],
    "info": "PenDolSa (Hàn, 2003), UPSB (đóng 2018), JapEn Board (Nhật, 2005).",
    "source": "https://en.wikipedia.org/wiki/Pen_spinning",
-   "verified": false
-  },
-  {
-   "type": "mod",
-   "name": "RSVP MX",
-   "aliases": [],
-   "info": "Một đầu, 18–19 cm, khoảng 12 g. Từ Pentel RSVP và grip, ngòi HGG. Tác giả Kam.",
-   "source": "https://wiki.fenspinner.net/index.php/RSVP_MX",
-   "verified": false
-  },
-  {
-   "type": "mod",
-   "name": "Buster CYL",
-   "aliases": [],
-   "info": "Hai đầu. Thân SuperTips, grip và ngòi Zebra Airfit, nắp và backplug Comssa.",
-   "source": "https://wiki.fenspinner.net/index.php/Buster_CYL",
-   "verified": false
-  },
-  {
-   "type": "mod",
-   "name": "Ivan Mod",
-   "aliases": [],
-   "info": "Hai đầu, 20–23 cm, khoảng 20 g. 2 thân SuperTips, grip và ngòi Airfit.",
-   "source": "https://wiki.fenspinner.net/index.php/Ivan_Mod",
    "verified": false
   },
   {
@@ -2521,6 +2430,745 @@
    "info": "Thân bút: Pilot G3, Pentel RSVP, Crayola SuperTips, Dong-A Comssa, Nitoms Stalogy, Pentel Color Twin; Grip: Grip HGG, Grip Anyball, Grip Zebra Airfit, Grip Signo DX, Grip Dr. Grip, Grip Supergrip; Ngòi: Ngòi Signo, Ngòi G3, Ngòi HGG, Ngòi Dr. Grip, Ngòi Zebra Airfit.",
    "source": "https://penmodding.pm/tutorials",
    "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Nera",
+   "aliases": [],
+   "info": "Nera là thành viên cộng đồng VNPS. Chưa có thông tin chi tiết.",
+   "source": "https://vnps.info/thanh-vien/nera",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Thành viên VNPS",
+   "aliases": [
+    "vnps",
+    "thành viên vnps"
+   ],
+   "info": "Spinner Việt Nam có bài trên web: Neko (NekoOkenAkachan), Akai (Akaiesque), Dzet, Trần Nhật Châu (ChauTran), Tuanz, Miuk, LeeKai, Khoa, Huwng, Kingston, Kuik, The Wok, B1ack, fics, luvyou, Minh, OTNn, Wei, Doracute, GMinh, Hilda, Hubik, KaioN, Lunar, Natri, Nera。, NHz, Noah, Powlingg, RIN, Taan, VaalkyV, Yzal, AsHi, Aurora, Bthanh, ChiSa, Cifer04, Datlez, DrakeS, dron, Duk, Dy, Geralt, IC, K4I<3N, Kozox, Neko_aki, nOah (P), Onen, Phoenix-A, Punple, Quốc Anh, San, sang, Shane Tran, ToMy, VISIEL, Xeno, Yasu, Yhuy.",
+   "source": "https://vnps.info/thanh-vien",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Neko Oken Akachan",
+   "aliases": [
+    "NekoOkenAkachan"
+   ],
+   "info": "Neko là chủ trang web này, một spinner Việt Nam gắn với bộ môn từ 2011. Năm 2012 Neko lập kênh YouTube Neko Oken Akachan và làm Super Moderator của diễn đàn Vietnam Pen Spinning, năm 2013 tham gia VPC (Vietnam Penspinning Center). Giai đoạn 2014–2015 Neko làm video hướng dẫn và biểu diễn. Năm 2016 lập một cộng đồng quay bút trên Facebook (sau gộp vào cộng đồng chính) và có video đầu tiên vượt 2 triệu lượt xem. Năm 2017 cùng Akai và Dzet lập nhóm DNA. Từ 2020 Neko mở rộng sang TikTok, và là diễn giả tại XOAY các năm 2022–2026. Thành tích: 2017: đồng sáng lập nhóm DNA; 2021: video TikTok quay bút đầu tiên vượt 1 triệu view.",
+   "source": "https://vnps.info/thanh-vien/neko",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Akai",
+   "aliases": [
+    "akaiesque"
+   ],
+   "info": "Akai là spinner Việt Nam chơi từ 2011 và vẫn đang xoay, bạn của Neko. Năm 2017 Akai cùng Neko và Dzet lập nhóm DNA. Akai có trang riêng Akaiesque về xoay bút, âm nhạc và triết học, và dùng cùng tên đó trên các mạng xã hội. Hồ sơ VNPS của Akai gắn với sự kiện XOAY Vietnam. Thành tích: 2017: đồng sáng lập nhóm DNA.",
+   "source": "https://akaiesque.com",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Dzet",
+   "aliases": [],
+   "info": "Dzet là một trong ba người lập nhóm DNA năm 2017, cùng Neko và Akai. Hồ sơ VNPS ghi Dzet vẫn đang xoay nhưng chưa có thêm thông tin về hành trình. Thành tích: 2017: đồng sáng lập nhóm DNA.",
+   "source": "https://vnps.info/thanh-vien/dzet",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Trần Nhật Châu",
+   "aliases": [
+    "ChauTran"
+   ],
+   "info": "ChauTran được coi là người tiên phong của phong trào quay bút ở Việt Nam, vào khoảng năm 2008. Hiện dữ liệu trên web mới có chừng đó; ai biết thêm có thể gửi cho Neko bổ sung.",
+   "source": "https://vi.wikipedia.org/wiki/Quay_b%C3%BAt",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Tuanz",
+   "aliases": [],
+   "info": "Tuanz là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2016. Thành tích: VNPST 2026: Top 1; XOAY 2026 Battle: hạng 1; PSO 2026: Top 2 (Standup), Top 2 (Spinless); VNPST 2024: Top 2; PSWC 2022: Top 4; VNPST 2022: Top 3; PSO 2020: Top 4 (Two Hands); VNPST 2020: Top 3; VNPST 2019: Top 4.",
+   "source": "https://vnps.info/thanh-vien/tuanz",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Miuk",
+   "aliases": [],
+   "info": "Miuk là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Thành tích: XOAY 2023 Battle: Top 1 (HCM); XOAY 2026 Battle: hạng 2; VNPST 2022: Top 2 (team stuwr); PSWC 2022: Top 4 (team Esperanza); VNPST 2024: Top 3; PSO 2022: Top 3 (Aesthetic).",
+   "source": "https://vnps.info/thanh-vien/miuk",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "LeeKai",
+   "aliases": [],
+   "info": "LeeKai là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thành tích: VNPST 2026: Top 1; XOAY 2025 Battle: hạng 1; PSWT 2025: Top 32; VNPST 2024: Top 4; PSO 2026: Top 3 (Performance), Top 4 (Classic).",
+   "source": "https://vnps.info/thanh-vien/leekai",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Khoa (VNPS)",
+   "aliases": [],
+   "info": "Khoa là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2020. Trước đây dùng nick Chiruru, đổi tên năm 2026. Thành tích: VNPST 2022: Top 1; VNPST 2023: Top 1; PSWC 2022: Top 4; PSO 2022: Top 2 (Taps & Counters).",
+   "source": "https://vnps.info/thanh-vien/khoa",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Huwng",
+   "aliases": [
+    "Hưng"
+   ],
+   "info": "Huwng là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2015. Quản trị viên VNPS. Thành tích: VNPST 2018: hạng 2; VNPST 2019: hạng 1; VNPST 2022: Top 1 (Chiruru và những người bạn).",
+   "source": "https://vnps.info/thanh-vien/huwng",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Kingston",
+   "aliases": [],
+   "info": "Kingston là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thành tích: VNPHT 2026: Top 1; XOAY 2026 Battle: hạng 3; XOAY 2025 Battle: Top 8.",
+   "source": "https://vnps.info/thanh-vien/kingston",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Kuik",
+   "aliases": [],
+   "info": "Kuik là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thành tích: VNPST 2024: hạng 1; XOAY 2024 Battle: hạng 1; XOAY 2025 Battle: Top 3.",
+   "source": "https://vnps.info/thanh-vien/kuik",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "The Wok",
+   "aliases": [],
+   "info": "The Wok là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thành tích: VNPST 2024: Top 3; Spindys Tournament 2024 (ST24-B): hạng 1; Dự VNPST 2026.",
+   "source": "https://vnps.info/thanh-vien/the-wok",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "B1ack",
+   "aliases": [],
+   "info": "B1ack là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2023. Thành tích: VNPST 2026: Top 2; PSO 2026: Top 3 (Spinless).",
+   "source": "https://vnps.info/thanh-vien/b1ack",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "fics",
+   "aliases": [],
+   "info": "fics là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2020. Thành tích: PSWC 2022: Top 4 (ria); VNPST 2022: Top 2 (team stuwr).",
+   "source": "https://vnps.info/thanh-vien/fics",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "luvyou",
+   "aliases": [],
+   "info": "luvyou là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2023. Thành tích: 2nd Editor's 2025: hạng 2; Dự VNPST 2026.",
+   "source": "https://vnps.info/thanh-vien/luvyou",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Minh (VNPS)",
+   "aliases": [],
+   "info": "Minh là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2015. Thành tích: VNPST 2020: hạng 1; Có mặt ở XOAY 2022, 2023.",
+   "source": "https://vnps.info/thanh-vien/minh",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "OTNn",
+   "aliases": [],
+   "info": "OTNn là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Thành tích: VNPST 2026: Top 3; XOAY 2026 Battle: Top 8.",
+   "source": "https://vnps.info/thanh-vien/otnn",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Wei (VNPS)",
+   "aliases": [],
+   "info": "Wei là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Thành tích: PSWC 2022: Top 4 (team Esperanza); VNPST 2020: hạng 2.",
+   "source": "https://vnps.info/thanh-vien/wei",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Doracute",
+   "aliases": [],
+   "info": "Doracute là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2025. Từng thử quay bút 2020–2021, quay lại nghiêm túc từ 2025. Thành tích: Dự VNPHT 2026, VNPST 2026, PSO 2026.",
+   "source": "https://vnps.info/thanh-vien/doracute",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "GMinh",
+   "aliases": [],
+   "info": "GMinh là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2021. Thành tích: Tham gia XOAY 2022–2026.",
+   "source": "https://vnps.info/thanh-vien/gminh",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Hilda",
+   "aliases": [],
+   "info": "Hilda là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Quản trị viên VNPS. Thành tích: XOAY 2026 Battle: Top 4.",
+   "source": "https://vnps.info/thanh-vien/hilda",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Hubik",
+   "aliases": [],
+   "info": "Hubik là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Có mặt cùng Neko và Akai trong clip BALI - NEKO x HUBIK x AKAI. Thành tích: PSWT 2021: vòng 2.",
+   "source": "https://vnps.info/thanh-vien/hubik",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "KaioN",
+   "aliases": [],
+   "info": "KaioN là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Thành tích: VNPST 2020: Top 6.",
+   "source": "https://vnps.info/thanh-vien/kaion",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Lunar",
+   "aliases": [],
+   "info": "Lunar là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Thành tích: XOAY 2022 Battle: hạng 1.",
+   "source": "https://vnps.info/thanh-vien/lunar",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Natri",
+   "aliases": [],
+   "info": "Natri là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2021. Thành tích: VNPST 2026: Top 4.",
+   "source": "https://vnps.info/thanh-vien/natri",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Nera。",
+   "aliases": [],
+   "info": "Nera。 là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2020. Thành tích: VNPST 2022: Top 2 (team Stuwr Editor).",
+   "source": "https://vnps.info/thanh-vien/nera",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "NHz",
+   "aliases": [],
+   "info": "NHz là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Được GMinh chỉ thêm kỹ thuật khi mới vào VNPS. Thành tích: Có mặt ở XOAY 2024 và XOAY 2026.",
+   "source": "https://vnps.info/thanh-vien/nhz",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Noah",
+   "aliases": [],
+   "info": "Noah là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thành tích: VNPST 2026: Top 3.",
+   "source": "https://vnps.info/thanh-vien/noah-b",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Powlingg",
+   "aliases": [],
+   "info": "Powlingg là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thành tích: VNPST 2026: hạng 3.",
+   "source": "https://vnps.info/thanh-vien/powlingg",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "RIN",
+   "aliases": [],
+   "info": "RIN là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2017. Thành tích: Vietspin cùng DrakeS và Huwng.",
+   "source": "https://vnps.info/thanh-vien/rin",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Taan",
+   "aliases": [],
+   "info": "Taan là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Đầu tư nhiều vào linkage từ khoảng 2024. Thành tích: Dự Tết Copy 2nd, VNPST 2026, VNPHT 2026, PSO 2026.",
+   "source": "https://vnps.info/thanh-vien/taan",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "VaalkyV",
+   "aliases": [],
+   "info": "VaalkyV là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2023. Thành tích: VNPMT 2024: giải khuyến khích.",
+   "source": "https://vnps.info/thanh-vien/vaalkyv",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Yzal",
+   "aliases": [],
+   "info": "Yzal là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Thuộc Snoww Team. Thành tích: Tham gia XOAY 2022–2026, Tết 19th.",
+   "source": "https://vnps.info/thanh-vien/yzal",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "AsHi",
+   "aliases": [],
+   "info": "AsHi là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2024. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/ashi",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Aurora",
+   "aliases": [],
+   "info": "Aurora là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2018. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/aurora",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Bthanh",
+   "aliases": [],
+   "info": "Bthanh là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/bthanh",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "ChiSa",
+   "aliases": [],
+   "info": "ChiSa là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/chisa",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Cifer04",
+   "aliases": [],
+   "info": "Cifer04 là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2025. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/cifer04",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Datlez",
+   "aliases": [],
+   "info": "Datlez là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/datlez",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "DrakeS",
+   "aliases": [],
+   "info": "DrakeS là thành viên cộng đồng quay bút Việt Nam VNPS. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/drakes",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "dron",
+   "aliases": [],
+   "info": "dron là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/dron",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Duk",
+   "aliases": [],
+   "info": "Duk là thành viên cộng đồng quay bút Việt Nam VNPS. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/duk",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Dy (VNPS)",
+   "aliases": [],
+   "info": "Dy là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2021. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/dy",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Geralt",
+   "aliases": [],
+   "info": "Geralt là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2020. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/geralt",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "IC (VNPS)",
+   "aliases": [],
+   "info": "IC là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2014. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/ic",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "K4I<3N",
+   "aliases": [],
+   "info": "K4I<3N là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2023. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/kaiven",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Kozox",
+   "aliases": [],
+   "info": "Kozox là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/kozox",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Neko_aki",
+   "aliases": [],
+   "info": "Neko_aki là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/neko-aki",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "nOah (P)",
+   "aliases": [],
+   "info": "nOah (P) là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2025. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/noah-p",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Onen",
+   "aliases": [],
+   "info": "Onen là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2026. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/onen",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Phoenix-A",
+   "aliases": [],
+   "info": "Phoenix-A là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2026. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/phoenix-a",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Punple",
+   "aliases": [],
+   "info": "Punple là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2019. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/punple",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Quốc Anh",
+   "aliases": [],
+   "info": "Quốc Anh là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2026. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/quoc-anh",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "San (VNPS)",
+   "aliases": [],
+   "info": "San là thành viên cộng đồng quay bút Việt Nam VNPS. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/san",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "sang (VNPS)",
+   "aliases": [],
+   "info": "sang là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2015. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/sang",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Shane Tran",
+   "aliases": [],
+   "info": "Shane Tran là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2013. Spinner kiêm modder, có bán nguyên liệu, muốn làm bút mod dễ tiếp cận hơn cho người mới.",
+   "source": "https://vnps.info/thanh-vien/shane-tran",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "ToMy",
+   "aliases": [],
+   "info": "ToMy là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2020. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/tomy",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "VISIEL",
+   "aliases": [],
+   "info": "VISIEL là thành viên cộng đồng quay bút Việt Nam VNPS. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/visiel",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Xeno",
+   "aliases": [],
+   "info": "Xeno là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/xeno",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Yasu",
+   "aliases": [],
+   "info": "Yasu là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/yasu",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Yhuy",
+   "aliases": [],
+   "info": "Yhuy là thành viên cộng đồng quay bút Việt Nam VNPS, bắt đầu xoay từ 2022. Hồ sơ hiện chưa ghi thành tích hay hành trình.",
+   "source": "https://vnps.info/thanh-vien/yhuy",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Spinnerpeem",
+   "aliases": [],
+   "info": "Spinnerpeem là spinner Thái Lan, được ghi nhận là người tiên phong lối chơi Power Trick với những combo độ khó rất cao so với thời đó. Anh cũng là tác giả mod Buster CYL (2008), cây bút hai đầu dài và nặng được giới chơi power dùng rộng rãi, và làm phổ biến trick Pun Kan (bút quay quanh cánh tay). Thành tích: 2009: vô địch World Tournament; 2010: vô địch World Cup cùng đội THPSC.",
+   "source": "https://wiki.fenspinner.net/index.php/Spinnerpeem",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Bonkura",
+   "aliases": [],
+   "info": "Bonkura (Toshikazu Nagai, 1985–2007) là một trong những spinner được nhớ đến nhiều nhất của JEB. Anh bắt đầu khoảng 13 tuổi, sáng tạo nhiều biến thể như I-Sonic, Bonkura Bakfall, Thumbaround to Air và thử nghiệm quay hai tay từ sớm. Bonkura thuộc nhóm spinner đầu tiên lên truyền hình Nhật, làm phó chủ tịch Pen Spinning Association Japan, góp mặt trong JapEn 1st, 2nd và gắn với các mod Bonkura KT. Anh mất ngày 13/9/2007; sau đó mod Bonkura PENZGEAR ra đời để tưởng nhớ. Thành tích: 2007: kỷ lục Tornado liên tục 103 vòng; 2007: dự World Tournament đầu tiên.",
+   "source": "https://wiki.fenspinner.net/index.php/Bonkura",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Kam (Fernando Kuo)",
+   "aliases": [
+    "Kam"
+   ],
+   "info": "Kam bắt đầu quay bút năm 1993 khi đi học ở Brazil, chuyển sang Mỹ năm 1999. Anh được xem là một trong những người ảnh hưởng nhất lịch sử bộ môn. Anh lập trang Pentix (2000), mở diễn đàn quốc tế UPSB (1/2004, đóng 2018), và là tác giả mod RSVP MX. Kam còn đưa quay bút lên quảng cáo, truyền hình và radio ở Mỹ. Thành tích: Sáng lập Pentix và UPSB.",
+   "source": "https://wiki.fenspinner.net/index.php/Kam",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Hideaki Kondoh",
+   "aliases": [],
+   "info": "Hideaki Kondoh được coi là người tiên phong quay bút ở Nhật. Ông sưu tầm trick từ thập niên 1980 và năm 1997 lập một trong những website quay bút đầu tiên. Ông đặt tên cho trick Sonic và đặt nền cho cách ký hiệu trick kiểu Nhật. Thành tích: 1997: website quay bút đầu tiên của Nhật.",
+   "source": "https://wiki.fenspinner.net/index.php/JEB",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "David Weis",
+   "aliases": [],
+   "info": "David Weis là spinner Mỹ thời đầu, người nghĩ ra trick Bak (BackAround) khoảng năm 2002 và có blog quay bút thuộc lớp sớm nhất. Thành tích: Khoảng 2002: tạo ra BackAround.",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "S777",
+   "aliases": [],
+   "info": "S777 bắt đầu khoảng tháng 9/2006. Lối chơi của anh là trick cực khó, điều khiển nhịp có chủ đích, thích mod ngắn nhẹ và phong cách spider nhấn vào chuyển động ngón tay. Quan điểm của anh: độ khó phải phục vụ vẻ đẹp của combo. Anh là tác giả mod S777 MX (một đầu, khoảng 19,5–20 cm, chừng 12 g). Thành tích: 2011: vô địch World Tournament (thắng kin ở chung kết); 2008: dự World Cup cùng FPSB.",
+   "source": "https://wiki.fenspinner.net/index.php/S777",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Sutomo",
+   "aliases": [],
+   "info": "Sutomo chơi theo phong cách JEB, nổi bật ở technical spinning và các biến thể Pass. Thành tích: 2013: vô địch World Tournament.",
+   "source": "https://wiki.fenspinner.net/index.php/Sutomo",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Menowa*",
+   "aliases": [],
+   "info": "Menowa* là spinner power của JEB, người khai phá nhóm trick Spiderspin. Nhiều cây mod mang tên anh: Menowa* Mod, Menowa* Emboss, Menowa* KT, Menowa* G3, Menowa* VGG. Thành tích: 2015: vô địch World Tournament; 2014: vô địch World Cup; 2012: hạng 3 JEB Tournament.",
+   "source": "https://wiki.fenspinner.net/index.php/Menowa*",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "i.suk",
+   "aliases": [],
+   "info": "i.suk là nhà vô địch thế giới hai kỳ liên tiếp. Tạp chí MEL từng mô tả anh là một trong những spinner hay nhất, nếu không muốn nói là hay nhất. Thành tích: 2019: vô địch World Tournament; 2021: vô địch World Tournament.",
+   "source": "https://wiki.fenspinner.net/index.php/Pen_Spinning_World_Tournament",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Supawit127",
+   "aliases": [],
+   "info": "Supawit127 là spinner thuộc THPSC, được nhắc như một \"thần đồng\": vào top 4 World Tournament 2009 khi mới chơi khoảng một năm. Anh cũng làm cho mod Ivan được biết đến rộng rãi tại World Tournament 2011. Thành tích: 2009: bán kết World Tournament; 2010: vô địch World Cup.",
+   "source": "https://wiki.fenspinner.net/index.php/Supawit127",
+   "verified": true
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Nhà vô địch World Tournament",
+   "aliases": [
+    "KTH",
+    "Sirapob"
+   ],
+   "info": "World Tournament là giải cá nhân lớn nhất của bộ môn. Bảng nhà vô địch: 2007 KTH, 2009 Spinnerpeem, 2011 S777, 2013 Sutomo, 2015 Menowa*, 2017 Sirapob, 2019 i.suk, 2021 i.suk.",
+   "source": "https://wiki.fenspinner.net/index.php/Pen_Spinning_World_Tournament",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Bút chì chưa gọt",
+   "aliases": [],
+   "info": "Loại: Dễ kiếm. Bộ phận: Một cây bút chì tròn, thêm grip hoặc dây thun. Rẻ nhất để làm quen. Thân tròn dễ quay hơn thân lục giác, quấn thêm dây thun để có đà. Hợp với: Người mới thử cho biết.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "BICtory",
+   "aliases": [],
+   "info": "Loại: Dễ kiếm. Bộ phận: Từ bút bi BIC. Rẻ, dễ làm, vẫn viết được. Có thể bỏ ruột mực nếu sợ rò khi rơi. Hợp với: Người mới.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Comssa",
+   "aliases": [],
+   "info": "Loại: Hai nắp. Bộ phận: Bút Dong-A Comssa, nắp hai đầu, tuỳ chọn grip và ngòi. Rẻ, dễ làm. Thường chơi một đầu, spinner Việt Nam đôi khi chơi hai đầu. Bản Metal Comssa nặng hơn. Hợp với: Người mới.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "RSVP MX",
+   "aliases": [
+    "MX"
+   ],
+   "info": "Loại: Một đầu, nhẹ. Dài 18,8 cm. Nặng 12,5 g. Tác giả: Kam, cùng Nate và Takeshi. Bộ phận: 1 bút Pentel RSVP và 1 bút HGG (ngòi, grip). Mod kinh điển, nặng về phía sau, nổi tiếng là khó làm chủ nhất trong nhóm aesthetic. Gắn với JEB và PDS thời đầu. Hợp với: Người đã vững cơ bản, thích aesthetic.",
+   "source": "https://wiki.fenspinner.net/index.php/RSVP_MX",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Biến thể MX",
+   "aliases": [],
+   "info": "Loại: Một đầu, nhẹ. Bộ phận: Cải từ RSVP MX bằng thân hoặc ngòi khác. Cân bằng tốt hơn RSVP MX gốc. Gắn ngòi nặng hơn (Hi-Tec-C, Signo) cũng giúp dễ quay. Hợp với: Muốn cảm giác MX nhưng dễ hơn.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "RSVP MSXA",
+   "aliases": [],
+   "info": "Loại: Một đầu, aesthetic. Dài 21,3 cm. Nặng 15 g. Tác giả: Yoah. Bộ phận: 1 RSVP, 3 bộ phận HGG, nắp Comssa, grip Anyball. Bản dài hơn của dòng RSVP, được Eriror làm phổ biến từ sớm. Hợp với: Aesthetic, thích bút dài.",
+   "source": "https://wiki.fenspinner.net/index.php/RSVP_MSXA",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Waterfall",
+   "aliases": [],
+   "info": "Loại: Hai đầu, vừa. Dài 20,5 cm. Nặng 16 g. Tác giả: Skatox (FPSB), spinner Waterfall làm lại và phổ biến. Bộ phận: Thân Super Pirat, nắp Reynolds 094, grip Dr. Grip, ngòi Signo. Được biết rộng nhờ video chọn mod của KTrinh93 gợi ý cho người mới. Hợp với: Người mới muốn lên mod tử tế.",
+   "source": "https://wiki.fenspinner.net/index.php/Waterfall",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "G3 mod",
+   "aliases": [],
+   "info": "Loại: Một hoặc hai đầu. Bộ phận: Thân Pilot G3 (VAIN G3, Itezy-3, cafca, eban, G-COLORS...). Cả một họ mod. Bản nhẹ (Caster G3, Malimo G3) hợp aesthetic, bản nặng như Itezy-3 hợp linkage. Nên tránh bản quá nhẹ khi tập combo. Hợp với: Linkage và aesthetic.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Buster CYL",
+   "aliases": [
+    "Buster"
+   ],
+   "info": "Loại: Hai đầu, nặng. Dài 22 cm. Nặng 20 g. Tác giả: Spinnerpeem (2008). Bộ phận: Thân SuperTips, grip và ngòi Zebra Airfit, nắp và backplug Comssa. Huyền thoại power trick, Spinnerpeem dùng để vô địch thế giới 2009. Bản dùng gel Airfit gọi là Gel Buster. Hợp với: Power trick; không hợp người mới.",
+   "source": "https://wiki.fenspinner.net/index.php/Buster_CYL",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Ivan Mod",
+   "aliases": [
+    "Ivan"
+   ],
+   "info": "Loại: Hai đầu, nặng. Dài 20–23 cm. Nặng 20 g. Tác giả: Ivan. Bộ phận: 2 thân SuperTips, grip và ngòi Airfit / Dr. Grip Shaker. Được Supawit làm nổi tiếng ở World Tournament 2011, lúc đầu khán giả tưởng là Buster. Hợp với: Power trick.",
+   "source": "https://wiki.fenspinner.net/index.php/Ivan_Mod",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Dr. KT",
+   "aliases": [
+    "Dr KT"
+   ],
+   "info": "Loại: Hai đầu, nặng. Dài 20,5 cm. Nặng 20 g. Tác giả: RYO. Bộ phận: 2 bút Keityo Sign Pen, 3 grip Sailor, 2 ngòi Dr. Grip Shaker. Một trong những mod nặng đầu tiên, ra đời khi đa số mod còn nhẹ. Hợp với: Power trick, thích cảm giác chắc tay.",
+   "source": "https://wiki.fenspinner.net/index.php/Dr._KT",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Menowa* mod",
+   "aliases": [
+    "Menowa KT",
+    "Menowa Emboss"
+   ],
+   "info": "Loại: Hai đầu. Tác giả: Gắn với Menowa*. Bộ phận: Nhiều phiên bản. Dòng mod mang tên nhà vô địch thế giới 2015. Bản IKUSAFUDE (Emboss) thân dày. Hợp với: Power và Spiderspin.",
+   "source": "https://wiki.fenspinner.net/index.php/Menowa*",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Marvy Marker",
+   "aliases": [],
+   "info": "Loại: Hai nắp. Bộ phận: Bút lông Marvy, ngòi Signo hoặc nắp Rushon. Họ mod hai nắp dễ làm, có nhiều bản của Skymask, Miyana, Nekura. Hợp với: Người mới, aesthetic.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "MayuzumiTonbi, COLORS, ShinRa",
+   "aliases": [],
+   "info": "Loại: Hai đầu, linkage. Bộ phận: Nhiều phiên bản. Nhóm mod cỡ vừa tới nặng, cân hai đầu, hợp đi combo dài. Hợp với: Linkage phức tạp.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Bút sản xuất sẵn",
+   "aliases": [],
+   "info": "Loại: Bút nhà máy. Bộ phận: Mua về chơi ngay. ZW-1003 và SpinPro khá nặng, vùng quay tốt. Dòng Zhigao v15, v16 bị đánh giá kém vì thân mảnh mà nặng. Hợp với: Không muốn tự làm.",
+   "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
   }
  ]
 }

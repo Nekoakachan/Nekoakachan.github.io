@@ -21,7 +21,7 @@
   let history = [];
   // Link video lấy từ neko-knowledge.json, không để AI tự nghĩ ra
   let videos = [], data = [];
-  fetch("./neko-knowledge.json").then(r => r.json()).then(k => { videos = k.videos || []; data = k.data || []; }).catch(() => {});
+  fetch("./neko-knowledge.json", { cache: "no-cache" }).then(r => r.json()).then(k => { videos = k.videos || []; data = k.data || []; }).catch(() => {});
   const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
   const KEYS = ["thumbaround", "charge", "sonic", "fingerpass", "reverse", "linkage", "combo", "hybrid", "mod", "review", "rsvp", "dna"];
   function related(q) {
