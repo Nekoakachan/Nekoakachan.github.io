@@ -1,6 +1,6 @@
 {
  "kb_name": "Neko AI Pen Spinning Knowledge Base",
- "version": "0.6.1",
+ "version": "0.6.3",
  "language": "vi",
  "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
  "project": {
@@ -2069,6 +2069,35 @@
   }
  ],
  "data": [
+  {
+   "type": "nhom",
+   "name": "DNA",
+   "aliases": [
+    "team DNA",
+    "DNA team",
+    "nhóm DNA",
+    "DNAteam"
+   ],
+   "info": "DNA là nhóm quay bút do Neko (Neko Oken Akachan), Akai và anh Dzet thành lập năm 2017. Bối cảnh lúc đó là Việt Nam thiếu người chơi mới, còn người cũ dần rời bộ môn, nên cả nhóm kết nối với nhau để giữ lửa cho cộng đồng và định hướng quay bút theo kiểu vui vẻ, thoải mái, khác với kiểu chơi có phần áp lực trước đó. Ngoài quay bút, họ còn là anh em thân thiết ngoài đời, chia sẻ với nhau cả những chuyện khác. Trên web có mục 'Quay chơi cùng DNA' (clip quay của nhóm) và 'DNA Talkshow'.",
+   "source": "https://nekoakachan.github.io",
+   "verified": true
+  },
+  {
+   "type": "shop",
+   "name": "Thế Giới Bút Quay",
+   "aliases": [
+    "shop bút quay",
+    "shop quay bút",
+    "shop bút mod",
+    "mua bút mod",
+    "mua bút quay",
+    "mua bút ở đâu",
+    "thegioibutquay"
+   ],
+   "info": "Thế Giới Bút Quay (thegioibutquay.com) là shop và cộng đồng quay bút ở TP. Hồ Chí Minh, trang web ghi hoạt động từ 2008 và còn cập nhật trong năm 2026. Bán pen mod hai đầu, một đầu, combo và phụ kiện làm mod như grip, tip, thân bút. Giá và hàng có thể thay đổi, nên xem trực tiếp trên web shop. Đây không phải bảng xếp hạng shop.",
+   "source": "https://thegioibutquay.com",
+   "verified": false
+  },
   {
    "type": "trick",
    "name": "Pass",
