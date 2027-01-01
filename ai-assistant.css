@@ -30,3 +30,5 @@
 }
 #neko-ai-panel.kb #neko-ai-suggestions{display:none}
 #neko-ai-panel.kb #neko-ai-head{padding:6px 12px}
+
+#neko-ai-suggestions #neko-ai-contact{background:#267bfa;color:#fff;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:800;text-decoration:none}

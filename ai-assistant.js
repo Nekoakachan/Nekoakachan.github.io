@@ -14,7 +14,7 @@
   panel.innerHTML = `
     <header id="neko-ai-head"><div><strong>✦ Neko AI Assistant</strong><small>Trợ lí Pen Spinning · Tiếng Việt</small></div><button id="neko-ai-close" aria-label="Đóng">×</button></header>
     <div id="neko-ai-messages" aria-live="polite"></div>
-    <div id="neko-ai-suggestions"><button type="button">Học trick nào đầu tiên?</button><button type="button">Tìm video ThumbAround</button><button type="button">Linkage là gì?</button></div>
+    <div id="neko-ai-suggestions"><button type="button">Học trick nào đầu tiên?</button><button type="button">Tìm video ThumbAround</button><button type="button">Linkage là gì?</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
     <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Hỏi về Pen Spinning..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
   document.body.append(launcher, panel);
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");
@@ -92,6 +92,17 @@
   launcher.onclick = () => { panel.classList.toggle("open"); fit(); };
   $("#neko-ai-close").onclick = () => { input.blur(); panel.classList.remove("open"); fit(); };
   $("#neko-ai-suggestions").querySelectorAll("button").forEach(b => b.onclick = () => { input.value = b.textContent; input.focus(); });
+  // Nhắn Neko qua Messenger: chép sẵn nội dung đang gõ để dán vào tin nhắn
+  $("#neko-ai-contact").onclick = () => {
+    const draft = input.value.trim();
+    if (draft && navigator.clipboard) navigator.clipboard.writeText(draft).then(() => add("Đã chép tin nhắn của bạn, qua Messenger chỉ cần dán vào và gửi nhé.", "bot")).catch(() => {});
+  };
+  function addContact(box, q) {
+    if (!/lien he|contact|inbox|(nhan tin|nhan|gap|hoi truc tiep) (cho |voi )?(neko|admin|ad|chu web)\b/.test(norm(q))) return;
+    const a = document.createElement("a");
+    a.href = "https://m.me/nekookenakachan"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "💬 Nhắn trực tiếp cho Neko";
+    box.append(a);
+  }
   $("#neko-ai-form").addEventListener("submit", async e => {
     e.preventDefault();
     const text = input.value.trim();
@@ -113,11 +124,13 @@
         a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🌐 " + s.title;
         waiting.append(a);
       });
+      addContact(waiting, text);
       addVideos(waiting, text);
       history.push({role:"user",content:text},{role:"assistant",content:answer});
       history = history.slice(-8);
     } catch (err) {
       waiting.textContent = "Chưa kết nối được AI: " + err.message + "\n\nBạn thử lại sau ít phút nhé.";
+      addContact(waiting, text);
       addVideos(waiting, text);
     } finally { send.disabled = false; send.textContent = "Gửi"; if (!touch.matches) input.focus(); }
   });
