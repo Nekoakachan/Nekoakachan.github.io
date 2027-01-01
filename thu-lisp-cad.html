@@ -433,6 +433,7 @@ Bấm đúp đối tượng để xem thông số. Gõ CURSORSIZE rồi 100 đ�
 Sửa: MOVE, COPY, ROTATE, SCALE, MIRROR, ERASE, OFFSET, TRIM, EXTEND, FILLET, BREAK, STRETCH, ARRAY, JOIN, PEDIT, EXPLODE, CHPROP, MATCHPROP, DIVIDE, MEASURE.
 Khác: LAYER, STYLE, LINETYPE, COLOR, AREA, ZOOM.</p>
 <h3>Chưa chạy được</h3><p>Hộp thoại DCL, file .fas và .vlx, kết nối Excel, hệ tọa độ UCS, đối tượng 3D, layout và in ấn, block động, reactor, Express Tools (acet-...), file DWG. Chưa có kéo grip, copy dán bằng Ctrl+C và Ctrl+V, bảng Properties, Ribbon, polar và object tracking.
+LISP kéo theo con trỏ (grread) chạy được, nhưng các lần di chuột liền nhau được gộp lại, chỉ giữ vị trí cuối.
 Gặp lệnh hoặc hàm chưa hỗ trợ, trang báo rõ tên trong khung kết quả.</p>
 <h3>Gần đúng</h3><p>Font chữ và bề rộng chữ, mẫu hatch, kiểu nét đứt và kiểu kích thước chỉ vẽ gần giống.</p></template>
 <script>
@@ -1188,8 +1189,8 @@ class Lisp {
       if (b === 0) throw new LispError("divide by zero", "Chia cho 0.");
       return a % b;
     });
-    ar("max", Math.max);
-    ar("min", Math.min);
+    ar("max", (a, b) => Math.max(a, b));
+    ar("min", (a, b) => Math.min(a, b));
     d("1+", (a) => a instanceof Real ? R(a.v + 1) : num(a) + 1);
     d("1-", (a) => a instanceof Real ? R(a.v - 1) : num(a) - 1);
     d("abs", (a) => a instanceof Real ? R(Math.abs(a.v)) : Math.abs(num(a)));
@@ -1825,6 +1826,7 @@ class Cad extends Lisp {
     if (!d) return null;
     const e = { h: this.next++, t, d, own: (_a2 = o.own) != null ? _a2 : null, blk: (_b = o.blk) != null ? _b : null };
     this.put(e);
+    if (t === "DIMENSION") e.d = this.dimFix(e).d, this.put(e);
     this.last = e.own ? this.last : e.h;
     return e;
   }
@@ -1850,7 +1852,7 @@ class Cad extends Lisp {
     try {
       const d = this.norm(e.t, pairs);
       if (!d) return null;
-      return this.put({ ...e, d });
+      return this.dimFix(this.put({ ...e, d }));
     } finally {
       this.raw_ = 0;
     }
@@ -2120,7 +2122,7 @@ class Cad extends Lisp {
       if (a > Math.PI / 2 + 1e-6 && a <= 1.5 * Math.PI + 1e-6) a -= Math.PI;
       const w = this.measure(s) * h, q = polar(polar(p, a, -w / 2), a + Math.PI / 2, num(this.vars.DIMGAP) * sc);
       r.push({ t: s, p: q, h, a: mod(a), k: 1 });
-    };
+    }, free = this.get(e, 70, 0) & 128 && this.g3(e, 11);
     if (t <= 1) {
       const a = this.g3(e, 13), b = this.g3(e, 14), d = this.g3(e, 10);
       if (!a || !b || !d) return;
@@ -2132,7 +2134,11 @@ class Cad extends Lisp {
       ln(p, q);
       this.arrow(r, p, ang(q, p), as);
       this.arrow(r, q, ang(p, q), as);
-      txt(mul(add(p, q), 0.5), ang(p, q));
+      {
+        let a2 = ang(p, q);
+        if (a2 > Math.PI / 2 + 1e-6 && a2 <= 1.5 * Math.PI + 1e-6) a2 -= Math.PI;
+        txt(free ? polar(free, a2 - Math.PI / 2, h / 2 + num(this.vars.DIMGAP) * sc) : mul(add(p, q), 0.5), a2);
+      }
     } else if (t === 3 || t === 4) {
       const a = this.g3(e, 10), b = this.g3(e, 15), c = this.g3(e, 11) || b;
       if (!a || !b) return;
@@ -2151,6 +2157,52 @@ class Cad extends Lisp {
       const p = this.g3(e, 11) || this.g3(e, 10);
       if (p) txt(p, 0);
     }
+  }
+  dimMid(e) {
+    const q = this.prims(e).find((q2) => q2.t !== void 0);
+    return q ? polar(polar(q.p, q.a, this.measure(q.t) * q.h / 2), q.a + Math.PI / 2, q.h / 2) : null;
+  }
+  dimFix(e) {
+    if (e.t !== "DIMENSION") return e;
+    const d = e.d.filter((p) => p[0] !== 2 || !/^\*D$/i.test(p[1]));
+    if (!d.some((p) => p[0] === 2)) d.splice(Math.max(0, d.findIndex((p) => p[0] === 3)), 0, [2, "*D" + hex(e.h)]);
+    let n = { ...e, d };
+    if ((this.get(n, 70, 0) & 7) <= 1 && !(this.get(n, 70, 0) & 128)) {
+      const m = this.dimMid(n);
+      if (m) {
+        const v = LP(m), i = d.findIndex((p) => p[0] === 11);
+        if (i >= 0) d[i] = [11, v];
+        else d.splice(d.findIndex((p) => p[0] === 10) + 1, 0, [11, v]);
+      }
+    }
+    return this.put(n);
+  }
+  blockRec(n) {
+    const old = this.rec("BLOCK", n);
+    if (!/^\*D/i.test(n) || old && !old.src) return old;
+    const N = n.toUpperCase();
+    let e = null;
+    for (const x of this.model()) if (x.t === "DIMENSION" && String(this.get(x, 2)).toUpperCase() === N) {
+      e = x;
+      break;
+    }
+    if (!e) return null;
+    if (old && old.src === e) return old;
+    if (old) {
+      for (const x of [...this.ents.values()]) if (x.blk === N) this.ents.delete(x.h);
+      this.ents.delete(old.h);
+      this.tables.BLOCK.delete(N);
+    }
+    const last = this.last, b = this.addRec("BLOCK", [[2, n], [70, 1]]);
+    this.put({ ...b, src: e });
+    const o = { blk: N }, l = [8, this.get(e, 8)];
+    for (const q of this.prims(e)) {
+      if (q.l) this.make("LINE", [l, [10, q.l[0]], [11, q.l[1]]], o);
+      else if (q.t !== void 0) this.make("MTEXT", [l, [10, this.dimMid(e)], [40, q.h], [41, 0], [71, 5], [72, 1], [1, "\\A1;" + q.t], [50, q.a]], o);
+      else if (q.f) this.make("SOLID", [l, [10, q.f[0][0]], [11, q.f[0][1]], [12, q.f[0][2]], [13, q.f[0][2]]], o);
+    }
+    this.last = last;
+    return this.rec("BLOCK", n);
   }
   hpaths(e) {
     var _a2;
@@ -2445,7 +2497,7 @@ class Cad extends Lisp {
       const v = parse(a);
       if (v !== void 0) {
         this.ic++;
-        this.print((req.msg || "") + (typeof a === "string" ? a : a.p ? a.p.slice(0, 2).map((x) => +x.toFixed(4)).join(",") : a.sel ? "".concat(a.sel.length, " đối tượng") : "") + "\n", "i");
+        if (!req.gr) this.print((req.msg || "") + (typeof a === "string" ? a : a.p ? a.p.slice(0, 2).map((x) => +x.toFixed(4)).join(",") : a.sel ? "".concat(a.sel.length, " đối tượng") : "") + "\n", "i");
         return v;
       }
       this.inputs.length = this.ic;
@@ -2891,7 +2943,7 @@ class Cad extends Lisp {
     opt("entsel", esel(false));
     opt("nentsel", esel(true));
     opt("nentselp", esel(true));
-    opt("grread", (t) => L.ask({ k: "pt", msg: "", kw: [], gr: true }, (a) => a.p ? list(3, LP(a.p)) : typeof a === "string" ? a ? list(2, a.charCodeAt(0)) : list(2, 13) : void 0));
+    opt("grread", (t, k) => L.ask({ k: "pt", msg: "", kw: [], gr: true, mv: !!t || !!(k && int(k) & 1) }, (a) => a.mv ? list(5, LP(a.p)) : a.rc ? list(25, 0) : a.p ? list(3, LP(a.p)) : typeof a === "string" ? a ? list(2, a.charCodeAt(0)) : list(2, 13) : void 0));
     d("grdraw", (a, b, c) => {
       L.temp.push({ l: [P(a), P(b)], col: int(c) });
       return null;
@@ -2954,7 +3006,7 @@ class Cad extends Lisp {
       return a.length ? L.en(a[a.length - 1].h) : null;
     });
     opt("entnext", (e) => {
-      const s = e ? E(e, 1) : null, b = s ? s.blk : null;
+      const s = e ? E(e, 1) : null, b = s ? s.t === "BLOCK" ? L.get(s, 2).toUpperCase() : s.blk : null;
       for (let h = s ? s.h + 1 : 0; h < L.next; h++) {
         const x = L.ents.get(h);
         if (x && !x.x && !x.kind && x.blk === b) return L.en(h);
@@ -3005,11 +3057,12 @@ class Cad extends Lisp {
       const e = L.raw(parseInt(s, 16));
       return e && !e.x ? L.en(e.h) : null;
     });
+    const tr = (t, n) => t.toUpperCase() === "BLOCK" ? L.blockRec(str(n)) : L.rec(t.toUpperCase(), str(n));
     opt("tblsearch", (t, n) => {
-      const r = L.rec(t.toUpperCase(), str(n));
+      const r = tr(t, n);
       return r ? arr2l(l2arr(L.xlist(r)).filter((p) => p.a !== -1)) : null;
     });
-    d("tblobjname", (t, n) => ename(L.rec(t.toUpperCase(), str(n))));
+    d("tblobjname", (t, n) => ename(tr(t, n)));
     opt("tblnext", (t, rw = null) => {
       var _a2, _b;
       t = t.toUpperCase();
@@ -5321,6 +5374,9 @@ Object.assign(Cad.prototype, {
         this.setVerts(e, r);
         return null;
       }
+      case "TEXTPOSITION":
+        if (e.t !== "DIMENSION") throw no();
+        return u({ 11: VP(v), 70: this.get(e, 70, 0) | 128 });
       case "TEXTOVERRIDE":
         return u({ 1: v });
       case "PATTERNSCALE":
@@ -5328,7 +5384,6 @@ Object.assign(Cad.prototype, {
       case "PATTERNANGLE":
         return u({ 52: num(v) });
       case "NORMAL":
-      case "TEXTPOSITION":
       case "ASSOCIATIVEHATCH":
       case "BACKGROUNDFILL":
       case "LINETYPEGENERATION":
@@ -6043,7 +6098,7 @@ var _a;
     if (s !== void 0) e.textContent = s;
     return e;
   };
-  const DEMO = '(command "-layer" "m" "TUONG" "c" "2" "" "m" "TRUC" "c" "1" "" "m" "CHU" "c" "3" "" "s" "TUONG" "")\n(command "rectang" \'(0 0) \'(120 80)) (command "line" \'(70 0) \'(70 80) "") (command "line" \'(70 45) \'(120 45) "") (command "circle" \'(35 40) 18) (command "arc" \'(70 20) \'(80 30) \'(90 20))\n(command "pline" \'(135 0) \'(175 0) \'(175 30) "a" \'(135 30) "l" "c")\n(setvar "clayer" "TRUC") (command "line" \'(-10 40) \'(130 40) "") (command "line" \'(35 -10) \'(35 90) "")\n(setvar "clayer" "CHU") (foreach x \'(((78 60) "12.5") ((98 60) "7.25") ((78 52) "30") ((78 8) "WC")) (command "text" (car x) 4 0 (cadr x)))\n(entmake \'((0 . "BLOCK") (2 . "COT") (70 . 0) (10 0 0 0))) (command)\n(entmake \'((0 . "LWPOLYLINE") (100 . "AcDbEntity") (8 . "0") (100 . "AcDbPolyline") (90 . 4) (70 . 1) (10 -3 -3) (10 3 -3) (10 3 3) (10 -3 3))) (entmake \'((0 . "ATTDEF") (8 . "0") (10 4 4 0) (40 . 3.) (1 . "C1") (3 . "Ten cot") (2 . "TEN") (70 . 0))) (entmake \'((0 . "ENDBLK")))\n(setvar "clayer" "0") (command "-insert" "COT" \'(0 0) 1 1 0 "C1") (command "-insert" "COT" \'(120 0) 1 1 0 "C2") (command "-insert" "COT" \'(120 80) 1 1 0 "C3")';
+  const DEMO = '(command "-layer" "m" "TUONG" "c" "2" "" "m" "TRUC" "c" "1" "" "m" "CHU" "c" "3" "" "s" "TUONG" "")\n(command "rectang" \'(0 0) \'(120 80)) (command "line" \'(70 0) \'(70 80) "") (command "line" \'(70 45) \'(120 45) "") (command "circle" \'(35 40) 18) (command "arc" \'(70 20) \'(80 30) \'(90 20))\n(command "pline" \'(135 0) \'(175 0) \'(175 30) "a" \'(135 30) "l" "c")\n(setvar "clayer" "TRUC") (command "line" \'(-10 40) \'(130 40) "") (command "line" \'(35 -10) \'(35 90) "")\n(setvar "clayer" "CHU") (foreach x \'(((78 60) "12.5") ((98 60) "7.25") ((78 52) "30") ((78 8) "WC")) (command "text" (car x) 4 0 (cadr x)))\n(entmake \'((0 . "BLOCK") (2 . "COT") (70 . 0) (10 0 0 0))) (command)\n(entmake \'((0 . "LWPOLYLINE") (100 . "AcDbEntity") (8 . "0") (100 . "AcDbPolyline") (90 . 4) (70 . 1) (10 -3 -3) (10 3 -3) (10 3 3) (10 -3 3))) (entmake \'((0 . "ATTDEF") (8 . "0") (10 4 4 0) (40 . 3.) (1 . "C1") (3 . "Ten cot") (2 . "TEN") (70 . 0))) (entmake \'((0 . "ENDBLK")))\n(setvar "dimtxt" 3.5) (setvar "dimasz" 3.0) (command "-layer" "m" "KICHTHUOC" "c" "4" "" "") (command "dimlinear" \'(0 0) \'(70 0) \'(35 -18)) (command "dimlinear" \'(70 0) \'(120 0) \'(95 -18)) (command "dimlinear" \'(0 0) \'(0 80) \'(-20 40)) (command "dimaligned" \'(135 0) \'(175 30) \'(168 5))\n(setvar "clayer" "0") (command "-insert" "COT" \'(0 0) 1 1 0 "C1") (command "-insert" "COT" \'(120 0) 1 1 0 "C2") (command "-insert" "COT" \'(120 80) 1 1 0 "C3")';
   const SAMPLES = { "Vẽ bậc thang": '; Ví dụ: vẽ mặt cắt bậc thang, gõ lệnh BT\n(defun c:BT (/ p n b h i)\n  (setq p (getpoint "\\nChọn điểm chân thang: "))\n  (initget 6)\n  (setq n (getint "\\nSố bậc <8>: "))\n  (if (null n) (setq n 8))\n  (setq b 300.0 h 165.0 i 0)\n  (command "_.pline" p)\n  (repeat n\n    (setq p (polar p (/ pi 2) h))\n    (command p)\n    (setq p (polar p 0 b))\n    (command p)\n  )\n  (command "")\n  (princ (strcat "\\nĐã vẽ " (itoa n) " bậc, cao "\n                 (rtos (* n h) 2 0) " mm."))\n  (princ)\n)', "Cộng chiều dài": '; Ví dụ: cộng chiều dài các đường đã chọn, gõ lệnh TCD\n(vl-load-com)\n(defun c:TCD (/ ss i e tong)\n  (setq tong 0.0 i 0)\n  (princ "\\nChọn các đường cần cộng: ")\n  (if (setq ss (ssget \'((0 . "LINE,ARC,CIRCLE,*POLYLINE"))))\n    (progn\n      (repeat (sslength ss)\n        (setq e (ssname ss i)\n              tong (+ tong (vlax-curve-getDistAtParam e (vlax-curve-getEndParam e)))\n              i (1+ i)))\n      (alert (strcat "Tổng chiều dài: " (rtos tong 2 2)))))\n  (princ)\n)', "Ghi diện tích": '; Ví dụ: chạm vào trong vùng kín để ghi diện tích, gõ lệnh DT\n(vl-load-com)\n(defun c:DT (/ p old e a)\n  (while (setq p (getpoint "\\nChọn điểm trong vùng kín: "))\n    (setq old (entlast))\n    (command "_.-boundary" p "")\n    (if (not (equal old (setq e (entlast))))\n      (progn\n        (setq a (vlax-curve-getArea e))\n        (entdel e)\n        (entmake (list \'(0 . "TEXT") \'(8 . "DIENTICH") (cons 10 p)\n                       (cons 11 p) \'(40 . 4.0) \'(72 . 1) \'(73 . 2)\n                       (cons 1 (strcat "S=" (rtos a 2 2)))))))\n  )\n  (princ)\n)', "Đánh số thứ tự": '; Ví dụ: đánh số trong vòng tròn, gõ lệnh DS\n(defun c:DS (/ n p)\n  (setq n (getint "\\nSố bắt đầu <1>: "))\n  (if (null n) (setq n 1))\n  (while (setq p (getpoint (strcat "\\nChọn vị trí số " (itoa n) ": ")))\n    (entmake (list \'(0 . "CIRCLE") (cons 10 p) \'(40 . 4.0) \'(62 . 1)))\n    (entmake (list \'(0 . "TEXT") (cons 10 p) (cons 11 p) \'(40 . 3.5)\n                   (cons 1 (itoa n)) \'(72 . 1) \'(73 . 2)))\n    (setq n (1+ n)))\n  (princ)\n)' };
   const code = $("code"), cv = $("cv"), cx = cv.getContext("2d"), mc = document.createElement("canvas").getContext("2d");
   mc.font = "100px Arial, sans-serif";
@@ -6057,7 +6112,7 @@ var _a;
     return w;
   };
   let cad = null, need = null, view = { x: 60, y: 40, s: 3 }, list_ = [], picks = [], win = null, hover = null, snap = true, orth = false, dxf = null, history = [], seen = 0, errLine = 0, hl = null, zoomSeen = 0, err = null, W = 0, H = 0, started = false;
-  let mouse = null, native = false, future = [], recall = [], ri = 0, lastCmd = "", pan = false, grid = true, pv = null, pvKey = "", slow = false, views = [], wheelAt = 0, curs = 5;
+  let mouse = null, native = false, future = [], recall = [], ri = 0, lastCmd = "", pan = false, grid = true, pv = null, pvKey = "", slow = false, views = [], wheelAt = 0, gm = null, grp = null, curs = 5;
   try {
     curs = +localStorage.getItem("lisp-cursor") || 5;
   } catch {
@@ -6358,6 +6413,47 @@ var _a;
     if (/for compare/.test(m)) return "So sánh lớn nhỏ giữa hai giá trị khác kiểu, thường do có biến đang là nil.";
     return "";
   };
+  const grMove = (p) => {
+    var _a2;
+    const I = cad.inputs;
+    if (I.length && I[I.length - 1].mv) I.pop();
+    grp = p;
+    const n = cad.out.length, r = cad.answer({ mv: true, p });
+    if (((_a2 = r.need) == null ? void 0 : _a2.gr) && !r.bad && cad.out.length === n) {
+      need = r.need;
+      rebuild(true);
+    } else done(r);
+  };
+  const grClick = (p) => {
+    if (need.mv) grMove(p);
+    if (need == null ? void 0 : need.gr) {
+      grp = p;
+      done(cad.answer({ p }));
+    }
+  };
+  const grText = (s) => {
+    if (!s) {
+      answer("");
+      return;
+    }
+    for (const c of s) if (need == null ? void 0 : need.gr) answer(c);
+  };
+  const grKeys = () => {
+    const src = code.value.replace(/;.*$/gm, ""), set = /* @__PURE__ */ new Set(), add = (n) => {
+      n = +n;
+      if (n >= 97 && n <= 122) n -= 32;
+      if (n >= 65 && n <= 90) set.add(String.fromCharCode(n));
+    };
+    let m;
+    for (const re = /'\(\s*(\d+(?:\s+\d+)*)\s*\)/g; m = re.exec(src); ) m[1].split(/\s+/).forEach(add);
+    for (const re = /\((?:=|eq|equal)\s+(?:\([^()]*\)|[^()\s]+)\s+(\d+)\s*\)/g; m = re.exec(src); ) add(m[1]);
+    const lb = {}, t = cad.out.slice(-12).map((o) => o.s || "").join("");
+    for (const re = /(?:^|[\s|,\[(\/])([A-Za-z])\s*=\s*([^\s|,;\])]+)/g; m = re.exec(t); ) {
+      lb[m[1].toUpperCase()] = m[2];
+      add(m[1].charCodeAt(0));
+    }
+    return [...set].slice(0, 8).map((c) => [c, lb[c] ? "".concat(c, ": ").concat(lb[c]) : c]);
+  };
   const done = (r, load) => {
     need = r.need || null;
     err = null;
@@ -6397,6 +6493,7 @@ var _a;
       } catch {
       }
     }
+    gm = (need == null ? void 0 : need.gr) && need.mv && mouse && !r.bad ? toW(...mouse) : null;
     pv = null;
     pvKey = "";
     if (cad.zoom !== zoomSeen && (need == null ? void 0 : need.cmd) !== "ZOOM") {
@@ -6472,7 +6569,16 @@ var _a;
       b.onclick = f;
       C.append(b);
     };
-    if (need) {
+    if (need == null ? void 0 : need.gr) {
+      A.append(document.createTextNode(need.mv ? "LISP đang chạy theo con trỏ" : "LISP đang chờ bấm chuột hoặc phím"), el("small", "", mouse ? "Di chuột để dời, bấm trái hoặc gõ phím theo LISP" : "Kéo một ngón để dời, chạm là bấm chuột. Hai ngón để zoom."));
+      chip("Bấm chuột", () => grClick(grp || [view.x, view.y, 0]), "go");
+      chip("Phím cách", () => answer(" "));
+      for (const [c, l] of grKeys()) chip(l, () => answer(c));
+      chip("Hủy (Esc)", () => answer(Cad.ESC));
+      $("ent").textContent = "Enter";
+      $("inp").placeholder = "";
+      $("inp").inputMode = "text";
+    } else if (need) {
       A.append(document.createTextNode((need.msg || "").trim() || { pt: "Chọn điểm", ent: "Chọn đối tượng", sel: "Chọn đối tượng" }[need.k] || "Nhập giá trị"));
       A.append(el("small", "", cad.badMsg || mouse && MTIP[need.k] || TIP[need.k] || ""));
       if (need.k === "sel" && !need.one) {
@@ -6541,6 +6647,10 @@ var _a;
       exec(normal(v));
       return;
     }
+    if (need.gr) {
+      grText(v);
+      return;
+    }
     if (need.k === "sel" && !t) {
       win = null;
       answer(picks.length ? { sel: picks } : "");
@@ -6555,13 +6665,20 @@ var _a;
     }
     answer(v);
   };
+  $("inp").oninput = (e) => {
+    if ((need == null ? void 0 : need.gr) && !e.isComposing) {
+      const v = e.target.value;
+      e.target.value = "";
+      grText(v);
+    }
+  };
   $("f").onsubmit = (e) => {
     e.preventDefault();
     submit();
   };
   const wide = matchMedia("(min-width:900px)");
   addEventListener("keydown", (e) => {
-    var _a2;
+    var _a2, _b;
     const t = e.target, I = $("inp"), K = e.key;
     if ($("dlg").open || e.isComposing || K === "Process") return;
     if (K === "Escape") {
@@ -6608,6 +6725,13 @@ var _a;
       return;
     }
     if (e.altKey) return;
+    if (need == null ? void 0 : need.gr) {
+      if (K.length !== 1 && K !== "Enter" && K !== "Backspace") return;
+      if (((_a2 = t.closest) == null ? void 0 : _a2.call(t, "button,summary")) && (K === " " || K === "Enter")) return;
+      e.preventDefault();
+      answer(K === "Enter" ? "" : K === "Backspace" ? "\b" : K);
+      return;
+    }
     if ((K === "Delete" && !I.value || K === "Backspace" && t !== I) && !e.repeat) {
       if (!need && picks.length) {
         e.preventDefault();
@@ -6623,7 +6747,7 @@ var _a;
       I.value = recall[ri] || "";
       return;
     }
-    if ((K === "Enter" || K === " ") && ((_a2 = t.closest) == null ? void 0 : _a2.call(t, "button,label,summary"))) return;
+    if ((K === "Enter" || K === " ") && ((_b = t.closest) == null ? void 0 : _b.call(t, "button,label,summary"))) return;
     if (K === " " && !(I.value && ((need == null ? void 0 : need.k) === "str" && (!native || /TEXT|ATTDEF|LEADER|INSERT|^DIM|LAYER/.test(need.cmd)) || /^\s*[(!]/.test(I.value)))) {
       e.preventDefault();
       if (!e.repeat) submit();
@@ -6651,10 +6775,16 @@ var _a;
     if (c < 10) return "#fff";
     return "hsl(".concat(Math.floor(c / 10 - 1) * 15, ", ").concat(c % 2 ? 50 : 100, "%, ").concat([62, 52, 46, 42, 38][Math.floor(c % 10 / 2)], "%)");
   };
-  const rebuild = () => {
+  const rebuild = (lite) => {
+    const old = lite ? new Map(list_.map((o) => [o.e, o])) : null;
     list_ = [];
     if (!cad) return;
     for (const e of cad.model()) {
+      const o = old && old.get(e);
+      if (o) {
+        list_.push(o);
+        continue;
+      }
       if (!cad.visible(e)) continue;
       let p;
       try {
@@ -6666,7 +6796,7 @@ var _a;
       const c = ACI(cad.color(e)), l = cad.rec("LAYER", cad.get(e, 8));
       let lt = cad.get(e, 6, "BYLAYER");
       if (/^bylayer$/i.test(lt)) lt = l ? cad.get(l, 6, "") : "";
-      list_.push({ h: e.h, p, c, d: /HIDDEN|DASH|CENTER|DOT|PHANTOM|DIVIDE|BORDER/i.test(lt) ? /CENTER/i.test(lt) ? [14, 4, 3, 4] : [7, 4] : null });
+      list_.push({ e, h: e.h, p, c, d: /HIDDEN|DASH|CENTER|DOT|PHANTOM|DIVIDE|BORDER/i.test(lt) ? /CENTER/i.test(lt) ? [14, 4, 3, 4] : [7, 4] : null });
     }
   };
   const path = (l) => {
@@ -6833,6 +6963,11 @@ var _a;
   const paint = () => {
     var _a2;
     raf = 0;
+    if (gm) {
+      const g2 = gm;
+      gm = null;
+      if ((need == null ? void 0 : need.gr) && need.mv) grMove(g2);
+    }
     hover = mouse && !pan ? aim(mouse[0], mouse[1], 10) : null;
     if (hover && cad && (!need || ["sel", "ent"].includes(need.k)) && !win) hover.h = (_a2 = cad.pickAt(hover.raw, 6 / view.s, need == null ? void 0 : need.flt)) == null ? void 0 : _a2.e.h;
     preview();
@@ -6999,7 +7134,7 @@ var _a;
   const aim = (x, y, tol) => {
     const raw = toW(x, y);
     let p = raw, k = null;
-    if (need && !["sel", "ent"].includes(need.k) && cad) {
+    if (need && !need.gr && !["sel", "ent"].includes(need.k) && cad) {
       const s = snap && cad.snaps(raw, tol / view.s, 39);
       if (s) {
         p = s.p;
@@ -7059,6 +7194,10 @@ var _a;
     draw();
   };
   const tap = (x, y, touch) => {
+    if (need == null ? void 0 : need.gr) {
+      grClick(toW(x, y));
+      return;
+    }
     if (!cad) return;
     const tol = touch ? 22 : 10, a = aim(x, y, touch ? 13 : 10);
     if ((need == null ? void 0 : need.cmd) === "ZOOM" && need.k === "str") {
@@ -7105,6 +7244,10 @@ var _a;
     if (Date.now() - rc < 400) return;
     rc = Date.now();
     md = null;
+    if (need == null ? void 0 : need.gr) {
+      answer({ rc: true });
+      return;
+    }
     if (win) {
       win = null;
       draw();
@@ -7156,6 +7299,7 @@ var _a;
       md.w = true;
       win = toW(md.x, md.y);
     }
+    if ((need == null ? void 0 : need.gr) && need.mv && !(md == null ? void 0 : md.pan)) gm = toW(...mouse);
     draw();
   };
   const mup = (e) => {
@@ -7211,6 +7355,12 @@ var _a;
     if (ps.size === 1) {
       if (!moved && Math.hypot(n[0] - drag[0], n[1] - drag[1]) < 9) return;
       moved = true;
+      if ((need == null ? void 0 : need.gr) && need.mv) {
+        gm = toW(...n);
+        ps.set(e.pointerId, n);
+        draw();
+        return;
+      }
       view.x -= (n[0] - o[0]) / view.s;
       view.y += (n[1] - o[1]) / view.s;
     } else {
