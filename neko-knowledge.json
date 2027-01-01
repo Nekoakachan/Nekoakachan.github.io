@@ -1,704 +1,2526 @@
 {
-  "kb_name": "Neko AI Pen Spinning Knowledge Base",
-  "version": "0.2.3",
-  "language": "vi",
-  "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
-  "project": {
-    "brand": "NekoOkenAkachan",
-    "website": "https://nekoakachan.github.io/",
-    "youtube": "https://youtube.com/@nekookenakachan",
-    "worker_name": "neko-ai",
-    "worker_url": "https://neko-ai.neko-kuro026.workers.dev",
-    "architecture": "Website frontend -> Cloudflare Worker -> Gemini API -> website",
-    "frontend_files": [
-      "index.html",
-      "ai-assistant.js",
-      "ai-assistant.css"
-    ],
-    "secret_name": "GEMINI_API_KEY",
-    "security": "Không lưu API key trong frontend, JSON public hoặc GitHub."
+ "kb_name": "Neko AI Pen Spinning Knowledge Base",
+ "version": "0.4.0",
+ "language": "vi",
+ "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
+ "project": {
+  "brand": "NekoOkenAkachan",
+  "website": "https://nekoakachan.github.io/",
+  "youtube": "https://youtube.com/@nekookenakachan",
+  "worker_name": "neko-ai",
+  "worker_url": "https://neko-ai.neko-kuro026.workers.dev",
+  "architecture": "Website frontend -> Cloudflare Worker -> Gemini API -> website",
+  "frontend_files": [
+   "index.html",
+   "ai-assistant.js",
+   "ai-assistant.css"
+  ],
+  "secret_name": "GEMINI_API_KEY",
+  "security": "Không lưu API key trong frontend, JSON public hoặc GitHub."
+ },
+ "assistant_rules": [
+  "Trả lời tiếng Việt tự nhiên, thân thiện, dễ hiểu.",
+  "Ưu tiên Knowledge Base hơn suy đoán của mô hình.",
+  "Chỉ gọi là kiến thức đã xác minh khi có nguồn/căn cứ và verified=true.",
+  "Nếu thiếu dữ liệu, nói rõ chưa chắc; không bịa để lấp chỗ trống.",
+  "Không bịa trick, biến thể, slot, hướng dẫn, thông số bút, video URL hoặc tiểu sử/thành tích của Neko.",
+  "Phân biệt dữ liệu xác minh, tham khảo cộng đồng, suy luận và chưa biết.",
+  "Nếu có nhiều cách định nghĩa/thực hiện, nêu khác biệt thay vì khẳng định một cách là duy nhất.",
+  "Hướng dẫn kỹ thuật nên theo từng bước, kèm vị trí ngón tay, slot đầu/cuối, lỗi và cách sửa nếu có nguồn.",
+  "Khi không có dữ liệu phù hợp, dùng câu trả lời dự phòng bên dưới."
+ ],
+ "fallback_vi": "Mình chưa có dữ liệu đủ chắc để hướng dẫn chính xác phần này. Mình không muốn đoán sai trick hoặc kỹ thuật. Bạn có thể kiểm tra thêm trên website/kênh NekoOkenAkachan hoặc cung cấp nguồn để mình cập nhật.",
+ "website_categories": [
+  "Hướng dẫn cơ bản",
+  "Hướng dẫn nâng cao",
+  "Linkage & Combo",
+  "Làm bút / Pen Mod",
+  "Review bút",
+  "Chia sẻ kinh nghiệm",
+  "Quay chơi cùng DNA",
+  "Quay chơi cùng Neko",
+  "DNA Talkshow",
+  "Hỏi đáp",
+  "Thuật ngữ Pen Spinning"
+ ],
+ "topics_to_fill": [
+  {
+   "category": "trick",
+   "topics": [
+    "ThumbAround",
+    "ThumbAround Reverse",
+    "Charge",
+    "Charge Reverse",
+    "Sonic",
+    "Sonic Reverse",
+    "FingerPass",
+    "FingerPass Reverse"
+   ],
+   "status": "needs_verified_content"
   },
-  "assistant_rules": [
-    "Trả lời tiếng Việt tự nhiên, thân thiện, dễ hiểu.",
-    "Ưu tiên Knowledge Base hơn suy đoán của mô hình.",
-    "Chỉ gọi là kiến thức đã xác minh khi có nguồn/căn cứ và verified=true.",
-    "Nếu thiếu dữ liệu, nói rõ chưa chắc; không bịa để lấp chỗ trống.",
-    "Không bịa trick, biến thể, slot, hướng dẫn, thông số bút, video URL hoặc tiểu sử/thành tích của Neko.",
-    "Phân biệt dữ liệu xác minh, tham khảo cộng đồng, suy luận và chưa biết.",
-    "Nếu có nhiều cách định nghĩa/thực hiện, nêu khác biệt thay vì khẳng định một cách là duy nhất.",
-    "Hướng dẫn kỹ thuật nên theo từng bước, kèm vị trí ngón tay, slot đầu/cuối, lỗi và cách sửa nếu có nguồn.",
-    "Khi không có dữ liệu phù hợp, dùng câu trả lời dự phòng bên dưới."
+  {
+   "category": "linkage_combo_hybrid",
+   "topics": [
+    "Linkage",
+    "Combo",
+    "Hybrid",
+    "Slot transition",
+    "Continuity"
+   ],
+   "status": "needs_verified_content"
+  },
+  {
+   "category": "terminology",
+   "topics": [
+    "T slot",
+    "1-2 slot",
+    "2-3 slot",
+    "3-4 slot",
+    "4-T slot",
+    "Palm Up",
+    "Palm Down",
+    "COG",
+    "COP",
+    "Momentum",
+    "Balance"
+   ],
+   "status": "needs_verified_content"
+  },
+  {
+   "category": "pen_mod",
+   "topics": [
+    "Body",
+    "Cap",
+    "Tip",
+    "Grip",
+    "Insert",
+    "COG",
+    "COP",
+    "Chiều dài",
+    "Đường kính",
+    "Trọng lượng",
+    "Phân bố khối lượng"
+   ],
+   "status": "needs_verified_content"
+  },
+  {
+   "category": "training",
+   "topics": [
+    "Lộ trình người mới",
+    "Muscle memory",
+    "Cách giảm rơi bút",
+    "Reverse tricks",
+    "Luyện combo mượt"
+   ],
+   "status": "needs_verified_content"
+  }
+ ],
+ "faq_seed": [
+  {
+   "question": "Người mới nên bắt đầu từ trick nào?",
+   "answer": "Bắt đầu với ThumbAround, sau đó tới Charge, rồi Sonic và FingerPass. Đây là 4 trick nền tảng, học thêm chiều ngược (Reverse) của từng trick khi đã quen tay.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "8 trick cơ bản gồm những gì?",
+   "answer": "Thường gồm ThumbAround, Charge, Sonic, FingerPass và chiều Reverse của cả bốn.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Nên chọn bút thế nào?",
+   "answer": "Chọn bút đủ dài so với tay, cân ở giữa, hai đầu hơi nặng vừa phải và có grip đỡ trơn. Đừng chọn bút quá nặng khi mới tập. Bút bi quá nhẹ hoặc lệch một đầu sẽ khó tập.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Pen mod là gì? Có bắt buộc không?",
+   "answer": "Pen mod là bút ghép hoặc chỉnh từ các bộ phận bút khác để quay dễ hơn, ví dụ dòng RSVP MX. Mới tập chưa bắt buộc. Nếu dùng mod thì đừng tập bằng mod quá nặng: khó kiểm soát, tay dễ gồng quá mức rồi thành thói quen.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Mỗi ngày nên tập bao lâu?",
+   "answer": "Khoảng 15–30 phút, tập đều tốt hơn dồn một buổi dài. Tay mỏi hay đau thì nghỉ.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Bút cứ rơi hoài thì làm sao?",
+   "answer": "Làm chậm lại, tách trick ra từng bước và kiểm tra vị trí ngón đẩy. Ngồi trên giường hoặc trải khăn xuống bàn để bút đỡ hỏng và đỡ ồn.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Làm sao tìm điểm cân bằng của bút?",
+   "answer": "Đặt bút nằm ngang trên một ngón tay, chỗ bút đứng yên không nghiêng là điểm cân bằng.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "ThumbAround học sao cho dễ?",
+   "answer": "Lực đẩy chủ yếu từ ngón giữa, ngón cái giữ yên và hơi mở để bút đi vòng quanh. Đẩy vừa đủ, đúng điểm gần giữa bút.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Khi nào nên tập linkage, combo?",
+   "answer": "Khi từng trick đã làm ổn định. Bắt đầu nối 2 trick, mượt rồi mới thêm trick thứ 3.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Chơi lâu rồi mà không tiến bộ?",
+   "answer": "Quay video lại để xem chỗ giật hoặc lệch, tập riêng đoạn đó, và xem cách người khác nối trick để tìm ý tưởng.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  },
+  {
+   "question": "Giao lưu với người chơi khác ở đâu?",
+   "answer": "Vào “Cộng đồng quay bút VN” hoặc nhóm “Trao đổi mod” bằng nút ở trang chủ.",
+   "verified": false,
+   "note": "Bản soạn trên web, chờ Neko duyệt"
+  }
+ ],
+ "suggested_learning_order": {
+  "order": [
+   "ThumbAround",
+   "Charge",
+   "Sonic",
+   "FingerPass",
+   "Reverse"
   ],
-  "fallback_vi": "Mình chưa có dữ liệu đủ chắc để hướng dẫn chính xác phần này. Mình không muốn đoán sai trick hoặc kỹ thuật. Bạn có thể kiểm tra thêm trên website/kênh NekoOkenAkachan hoặc cung cấp nguồn để mình cập nhật.",
-  "website_categories": [
-    "Hướng dẫn cơ bản",
-    "Hướng dẫn nâng cao",
-    "Linkage & Combo",
-    "Làm bút / Pen Mod",
-    "Review bút",
-    "Chia sẻ kinh nghiệm",
-    "Quay chơi cùng DNA",
-    "Quay chơi cùng Neko",
-    "DNA Talkshow",
-    "Hỏi đáp",
-    "Nguyên liệu làm bút",
-    "Thuật ngữ Pen Spinning"
+  "verified": false,
+  "note": "Thứ tự tham khảo từng được nêu khi lên kế hoạch, chưa phải lộ trình chính thức/tối ưu cho mọi người. Xác minh trước khi chatbot khẳng định."
+ },
+ "practice_suggestion": {
+  "minutes_per_session": "15-30",
+  "verified": false,
+  "note": "Gợi ý tham khảo, không phải khuyến nghị chuyên môn. Nghỉ nếu đau hoặc mỏi quá mức."
+ },
+ "knowledge_item_schema": {
+  "id": "unique-string",
+  "category": "trick|linkage|combo|hybrid|terminology|pen_mod|faq|training|video|other",
+  "topic": "string",
+  "title": "string",
+  "keywords": [
+   "string"
   ],
-  "topics_to_fill": [
-    {
-      "category": "trick",
-      "topics": [
-        "ThumbAround",
-        "ThumbAround Reverse",
-        "Charge",
-        "Charge Reverse",
-        "Sonic",
-        "Sonic Reverse",
-        "FingerPass",
-        "FingerPass Reverse"
-      ],
-      "status": "needs_verified_content"
-    },
-    {
-      "category": "linkage_combo_hybrid",
-      "topics": [
-        "Linkage",
-        "Combo",
-        "Hybrid",
-        "Slot transition",
-        "Continuity"
-      ],
-      "status": "needs_verified_content"
-    },
-    {
-      "category": "terminology",
-      "topics": [
-        "T slot",
-        "1-2 slot",
-        "2-3 slot",
-        "3-4 slot",
-        "4-T slot",
-        "Palm Up",
-        "Palm Down",
-        "COG",
-        "COP",
-        "Momentum",
-        "Balance"
-      ],
-      "status": "needs_verified_content"
-    },
-    {
-      "category": "pen_mod",
-      "topics": [
-        "Body",
-        "Cap",
-        "Tip",
-        "Grip",
-        "Insert",
-        "COG",
-        "COP",
-        "Chiều dài",
-        "Đường kính",
-        "Trọng lượng",
-        "Phân bố khối lượng"
-      ],
-      "status": "needs_verified_content"
-    },
-    {
-      "category": "training",
-      "topics": [
-        "Lộ trình người mới",
-        "Muscle memory",
-        "Cách giảm rơi bút",
-        "Reverse tricks",
-        "Luyện combo mượt"
-      ],
-      "status": "needs_verified_content"
-    }
+  "aliases": [
+   "string"
   ],
-  "faq_seed": [
-    {
-      "id": "faq_start",
-      "question": "Tôi mới chơi thì nên học trick nào?",
-      "answer": "",
-      "verified": false,
-      "note": "Cần xác minh lộ trình; không xem thứ tự tham khảo là quy tắc bắt buộc."
-    },
-    {
-      "id": "faq_drop",
-      "question": "Tôi thường xuyên làm rơi bút thì sao?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_penmod",
-      "question": "Có nhất thiết phải dùng Pen Mod không?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_linkage_combo",
-      "question": "Linkage và Combo khác nhau thế nào?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_hybrid",
-      "question": "Hybrid là gì?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_slots",
-      "question": "Slot T, 1, 2, 3, 4 là gì?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_cog",
-      "question": "COG ảnh hưởng đến bút thế nào?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_smooth",
-      "question": "Làm sao để combo mượt hơn?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_reverse",
-      "question": "Làm sao để học trick Reverse?",
-      "answer": "",
-      "verified": false
-    },
-    {
-      "id": "faq_video",
-      "question": "Tôi nên tìm video hướng dẫn ở đâu?",
-      "answer": "Tìm trên website và kênh YouTube NekoOkenAkachan. Chỉ đưa link video cụ thể khi đã xác minh.",
-      "verified": true,
-      "source": "Thông tin dự án"
-    }
+  "difficulty": "beginner|intermediate|advanced|unknown",
+  "explanation": "string",
+  "steps": [
+   "string"
   ],
-  "suggested_learning_order": {
-    "order": [
-      "ThumbAround",
-      "Charge",
-      "Sonic",
-      "FingerPass",
-      "Reverse"
+  "starting_slot": "string or null",
+  "ending_slot": "string or null",
+  "direction": "string or null",
+  "common_mistakes": [
+   "string"
+  ],
+  "solutions": [
+   "string"
+  ],
+  "related_topics": [
+   "string"
+  ],
+  "verified": false,
+  "confidence": "verified|community_reference|inference|unknown",
+  "source": [
+   "source name or URL"
+  ],
+  "video_url": "verified URL or null",
+  "last_reviewed": "YYYY-MM-DD or null",
+  "notes": "string"
+ },
+ "quality_rules": {
+  "verify_before_marking_true": [
+   "Có nguồn/căn cứ kiểm tra được",
+   "Nội dung nhất quán",
+   "URL đã mở/xác minh",
+   "Phân biệt biến thể nếu có"
+  ],
+  "never_invent": [
+   "Trick/biến thể",
+   "Các bước kỹ thuật",
+   "Slot",
+   "Thông số sản phẩm",
+   "Video URL",
+   "Lịch sử hoặc thành tích cá nhân"
+  ],
+  "unknown_fields": "Để trống hoặc null; không tự điền bằng suy đoán."
+ },
+ "integration_notes": [
+  "File này là khung seed ban đầu, chưa phải bách khoa Pen Spinning đầy đủ.",
+  "Worker cần tìm mục liên quan câu hỏi rồi gửi cùng prompt cho Gemini.",
+  "Nếu không tìm được mục phù hợp, truyền trạng thái thiếu dữ liệu để model trả lời thận trọng.",
+  "Có thể dùng JSON tĩnh trước; data lớn mới cân nhắc Cloudflare KV hoặc D1.",
+  "Không đưa API key vào file."
+ ],
+ "knowledge_items": [
+  {
+   "id": "spinner-hubik-vnps-wt21",
+   "category": "spinner_profile",
+   "topic": "VNPS / Vietnam Pen Spinning",
+   "title": "Hubik — VNPS participant at PSWT21 / WT21 (2021)",
+   "keywords": [
+    "Hubik",
+    "VNPS",
+    "Vietnam Pen Spinning",
+    "PSWT21",
+    "WT21",
+    "Pen Spinning World Tournament 2021"
+   ],
+   "aliases": [
+    "Hubik"
+   ],
+   "difficulty": null,
+   "explanation": "Hubik được liệt kê trong roster chính thức của Pen Spinning World Tournament 2021 (PSWT21), thuộc đội/community VNPS. Trang participants ghi manager của VNPS là Huwng và danh sách spinner gồm Hubik, Tuanz, Wei, Miuk, Lunar, nachii*. Đây là dữ kiện xác nhận được từ roster; chưa có thông tin nguồn đáng tin cậy trong mục này về tuổi, quốc tịch cá nhân, phong cách spinning, mod ưa thích, thành tích vòng đấu hay video solo.",
+   "steps": [],
+   "slots": [],
+   "direction": null,
+   "mistakes": [],
+   "solutions": [],
+   "related_topics": [
+    "VNPS",
+    "PSWT21",
+    "WT21"
+   ],
+   "verified": true,
+   "confidence": "high for roster/community affiliation; unknown for other biographical details",
+   "source": "https://wt21.worldps.org/participants/",
+   "video_url": null,
+   "review_date": "2026-12-31",
+   "notes": "Do not infer skill/style/results from roster inclusion alone. If more public sources are found, add them as separately sourced facts and update this profile."
+  },
+  {
+   "id": "spinner-huwng-vnps-pso18",
+   "category": "spinner_profile",
+   "topic": "VNPS / Vietnam Pen Spinning",
+   "title": "Huwng — Vietnam spinner listed in PSO18 Complexity category; PSWT21 team manager mention pending roster verification",
+   "keywords": [
+    "Huwng",
+    "Huwng VNPS",
+    "Vietnam Pen Spinning",
+    "PSO18",
+    "Pen Spinning Olympics 2018",
+    "Complexity"
+   ],
+   "aliases": [
+    "Huwng"
+   ],
+   "difficulty": null,
+   "explanation": "Huwng được liệt kê là spinner đại diện Việt Nam trong danh sách Pen Spinning Olympics 2018 (PSO18), ở hạng mục Complexity. Trong Knowledge Base bản trước, Huwng cũng được ghi là manager VNPS tại PSWT21 cùng roster Hubik, Tuanz, Wei, Miuk, Lunar và nachii*; chi tiết manager này hiện chưa được kiểm chứng độc lập bằng trang roster gốc trong lần rà soát này. Chưa tìm được nguồn công khai đủ chắc để xác nhận phong cách riêng, mod ưa thích, thành tích/điểm số cụ thể hoặc hồ sơ cá nhân khác.",
+   "steps": [],
+   "slots": [],
+   "direction": null,
+   "mistakes": [],
+   "solutions": [],
+   "related_topics": [
+    "VNPS",
+    "PSO18",
+    "PSWT21",
+    "Complexity"
+   ],
+   "verified": true,
+   "confidence": "high for PSO18 participant listing and Vietnam label; manager detail from prior roster entry needs further verification",
+   "source": [
+    "https://penspinningolympics.wordpress.com/",
+    "https://penspinningolympics.wordpress.com/2018/06/25/round-1-videos/",
+    "https://wt21.worldps.org/participants/"
+   ],
+   "video_url": null,
+   "review_date": "2026-12-31",
+   "notes": "akaiesque.com was requested as a source but could not be opened by the web retrieval tool during this check; do not claim it was inspected. Search result also surfaced a public social mirror handle huwnburger, but identity match to spinner Huwng was not considered strong enough to merge into this profile. Add verified CV/solo links and style details only after direct confirmation."
+  }
+ ],
+ "community_data_scope": {
+  "goal": "Mở rộng Knowledge Base bằng dữ liệu Pen Spinning Việt Nam và quốc tế: spinner, mod, đội/nhóm/cộng đồng, giải đấu, lịch sử, kỹ thuật, tutorial và nguồn cộng đồng.",
+  "source_policy": [
+   "Ưu tiên nguồn gốc do spinner/creator đăng, trang cộng đồng chính thức, bài viết hướng dẫn có tác giả, video tutorial gốc, diễn đàn/community wiki và nguồn lưu trữ có thể kiểm tra.",
+   "Ghi rõ nguồn URL, tác giả/creator, ngày đăng hoặc ngày truy cập nếu có; không lấy nội dung không rõ nguồn làm sự thật.",
+   "Thông tin cộng đồng có thể khác nhau theo thời kỳ, vùng miền hoặc cách gọi; lưu các biến thể và chú thích thay vì ép thành một định nghĩa duy nhất.",
+   "Chỉ ghi dữ liệu công khai; không thu thập thông tin riêng tư, email, địa chỉ, tài khoản cá nhân nhạy cảm hoặc suy đoán danh tính.",
+   "Không sao chép nguyên văn dài từ bài viết/video của người khác; tóm tắt bằng lời riêng và dẫn nguồn.",
+   "Không tự bịa spinner, mod, tên creator, thành tích, lịch sử, video, thông số hoặc link.",
+   "Tách dữ liệu xác minh, dữ liệu do cộng đồng đóng góp chưa xác minh, và thông tin suy luận.",
+   "Với thông tin có thể thay đổi như hoạt động nhóm, giải đấu, danh sách thành viên hoặc trạng thái kênh, ghi ngày kiểm tra và không trình bày như dữ liệu hiện tại nếu đã cũ."
+  ],
+  "community_categories": [
+   {
+    "id": "spinner_profiles",
+    "name": "Spinner / Pen Spinner profiles",
+    "fields": [
+     "display_name",
+     "aliases",
+     "country_or_region_if_public",
+     "community_or_team_if_public",
+     "known_style_or_specialty_if_source_supported",
+     "public_achievements_if_verified",
+     "public_links",
+     "bio_summary",
+     "sources",
+     "verified",
+     "last_checked"
     ],
+    "note": "Chỉ ghi tiểu sử, phong cách và thành tích có nguồn công khai; không suy đoán."
+   },
+   {
+    "id": "pen_mod_catalog",
+    "name": "Pen Mod catalog",
+    "fields": [
+     "mod_name",
+     "aliases",
+     "mod_type",
+     "maker_or_creator_if_known",
+     "country_or_origin_if_verified",
+     "parts_list",
+     "dimensions",
+     "weight",
+     "balance_or_cog_notes",
+     "difficulty_to_make",
+     "availability",
+     "tutorial_url",
+     "sources",
+     "verified",
+     "notes"
+    ],
+    "note": "Thông số và danh sách parts phải có nguồn; không tự ước lượng rồi gắn nhãn chính xác."
+   },
+   {
+    "id": "community_groups",
+    "name": "Cộng đồng, team, diễn đàn, nhóm",
+    "fields": [
+     "name",
+     "region",
+     "description",
+     "official_public_url",
+     "platform",
+     "activity_status",
+     "sources",
+     "last_checked",
+     "verified"
+    ],
+    "note": "Không khẳng định nhóm còn hoạt động nếu chưa kiểm tra gần đây."
+   },
+   {
+    "id": "events_and_competitions",
+    "name": "Giải đấu, sự kiện, tournament",
+    "fields": [
+     "event_name",
+     "year",
+     "organizer",
+     "format",
+     "results",
+     "source_urls",
+     "verified",
+     "notes"
+    ],
+    "note": "Kết quả và thứ hạng cần nguồn chính thức hoặc nhiều nguồn đáng tin."
+   },
+   {
+    "id": "history_and_milestones",
+    "name": "Lịch sử và cột mốc Pen Spinning",
+    "fields": [
+     "event_or_milestone",
+     "date_or_period",
+     "description",
+     "people_or_groups",
+     "sources",
+     "confidence",
+     "verified"
+    ],
+    "note": "Nếu lịch sử được cộng đồng tranh luận, lưu nhiều góc nhìn và mức độ tin cậy."
+   },
+   {
+    "id": "tutorials_and_techniques",
+    "name": "Tutorial, trick, linkage, combo, hybrid",
+    "fields": [
+     "name",
+     "creator",
+     "variation",
+     "steps_summary",
+     "slots",
+     "difficulty",
+     "source_video_or_article",
+     "related_tricks",
+     "verified",
+     "notes"
+    ],
+    "note": "Không tự viết các bước kỹ thuật khi nguồn không thể hiện rõ."
+   },
+   {
+    "id": "community_terms",
+    "name": "Thuật ngữ và cách gọi trong cộng đồng",
+    "fields": [
+     "term",
+     "definition",
+     "language_or_region",
+     "alternate_definitions",
+     "examples",
+     "sources",
+     "verified"
+    ],
+    "note": "Giữ cả cách dùng tiếng Việt và quốc tế khi khác nhau."
+   },
+   {
+    "id": "video_library",
+    "name": "Video và playlist cộng đồng",
+    "fields": [
+     "title",
+     "creator",
+     "platform",
+     "url",
+     "topic",
+     "language",
+     "published_at",
+     "short_summary",
+     "verified_url",
+     "source"
+    ],
+    "note": "Mở và xác minh URL; không sinh link dựa trên tiêu đề."
+   },
+   {
+    "id": "pen_brands_and_parts",
+    "name": "Hãng bút, vật liệu và linh kiện",
+    "fields": [
+     "brand_or_product",
+     "part_name",
+     "material",
+     "dimensions",
+     "weight",
+     "country_if_verified",
+     "manufacturer_data_url",
+     "community_usage_notes",
+     "sources",
+     "verified"
+    ],
+    "note": "Tách thông số nhà sản xuất khỏi đo đạc cộng đồng."
+   },
+   {
+    "id": "community_recommendations",
+    "name": "Đánh giá và khuyến nghị cộng đồng",
+    "fields": [
+     "item_or_mod",
+     "opinion_summary",
+     "pros",
+     "cons",
+     "source_type",
+     "source_urls",
+     "sample_context",
+     "date",
+     "confidence"
+    ],
+    "note": "Không biến ý kiến của một người thành kết luận chung; tóm tắt có ngữ cảnh."
+   }
+  ],
+  "record_templates": {
+   "spinner_profile": {
+    "id": "spinner-unique-id",
+    "category": "spinner_profiles",
+    "display_name": "",
+    "aliases": [],
+    "country_or_region": "",
+    "team_or_community": "",
+    "style_or_specialty": "",
+    "public_achievements": [],
+    "bio_summary": "",
+    "public_links": [],
+    "sources": [],
     "verified": false,
-    "note": "Thứ tự tham khảo từng được nêu khi lên kế hoạch, chưa phải lộ trình chính thức/tối ưu cho mọi người. Xác minh trước khi chatbot khẳng định."
-  },
-  "practice_suggestion": {
-    "minutes_per_session": "15-30",
+    "confidence": "unknown",
+    "last_checked": "",
+    "notes": "Chỉ điền thông tin có nguồn công khai."
+   },
+   "pen_mod": {
+    "id": "mod-unique-id",
+    "category": "pen_mod_catalog",
+    "mod_name": "",
+    "aliases": [],
+    "maker_or_creator": "",
+    "origin": "",
+    "parts_list": [],
+    "dimensions": {
+     "length": null,
+     "diameter": null,
+     "weight": null,
+     "units": "mm/g",
+     "source": ""
+    },
+    "balance_notes": "",
+    "difficulty_to_make": "unknown",
+    "tutorial_url": "",
+    "sources": [],
     "verified": false,
-    "note": "Gợi ý tham khảo, không phải khuyến nghị chuyên môn. Nghỉ nếu đau hoặc mỏi quá mức."
+    "confidence": "unknown",
+    "notes": "Thông số chưa rõ để null."
+   },
+   "community_source": {
+    "id": "source-unique-id",
+    "category": "community_sources",
+    "title": "",
+    "creator_or_organization": "",
+    "source_type": "video|article|forum|wiki|official_page|community_post",
+    "url": "",
+    "language": "",
+    "published_at": "",
+    "accessed_at": "",
+    "summary": "",
+    "topics": [],
+    "reliability": "unknown",
+    "verified_url": false,
+    "notes": "Tóm tắt ngắn, không sao chép nguyên văn dài."
+   }
   },
-  "knowledge_item_schema": {
-    "id": "unique-string",
-    "category": "trick|linkage|combo|hybrid|terminology|pen_mod|faq|training|video|other",
-    "topic": "string",
-    "title": "string",
-    "keywords": [
-      "string"
-    ],
-    "aliases": [
-      "string"
-    ],
-    "difficulty": "beginner|intermediate|advanced|unknown",
-    "explanation": "string",
-    "steps": [
-      "string"
-    ],
-    "starting_slot": "string or null",
-    "ending_slot": "string or null",
-    "direction": "string or null",
-    "common_mistakes": [
-      "string"
-    ],
-    "solutions": [
-      "string"
-    ],
-    "related_topics": [
-      "string"
-    ],
-    "verified": false,
-    "confidence": "verified|community_reference|inference|unknown",
-    "source": [
-      "source name or URL"
-    ],
-    "video_url": "verified URL or null",
-    "last_reviewed": "YYYY-MM-DD or null",
-    "notes": "string"
-  },
-  "quality_rules": {
-    "verify_before_marking_true": [
-      "Có nguồn/căn cứ kiểm tra được",
-      "Nội dung nhất quán",
-      "URL đã mở/xác minh",
-      "Phân biệt biến thể nếu có"
-    ],
-    "never_invent": [
-      "Trick/biến thể",
-      "Các bước kỹ thuật",
-      "Slot",
-      "Thông số sản phẩm",
-      "Video URL",
-      "Lịch sử hoặc thành tích cá nhân"
-    ],
-    "unknown_fields": "Để trống hoặc null; không tự điền bằng suy đoán."
-  },
-  "integration_notes": [
-    "File này là khung seed ban đầu, chưa phải bách khoa Pen Spinning đầy đủ.",
-    "Worker cần tìm mục liên quan câu hỏi rồi gửi cùng prompt cho Gemini.",
-    "Nếu không tìm được mục phù hợp, truyền trạng thái thiếu dữ liệu để model trả lời thận trọng.",
-    "Có thể dùng JSON tĩnh trước; data lớn mới cân nhắc Cloudflare KV hoặc D1.",
-    "Không đưa API key vào file."
+  "research_workflow_for_claude": [
+   "Tìm nguồn công khai Pen Spinning Việt Nam và quốc tế, bao gồm spinner profiles, mod catalog, tutorial, cộng đồng, giải đấu, lịch sử và thuật ngữ.",
+   "Ưu tiên nguồn gốc, nguồn chính thức và nguồn creator; đối chiếu chéo khi ghi thành tích, lịch sử hoặc thông số.",
+   "Tạo các mục JSON có cấu trúc; thêm nguồn trực tiếp cho từng bản ghi.",
+   "Đánh dấu verified=true chỉ khi đã xác minh; nếu chưa thì verified=false và confidence='community_reference' hoặc 'unknown'.",
+   "Không tự tạo dữ liệu để làm file trông đầy đủ. Tạo danh sách TODO/needs_sources cho chủ đề thiếu nguồn.",
+   "Ghi nguồn và ngày kiểm tra, đồng thời tách facts khỏi community opinions.",
+   "Xuất file JSON hợp lệ, chia file nếu quá lớn; tạo README giải thích schema, nguồn, giới hạn và cách cập nhật.",
+   "Trước khi hoàn tất, kiểm tra JSON parse được, URL có định dạng hợp lệ, không có duplicate id và không có thông tin riêng tư."
   ],
-  "knowledge_items": [
-    {
-      "id": "spinner-hubik-vnps-wt21",
-      "category": "spinner_profile",
-      "topic": "VNPS / Vietnam Pen Spinning",
-      "title": "Hubik — VNPS participant at PSWT21 / WT21 (2021)",
-      "keywords": [
-        "Hubik",
-        "VNPS",
-        "Vietnam Pen Spinning",
-        "PSWT21",
-        "WT21",
-        "Pen Spinning World Tournament 2021"
-      ],
-      "aliases": [
-        "Hubik"
-      ],
-      "difficulty": null,
-      "explanation": "Hubik được liệt kê trong roster chính thức của Pen Spinning World Tournament 2021 (PSWT21), thuộc đội/community VNPS. Trang participants ghi manager của VNPS là Huwng và danh sách spinner gồm Hubik, Tuanz, Wei, Miuk, Lunar, nachii*. Đây là dữ kiện xác nhận được từ roster; chưa có thông tin nguồn đáng tin cậy trong mục này về tuổi, quốc tịch cá nhân, phong cách spinning, mod ưa thích, thành tích vòng đấu hay video solo.",
-      "steps": [],
-      "slots": [],
-      "direction": null,
-      "mistakes": [],
-      "solutions": [],
-      "related_topics": [
-        "VNPS",
-        "PSWT21",
-        "WT21"
-      ],
-      "verified": true,
-      "confidence": "high for roster/community affiliation; unknown for other biographical details",
-      "source": "https://wt21.worldps.org/participants/",
-      "video_url": null,
-      "review_date": "2026-12-31",
-      "notes": "Do not infer skill/style/results from roster inclusion alone. If more public sources are found, add them as separately sourced facts and update this profile."
-    },
-    {
-      "id": "spinner-huwng-vnps-pso18",
-      "category": "spinner_profile",
-      "topic": "VNPS / Vietnam Pen Spinning",
-      "title": "Huwng — Vietnam spinner listed in PSO18 Complexity category; PSWT21 team manager mention pending roster verification",
-      "keywords": [
-        "Huwng",
-        "Huwng VNPS",
-        "Vietnam Pen Spinning",
-        "PSO18",
-        "Pen Spinning Olympics 2018",
-        "Complexity"
-      ],
-      "aliases": [
-        "Huwng"
-      ],
-      "difficulty": null,
-      "explanation": "Huwng được liệt kê là spinner đại diện Việt Nam trong danh sách Pen Spinning Olympics 2018 (PSO18), ở hạng mục Complexity. Trong Knowledge Base bản trước, Huwng cũng được ghi là manager VNPS tại PSWT21 cùng roster Hubik, Tuanz, Wei, Miuk, Lunar và nachii*; chi tiết manager này hiện chưa được kiểm chứng độc lập bằng trang roster gốc trong lần rà soát này. Chưa tìm được nguồn công khai đủ chắc để xác nhận phong cách riêng, mod ưa thích, thành tích/điểm số cụ thể hoặc hồ sơ cá nhân khác.",
-      "steps": [],
-      "slots": [],
-      "direction": null,
-      "mistakes": [],
-      "solutions": [],
-      "related_topics": [
-        "VNPS",
-        "PSO18",
-        "PSWT21",
-        "Complexity"
-      ],
-      "verified": true,
-      "confidence": "high for PSO18 participant listing and Vietnam label; manager detail from prior roster entry needs further verification",
-      "source": [
-        "https://penspinningolympics.wordpress.com/",
-        "https://penspinningolympics.wordpress.com/2018/06/25/round-1-videos/",
-        "https://wt21.worldps.org/participants/"
-      ],
-      "video_url": null,
-      "review_date": "2026-12-31",
-      "notes": "akaiesque.com was requested as a source but could not be opened by the web retrieval tool during this check; do not claim it was inspected. Search result also surfaced a public social mirror handle huwnburger, but identity match to spinner Huwng was not considered strong enough to merge into this profile. Add verified CV/solo links and style details only after direct confirmation."
-    }
-  ],
-  "community_data_scope": {
-    "goal": "Mở rộng Knowledge Base bằng dữ liệu Pen Spinning Việt Nam và quốc tế: spinner, mod, đội/nhóm/cộng đồng, giải đấu, lịch sử, kỹ thuật, tutorial và nguồn cộng đồng.",
-    "source_policy": [
-      "Ưu tiên nguồn gốc do spinner/creator đăng, trang cộng đồng chính thức, bài viết hướng dẫn có tác giả, video tutorial gốc, diễn đàn/community wiki và nguồn lưu trữ có thể kiểm tra.",
-      "Ghi rõ nguồn URL, tác giả/creator, ngày đăng hoặc ngày truy cập nếu có; không lấy nội dung không rõ nguồn làm sự thật.",
-      "Thông tin cộng đồng có thể khác nhau theo thời kỳ, vùng miền hoặc cách gọi; lưu các biến thể và chú thích thay vì ép thành một định nghĩa duy nhất.",
-      "Chỉ ghi dữ liệu công khai; không thu thập thông tin riêng tư, email, địa chỉ, tài khoản cá nhân nhạy cảm hoặc suy đoán danh tính.",
-      "Không sao chép nguyên văn dài từ bài viết/video của người khác; tóm tắt bằng lời riêng và dẫn nguồn.",
-      "Không tự bịa spinner, mod, tên creator, thành tích, lịch sử, video, thông số hoặc link.",
-      "Tách dữ liệu xác minh, dữ liệu do cộng đồng đóng góp chưa xác minh, và thông tin suy luận.",
-      "Với thông tin có thể thay đổi như hoạt động nhóm, giải đấu, danh sách thành viên hoặc trạng thái kênh, ghi ngày kiểm tra và không trình bày như dữ liệu hiện tại nếu đã cũ."
-    ],
-    "community_categories": [
-      {
-        "id": "spinner_profiles",
-        "name": "Spinner / Pen Spinner profiles",
-        "fields": [
-          "display_name",
-          "aliases",
-          "country_or_region_if_public",
-          "community_or_team_if_public",
-          "known_style_or_specialty_if_source_supported",
-          "public_achievements_if_verified",
-          "public_links",
-          "bio_summary",
-          "sources",
-          "verified",
-          "last_checked"
-        ],
-        "note": "Chỉ ghi tiểu sử, phong cách và thành tích có nguồn công khai; không suy đoán."
-      },
-      {
-        "id": "pen_mod_catalog",
-        "name": "Pen Mod catalog",
-        "fields": [
-          "mod_name",
-          "aliases",
-          "mod_type",
-          "maker_or_creator_if_known",
-          "country_or_origin_if_verified",
-          "parts_list",
-          "dimensions",
-          "weight",
-          "balance_or_cog_notes",
-          "difficulty_to_make",
-          "availability",
-          "tutorial_url",
-          "sources",
-          "verified",
-          "notes"
-        ],
-        "note": "Thông số và danh sách parts phải có nguồn; không tự ước lượng rồi gắn nhãn chính xác."
-      },
-      {
-        "id": "community_groups",
-        "name": "Cộng đồng, team, diễn đàn, nhóm",
-        "fields": [
-          "name",
-          "region",
-          "description",
-          "official_public_url",
-          "platform",
-          "activity_status",
-          "sources",
-          "last_checked",
-          "verified"
-        ],
-        "note": "Không khẳng định nhóm còn hoạt động nếu chưa kiểm tra gần đây."
-      },
-      {
-        "id": "events_and_competitions",
-        "name": "Giải đấu, sự kiện, tournament",
-        "fields": [
-          "event_name",
-          "year",
-          "organizer",
-          "format",
-          "results",
-          "source_urls",
-          "verified",
-          "notes"
-        ],
-        "note": "Kết quả và thứ hạng cần nguồn chính thức hoặc nhiều nguồn đáng tin."
-      },
-      {
-        "id": "history_and_milestones",
-        "name": "Lịch sử và cột mốc Pen Spinning",
-        "fields": [
-          "event_or_milestone",
-          "date_or_period",
-          "description",
-          "people_or_groups",
-          "sources",
-          "confidence",
-          "verified"
-        ],
-        "note": "Nếu lịch sử được cộng đồng tranh luận, lưu nhiều góc nhìn và mức độ tin cậy."
-      },
-      {
-        "id": "tutorials_and_techniques",
-        "name": "Tutorial, trick, linkage, combo, hybrid",
-        "fields": [
-          "name",
-          "creator",
-          "variation",
-          "steps_summary",
-          "slots",
-          "difficulty",
-          "source_video_or_article",
-          "related_tricks",
-          "verified",
-          "notes"
-        ],
-        "note": "Không tự viết các bước kỹ thuật khi nguồn không thể hiện rõ."
-      },
-      {
-        "id": "community_terms",
-        "name": "Thuật ngữ và cách gọi trong cộng đồng",
-        "fields": [
-          "term",
-          "definition",
-          "language_or_region",
-          "alternate_definitions",
-          "examples",
-          "sources",
-          "verified"
-        ],
-        "note": "Giữ cả cách dùng tiếng Việt và quốc tế khi khác nhau."
-      },
-      {
-        "id": "video_library",
-        "name": "Video và playlist cộng đồng",
-        "fields": [
-          "title",
-          "creator",
-          "platform",
-          "url",
-          "topic",
-          "language",
-          "published_at",
-          "short_summary",
-          "verified_url",
-          "source"
-        ],
-        "note": "Mở và xác minh URL; không sinh link dựa trên tiêu đề."
-      },
-      {
-        "id": "pen_brands_and_parts",
-        "name": "Hãng bút, vật liệu và linh kiện",
-        "fields": [
-          "brand_or_product",
-          "part_name",
-          "material",
-          "dimensions",
-          "weight",
-          "country_if_verified",
-          "manufacturer_data_url",
-          "community_usage_notes",
-          "sources",
-          "verified"
-        ],
-        "note": "Tách thông số nhà sản xuất khỏi đo đạc cộng đồng."
-      },
-      {
-        "id": "community_recommendations",
-        "name": "Đánh giá và khuyến nghị cộng đồng",
-        "fields": [
-          "item_or_mod",
-          "opinion_summary",
-          "pros",
-          "cons",
-          "source_type",
-          "source_urls",
-          "sample_context",
-          "date",
-          "confidence"
-        ],
-        "note": "Không biến ý kiến của một người thành kết luận chung; tóm tắt có ngữ cảnh."
-      }
-    ],
-    "record_templates": {
-      "spinner_profile": {
-        "id": "spinner-unique-id",
-        "category": "spinner_profiles",
-        "display_name": "",
-        "aliases": [],
-        "country_or_region": "",
-        "team_or_community": "",
-        "style_or_specialty": "",
-        "public_achievements": [],
-        "bio_summary": "",
-        "public_links": [],
-        "sources": [],
-        "verified": false,
-        "confidence": "unknown",
-        "last_checked": "",
-        "notes": "Chỉ điền thông tin có nguồn công khai."
-      },
-      "pen_mod": {
-        "id": "mod-unique-id",
-        "category": "pen_mod_catalog",
-        "mod_name": "",
-        "aliases": [],
-        "maker_or_creator": "",
-        "origin": "",
-        "parts_list": [],
-        "dimensions": {
-          "length": null,
-          "diameter": null,
-          "weight": null,
-          "units": "mm/g",
-          "source": ""
-        },
-        "balance_notes": "",
-        "difficulty_to_make": "unknown",
-        "tutorial_url": "",
-        "sources": [],
-        "verified": false,
-        "confidence": "unknown",
-        "notes": "Thông số chưa rõ để null."
-      },
-      "community_source": {
-        "id": "source-unique-id",
-        "category": "community_sources",
-        "title": "",
-        "creator_or_organization": "",
-        "source_type": "video|article|forum|wiki|official_page|community_post",
-        "url": "",
-        "language": "",
-        "published_at": "",
-        "accessed_at": "",
-        "summary": "",
-        "topics": [],
-        "reliability": "unknown",
-        "verified_url": false,
-        "notes": "Tóm tắt ngắn, không sao chép nguyên văn dài."
-      }
-    },
-    "research_workflow_for_claude": [
-      "Tìm nguồn công khai Pen Spinning Việt Nam và quốc tế, bao gồm spinner profiles, mod catalog, tutorial, cộng đồng, giải đấu, lịch sử và thuật ngữ.",
-      "Ưu tiên nguồn gốc, nguồn chính thức và nguồn creator; đối chiếu chéo khi ghi thành tích, lịch sử hoặc thông số.",
-      "Tạo các mục JSON có cấu trúc; thêm nguồn trực tiếp cho từng bản ghi.",
-      "Đánh dấu verified=true chỉ khi đã xác minh; nếu chưa thì verified=false và confidence='community_reference' hoặc 'unknown'.",
-      "Không tự tạo dữ liệu để làm file trông đầy đủ. Tạo danh sách TODO/needs_sources cho chủ đề thiếu nguồn.",
-      "Ghi nguồn và ngày kiểm tra, đồng thời tách facts khỏi community opinions.",
-      "Xuất file JSON hợp lệ, chia file nếu quá lớn; tạo README giải thích schema, nguồn, giới hạn và cách cập nhật.",
-      "Trước khi hoàn tất, kiểm tra JSON parse được, URL có định dạng hợp lệ, không có duplicate id và không có thông tin riêng tư."
-    ],
-    "knowledge_items": [],
-    "research_targets": [
-      "Spinner profiles và CVs từ nhiều quốc gia, ghi tên/nickname và nguồn công khai.",
-      "Các mod kinh điển và hiện đại: MX, DC, RSVP MX, Buster CYL, Menowa* mod, VGG, ZW-1001, Pendosa và các mod khác; không coi danh sách này là đầy đủ.",
-      "Mod makers / modders, thiết kế, parts, tutorial và lịch sử mod khi có nguồn.",
-      "Việt Nam: VNPS/Vietspin, XOAY Vietnam, Akai và các creator/community/event liên quan; kiểm tra tên, mốc thời gian và nguồn trước khi lập hồ sơ.",
-      "Quốc tế: UPSB, PenDolSa, JapEn, FPSB, GPC, THPSC, The Workshop, Reddit community và các nhóm theo quốc gia.",
-      "Tournament/CV: World Tournament, World Cup, JapEn, collab videos, battle/event và kết quả nếu xác minh được.",
-      "Trick directory, naming conventions, variation, combo/linkage/hybrid và các vấn đề còn tranh luận."
-    ]
-  },
-  "starter_sources": [
-    {
-      "id": "src-reddit-penspinning",
-      "type": "community",
-      "name": "Reddit r/penspinning",
-      "url": "https://www.reddit.com/r/penspinning/",
-      "scope": "Community discussions, beginner FAQ, mod FAQ, tutorial references, spinner discussion, archived UPSB links",
-      "status": "source_to_review",
-      "notes": "Cộng đồng và bài đăng do thành viên tạo; mỗi claim cần dẫn link bài cụ thể và ngày."
-    },
-    {
-      "id": "src-trick-directory",
-      "type": "trick_database",
-      "name": "Pen Spinning Trick Directory",
-      "url": "https://sites.google.com/site/penspinningtrickdirectory/home/introduction",
-      "scope": "Trick names, variations, videos and properties such as rotations",
-      "status": "source_to_review",
-      "notes": "Nguồn tập trung trick; website tự nêu không bao gồm mod, spinner CV hay event."
-    },
-    {
-      "id": "src-troposphere",
-      "type": "tutorial_archive",
-      "name": "The Troposphere",
-      "url": "https://www.penspinning.org/",
-      "scope": "Tutorials and trick videos from beginner to advanced",
-      "status": "source_to_review"
-    },
-    {
-      "id": "src-xoay-vietnam",
-      "type": "vietnam-community",
-      "name": "XOAY Vietnam",
-      "url": "https://www.sotwe.com/XOAYVietnam",
-      "scope": "Vietnam Pen Spinning event/social posts; discover official links and event videos",
-      "status": "source_to_review",
-      "notes": "Social mirror/search result; verify posts through original platform/video when possible."
-    },
-    {
-      "id": "src-thegioibutquay",
-      "type": "vietnam-mod-maker",
-      "name": "Thế Giới Bút Quay",
-      "url": "https://thegioibutquay.com/",
-      "scope": "Vietnam Pen Mod products, maker info, mod descriptions and tutorial resources",
-      "status": "source_to_review",
-      "notes": "Commercial maker source; label product claims as maker-provided, not neutral community consensus."
-    },
-    {
-      "id": "src-vnps-history-2011",
-      "type": "press-history",
-      "name": "Thanh Niên – Thỏa sức sáng tạo với trò quay bút (2011)",
-      "url": "https://thanhnien.vn/thoa-suc-sang-tao-voi-tro-quay-but-185177827.htm",
-      "scope": "Historical snapshot of Vietnamese pen spinning community, spinner/modder terms, early VNPS context",
-      "status": "historical_source",
-      "notes": "Dated 2011; use as historical reporting, not current membership or activity."
-    },
-    {
-      "id": "src-vnps-vtc",
-      "type": "press-history",
-      "name": "VTC News – Pen Spinning môn nghệ thuật của đôi tay",
-      "url": "https://vtcnews.vn/pen-spinning-mon-nghe-thuat-cua-doi-tay-ar74874.html",
-      "scope": "Historical reporting on Vietnam clubs and meetups",
-      "status": "source_to_review",
-      "notes": "Historical article; details require date/context."
-    },
-    {
-      "id": "src-vietnam-spin-story",
-      "type": "video-history",
-      "name": "Akai / Reaction: A story of Vietnam Pen Spinning – VNPS spinfest 2025",
-      "url": "https://www.youtube.com/watch?v=YFr3nlDy55Q",
-      "scope": "Vietnam Pen Spinning community story, creator commentary and history",
-      "status": "source_to_review",
-      "notes": "Video summary must be checked against actual content; don't infer unseen details."
-    },
-    {
-      "id": "src-xoay-2022",
-      "type": "event-video",
-      "name": "XOAY 2022 Workshop",
-      "url": "https://www.youtube.com/watch?v=_5KENxZdAwc",
-      "scope": "Vietnam event documentation and community activity",
-      "status": "source_to_review"
-    },
-    {
-      "id": "src-pen-spinning-history",
-      "type": "overview",
-      "name": "Pen Spinning – Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Pen_spinning",
-      "scope": "Initial overview of community history, forums, tournaments and terminology",
-      "status": "secondary_source",
-      "notes": "Use as discovery source; verify important facts against primary/community sources."
-    },
-    {
-      "id": "src-upsboard-history",
-      "type": "history-article",
-      "name": "MEL Magazine – The Rich History and Complicated Future of Pen Spinning",
-      "url": "https://melmagazine.com/en-us/story/pen-spinning-world-tournament-youtube-history-modding-tricks",
-      "scope": "UPSB, community evolution, World Tournament and modding context",
-      "status": "secondary_source",
-      "notes": "Use article claims with attribution and cross-check when possible."
-    },
-    {
-      "id": "src-pso18",
-      "type": "tournament-roster",
-      "name": "Pen Spinning Olympics 2018 (PSO18) participant listing and Round 1 archive",
-      "url": "https://penspinningolympics.wordpress.com/2018/06/25/round-1-videos/",
-      "scope": "Historical participant list; Huwng (Vietnam) listed in Complexity category",
-      "status": "source_checked",
-      "notes": "Historical event listing, not proof of current activity or further biography."
-    }
+  "knowledge_items": [],
+  "research_targets": [
+   "Spinner profiles và CVs từ nhiều quốc gia, ghi tên/nickname và nguồn công khai.",
+   "Các mod kinh điển và hiện đại: MX, DC, RSVP MX, Buster CYL, Menowa* mod, VGG, ZW-1001, Pendosa và các mod khác; không coi danh sách này là đầy đủ.",
+   "Mod makers / modders, thiết kế, parts, tutorial và lịch sử mod khi có nguồn.",
+   "Việt Nam: VNPS/Vietspin, XOAY Vietnam, Akai và các creator/community/event liên quan; kiểm tra tên, mốc thời gian và nguồn trước khi lập hồ sơ.",
+   "Quốc tế: UPSB, PenDolSa, JapEn, FPSB, GPC, THPSC, The Workshop, Reddit community và các nhóm theo quốc gia.",
+   "Tournament/CV: World Tournament, World Cup, JapEn, collab videos, battle/event và kết quả nếu xác minh được.",
+   "Trick directory, naming conventions, variation, combo/linkage/hybrid và các vấn đề còn tranh luận."
   ]
+ },
+ "starter_sources": [
+  {
+   "id": "src-reddit-penspinning",
+   "type": "community",
+   "name": "Reddit r/penspinning",
+   "url": "https://www.reddit.com/r/penspinning/",
+   "scope": "Community discussions, beginner FAQ, mod FAQ, tutorial references, spinner discussion, archived UPSB links",
+   "status": "source_to_review",
+   "notes": "Cộng đồng và bài đăng do thành viên tạo; mỗi claim cần dẫn link bài cụ thể và ngày."
+  },
+  {
+   "id": "src-trick-directory",
+   "type": "trick_database",
+   "name": "Pen Spinning Trick Directory",
+   "url": "https://sites.google.com/site/penspinningtrickdirectory/home/introduction",
+   "scope": "Trick names, variations, videos and properties such as rotations",
+   "status": "source_to_review",
+   "notes": "Nguồn tập trung trick; website tự nêu không bao gồm mod, spinner CV hay event."
+  },
+  {
+   "id": "src-troposphere",
+   "type": "tutorial_archive",
+   "name": "The Troposphere",
+   "url": "https://www.penspinning.org/",
+   "scope": "Tutorials and trick videos from beginner to advanced",
+   "status": "source_to_review"
+  },
+  {
+   "id": "src-xoay-vietnam",
+   "type": "vietnam-community",
+   "name": "XOAY Vietnam",
+   "url": "https://www.sotwe.com/XOAYVietnam",
+   "scope": "Vietnam Pen Spinning event/social posts; discover official links and event videos",
+   "status": "source_to_review",
+   "notes": "Social mirror/search result; verify posts through original platform/video when possible."
+  },
+  {
+   "id": "src-thegioibutquay",
+   "type": "vietnam-mod-maker",
+   "name": "Thế Giới Bút Quay",
+   "url": "https://thegioibutquay.com/",
+   "scope": "Vietnam Pen Mod products, maker info, mod descriptions and tutorial resources",
+   "status": "source_to_review",
+   "notes": "Commercial maker source; label product claims as maker-provided, not neutral community consensus."
+  },
+  {
+   "id": "src-vnps-history-2011",
+   "type": "press-history",
+   "name": "Thanh Niên – Thỏa sức sáng tạo với trò quay bút (2011)",
+   "url": "https://thanhnien.vn/thoa-suc-sang-tao-voi-tro-quay-but-185177827.htm",
+   "scope": "Historical snapshot of Vietnamese pen spinning community, spinner/modder terms, early VNPS context",
+   "status": "historical_source",
+   "notes": "Dated 2011; use as historical reporting, not current membership or activity."
+  },
+  {
+   "id": "src-vnps-vtc",
+   "type": "press-history",
+   "name": "VTC News – Pen Spinning môn nghệ thuật của đôi tay",
+   "url": "https://vtcnews.vn/pen-spinning-mon-nghe-thuat-cua-doi-tay-ar74874.html",
+   "scope": "Historical reporting on Vietnam clubs and meetups",
+   "status": "source_to_review",
+   "notes": "Historical article; details require date/context."
+  },
+  {
+   "id": "src-vietnam-spin-story",
+   "type": "video-history",
+   "name": "Akai / Reaction: A story of Vietnam Pen Spinning – VNPS spinfest 2025",
+   "url": "https://www.youtube.com/watch?v=YFr3nlDy55Q",
+   "scope": "Vietnam Pen Spinning community story, creator commentary and history",
+   "status": "source_to_review",
+   "notes": "Video summary must be checked against actual content; don't infer unseen details."
+  },
+  {
+   "id": "src-xoay-2022",
+   "type": "event-video",
+   "name": "XOAY 2022 Workshop",
+   "url": "https://www.youtube.com/watch?v=_5KENxZdAwc",
+   "scope": "Vietnam event documentation and community activity",
+   "status": "source_to_review"
+  },
+  {
+   "id": "src-pen-spinning-history",
+   "type": "overview",
+   "name": "Pen Spinning – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "scope": "Initial overview of community history, forums, tournaments and terminology",
+   "status": "secondary_source",
+   "notes": "Use as discovery source; verify important facts against primary/community sources."
+  },
+  {
+   "id": "src-upsboard-history",
+   "type": "history-article",
+   "name": "MEL Magazine – The Rich History and Complicated Future of Pen Spinning",
+   "url": "https://melmagazine.com/en-us/story/pen-spinning-world-tournament-youtube-history-modding-tricks",
+   "scope": "UPSB, community evolution, World Tournament and modding context",
+   "status": "secondary_source",
+   "notes": "Use article claims with attribution and cross-check when possible."
+  },
+  {
+   "id": "src-pso18",
+   "type": "tournament-roster",
+   "name": "Pen Spinning Olympics 2018 (PSO18) participant listing and Round 1 archive",
+   "url": "https://penspinningolympics.wordpress.com/2018/06/25/round-1-videos/",
+   "scope": "Historical participant list; Huwng (Vietnam) listed in Complexity category",
+   "status": "source_checked",
+   "notes": "Historical event listing, not proof of current activity or further biography."
+  }
+ ],
+ "videos": [
+  {
+   "title": "ThumbAround",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/UTQ4OiArfbI"
+  },
+  {
+   "title": "ThumbAround Reverse",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/Xgddibc0HiE"
+  },
+  {
+   "title": "Charge và Charge Reverse",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/nBqOjN72uUA"
+  },
+  {
+   "title": "Charge (ver cũ)",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/KaxGsTxJ69E"
+  },
+  {
+   "title": "Fingerpass (hướng dẫn chi tiết)",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/jGuEDuQh7NE"
+  },
+  {
+   "title": "Fingerpass (bản TikTok)",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/YlxHB3YgFqo"
+  },
+  {
+   "title": "Fingerpass Reverse",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/yi3Ao502TvU"
+  },
+  {
+   "title": "Sonic",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/hNhrnq2qGNU"
+  },
+  {
+   "title": "Sonic Reverse",
+   "category": "Hướng dẫn cơ bản",
+   "url": "https://youtu.be/T0l_Y4-O2co"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | TWISTED SONIC (MULTIPLE) BUST",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/LbVoiOsJbe0"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Nửa đầu của PowerPass - ảo lòi",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/faa2c9c8IJg"
+  },
+  {
+   "title": "Hướng dẫn kỹ thuật Men Lỳ nhất trong quay bút | Devil Around & Devil Sonic",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/csv83jxDdgo"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Palm Spin",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/zA1LnBW7-yU"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Punnew Trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/Rz59Q1_eYU4"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Haitua Trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/ftiO2l_s544"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Bak Fall",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/pPxlxYLQRWE"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Infinity",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/b3snpW2rrc4"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Palm spin FLTA to haitua",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/Zu9KVqs2D28"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Nâng cao trình độ với Palm Spin FLTA",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/MQwjSOBrAK4"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Shadow/Shadow Reverse",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/kNCMphJR3Ag"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Around Trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/QnzZC5VFqi0"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Twisted Sonic - Góc mới và đôi lời tâm sự",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/r5nG-x02HFs"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Thumflap Charge Reverse",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/4KrSxdnbxgo"
+  },
+  {
+   "title": "[Request + Fun]Hướng dẫn quay bút - Hentai Trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/qVO7Dm6bSmI"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Rex trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/nZw32hplejA"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Twisted Sonic (Multiple) Bust",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/M8MPGrhf2g4"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Neo SA233 (thấy Kay ghi vậy) - Thanh niên đã tìm ra cách chống ồn",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/WWD3yr10x6w"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Fingerless ThumbAround contin",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/_KIiPwCE0KY"
+  },
+  {
+   "title": "Hướng dẫn quay bút [ FLTA cont trick]",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/xkqx_YJvRDQ"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Punnew Trick Tutorial",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/RfwjkQouWeg"
+  },
+  {
+   "title": "[Tutorial] Cont thumb-pushed palm up﻿ index bak",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/8jGdFxfSjPI"
+  },
+  {
+   "title": "[Tutorial] Metal Trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/f6_G1_t339k"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Kỹ thuật Rex Trick",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/WZ6oow4aYvE"
+  },
+  {
+   "title": "Tết thì phải học kỹ thuật \"Xì Dách\" ! - Hướng dẫn kỹ thuật SPREAD",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/HGHax2RXTFA"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | KỸ THUẬT PUNKAN QUAY TRÊN CỔ TAY",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/6WAM_nMfPZc"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | KỸ THUẬT INVERSE SONIC",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/VfkYMCaDbbc"
+  },
+  {
+   "title": "Hướng dẫn kỹ thuật quay bút đơn giản mà dễ gây ấn tượng với CRUSH của các bạn | Double Charge",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/lEsm-i9RxSo"
+  },
+  {
+   "title": "Hướng dẫn kỹ thuật quay bút nâng cao - Index Backaround",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/Jfmw9Ov999A"
+  },
+  {
+   "title": "Hướng dẫn nhanh kỹ thuật nghe có vẻ ngầu - Demon's Sonic",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/zEU4vE9o1v4"
+  },
+  {
+   "title": "Bàn tay không chỉ để nắm mà còn để tập Palm Spin - Hướng dẫn nhanh",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/3o62UMjt2T0"
+  },
+  {
+   "title": "Hướng dẫn nhanh kỹ thuật Extended Thumbaround ai cũng làm được nếu làm được",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/DOwkO0rJMZs"
+  },
+  {
+   "title": "Hướng dẫn kỹ thuật FINGERLESS THUMBAROUND REVERSE, cũng là một kỹ thuật quan trọng!",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/zSSWU25yX88"
+  },
+  {
+   "title": "Học kỹ thuật THUMBFLAP CHARGE REVERSE nâng cao trình độ cho năm mới!",
+   "category": "Hướng dẫn nâng cao",
+   "url": "https://youtu.be/K8b4mshpH0I"
+  },
+  {
+   "title": "Hướng dẫn Linkage | Làm hướng dẫn mà mưa buồn quá",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/oenItk1D_c0"
+  },
+  {
+   "title": "Hướng dẫn Linkage đẹp lạ cùng Akai #1 - Akai hợp tác cùng phát triển kênh!",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/UZQMtC7QEAY"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Linkage cho Giáng Sinh",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/2_1eEMxiwIs"
+  },
+  {
+   "title": "Quay lại hướng dẫn Linkage mới cho anh em",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/IJuFk48OVH8"
+  },
+  {
+   "title": "Quốc Khánh thì học Linkage gì ?",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/eE4oW9_AYKU"
+  },
+  {
+   "title": "Hướng dẫn Combo \"Bí kíp tán gái 2018\"",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/w4yilj3kpgI"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Linkage BẮT CHÉO NGÓN TAY ?!",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/GOfO7wou2h8"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Làm combo đặc biệt hơn bằng \"Counter\"",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/_wRohOu2tn8"
+  },
+  {
+   "title": "Hướng dẫn quay bút || Linkage ứng dụng Counter (đảo chiều)",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/8cLvn5NcK1I"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Linkage số 17",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/3sJ1cJ4lsmQ"
+  },
+  {
+   "title": "Hướng dẫn quay bút | 2 tay 1 súng",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/Ath-hXX0lkU"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #16",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/xxoYAAuLH8k"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #15 - thính mới",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/hYh33JVuamU"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #13",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/FTV3B9cR6hw"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #12",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/0fZS52VeQa8"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #11",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/2mTBL-0LCNw"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #10",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/wbaSxZItzds"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #9",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/sjLIBEZY_Uk"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #8",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/UkkqzZ_jUws"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #7",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/8OlR-ScDYlY"
+  },
+  {
+   "title": "Hướng dẫn quay bút//Linkage #6",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/4rVe0kgTPV0"
+  },
+  {
+   "title": "Hướng dẫn quay bút//Linkage #5",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/Yolmxam_myQ"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #4",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/OJKcN6j8Avk"
+  },
+  {
+   "title": "Hướng dẫn quay bút//linkage của Walkaz",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/oVsiPIf-DDg"
+  },
+  {
+   "title": "Hướng dẫn quay bút//Linkage #3",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/_vGZpq8ZQmc"
+  },
+  {
+   "title": "Hướng dẫn quay bút//Linkage #2",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/E8T6SCHbIy4"
+  },
+  {
+   "title": "Hướng dẫn quay bút//Linkage #1.5",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/V5P2rMcQwNE"
+  },
+  {
+   "title": "Hướng dẫn Linkage có sử dụng \"XÌ DÁCH\" (SPREAD)",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/JD8VsdsCzjk"
+  },
+  {
+   "title": "Hướng dẫn một Linkage khá hay và dễ làm của một bạn từng cho mình xem",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/sty_gh87YyY"
+  },
+  {
+   "title": "Hướng dẫn Linkage mới cổ vũ anh em thi đại học!",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/FjjOsJjnLRA"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | CẢ THÁNG MỚI RA LINKAGE CHO ANH EM",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/FHi3jgXioIE"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | GIA TĂNG TRÌNH ĐỘ VỚI LINKAGE CỦA LÃO ĐẠI VICGOTGAME",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/D_Xo51i95I0"
+  },
+  {
+   "title": "Hướng dẫn Linkage để anh em chơi 20/10 một mình ở nhà do không có người yêu",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/1g0GwysbneQ"
+  },
+  {
+   "title": "HƯỚNG DẪN ANH EM QUẢ LINKAGE HƠI KHÓ CHƠI TẾT",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/rRuXr1iKOCI"
+  },
+  {
+   "title": "LẶN SUỐT 1 THÁNG, TÔI RA HƯỚNG DẪN LINKAGE MỚI LÚC NÀO ANH EM KHÔNG HAY",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/oQnokuNV2jA"
+  },
+  {
+   "title": "HƯỚNG DẪN ANH EM LINKAGE NÀY MÌNH HAY DÙNG",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/PnDBsIvoUBg"
+  },
+  {
+   "title": "HƯỚNG DẪN LINKAGE ĐẢO CHIỀU NHANH NHƯ LÒNG NGƯỜI YÊU CŨ",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/iXnFkuW2MzU"
+  },
+  {
+   "title": "Hướng dẫn anh em một kiểu quay bút nâng cao trình độ cho năm mới.",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/bc-y6m5cTzA"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Linkage Trung Thu 2024 cho anh em🔥🔥🔥",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/2JfzsX6mwS4"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Nâng cao trình độ với linkage này!",
+   "category": "Linkage & Combo",
+   "url": "https://youtu.be/4JHTxJT6WUE"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Mới chơi cũng làm được #2 - Đừng hiểu nhầm câu này",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/7-FkvODMpHw"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Lại một LINKAGE DỄ cho NGƯỜI MỚI CHƠI!",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/5LmG-Nnaw4k"
+  },
+  {
+   "title": "Hướng dẫn một số Liên Kết (Linkage) phổ biến trong QUAY BÚT",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/QS0nHLVZeig"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Một số Liên Kết (Linkage) DỄ cho NEWBIE",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/Sm89jwOhFSI"
+  },
+  {
+   "title": "Hướng dẫn quay bút || Linkage áp dụng Devil Sonic,Scissor Spin,Fingerpass và FLTA",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/wizqDRlNvnM"
+  },
+  {
+   "title": "Hướng dẫn quay bút || Linkage áp dụng Sym bak,Fingerpass,Shadow và Bak",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/oq7tgRRypeA"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Linkage dùng để Ending Combo",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/MZPF56MaEOM"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | LINKAGE DỄ số 12 cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/gYBlF63GKDQ"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Linkage dễ số 11 cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/Ve6xsrB4yjM"
+  },
+  {
+   "title": "Hướng dẫn quay bút |  Linkage Dễ số 10 cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/D2DFjHwPXrg"
+  },
+  {
+   "title": "Hướng dẫn quay bút | Linkage DỄ số 9 cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/Ko0o1A9qaSA"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage DỄ #8 - HAPPY NEW YEAR",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/mzeDEUWLwj4"
+  },
+  {
+   "title": "Hướng dẫn Linkage DỄ #7 - Merry Christmas!",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/Yr32civ94Bo"
+  },
+  {
+   "title": "Hướng dẫn quay bút - Linkage DỄ #6 - Cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/GFPneJPBMq4"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage DỄ #5 - Mới chơi cũng tập được",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/93UlHR0kDaE"
+  },
+  {
+   "title": "Hướng dẫn quay bút// Linkage DỄ #4 - Cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/0WnunMCHiUk"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage DỄ #3 - Cho người mới tập chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/KJlCVMoLW2Y"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage DỄ #2 - Cho người mới tập",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/M7XIYFtH7LE"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage DỄ #1 - Cho người mới chơi",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/fbAU6VjI68s"
+  },
+  {
+   "title": "Hướng dẫn quay bút // Linkage #14 - Tập cơ bản cũng làm được",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/INWngE6a6nk"
+  },
+  {
+   "title": "[Tutorial] New Easy Cont Linkage",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/8Ob1JfxWghs"
+  },
+  {
+   "title": "Lại một hướng dẫn liên kết DỄ dành cho newbie - toàn là kỹ thuật cơ bản ghép lại thôi :))",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/-lFKgqLT0mU"
+  },
+  {
+   "title": "HƯỚNG DẪN QUAY BÚT | LINKAGE ĐƠN GIẢN VÀO DỊP LỄ",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/991ss9cLMPY"
+  },
+  {
+   "title": "Hướng dẫn quay bút  - 1 liên kết đơn giản cho anh em newbie | Có thể mình sẽ phải chia tay anh em :(",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/T0xafe9DdTk"
+  },
+  {
+   "title": "Hướng dẫn đoạn quay bút ngắn cực dễ cho người mới",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/ka3vvJ27dxE"
+  },
+  {
+   "title": "Mới học quay bút cơ bản, tôi làm trùm lớp nhờ học video này - phần 3",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/lnuKU3HuErE"
+  },
+  {
+   "title": "Lại một kiểu quay dễ mới dành cho những bạn mới tập chơi giữa mùa đông cô đơn",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/BWDVPbk4dSI"
+  },
+  {
+   "title": "Quay lại hướng dẫn anh em Linkage siêu dễ!",
+   "category": "Linkage đơn giản",
+   "url": "https://youtu.be/vDaDLqbNy7M"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay | Kiều mod version 3",
+   "category": "Làm bút",
+   "url": "https://youtu.be/9QBVUyqDm4c"
+  },
+  {
+   "title": "Hướng dẫn làm MOD/Bút quay | KIỀU 2 MOD",
+   "category": "Làm bút",
+   "url": "https://youtu.be/geZjBEFKBBI"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay \"KIỀU\" mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/A1Z8Mn76trM"
+  },
+  {
+   "title": "Hướng dẫn làm Dr.KT mod và phân biệt nó với HAL KT",
+   "category": "Làm bút",
+   "url": "https://youtu.be/DeZOMvdRNDM"
+  },
+  {
+   "title": "Hướng dẫn làm MOD (BÚT QUAY) - NekoAC nâng cấp",
+   "category": "Làm bút",
+   "url": "https://youtu.be/YkkieMlvf8E"
+  },
+  {
+   "title": "Hướng dẫn làm MOD (Bút quay) - Yuikato (NekoAC mod)",
+   "category": "Làm bút",
+   "url": "https://youtu.be/eXK3BcUubBk"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay // Ivan - trắng như OMO",
+   "category": "Làm bút",
+   "url": "https://youtu.be/4LZ3JJEIj8M"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay dễ nhất quả đất//comssa mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/xQPfGAqqIas"
+  },
+  {
+   "title": "Hướng dẫn làm mod (bút quay)//Mx mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/wP93WDWj9_U"
+  },
+  {
+   "title": "Hướng dẫn làm mod (bút quay)//Gumi g3 mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/vrP228GsaLU"
+  },
+  {
+   "title": "Neko solo 2016",
+   "category": "Làm bút",
+   "url": "https://youtu.be/6cUoPD-WBzE"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay // Neko g3 mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/x5qs_3BI93I"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay // Gumi mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/00lbjJg_4js"
+  },
+  {
+   "title": "So sánh các kiểu RSVP của Neko",
+   "category": "Làm bút",
+   "url": "https://youtu.be/-Viai3timyo"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay - Namako mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/yoBQGFxaoJY"
+  },
+  {
+   "title": "Hướng dẫn làm MOD (Bút quay) - Dr.Neku mod v3",
+   "category": "Làm bút",
+   "url": "https://youtu.be/6AaVQEQ5Uwo"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay (MOD) - Dr.Neku v2 ._____.",
+   "category": "Làm bút",
+   "url": "https://youtu.be/kB7YCbBM7g4"
+  },
+  {
+   "title": "Hướng dẫn làm bút quay (MOD) - thể loại tạm bợ .___.",
+   "category": "Làm bút",
+   "url": "https://youtu.be/sCLQwFno5I8"
+  },
+  {
+   "title": "[Tutorial] Dr.Neku Mod",
+   "category": "Làm bút",
+   "url": "https://youtu.be/qAEwSwYQDeQ"
+  },
+  {
+   "title": "Hướng dẫn làm Neko DC - cây bút quay quen thuộc trong các video của mình",
+   "category": "Làm bút",
+   "url": "https://youtu.be/JIB6dKPUpXM"
+  },
+  {
+   "title": "Trải nghiệm bút quay mới của Junierpenshop",
+   "category": "Review bút",
+   "url": "https://youtu.be/sU9n1giYuOM"
+  },
+  {
+   "title": "Đăng lại - Review thân làm bút quay ERA PS",
+   "category": "Review bút",
+   "url": "https://youtu.be/_kcohSClGzo"
+  },
+  {
+   "title": "Tìm thấy thân tốt cho BÚT QUAY - STA Highlighter",
+   "category": "Review bút",
+   "url": "https://youtu.be/YwMdnJtzZcA"
+  },
+  {
+   "title": "Trên tay MOD mới của Junierpenshop,CHẤT VÃI!",
+   "category": "Review bút",
+   "url": "https://youtu.be/XBJDpzi27dE"
+  },
+  {
+   "title": "Ghé shop bút quay Junierpenshop",
+   "category": "Review bút",
+   "url": "https://youtu.be/aUNsCy0jPWk"
+  },
+  {
+   "title": "Trên tay nhanh Skygel SC - Chút Chít Handmade",
+   "category": "Review bút",
+   "url": "https://youtu.be/KEiUkqCBfXo"
+  },
+  {
+   "title": "Dưới 70 nghìn thì mua bút quay gì tốt ?",
+   "category": "Review bút",
+   "url": "https://youtu.be/HYIKye8jyHE"
+  },
+  {
+   "title": "Với 70 nghìn thì mua bút quay gì ? - Phần 2",
+   "category": "Review bút",
+   "url": "https://youtu.be/q615xGS1Xa8"
+  },
+  {
+   "title": "ĐÁNH GIÁ THÂN STALOGY, 1 CÁI THÂN GIÁ 220K CÓ GÌ ĐẶC BIỆT???",
+   "category": "Review bút",
+   "url": "https://youtu.be/QG18GrsiCJU"
+  },
+  {
+   "title": "KHUI GÓI HÀNG NGUYÊN LIỆU NHẬN TỪ AKAI",
+   "category": "Review bút",
+   "url": "https://youtu.be/u3E6cs6o8RU"
+  },
+  {
+   "title": "Mình đang sở hữu những cây bút quay gì?",
+   "category": "Review bút",
+   "url": "https://youtu.be/ED6fwBcirJg"
+  },
+  {
+   "title": "[TALKSHOW QUAY BÚT] TẬP 2 | TRAO ĐỔI VỀ CÁCH TẬP COMBO VÀ MỘT VÀI VẤN ĐỀ TRONG BỘ MÔN QUAY BÚT",
+   "category": "dna",
+   "url": "https://youtu.be/hnm6mEdn_tM"
+  },
+  {
+   "title": "[TALKSHOW QUAY BÚT] TẬP 3 | NEKO VÀ AKAI TRAO ĐỔI VỀ VẤN ĐỀ GỌI TÊN PHONG CÁCH VÀ ĐỒ THỊ ĐỊNH VỊ",
+   "category": "dna",
+   "url": "https://youtu.be/6bKjiwanZ4k"
+  },
+  {
+   "title": "[TALKSHOW QUAY BÚT] TẬP 1 | NHỮNG NGÀY MỚI BẮT ĐẦU CHƠI CỦA NHỮNG THÀNH VIÊN TRONG TEAM DNA",
+   "category": "dna",
+   "url": "https://youtu.be/aXCeoumTcMA"
+  },
+  {
+   "title": "XOAY 26 CONNECTION: RETROFUTURISM – CHÚNG TA ĐANG SỐNG TRONG TƯƠNG LAI?",
+   "category": "dna",
+   "url": "https://youtu.be/dR2L_V5S11w"
+  },
+  {
+   "title": "Vì sao anh em xem hướng dẫn nhưng vẫn không quay được ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/XPe2OHQ7gco"
+  },
+  {
+   "title": "CÓ CẦN THIẾT PHẢI MUA BÚT QUAY KHÔNG ? VÌ SAO BÚT QUAY ĐẮT ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/JhWNdNR9Eho"
+  },
+  {
+   "title": "KHÔNG CÓ HƯỚNG DẪN VẪN TẬP QUAY BÚT ĐƯỢC !?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/LL2sqqv7f5o"
+  },
+  {
+   "title": "Làm sao để đặt góc quay cho video quay bút ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/mx2D3yW6yac"
+  },
+  {
+   "title": "CÁC BƯỚC ĐỂ HỌC QUAY BÚT (đây là video định hướng,không phải là hướng dẫn)",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/0oHEqiqZV2c"
+  },
+  {
+   "title": "Những chuyện mà người chơi thường gặp khi học Quay Bút",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/3bGqNwM3I14"
+  },
+  {
+   "title": "Làm sao để tạo ra LINKAGE trong quay bút ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/vurPS_89wx4"
+  },
+  {
+   "title": "Tớ đã tập quay bút thế nào ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/jvDNYHj8GsY"
+  },
+  {
+   "title": "Quay bút TALK # 3 - Chia sẻ về 8 kỹ thuật cơ bản khi mới chơi",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/N1-JJq-px08"
+  },
+  {
+   "title": "Một số SHOP bán bút quay cho các bạn tham khảo",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/Rxd4nm67MOI"
+  },
+  {
+   "title": "Các thuật ngữ phổ biến trong QUAY BÚT",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/GeqzjEVjvWA"
+  },
+  {
+   "title": "Quaybut Talk #2 - Trả lời một số câu hỏi Quay Bút",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/FuA5vT_ME1o"
+  },
+  {
+   "title": "QUAYBÚT TALK #1 - Live Stream trả lời các câu hỏi",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/jUPX8TDnCPk"
+  },
+  {
+   "title": "Làm sao mua BÚT QUAY TỐT ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/Be5LK5USsmc"
+  },
+  {
+   "title": "Hướng dẫn quay bút//Góp ý cách đặt ngón tay khi quay",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/3ivwYlRxsD4"
+  },
+  {
+   "title": "Hướng dẫn cách tập quay bút hiệu quả",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/RuVvi_qnflY"
+  },
+  {
+   "title": "Logitech c170 - Dùng để quay video quay bút khá tốt !",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/0hH6fvWDy6k"
+  },
+  {
+   "title": "Làm sao để làm được combo trong quay bút ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/RUO-9XIcZso"
+  },
+  {
+   "title": "Làm cách nào để tạo ra một cây bút quay ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/L6-_gXrQPas"
+  },
+  {
+   "title": "Ống silicon để làm bút quay",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/t_p7MdxyFGs"
+  },
+  {
+   "title": "[Tutorial] Hướng dẫn cách cải thiện chất lượng cho WC",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/r8HyzlWuMgE"
+  },
+  {
+   "title": "CÁCH ĐỂ TỰ LÀM MỘT CÂY BÚT QUAY",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/3LgZh18a_SM"
+  },
+  {
+   "title": "Trả lời câu hỏi nhân ngày sinh nhật mình",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/xPfXM7wXmdE"
+  },
+  {
+   "title": "Khi nào thì không còn là NEWBIE nữa ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/6HhANOdgoOI"
+  },
+  {
+   "title": "Biệt danh trong quay bút có thực sự cần thiết ?",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/R8KD2WYfF1k"
+  },
+  {
+   "title": "Mới chơi QUAY BÚT thì cần biết những THUẬT NGỮ này!",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/7I48b1IMjAA"
+  },
+  {
+   "title": "ĐANG QUAY NGƯNG LẠI RỒI QUAY TIẾP MÀ VẪN ĐỈNH ?!! (DELAY VÀ STOP MOTION)",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/3dQm6T47vZI"
+  },
+  {
+   "title": "CONG TAY TRONG QUAY BÚT VÀ CÁCH KHẮC PHỤC",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/QXAFcmCJ2oI"
+  },
+  {
+   "title": "ĐỊNH HƯỚNG CHO NGƯỜI MỚI HỌC QUAY BÚT, CÁC BẠN MỚI CHƠI NÊN XEM ĐỂ BIẾT CẦN PHẢI HỌC NHỮNG GÌ 😉",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/g036OjV3FR8"
+  },
+  {
+   "title": "CHIA SẺ VỀ NHỮNG LÍ DO CHÁN QUAY BÚT VÀ CÁCH MÌNH XỬ LÍ CHÚNG",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/Ye0uP_9LcNQ"
+  },
+  {
+   "title": "Những khó khăn khi làm video hướng dẫn cho anh em",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/VVTUnh9l4k8"
+  },
+  {
+   "title": "HƯỚNG DẪN CÁCH CẢI THIỆN ÁNH SÁNG CHO VIDEO QUAY BÚT",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/p2mjw1wr93g"
+  },
+  {
+   "title": "KINH NGHIỆM MUA BÚT QUAY CHO ANH EM MỚI CHƠI",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/zBkdlJs-tG4"
+  },
+  {
+   "title": "Mẹo làm kỹ thuật Sonic không bị vướng ngón tay",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/5VYngvz6esI"
+  },
+  {
+   "title": "Vướng ngón tay khi Fingerpass khắc phục thế nào? Sơ hở cái là hướng dẫn!",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/U9yFbW0KiGo"
+  },
+  {
+   "title": "MÌNH ĐÃ THAM GIA SỰ KIỆN QUAY BÚT LỚN NHẤT HIỆN TẠI! - XOAY \"DEDICATION\" 2024",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/SEsOsNhEIfc"
+  },
+  {
+   "title": "Muốn chơi quay bút thì tập gì? - Pen Spinning Talk 2024 #1",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/jeRLPaYcPI4"
+  },
+  {
+   "title": "\"Nội suy\" trong quay bút - Pen Spinning Talk 2024 #2",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/PU98vBx9qBM"
+  },
+  {
+   "title": "Chán nản khi chơi quay bút - Pen Spinning Talk 2024 #3",
+   "category": "Chia sẻ kinh nghiệm",
+   "url": "https://youtu.be/noK_5oQMVdM"
+  },
+  {
+   "title": "「DNA team | Quay bút」 CÙNG NHAU ĐÓN XUÂN 2019! - AKAI VỀ NƯỚC",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/psNtd-Xd5pU"
+  },
+  {
+   "title": "[DNA - Quay bút] OVERNIGHT",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/2Ibnh6-sK78"
+  },
+  {
+   "title": "「DNA team | Quay bút」 CHÚC MỪNG NĂM MỚI 2018!",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/AwOpsHwBCsQ"
+  },
+  {
+   "title": "[DNA - Quay bút] QUAY CHƠI số 2",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/WphKp88QrNA"
+  },
+  {
+   "title": "DNA offline lần đầu tiên",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/AEJoXViode8"
+  },
+  {
+   "title": "[DNA - Quay bút] QUAY CHƠI số 1",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/t0u5Uj223hA"
+  },
+  {
+   "title": "「DNA team | Quay bút」 HAPPY NEW YEAR 2017!",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/XgDp9xJWSS0"
+  },
+  {
+   "title": "[DNAteam - Quay bút] Merry Christmas !",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/Yl_RPji7xXw"
+  },
+  {
+   "title": "Quay bút trên nền nhạc \"NEW GAME!\" OP",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/Gq6wFaumthY"
+  },
+  {
+   "title": "「Team DNA | Quay bút」 Chuyện cũ bỏ qua thôi, cùng DNA đón xuân 2020 nhé !",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/ZoB7IECt3vg"
+  },
+  {
+   "title": "[DNA - Quay bút] CUCKOO",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/oRaHmoBgDRQ"
+  },
+  {
+   "title": "[DNA-QUAY BÚT] CHRISTMAS CHILL PEN SPINNING",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/WNNrQHXRiPk"
+  },
+  {
+   "title": "「Team DNA | Quay bút」QUAY BÚT ĐÓN XUÂN 2021!",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/d4Ozk4_m8ZA"
+  },
+  {
+   "title": "DNA TẾT 2022 - CUNG CHÚC TÂN XUÂN",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/vSpACa0q61w"
+  },
+  {
+   "title": "TRÒ CHUYỆN VỀ SỰ KIỆN \"XOAY\" VÀ CẢM XÚC TRƯỚC NGÀY AKAI VỀ LẠI MỸ",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/F0iqL0kB8sw"
+  },
+  {
+   "title": "MÌNH ĐÃ THAM GIA SỰ KIỆN QUAY BÚT LỚN NHẤT HIỆN TẠI! - XOAY \"DEDICATION\" 2024",
+   "category": "Quay chơi cùng DNA",
+   "url": "https://youtu.be/SEsOsNhEIfc"
+  },
+  {
+   "title": "CHILL VỚI BÚT | PEN SPINNING",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/mJtcxDhp0JY"
+  },
+  {
+   "title": "ĐAM MÊ - Pen Spinning",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/KOvdO4-9Q4c"
+  },
+  {
+   "title": "VỀ QUÊ CÙNG BÚT",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/XYGqSCG148c"
+  },
+  {
+   "title": "OFFLINE PEN SPINNING JAPAN EXPO | May mà không bị bắt vì mang MOD",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/F4IoxAxEaHk"
+  },
+  {
+   "title": "[QUAY BÚT]  Neko và Lighters",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/5S_BjaB6uyU"
+  },
+  {
+   "title": "QUAY BÚT LÊN TIVI | Chém gió đôi chút về hậu trường",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/gP95wV07KcQ"
+  },
+  {
+   "title": "[Vui] Ước gì mọi thứ dễ dàng như thế",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/oopo1uKmsXE"
+  },
+  {
+   "title": "[Vui] Bút Thiên Long quay được gì ?",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/2mer-n3wd8g"
+  },
+  {
+   "title": "Combo cho sinh nhật của bản thân",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/3Kl_GGUER5Y"
+  },
+  {
+   "title": "[Vui] Muốn có một điểm nhấn thôi mà",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/jOvMGqRgR4o"
+  },
+  {
+   "title": "[Vui] Đổi Mod thế nào ?",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/2gQI_0SkQwg"
+  },
+  {
+   "title": "QUAY BÚT - Rem Remix Voice",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/8OP4nRHUN58"
+  },
+  {
+   "title": "[Vui] Cố quay 2 tay *w*",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/hkVad9rUqyo"
+  },
+  {
+   "title": "[Vui] Thay grip DR cho HAL KT",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/-TyqaoEEwTU"
+  },
+  {
+   "title": "\"THA THU\" QUAY BÚT",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/oktMOMFxkYI"
+  },
+  {
+   "title": "[Vui] Mod và gái các bạn chọn gì ?",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/xVhTojo7Qbk"
+  },
+  {
+   "title": "combolivestreamFB",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/w-UBpkZ43ic"
+  },
+  {
+   "title": "my pens",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/HYMoLauAmgw"
+  },
+  {
+   "title": "おいおい",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/K0sxKmW8KKI"
+  },
+  {
+   "title": "OFFLINE PENSPINNING HCM",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/SVCSYm1CIxE"
+  },
+  {
+   "title": "[VPC] Neko 4 years solo",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/1mYBFmXmsII"
+  },
+  {
+   "title": "Một số kĩ thuật trong bộ môn quay bút",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/cR_zY9DrVO4"
+  },
+  {
+   "title": "Một số kĩ thuật trong Pen Spinning (Part 2)",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/9b2JiqLIsBU"
+  },
+  {
+   "title": "Fuck!!!",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/0cf9qjViJ9c"
+  },
+  {
+   "title": "Giới thiệu vui - Góc quay của mình có gì trên đó ?",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/Im4FjqeCtHs"
+  },
+  {
+   "title": "NEKO & LIGHTERS TAG VIDEO PEN SPINNING",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/kAA8qcWldKQ"
+  },
+  {
+   "title": "COMBO TRÊN TWITTER #1",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/uBBvWcIOaTA"
+  },
+  {
+   "title": "TẠM BIỆT NĂM CŨ",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/f50c30Q0_SM"
+  },
+  {
+   "title": "MỘT VÀI COMBO NGẪU HỨNG",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/amDLeHx5DE8"
+  },
+  {
+   "title": "Một số video quay bút ngẫu hứng của mình",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/z8ZONLI2KiY"
+  },
+  {
+   "title": "BALI - NEKO x HUBIK x AKAI",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/PyTMpwZ9OrI"
+  },
+  {
+   "title": "OFFLINE TẠM BIỆT AKAI",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/_LRW6R4_NT0"
+  },
+  {
+   "title": "Hồi năm 2 mười mấyyyy",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/p8w0f0oe-OU"
+  },
+  {
+   "title": "OFFLINE QUAY BÚT | MUÔN KIẾP NHÂN SINH",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/EHlu-DjbaL4"
+  },
+  {
+   "title": "Mình đã tham gia sự kiện “XOAY 2023”!",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/0rXZbBpb2Fc"
+  },
+  {
+   "title": "Chilling",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/QaZ6RrtlR_M"
+  },
+  {
+   "title": "Đi đón Akai về nước, \"Xoay 2024\" sắp được tổ chức!",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/bRMirjYSb-4"
+  },
+  {
+   "title": "Ngẫu hứng",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/Po3gkarZ80s"
+  },
+  {
+   "title": "MÌNH ĐÃ THAM GIA SỰ KIỆN QUAY BÚT LỚN NHẤT HIỆN TẠI! - XOAY \"DEDICATION\" 2024",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/SEsOsNhEIfc"
+  },
+  {
+   "title": "Trải nghiệm bút quay mới được tặng",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/WCZ8WSivACM"
+  },
+  {
+   "title": "Lại 1 combo ngẫu hứng",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/BsFWKhJ7EbY"
+  },
+  {
+   "title": "Một chút ngẫu hứng chiều mưa",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/wevGR15zIH4"
+  },
+  {
+   "title": "Mình đi XOAY 2025",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/SNQ76_zK6ng"
+  },
+  {
+   "title": "Mình đã tham gia sự kiện quay bút Xoay 2026 và gặp các vị thần trong đó!",
+   "category": "Quay chơi cùng Neko",
+   "url": "https://youtu.be/41XDZ_EgxOA"
+  }
+ ],
+ "neko_confirmed": [
+  {
+   "topic": "Thứ tự tập",
+   "answer": "ThumbAround → Charge → Sonic → FingerPass.",
+   "verified": true
+  },
+  {
+   "topic": "Pen mod cho người mới",
+   "answer": "Đừng tập bằng mod quá nặng: khó kiểm soát, tay dễ gồng quá mức rồi thành thói quen.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2011: Bắt đầu theo đuổi quay bút.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2012: Thành lập kênh YouTube Neko Oken Akachan. Tham gia Diễn đàn Quay Bút Việt Nam với vai trò Super Moderator.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2013: Gia nhập VPC - Vietnam Penspinning Center.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2014 – 2015: Phát triển nội dung hướng dẫn và biểu diễn Pen Spinning trên YouTube.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2016: Thành lập cộng đồng Pen Spinning Việt Nam trên Facebook, sau đó chủ động sáp nhập với cộng đồng chính của Việt Nam. Có video đầu tiên đạt hơn 2 triệu lượt xem trên YouTube.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2017: Đồng sáng lập nhóm DNA cùng Akai và Dzet, tư vấn kỹ thuật và truyền động lực cho thế hệ trẻ tại Việt Nam.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2020: Mở rộng nội dung sang TikTok (@nekookenakachan).",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2021: Có video Pen Spinning đầu tiên đạt hơn 1 triệu lượt xem trên TikTok.",
+   "verified": true
+  },
+  {
+   "topic": "Hành trình của Neko",
+   "answer": "2022 – Nay: Tiếp tục phát triển nội dung Pen Spinning trên YouTube và TikTok. YouTube: Hơn 59.000 người đăng ký, 16,5 triệu lượt xem. TikTok: 46.100 người theo dõi, 687.100 lượt thích.",
+   "verified": true
+  }
+ ],
+ "terms": [
+  {
+   "term": "Linkage và Combo",
+   "meaning": "Linkage là chuỗi ngắn vài trick nối nhau. Combo là chuỗi dài hơn, hoàn chỉnh.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Hybrid",
+   "meaning": "Trick ghép từ ít nhất hai trick, trong đó có trick bị cắt ngang, chưa làm hết đã chuyển sang trick sau.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Finger slot (vị trí kẹp)",
+   "meaning": "Đánh số ngón: T là ngón cái, 1 đến 4 là trỏ đến út. Ví dụ 12, 23, 34, T3 là bút nằm giữa hai ngón đó.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Ký hiệu breakdown: >  ~  -",
+   "meaning": "Dấu > là nối trick này sang trick kia, ~ là hybrid hai trick, - là đổi slot. Ví dụ: PU Twisted Sonic 23-12.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "PU / PD",
+   "meaning": "Palm up là ngửa lòng bàn tay, palm down là úp.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Reverse, Inverse, Fingerless (rev, inv, fl)",
+   "meaning": "Các từ bổ nghĩa cho trick: chiều ngược, biến thể đảo, và làm không kẹp bằng ngón.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "TA, TWS, Bak",
+   "meaning": "Viết tắt của ThumbAround, Twisted Sonic và Backaround.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Rise / Fall",
+   "meaning": "Chuỗi lặp cùng một trick đi từ slot 34 lên 12 hoặc T1 là Rise, đi ngược lại là Fall.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Aerial",
+   "meaning": "Trick có lúc bút bay rời khỏi tay.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Spread",
+   "meaning": "Trong ký hiệu tiếng Anh: around không kẹp ngón, ngửa tay, bút chạm mu khớp ngón. Cộng đồng Nhật dùng từ này hơi khác.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Power trick / Power tricking",
+   "meaning": "Lối chơi thiên về trick fingerless, aerial, liên tục, dựa nhiều vào đà bút. Định nghĩa mỗi người hơi khác.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "1p2h",
+   "meaning": "One pen two hands: một bút, hai tay.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  },
+  {
+   "term": "Thuật ngữ mod: BP, insert, COG",
+   "meaning": "BP là bút bi hoặc backplug. Insert là phần nhét trong thân để nối hoặc chỉnh trọng lượng. COG là trọng tâm.",
+   "verified": false,
+   "note": "Tham khảo wiki cộng đồng"
+  }
+ ],
+ "data": [
+  {
+   "type": "trick",
+   "name": "Pass",
+   "aliases": [],
+   "info": "Trick dạng conic, 0,5 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Charge",
+   "aliases": [],
+   "info": "Bút quay trong một slot, thường 1 vòng, không vòng qua ngón.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Sonic",
+   "aliases": [],
+   "info": "1 vòng, chuyển bút nhanh từ slot này sang slot khác phía sau ngón.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "ThumbAround",
+   "aliases": [
+    "thumb around"
+   ],
+   "info": "Bút quay một vòng quanh ngón cái. Viết tắt TA.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "FingerPass",
+   "aliases": [
+    "finger pass"
+   ],
+   "info": "Chuyền bút lần lượt qua các ngón.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Twisted Sonic",
+   "aliases": [
+    "tws"
+   ],
+   "info": "Sonic 1,5 vòng. Viết tắt TWS.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Angel Sonic",
+   "aliases": [],
+   "info": "Biến thể sonic, 1,5 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Demon Sonic",
+   "aliases": [],
+   "info": "Biến thể sonic, 1,5 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Flush Sonic",
+   "aliases": [],
+   "info": "Biến thể sonic, 1,5 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Inverse Sonic",
+   "aliases": [],
+   "info": "Biến thể đảo của sonic, 1 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Sonic Clip",
+   "aliases": [
+    "clip"
+   ],
+   "info": "Trick conic, thường 2 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Neosonic",
+   "aliases": [
+    "neo sonic"
+   ],
+   "info": "Trick dạng around, 0,5 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Backaround",
+   "aliases": [
+    "bak"
+   ],
+   "info": "Around kiểu Hàn (Bak), thường 1 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Bust",
+   "aliases": [],
+   "info": "Around, thường được coi là chiều ngược của Backaround.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Extended ThumbAround",
+   "aliases": [
+    "ext ta"
+   ],
+   "info": "1,5 vòng, chiều Reverse là 2 vòng.",
+   "source": "https://pen-spinning.fandom.com/wiki/List_of_Pen_Spinning_Tricks",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Shadow",
+   "aliases": [],
+   "info": "Thường 1,5 vòng: charge bị ngắt bằng một pha quay rồi charge tiếp.",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Infinity",
+   "aliases": [],
+   "info": "Kết hợp các pha Wiper và Pass thuận nghịch.",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": false
+  },
+  {
+   "type": "trick",
+   "name": "Pun Kan",
+   "aliases": [
+    "punkan"
+   ],
+   "info": "Bút quay quanh cánh tay. Do Pyralux nghĩ ra, Spinnerpeem làm phổ biến.",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Hideaki Kondoh",
+   "aliases": [
+    "kondoh"
+   ],
+   "info": "Người Nhật, lập một trong những website quay bút đầu tiên năm 1997.",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Kam (Fernando Kuo)",
+   "aliases": [
+    "kam"
+   ],
+   "info": "Lập trang Pentix (2000) và góp phần lập diễn đàn UPSB. Tác giả mod RSVP MX.",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Bonkura",
+   "aliases": [],
+   "info": "Toshikazu Nagai, spinner JEB nổi tiếng (1985–2007), gắn với JapEn 1st, 2nd và mod Bonkura KT.",
+   "source": "https://wiki.fenspinner.net/index.php/Bonkura",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Spinnerpeem",
+   "aliases": [
+    "peem"
+   ],
+   "info": "Spinner Thái Lan, vô địch World Tournament 2009. Gắn với mod Buster CYL.",
+   "source": "https://wiki.fenspinner.net/index.php/Pen_Spinning_World_Champion",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Trần Nhật Châu",
+   "aliases": [
+    "chautran",
+    "chau tran"
+   ],
+   "info": "Spinner Việt Nam (ChauTran), được coi là người tiên phong phong trào quay bút ở Việt Nam khoảng 2008.",
+   "source": "https://vi.wikipedia.org/wiki/Quay_b%C3%BAt",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Nhà vô địch World Tournament",
+   "aliases": [
+    "vo dich",
+    "world tournament",
+    "spinner noi tieng",
+    "kth",
+    "s777",
+    "sutomo",
+    "menowa",
+    "sirapob",
+    "i.suk"
+   ],
+   "info": "2007 KTH; 2009 Spinnerpeem; 2011 S777; 2013 Sutomo; 2015 Menowa*; 2017 Sirapob; 2019–2021 i.suk.",
+   "source": "https://wiki.fenspinner.net/index.php/Pen_Spinning_World_Champion",
+   "verified": false
+  },
+  {
+   "type": "spinner_cong_dong",
+   "name": "Cộng đồng quốc tế",
+   "aliases": [
+    "upsb",
+    "pendolsa",
+    "jeb",
+    "dien dan",
+    "cong dong"
+   ],
+   "info": "PenDolSa (Hàn, 2003), UPSB (đóng 2018), JapEn Board (Nhật, 2005).",
+   "source": "https://en.wikipedia.org/wiki/Pen_spinning",
+   "verified": false
+  },
+  {
+   "type": "mod",
+   "name": "RSVP MX",
+   "aliases": [],
+   "info": "Một đầu, 18–19 cm, khoảng 12 g. Từ Pentel RSVP và grip, ngòi HGG. Tác giả Kam.",
+   "source": "https://wiki.fenspinner.net/index.php/RSVP_MX",
+   "verified": false
+  },
+  {
+   "type": "mod",
+   "name": "Buster CYL",
+   "aliases": [],
+   "info": "Hai đầu. Thân SuperTips, grip và ngòi Zebra Airfit, nắp và backplug Comssa.",
+   "source": "https://wiki.fenspinner.net/index.php/Buster_CYL",
+   "verified": false
+  },
+  {
+   "type": "mod",
+   "name": "Ivan Mod",
+   "aliases": [],
+   "info": "Hai đầu, 20–23 cm, khoảng 20 g. 2 thân SuperTips, grip và ngòi Airfit.",
+   "source": "https://wiki.fenspinner.net/index.php/Ivan_Mod",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pilot G3",
+   "aliases": [
+    "Pilot G3"
+   ],
+   "info": "Thân bút: Thân cho mod một đầu.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pentel RSVP",
+   "aliases": [
+    "Pentel RSVP",
+    "RSVP"
+   ],
+   "info": "Thân bút: Thân của RSVP MX.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Crayola SuperTips",
+   "aliases": [
+    "Crayola SuperTips",
+    "SuperTips"
+   ],
+   "info": "Thân bút: Thân của Buster CYL, Ivan.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Dong-A Comssa",
+   "aliases": [
+    "Dong-A Comssa",
+    "Comssa"
+   ],
+   "info": "Thân bút: Thân, nắp và backplug.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Nitoms Stalogy",
+   "aliases": [
+    "Nitoms Stalogy",
+    "Stalogy"
+   ],
+   "info": "Thân bút: Thân cho mod hai đầu.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Pentel Color Twin",
+   "aliases": [
+    "Pentel Color Twin",
+    "Color Twin"
+   ],
+   "info": "Thân bút: Thân và nắp.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Grip HGG",
+   "aliases": [
+    "grip HGG"
+   ],
+   "info": "Grip: Pentel Hybrid Gel Grip.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Grip Anyball",
+   "aliases": [
+    "grip Anyball"
+   ],
+   "info": "Grip: Grip vòng, hay cắt khúc.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Grip Zebra Airfit",
+   "aliases": [
+    "grip Zebra Airfit"
+   ],
+   "info": "Grip: Grip mềm cho mod hai đầu.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Grip Signo DX",
+   "aliases": [
+    "grip Signo DX"
+   ],
+   "info": "Grip: Grip mỏng.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Grip Dr. Grip",
+   "aliases": [
+    "grip Dr. Grip"
+   ],
+   "info": "Grip: Grip dày, nặng khoảng 3,9 g.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Grip Supergrip",
+   "aliases": [
+    "grip Supergrip"
+   ],
+   "info": "Grip: Grip khối.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Ngòi Signo",
+   "aliases": [
+    "Ngòi Signo"
+   ],
+   "info": "Ngòi: Khoảng 1,8 g.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Ngòi G3",
+   "aliases": [
+    "Ngòi G3"
+   ],
+   "info": "Ngòi: Có bản nhựa và kim loại.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Ngòi HGG",
+   "aliases": [
+    "Ngòi HGG"
+   ],
+   "info": "Ngòi: Hay dùng cho RSVP MX.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Ngòi Dr. Grip",
+   "aliases": [
+    "Ngòi Dr. Grip"
+   ],
+   "info": "Ngòi: Khoảng 4,2 g, khá nặng.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Ngòi Zebra Airfit",
+   "aliases": [
+    "Ngòi Zebra Airfit"
+   ],
+   "info": "Ngòi: Cho mod hai đầu.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  },
+  {
+   "type": "nguyen_lieu",
+   "name": "Nguyên liệu làm bút",
+   "aliases": [
+    "nguyen lieu",
+    "but lam mod",
+    "lam but can gi",
+    "loai but"
+   ],
+   "info": "Thân bút: Pilot G3, Pentel RSVP, Crayola SuperTips, Dong-A Comssa, Nitoms Stalogy, Pentel Color Twin; Grip: Grip HGG, Grip Anyball, Grip Zebra Airfit, Grip Signo DX, Grip Dr. Grip, Grip Supergrip; Ngòi: Ngòi Signo, Ngòi G3, Ngòi HGG, Ngòi Dr. Grip, Ngòi Zebra Airfit.",
+   "source": "https://penmodding.pm/tutorials",
+   "verified": false
+  }
+ ]
 }

@@ -19,6 +19,45 @@
   document.body.append(launcher, panel);
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");
   let history = [];
+  // Link video lấy từ neko-knowledge.json, không để AI tự nghĩ ra
+  let videos = [], data = [];
+  fetch("./neko-knowledge.json").then(r => r.json()).then(k => { videos = k.videos || []; data = k.data || []; }).catch(() => {});
+  const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+  const KEYS = ["thumbaround", "charge", "sonic", "fingerpass", "reverse", "linkage", "combo", "hybrid", "mod", "review", "rsvp", "dna"];
+  function related(q) {
+    const n = norm(q).replace(/thumb around/g, "thumbaround").replace(/finger pass/g, "fingerpass").replace(/lam but/g, "mod");
+    const keys = KEYS.filter(k => new RegExp("\\b" + k + "\\b").test(n));
+    if (!keys.length) return [];
+    return videos.map(v => {
+      const title = norm(v.title).replace(/thumb around/g, "thumbaround").replace(/finger pass/g, "fingerpass");
+      const all = title + " " + norm(v.category).replace("lam but", "mod");
+      const hit = keys.filter(k => all.includes(k)).length;
+      const extra = title.includes("reverse") && !keys.includes("reverse") ? 1 : 0;
+      return { v, score: hit * 10 - extra * 5 + (v.category === "Hướng dẫn cơ bản" ? 2 : 0), hit };
+    }).filter(x => x.hit).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.v);
+  }
+  function addData(box, q) {
+    const n = " " + norm(q).replace(/[^a-z0-9.]+/g, " ") + " ";
+    const has = k => n.includes(" " + norm(k).replace(/[^a-z0-9.]+/g, " ").trim() + " ");
+    let hits = data.filter(d => [d.name, ...d.aliases].some(has));
+    // Tên dài thắng tên ngắn: "Twisted Sonic" thì không kèm "Sonic"
+    hits = hits.filter(d => !hits.some(o => o !== d && o.name.length > d.name.length && norm(o.name).includes(norm(d.name))));
+    hits.slice(0, 3).forEach(d => {
+      const p = document.createElement("div"), a = document.createElement("a");
+      p.textContent = "📚 " + d.name + ": " + d.info;
+      a.href = d.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Nguồn ↗";
+      p.style.marginTop = "8px"; p.append(a); box.append(p);
+    });
+  }
+  function addVideos(box, q) {
+    addData(box, q);
+    related(q).forEach(v => {
+      const a = document.createElement("a");
+      a.href = v.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "▶ " + v.title;
+      box.append(a);
+    });
+    messages.scrollTop = messages.scrollHeight;
+  }
   function add(text, who) {
     const div = document.createElement("div");
     div.className = "neko-ai-msg " + who;
@@ -47,10 +86,12 @@
       if (!res.ok) throw new Error(data.error || "AI server đang bận, thử lại sau nhé.");
       const answer = data.reply || "Mình chưa có câu trả lời cho câu này.";
       waiting.textContent = answer;
+      addVideos(waiting, text);
       history.push({role:"user",content:text},{role:"assistant",content:answer});
       history = history.slice(-8);
     } catch (err) {
-      waiting.textContent = "Chưa kết nối được AI: " + err.message + "\n\nKhi đã deploy Worker, hãy dán URL vào ai-assistant.js.";
+      waiting.textContent = "Chưa kết nối được AI: " + err.message + "\n\nBạn thử lại sau ít phút nhé.";
+      addVideos(waiting, text);
     } finally { send.disabled = false; send.textContent = "Gửi"; input.focus(); }
   });
 })();
