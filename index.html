@@ -189,17 +189,11 @@ header .btn{white-space:nowrap}@media(max-width:440px){header .brand{font-size:1
 /* mỗi khu một màu nhấn */
 .hub-group .tile{--c:var(--cyan)}.z-pen .tile{--c:var(--pink)}.z-show .tile{--c:var(--sun)}
 .group-head h3{font-size:24px}
-.z-tool{--z:#2d2880;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:44px 0}
-.z-tool h3{font-size:28px;font-weight:800;line-height:1.25;margin:0 0 8px}.z-tool p{margin:0;color:#dcdaf7;font-size:15px;line-height:1.6;max-width:46ch}
-.z-tool form{display:flex;gap:6px;padding:6px;border-radius:99px;background:#0b0a24}
-.z-tool input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font:400 16px 'Be Vietnam Pro',system-ui,sans-serif;padding:12px 8px 12px 18px}.z-tool input::placeholder{color:#b9b6e0}
-.z-tool form:focus-within{box-shadow:0 0 0 3px #fff}
-.z-tool button{border:0;border-radius:99px;padding:0 22px;min-height:46px;background:var(--pink);color:#fff;font:700 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-@media(max-width:760px){.z-tool{grid-template-columns:minmax(0,1fr);gap:20px;padding:38px 0}.z-tool button{padding:0 18px}}
+.akai.tl{background:#2d2880;color:#fff;margin-bottom:12px}.akai.tl small{color:#dcdaf7}.akai.tl i{color:var(--cyan)}
 </style>
 </head><body>
 <header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">NEKO<em>OKEN</em>AKACHAN</a><a class="btn" href="https://youtube.com/@nekookenakachan?si=x33A1d24dLSOSi2F" target="_blank">YouTube ↗</a></div></header>
-<div class="finder"><input id="finder-q" type="search" placeholder="🔍 Tìm video: sonic, charge, làm bút…" aria-label="Tìm video trong web" autocomplete="off"><div id="finder-out" hidden></div></div>
+<div class="finder"><input id="finder-q" type="search" placeholder="🔍 Tìm trick hoặc dán link YouTube" aria-label="Tìm video trong web hoặc dán link YouTube" autocomplete="off"><div id="finder-out" hidden></div></div>
 
 <main class="wrap">
 <div id="home">
@@ -221,6 +215,7 @@ header .btn{white-space:nowrap}@media(max-width:440px){header .brand{font-size:1
 </section>
 <section class="latest"><div class="tag">MỚI NHẤT</div><h2>Video mới trên kênh</h2><div class="video-frame"><iframe loading="lazy" title="Video mới nhất của NekoOkenAkachan" data-src="https://www.youtube.com/embed/videoseries?list=UUcmxV0nWNUpKPnKPDeUZY9g&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p>Bấm biểu tượng danh sách ở góc khung để chọn video khác. <a href="https://www.youtube.com/playlist?list=UUcmxV0nWNUpKPnKPDeUZY9g" target="_blank" rel="noopener">Xem tất cả ↗</a></p></section></div>
 <section class="hub" id="library"><div class="hubhead"><div><div class="tag">SPINNING HUB</div><h2>Chọn hành trình của bạn.</h2></div></div><a class="akai fq" href="#" onclick="showPage('faq');return false"><span><small>Kiến thức cơ bản và nâng cao</small><b>Hỏi đáp quay bút</b></span><i>?</i></a>
+<a class="akai tl" href="./tap-trick.html"><span><small>Dán link YouTube, xem siêu chậm</small><b>Tập theo video</b></span><i><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" style="display:block"><rect x="4" y="5" width="3" height="14" rx="1.500"/><path d="M10 6.200v11.600a1 1 0 0 0 1.550.830l8.600-5.800a1 1 0 0 0 0-1.660l-8.600-5.800A1 1 0 0 0 10 6.200z"/></svg></i></a>
 <a class="akai tk" href="https://www.tiktok.com/@nekookenakachan" target="_blank" rel="noopener"><span><small>@nekookenakachan</small><b>Góc TikTok của Neko</b></span><i>▶</i></a>
 <a class="akai" href="http://akaiesque.com" target="_blank" rel="noopener"><span><small>Bạn của Neko · Cùng nhóm DNA</small><b>Ghé trang của Akai</b></span><i>↗</i></a>
 <div class="hub-groups">
@@ -234,8 +229,6 @@ header .btn{white-space:nowrap}@media(max-width:440px){header .brand{font-size:1
 
 
 </div></div>
-<div class="zone z-tool"><div><h3>Tập theo video</h3><p>Thấy trick hay trên YouTube? Dán link vào đây để xem siêu chậm, rà từng khung hình và lật gương.</p></div>
-<form action="./tap-trick.html"><input name="v" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube" aria-label="Link YouTube"><button>Mở video</button></form></div>
 <div class="hub-group zone z-pen"><div class="group-head"><span class="group-icon">🖊️</span><div><h3>Bút quay</h3><p>Làm bút, pen mod và review.</p></div></div><div class="tiles">
 <a class="tile" href="#" onclick="showPage('mods');return false"><div class="ico"><span aria-hidden="true" class="ps-icon mods" style="--icon-color:#ffbd59"><svg role="img" viewbox="0 0 64 64"><ellipse class="orbit" cx="32" cy="32" rx="25" ry="13" transform="rotate(-38 32 32)"></ellipse><g transform="rotate(-38 32 32)"><rect class="barrel" height="10" rx="5" width="40" x="9" y="27"></rect><rect class="grip" height="10" rx="2" width="12" x="22" y="27"></rect><path class="tip" d="M49 27 L58 32 L49 37 Z"></path><path class="cap" d="M9 27 L4 32 L9 37 Z"></path></g><circle class="spark" cx="48" cy="12" r="3"></circle><path class="trail" d="M12 49 Q22 57 34 52"></path></svg></span></div><div><h3>Làm bút / Pen Mod</h3><p>Setup, mod và tùy chỉnh bút.</p></div><div class="arrow">Khám phá →</div></a>
 <a class="tile" href="#" onclick="showPage('review');return false"><div><h3>Review bút quay</h3><p>Đánh giá các cây bút và mod.</p></div><div class="arrow">Xem review →</div></a>
@@ -648,7 +641,13 @@ const start=()=>{if(!go){go=true;run()}};if(document.readyState==='complete')sta
 const q=document.getElementById('finder-q'),o=document.getElementById('finder-out');
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const names={basic:'Cơ bản',advanced:'Nâng cao',linkage:'Linkage & Combo',mods:'Làm bút',review:'Review bút',experience:'Kinh nghiệm',playneko:'Quay chơi cùng Neko',playdna:'Quay chơi cùng DNA'};
+const isLink=()=>/:\/\/|youtu\.?be|tiktok\.com|facebook\.com|fb\.watch|instagram\.com/i.test(q.value)&&/[./]/.test(q.value)&&!/\s/.test(q.value.trim());
+const openLink=id=>{location.href='./tap-trick.html?v='+id};
+// dán link thì mở luôn, gõ tay thì bấm kết quả hoặc Enter
+q.addEventListener('paste',()=>setTimeout(()=>{const id=isLink()&&Tap.linkId(q.value);if(id)openLink(id)}));
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&isLink()){const id=Tap.linkId(q.value);if(id){e.preventDefault();openLink(id)}}});
 function find(){const words=norm(q.value).split(/\s+/).filter(Boolean);o.innerHTML='';o.hidden=!words.length;if(!words.length)return;
+ if(isLink()){const id=Tap.linkId(q.value),e=document.createElement(id?'button':'p');if(id){const s=document.createElement('small');s.textContent='Tập theo video';e.append('Mở video từ link này',s);e.onclick=()=>openLink(id)}else{e.textContent=Tap.linkWhy(q.value)+', bạn kiểm tra lại nhé.';e.style.cssText='margin:0;padding:14px 16px'}o.append(e);return}
  const phrase=words.join(' ');
  const hits=[...document.querySelectorAll('.page .video-card')].map(c=>{const t=(c.querySelector('h3')?.textContent||c.dataset.videoTitle||'').trim(),page=c.closest('.page').id,cat=names[page]||page,all=norm(t+' '+cat);
   return{c,t,page,cat,ok:words.every(w=>all.includes(w)),score:(norm(cat).includes(phrase)?2:0)+(norm(t).includes(phrase)?1:0)}}).filter(x=>x.ok).sort((x,y)=>y.score-x.score).slice(0,40);
