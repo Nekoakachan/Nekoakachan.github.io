@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guitar tìm hợp âm - Neko</title>
+<meta name="description" content="Cần đàn guitar ảo: bấm nốt bất kỳ để biết đang tạo ra hợp âm gì, kèm thư viện hợp âm và thế bấm từ cơ bản đến nâng cao.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap');
+:root{--bg:#0b0a24;--panel:#17153d;--line:#4a4691;--cyan:#38e1ff;--pink:#ff3d9a;--sun:#ffd23f;--ink:#eef0ff;--muted:#b9b6e0;--g:max(16px,calc((100vw - 1160px)/2))}
+*{box-sizing:border-box;min-width:0}html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+header,.res,.tools,.more,.lib{padding-inline:var(--g)}
+header{padding-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px}header a{color:var(--cyan);text-decoration:none;font-weight:600;padding:8px 0}
+h1{font-size:22px;line-height:1.3;margin:0;font-weight:800}h2{font-size:26px;line-height:1.2;margin:0;font-weight:800}h3{font-size:18px;margin:0;font-weight:800}
+/* kết quả */
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;align-items:center;padding-block:10px 18px;min-height:178px}
+#name{font-size:clamp(44px,8vw,84px);line-height:1.1;font-weight:800;color:var(--sun);overflow-wrap:anywhere}#name.long{font-size:clamp(30px,5vw,50px)}#name.hint{font-size:clamp(24px,3.4vw,34px);color:var(--ink)}
+#vi{color:var(--muted);margin:2px 0 0}
+#notes{display:flex;flex-wrap:wrap;gap:8px}#notes span{display:grid;justify-items:center;min-width:52px;padding:6px 10px;border-radius:12px;background:var(--panel);font-weight:800;font-size:18px;line-height:1.3}#notes small{font-weight:400;font-size:13px;color:var(--muted)}#notes .r{background:var(--sun);color:#0b0a24}#notes .r small{color:#0b0a24}
+#alt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:10px;font-size:15px;color:var(--muted)}#alt b{color:var(--ink);font-weight:600}
+/* cần đàn */
+.neckbox{background:#2a1210;border-block:6px solid #120708;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#8b5a44 #2a1210}
+#neck{position:relative;display:grid;grid-template-rows:repeat(6,44px) 26px;width:max(100%,960px);padding-inline:max(0px,calc((100vw - 1400px)/2));background:linear-gradient(180deg,#4b231b,#3a1a15 50%,#2f1411)}
+#neck.left{direction:rtl}
+#neck button{position:relative;border:0;border-radius:0;background:none;padding:0;height:44px;border-inline-end:3px solid #c9c4b8}
+#neck .nut{position:sticky;inset-inline-start:0;z-index:3;background:#1a0b0a;border-inline-end:8px solid #efe6cf;display:flex;align-items:center;justify-content:space-around;font-weight:800;font-size:16px}
+#neck .nut i{font-style:normal;font-size:15px;width:24px;height:24px;line-height:20px;border:2px solid #ffffff3d;border-radius:50%;color:#d9c8bd;text-align:center}#neck .nut.o i{border-color:var(--pink);background:var(--pink);color:#fff}#neck .nut.o.r i{border-color:var(--sun);background:var(--sun);color:#0b0a24}#neck .nut.x{color:#b59c90}
+.f::before{content:"";position:absolute;inset-inline:0 -3px;top:calc(50% - var(--w)/2);height:var(--w);background:linear-gradient(#fff6dc,#b08b55);box-shadow:0 2px 2px #0008;z-index:1}
+.f.wound::before{background:repeating-linear-gradient(90deg,#d9b27a 0 2px,#8d6637 2px 4px)}
+.f.buzz::before{animation:bz .09s 7 alternate}@keyframes bz{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+.f span{position:relative;z-index:2;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:13px;font-weight:600;color:#e5cfc2;direction:ltr}
+.f span::before{content:"";position:absolute;inset:6px 4px;border-radius:9px;background:#3d1c16;z-index:-1}
+#neck.quiet .f:not(.on) span{opacity:0}#neck .f:hover span{opacity:1;color:#fff}
+.f.tone span{color:var(--cyan)}
+.f.on span{background:var(--pink);color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 8px #0009}.f.on.r span{background:var(--sun);color:#0b0a24}.f.on span::before{display:none}
+.inlay{position:relative;pointer-events:none;align-self:center;justify-self:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd8d6 60%,#9fb3b5);opacity:.5;z-index:0}
+.num{text-align:center;font-size:13px;line-height:26px;color:#d9c8bd;background:#1a0b0a}.num.nn{position:sticky;inset-inline-start:0;z-index:3}
+/* nút */
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding-block:16px 8px;align-items:center}
+.b{min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:none;font-weight:600;white-space:nowrap}.b:hover{border-color:var(--cyan)}.b.main{background:var(--pink);border-color:var(--pink);color:#fff}.b[aria-pressed=true],.b[aria-selected=true]{background:var(--cyan);border-color:var(--cyan);color:#0b0a24}.b:disabled{opacity:.4;cursor:default}
+select{min-height:46px;max-width:100%;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--panel)}
+#say{flex-basis:100%;min-height:24px;color:var(--muted);font-size:15px}
+/* thẻ thế bấm */
+.more{padding-block:20px 36px;display:grid;gap:28px}.more p,.lib p{margin:4px 0 12px;color:var(--muted);max-width:65ch}
+.row{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin-inline:-4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.card{flex:none;width:118px;display:grid;justify-items:center;align-content:start;gap:2px;padding:10px 6px 8px;border:2px solid transparent;border-radius:16px;background:var(--panel);text-align:center}.card:hover{border-color:var(--line)}.card.cur{border-color:var(--sun)}
+.card svg{width:96px;height:112px;display:block}.card small{font-size:13px;color:var(--muted);line-height:1.35}.card b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.lib{background:#15133b;padding-block:36px 90px}.lib .card{background:#221f55;width:auto}
+.find{display:flex;gap:10px;margin:14px 0}.find input{flex:1;max-width:440px;min-height:48px;padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#roots .b{min-width:50px;padding-inline:12px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}#grid.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#grid.wide .card{grid-template-columns:96px minmax(0,1fr);text-align:start;justify-items:start;column-gap:10px;padding:12px}#grid.wide svg{grid-row:1/4}
+#grid .none{grid-column:1/-1;margin:20px 0}.own{position:relative;display:grid}.own .del{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:20px}
+#pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;box-shadow:0 8px 24px #000a;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}#pill[hidden]{display:none}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr);min-height:212px;align-content:start}.tools{gap:8px}.b{padding-inline:14px}h1{font-size:19px}#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}}
+@media(prefers-reduced-motion:reduce){.f.buzz::before{animation:none}}
+</style></head><body>
+<header><a href="https://nekoakachan.github.io/">← Trang chủ</a><h1>Guitar tìm hợp âm</h1></header>
+<section class="res" id="stage"><div aria-live="polite"><div id="name"></div><p id="vi"></p></div><div><div id="notes"></div><div id="alt"></div></div></section>
+<div class="neckbox" id="box"><div id="neck" role="group" aria-label="Cần đàn, dây 1 ở trên, dây 6 ở dưới"></div></div>
+<div class="tools">
+<button class="b main" id="strum">Gảy</button><button class="b" id="arp">Rải từng dây</button><button class="b" id="clear">Xoá hết</button><button class="b" id="undo">Hoàn tác</button><button class="b" id="save">Lưu hợp âm</button>
+<button class="b" id="quiet" aria-pressed="false">Ẩn tên nốt</button><button class="b" id="left" aria-pressed="false">Tay trái</button>
+<select id="tuning" aria-label="Kiểu lên dây"></select>
+<div id="say" role="status"></div></div>
+<section class="more"><div id="shapes"><h3 id="sh-t"></h3><p>Cùng hợp âm này, bấm ở chỗ khác trên cần. Số trong chấm là ngón tay, 1 là ngón trỏ.</p><div class="row" id="sh"></div></div>
+<div id="near"><h3>Đổi một dây, ra hợp âm khác</h3><p>Chỉ cần dời, thêm hoặc bỏ một nốt so với thế đang bấm.</p><div class="row" id="nr"></div></div></section>
+<section class="lib"><h2>Thư viện hợp âm</h2>
+<form class="find" id="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ tên: Am7, F#m7b5, C/E" aria-label="Tìm hợp âm theo tên"></form>
+<div class="chips" id="levels" role="tablist"></div><div class="chips" id="roots"></div><p id="lead"></p><div id="grid"></div></section>
+<button class="b main" id="pill" hidden></button>
+<script src="./guitar.js?v=1"></script>
+<script>
+{
+const G=window.Guitar,$=i=>document.getElementById(i),N=15,KEY='neko-guitar';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let mem={};try{mem=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const good=s=>Array.isArray(s)&&s.length==6&&s.every(f=>Number.isInteger(f)&&f>=-1&&f<=N);
+let tun=G.TUNINGS.find(t=>t.id==mem.tun)||G.TUNINGS[0],cur=good(mem.cur)?mem.cur:G.shape('x32010'),past=[],mine=(Array.isArray(mem.mine)?mem.mine:[]).filter(e=>e&&good(e.s)),left=!!mem.left,quiet=!!mem.quiet,level=1,root=0,found=[];
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({tun:tun.id,cur,mine,left,quiet}))}catch{}};
+const midi=(s,t=tun)=>s.map((f,i)=>f<0?-1:t.m[i]+f),on=(s,t)=>midi(s,t).filter(m=>m>=0),name=(s,t)=>G.detect(on(s,t))[0];
+const say=t=>{$('say').textContent=t};
+
+// ===== Tiếng đàn (Karplus-Strong) =====
+let ac,out;const bufs={},live=[];
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.5;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume();return ac}
+function tone(m){if(bufs[m])return bufs[m];
+  const sr=ac.sampleRate,hz=440*2**((m-69)/12),per=sr/hz-.5,n=Math.floor(per),fr=per-n,len=Math.floor(sr*2.8),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),ring=new Float32Array(n+1);
+  let lp=0;for(let i=0;i<=n;i++){lp+=.55*((Math.random()*2-1)-lp);ring[i]=lp}
+  const pk=Math.max(1,Math.floor(n*.18)),ex=ring.slice();for(let i=0;i<=n;i++)ring[i]=ex[i]-ex[(i+pk)%(n+1)];
+  const k=Math.pow(.001,1/(hz*(m<52?5:m<64?4:3)));let a=0,prev=0,mx=0;
+  for(let i=0;i<len;i++){const p=(a+1)%(n+1),y=ring[a]*fr+ring[p]*(1-fr),v=k*.5*(y+prev);prev=y;d[i]=y;ring[a]=v;a=p;if(Math.abs(y)>mx)mx=Math.abs(y)}
+  for(let i=0;i<len;i++)d[i]*=.75/mx*Math.min(1,(len-i)/(sr*.3));return bufs[m]=b}
+function pluck(i,m,at=0){audio();const t=ac.currentTime+at,o=live[i];if(o){o.g.gain.setTargetAtTime(0,t,.012);o.s.stop(t+.1)}
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=.55;s.start(t);live[i]={s,g};
+  setTimeout(()=>{$('neck').querySelectorAll('.f[data-s="'+i+'"]').forEach(e=>{e.classList.remove('buzz');void e.offsetWidth;e.classList.add('buzz')})},at*1000)}
+const play=(gap=.028)=>{let k=0;midi(cur).forEach((m,i)=>{if(m>=0)pluck(i,m,k++*gap)})};
+
+// ===== Hình thế bấm nhỏ =====
+function pic(s){const fg=G.fingers(s),pr=s.filter(f=>f>0),hi=Math.max(0,...pr),lo=pr.length?Math.min(...pr):1,b=hi<=5?1:lo,rows=Math.max(5,hi-b+1),h=88/rows,X=i=>14+(left?5-i:i)*14,Y=f=>20+(f-b+.5)*h;let o='';
+  for(let r=0;r<=rows;r++)o+=`<path d="M14 ${20+r*h}H84" stroke="${r==0&&b==1?'#efe6cf':'#7f7bc4'}" stroke-width="${r==0&&b==1?4:1}"/>`;
+  for(let i=0;i<6;i++){o+=`<path d="M${X(i)} 20V108" stroke="#a9a5e0"/>`;if(s[i]<=0)o+=`<text x="${X(i)}" y="13" text-anchor="middle" font-size="11" fill="${s[i]<0?'#8f8bc9':'#fff'}">${s[i]<0?'×':'○'}</text>`}
+  if(fg&&fg.barre)o+=`<path d="M${X(fg.barre.from)} ${Y(fg.barre.fret)}H${X(fg.barre.to)}" stroke="#ff3d9a" stroke-width="13" stroke-linecap="round"/>`;
+  s.forEach((f,i)=>{if(f>0)o+=`<circle cx="${X(i)}" cy="${Y(f)}" r="6.5" fill="#ff3d9a"/>`+(fg?`<text x="${X(i)}" y="${Y(f)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${fg.f[i]}</text>`:'')});
+  if(b>1)o+=`<text x="${left?4:94}" text-anchor="${left?'end':'start'}" y="${Y(b)+4}" font-size="11" fill="#ffd23f">${b}</text>`;
+  return`<svg viewBox="${left?-10:0} 0 108 112" aria-hidden="true">${o}</svg>`}
+const card=(s,t,sub,top)=>`<button class="card" data-g="${G.text(s)}" aria-label="${esc((t||'Thế')+' '+G.text(s))}">${pic(s)}${t?`<b>${esc(t)}</b>`:''}<small>${esc(sub)}</small>${top?`<small>${esc(top)}</small>`:''}</button>`;
+const mark=()=>document.querySelectorAll('.card').forEach(c=>c.classList.toggle('cur',c.dataset.g==G.text(cur)));
+
+// ===== Cần đàn =====
+const neck=$('neck');
+function makeNeck(){
+  neck.style.gridTemplateColumns='84px '+Array.from({length:N},(_,i)=>`minmax(0,${(.97**i).toFixed(3)}fr)`).join(' ');let h='';
+  for(const f of[3,5,7,9,15])h+=`<i class="inlay" style="grid-area:3/${f+1}/5/${f+2}"></i>`;h+=`<i class="inlay" style="grid-area:2/13/3/14;align-self:end;margin-bottom:-10px"></i><i class="inlay" style="grid-area:5/13/6/14;align-self:start;margin-top:-10px"></i>`;
+  for(let r=0;r<6;r++){const i=5-r;h+=`<button class="nut" data-n="${i}" style="grid-area:${r+1}/1"></button>`;for(let f=1;f<=N;f++)h+=`<button class="f${i<4?' wound':''}" data-s="${i}" data-f="${f}" style="grid-area:${r+1}/${f+1};--w:${[5,4.2,3.4,2.6,2,1.5][i]}px"><span></span></button>`}
+  h+=`<div class="num nn" style="grid-area:7/1">Ngăn</div>`;for(let f=1;f<=N;f++)h+=`<div class="num" style="grid-area:7/${f+1}">${f}</div>`;neck.innerHTML=h}
+function draw(){
+  const ms=on(cur),all=G.detect(ms),c=all[0],pcs=new Set(ms.map(G.mod));
+  const lab=pc=>c?G.role(c,pc).note:G.SHARP[pc];
+  neck.classList.toggle('left',left);neck.classList.toggle('quiet',quiet);$('left').setAttribute('aria-pressed',left);$('quiet').setAttribute('aria-pressed',quiet);
+  neck.querySelectorAll('.f').forEach(e=>{const i=+e.dataset.s,f=+e.dataset.f,pc=G.mod(tun.m[i]+f),a=cur[i]==f;e.classList.toggle('on',a);e.classList.toggle('r',a&&!!c&&pc==c.root);e.classList.toggle('tone',!a&&pcs.has(pc));e.firstChild.textContent=lab(pc);e.setAttribute('aria-pressed',a);e.setAttribute('aria-label',`Dây ${6-i} ngăn ${f}, nốt ${lab(pc)}`)});
+  neck.querySelectorAll('.nut').forEach(e=>{const i=+e.dataset.n,f=cur[i],pc=G.mod(tun.m[i]),st=f<0?'câm':f==0?'dây buông':'đang bấm ngăn '+f;e.className='nut'+(f<0?' x':f==0?' o':'')+(f==0&&c&&pc==c.root?' r':'');e.innerHTML=`<span>${esc(lab(pc))}</span><i>${f<0?'×':f==0?'○':f}</i>`;e.setAttribute('aria-label',`Dây ${6-i}, ${st}. Bấm để đổi buông hoặc câm`)});
+  // tên hợp âm
+  const n=$('name'),order=[...new Set(ms.slice().sort((a,b)=>a-b).map(G.mod))];let title,vi='';
+  if(c){title=c.name;vi=c.type.vi+(c.bass!=c.root?', nốt trầm là '+c.bassName:'')+(c.miss.length?'. Đang thiếu bậc '+c.miss.map(d=>d.s).join(', ')+', vẫn nghe ra':'')}
+  else if(order.length==2){title=order.map(p=>G.SHARP[p]).join(' và ');vi=G.GAPS[G.mod(order[1]-order[0])]+'. Thêm một nốt nữa để thành hợp âm.'}
+  else if(order.length==1){title='Nốt '+G.SHARP[order[0]];vi='Bấm thêm nốt ở dây khác để ghép thành hợp âm.'}
+  else{title='Bấm nốt bất kỳ trên cần đàn';vi='Từ ba nốt khác nhau trở lên sẽ hiện tên hợp âm.'}
+  n.textContent=title;n.className=!c?'hint':title.length>9?'long':'';$('vi').textContent=vi;
+  $('notes').innerHTML=c?order.map(p=>{const r=G.role(c,p);return`<span${p==c.root?' class="r"':''}>${esc(r.note)}<small>${r.in?(r.deg=='1'?'gốc':'bậc '+r.deg):'trầm'}</small></span>`}).join(''):'';
+  const sense=all.slice(1,5).filter(a=>!a.type.odd||c.type.odd);$('alt').innerHTML=sense.length?'Cũng có thể gọi là '+sense.map(a=>`<b>${esc(a.name)}</b>`).join(' '):'';
+  $('undo').disabled=!past.length;$('save').disabled=!c;$('strum').disabled=$('arp').disabled=!ms.length;
+  say(ms.length&&!G.fingers(cur)?'Thế này một bàn tay khó bấm, thử các thế bên dưới.':'');
+  // thế bấm khác
+  const vs=c&&!c.type.odd?G.voicings(c.root,c.type,tun,c.bass):[];$('shapes').hidden=!vs.length;if(vs.length){$('sh-t').textContent='Các thế bấm '+c.name;$('sh').innerHTML=vs.map(v=>card(v.s,'',G.text(v.s))).join('')}
+  nearby(c);mark();pill();store()}
+function nearby(c){const seen=new Map;if(c)for(let i=0;i<6;i++)for(const f of new Set([-1,0,cur[i]-2,cur[i]-1,cur[i]+1,cur[i]+2,...(cur[i]<=0?[1,2,3,4,5,6,7,8,9]:[])])){
+    if(f<-1||f>N||f==cur[i])continue;const s=cur.slice();s[i]=f;if(!G.fingers(s)||s.filter(x=>x>=0).length<3)continue;const d=name(s);if(!d||d.type.odd||d.name==c.name)continue;
+    const fr=s.filter(x=>x>0),cost=d.cost+(f<0?4:0)+(s.includes(0)&&fr.length&&Math.min(...fr)>5?4:0);if(!seen.has(d.name)||seen.get(d.name).cost>cost)seen.set(d.name,{s,i,f,cost,d})}
+  const l=[...seen.values()].sort((a,b)=>a.cost-b.cost).slice(0,14);$('near').hidden=!l.length;$('nr').innerHTML=l.map(v=>card(v.s,v.d.name,`Dây ${6-v.i}: ${v.f<0?'bỏ':v.f==0?'buông':'ngăn '+v.f}`)).join('')}
+function set(s,sound=true){past.push(cur);if(past.length>60)past.shift();cur=s;draw();if(sound)play()}
+function reveal(){const fr=cur.filter(f=>f>0);if(!fr.length)return;const a=neck.querySelector(`.f[data-f="${Math.min(...fr)}"]`),z=neck.querySelector(`.f[data-f="${Math.max(...fr)}"]`),b=$('box').getBoundingClientRect(),A=a.getBoundingClientRect(),Z=z.getBoundingClientRect(),l=Math.min(A.left,Z.left),r=Math.max(A.right,Z.right);
+  const lo=b.left+(left?0:84),hi=b.right-(left?84:0);if(l<lo)$('box').scrollBy({left:l-lo-10,behavior:'smooth'});else if(r>hi)$('box').scrollBy({left:Math.min(r-hi+10,l-lo),behavior:'smooth'})}
+neck.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=cur.slice();
+  if(b.dataset.n!=null){const i=+b.dataset.n;s[i]=s[i]==0?-1:0;set(s,false);if(s[i]==0)pluck(i,tun.m[i]);return}
+  const i=+b.dataset.s,f=+b.dataset.f;s[i]=s[i]==f?-1:f;set(s,false);if(s[i]>0)pluck(i,tun.m[i]+f)};
+$('strum').onclick=()=>play();$('arp').onclick=()=>play(.24);
+$('clear').onclick=()=>set([-1,-1,-1,-1,-1,-1],false);
+$('undo').onclick=()=>{if(past.length){cur=past.pop();draw();reveal()}};
+$('quiet').onclick=()=>{quiet=!quiet;draw()};$('left').onclick=()=>{left=!left;draw();grid();$('box').scrollLeft=0;reveal()};
+$('tuning').innerHTML=G.TUNINGS.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$('tuning').value=tun.id;
+$('tuning').onchange=e=>{tun=G.TUNINGS.find(t=>t.id==e.target.value);draw();grid()};
+$('save').onclick=()=>{if(mine.some(e=>e.t==tun.id&&G.text(e.s)==G.text(cur)))return say('Hợp âm này đã có trong mục Của tôi.');mine.unshift({s:cur.slice(),t:tun.id});store();if(level==5)grid();say('Đã lưu vào mục Của tôi trong thư viện.')};
+document.addEventListener('click',e=>{const d=e.target.closest('.del');if(d){mine.splice(+d.dataset.i,1);store();grid();return}
+  const c=e.target.closest('.card');if(!c)return;if(c.dataset.t&&c.dataset.t!=tun.id){tun=G.TUNINGS.find(t=>t.id==c.dataset.t);$('tuning').value=tun.id}const keep=c.parentElement.id=='sh';const s=G.shape(c.dataset.g),x=keep?$('sh').scrollLeft:0;set(s);if(keep)$('sh').scrollLeft=x;reveal()});
+
+// ===== Thư viện =====
+const LV=[[1,'Cơ bản','Những hợp âm gặp trong hầu hết các bài.'],[2,'Trung cấp','Thêm màu: treo, thêm bậc, giảm, tăng và các hợp âm chín.'],[3,'Nâng cao','Hợp âm jazz, biến âm và mở rộng.'],[4,'Lạ và hay','Bấm thử để nghe, rồi đổi từng nốt để tìm màu của riêng bạn.'],[5,'Của tôi','Hợp âm bạn đã lưu, chỉ nằm trên trình duyệt này.']];
+$('levels').innerHTML=LV.map(l=>`<button class="b" role="tab" data-l="${l[0]}">${l[1]}</button>`).join('');$('roots').innerHTML=G.BOTH.map((n,i)=>`<button class="b" data-r="${i}">${n}</button>`).join('');
+const typed=(r,t,b=r)=>{const v=G.voicings(r,t,tun,b)[0],nm=G.rootName(r,t)+t.sym+(b!=r?'/'+G.rootName(b):'');return v?card(v.s,nm,t.vi):''};
+function grid(){
+  const q=$('q').value.trim(),g=$('grid'),p=q?G.parse(q):null;g.className='';$('roots').hidden=!!q||level>3;$('roots').style.display=$('roots').hidden?'none':'';
+  document.querySelectorAll('#levels .b').forEach(b=>b.setAttribute('aria-selected',!q&&+b.dataset.l==level));document.querySelectorAll('#roots .b').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==root));
+  let h='';
+  if(q){$('lead').textContent='';h=p?p.types.map(t=>typed(p.root,t,p.bass)).join(''):'';if(!h)h='<p class="none">Chưa tìm thấy. Tên bắt đầu bằng nốt A đến G, ví dụ Am7, Bbmaj9 hoặc D/F#.</p>'}
+  else{$('lead').textContent=LV[level-1][2]+(level==4&&tun.id!='std'?' Các thế này dành cho dây chuẩn, bấm vào sẽ tự đổi về dây chuẩn.':'');
+    if(level<4)h=G.TYPES.filter(t=>t.level==level).map(t=>typed(root,t)).join('');
+    else if(level==4){g.className='wide';h=G.STRANGE.map(e=>card(e.s,e.nick,name(e.s,G.TUNINGS[0]).name,e.say).replace('<button','<button data-t="std"')).join('')}
+    else h=mine.map((e,i)=>{const t=G.TUNINGS.find(x=>x.id==e.t)||G.TUNINGS[0],d=name(e.s,t);return`<div class="own">${card(e.s,d?d.name:'',t.id=='std'?G.text(e.s):t.name.split(' (')[0]).replace('<button',`<button data-t="${t.id}"`)}<button class="del" data-i="${i}" aria-label="Xoá khỏi mục Của tôi">×</button></div>`}).join('')||'<p class="none">Chưa có gì ở đây. Ghép được hợp âm ưng ý thì bấm Lưu hợp âm dưới cần đàn.</p>'}
+  g.innerHTML=h;mark()}
+$('levels').onclick=e=>{const b=e.target.closest('.b');if(b){level=+b.dataset.l;$('q').value='';grid()}};$('roots').onclick=e=>{const b=e.target.closest('.b');if(b){root=+b.dataset.r;grid()}};
+$('q').oninput=grid;$('find').onsubmit=e=>{e.preventDefault();$('q').blur();const c=$('grid').querySelector('.card');if(c&&$('q').value.trim())c.click()};
+let away=false;function pill(){$('pill').hidden=!away;const c=name(cur);$('pill').textContent=(c?c.name+', x':'X')+'em trên cần đàn ↑'}
+new IntersectionObserver(e=>{away=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;pill()}).observe($('box'));$('pill').onclick=()=>$('stage').scrollIntoView({behavior:'smooth'});
+makeNeck();draw();grid();reveal();
+}
+</script></body></html>
