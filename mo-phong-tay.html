@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xem tay quay bút 3D</title>
+<style>
+body{margin:0;background:#0f1030;color:#eef0ff;font-family:system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 6px}p{color:#b3b6e0;font-size:14px;line-height:1.5;margin:6px 0 12px}
+a{color:#35d6f5}
+label.pick,button{background:#1b1d4a;border:1px solid #2e3170;color:#fff;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+label.pick{display:block;text-align:center;background:#ff4fa3;border:0;font-weight:700}input[type=file]{display:none}
+#stage{position:relative;margin-top:12px;display:none}
+canvas{width:100%;height:min(70vh,560px);background:radial-gradient(circle at 50% 45%,#262a70,#12143a 75%);border-radius:16px;touch-action:none;cursor:grab;display:block}
+video{position:absolute;right:8px;top:8px;width:30%;max-height:40%;border-radius:10px;border:1px solid #fff5;background:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}input[type=range]{width:100%;accent-color:#ff4fa3}
+button.on{background:#2563eb}#msg{margin-top:10px;font-size:14px}
+</style>
+<main>
+<a href="./">← Về trang chủ</a>
+<h1>Xem tay quay bút nhiều góc (bản thử)</h1>
+<p>Chọn video quay bút ngắn (tối đa 15 giây). Nên quay rõ một bàn tay, nền gọn, đủ sáng, có slow motion càng tốt. Video chỉ xử lý trên máy bạn, không gửi đi đâu. Góc nhìn khác là máy <b>ước đoán</b> từ một camera nên không chính xác tuyệt đối, nhất là ngón bị che. Chưa nhận diện được cây bút.</p>
+<label class="pick">Chọn video<input id="file" type="file" accept="video/*"></label>
+<div id="msg"></div>
+<div id="stage">
+<canvas id="cv"></canvas><video id="vid" muted playsinline preload="auto"></video>
+<div class="row"><input id="bar" type="range" min="0" value="0" aria-label="Thời điểm"></div>
+<div class="row"><button id="play">▶ Phát</button><button data-sp="0.25">0.25×</button><button data-sp="0.5" class="on">0.5×</button><button data-sp="1">1×</button></div>
+<div class="row"><button data-view="0,0">Góc camera</button><button data-view="1.5708,0">Nhìn ngang</button><button data-view="3.1416,0">Phía sau</button><button data-view="0,-1.5708">Từ trên</button></div>
+<p>Kéo để xoay, chụm hai ngón (hoặc lăn chuột) để phóng to.</p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+<script>
+const $=s=>document.querySelector(s),cv=$('#cv'),vid=$('#vid'),bar=$('#bar'),msg=$('#msg');
+const FPS=30,MAX=15;let frames=[],cur=0,yaw=0,pitch=0,zoom=1,speed=.5,playing=false,last=0,job=0,hands,result;
+const FINGERS=[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]];
+let gl,cam,scene,hand,balls,bones,palmGeo,arm;
+const PALM=[0,1,5,9,13,17],RAD=[.0125,.0115,.0108,.0105,.0108];
+const R=i=>i==0?.022:RAD[(i-1)/4|0]*[1.18,1.04,.9,.76][(i-1)%4];
+const EXTRA=[[0,5],[0,9],[0,13],[0,17],[5,9],[9,13],[13,17],[1,5],[2,5]];
+function init(){
+  gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.01,10);
+  scene.add(new THREE.HemisphereLight(0xfff4ec,0x3a3566,2.2));const sun=new THREE.DirectionalLight(0xffffff,1.9);sun.position.set(-1,1.5,2);scene.add(sun);
+  const rim=new THREE.DirectionalLight(0x6fd8ff,.9);rim.position.set(2,0,-1.5);scene.add(rim);
+  const skin=new THREE.MeshStandardMaterial({color:0xd99a78,roughness:.62,side:THREE.DoubleSide});
+  hand=new THREE.Group();scene.add(hand);
+  const ball=new THREE.SphereGeometry(1,24,18),mesh=g=>{const m=new THREE.Mesh(g,skin);hand.add(m);return m};
+  balls=Array.from({length:21},(_,i)=>{const m=mesh(ball);m.scale.setScalar(R(i));return m});
+  const list=[];FINGERS.forEach(g=>{list.push([0,g[0]]);for(let i=0;i<3;i++)list.push([g[i],g[i+1]])});list.push(...EXTRA);
+  bones=list.map(([i,j])=>{const ra=i==0?R(j)*1.15:R(i),rb=R(j);return{i,j,m:mesh(new THREE.CylinderGeometry(rb,ra,1,24,1,true))}});
+  arm=mesh(new THREE.CylinderGeometry(.024,.033,.1,28));
+  palmGeo=new THREE.BufferGeometry();palmGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(12*9),3));mesh(palmGeo).frustumCulled=false;
+}
+function draw(){
+  const f=frames[cur];if(!f||!f.p)return;if(!gl)init();
+  const w=cv.clientWidth,h=cv.clientHeight;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const P=f.p.map(([x,y,z])=>new THREE.Vector3(x,-y,-z));
+  const mid=PALM.reduce((s,i)=>s.add(P[i]),new THREE.Vector3()).divideScalar(6).lerp(P[9],.5);
+  P.forEach(v=>v.sub(mid));
+  balls.forEach((m,i)=>m.position.copy(P[i]));
+  const up=new THREE.Vector3(0,1,0);
+  bones.forEach(({i,j,m})=>{const d=P[j].clone().sub(P[i]),len=d.length();m.position.copy(P[i]).addScaledVector(d,.5);m.scale.set(1,len,1);m.quaternion.setFromUnitVectors(up,d.normalize())});
+  const back=P[0].clone().sub(P[9]).normalize();arm.position.copy(P[0]).addScaledVector(back,.048);arm.quaternion.setFromUnitVectors(up,back.clone().negate());
+  // lòng bàn tay có độ dày
+  const n=P[5].clone().sub(P[0]).cross(P[17].clone().sub(P[0])).normalize().multiplyScalar(.012),pos=palmGeo.attributes.position;let k=0;
+  for(const s of[1,-1])for(let t=1;t<5;t++)for(const i of[0,PALM[t],PALM[t+1]]){const v=P[i].clone().addScaledVector(n,s);pos.setXYZ(k++,v.x,v.y,v.z)}
+  pos.needsUpdate=true;palmGeo.computeVertexNormals();
+  hand.rotation.set(-pitch,yaw,0,'XYZ');
+  cam.position.set(0,0,.62/zoom*Math.max(1,.9/cam.aspect));cam.lookAt(0,0,0);gl.render(scene,cam);
+}
+function show(i){cur=i;bar.value=i;const t=i/FPS;if(Math.abs(vid.currentTime-t)>.02)vid.currentTime=t;draw();
+  msg.textContent=frames[i]&&frames[i].found?'':'Khung này máy không thấy rõ tay, đang giữ dáng gần nhất.'}
+function tick(now){if(playing){const step=Math.floor((now-last)/1000*FPS*speed);if(step>0){last=now;show((cur+step)%frames.length)}requestAnimationFrame(tick)}}
+function setPlay(v){playing=v;$('#play').textContent=v?'⏸ Dừng':'▶ Phát';if(v){last=performance.now();requestAnimationFrame(tick)}}
+const wait=(el,ev)=>new Promise((ok,no)=>{el.addEventListener(ev,ok,{once:true});el.addEventListener('error',no,{once:true})});
+const within=(el,ev,ms)=>new Promise((ok,no)=>{const end=()=>{clearTimeout(t);el.removeEventListener(ev,yes);el.removeEventListener('error',bad)},yes=()=>{end();ok()},bad=()=>{end();no(new Error('decode'))},t=setTimeout(yes,ms);el.addEventListener(ev,yes);el.addEventListener('error',bad)});
+async function seek(t){const s=within(vid,'seeked',3000);vid.currentTime=t;await s}
+// chọn bàn tay chuyển động nhiều nhất (tay đang quay), bỏ tay đang để yên
+function pick(all){
+  const tracks=[];
+  all.forEach((hs,i)=>{const used=new Set();hs.forEach(o=>{const w=o.img[0];let best=null,bd=.2;
+    tracks.forEach(t=>{const d=Math.hypot(w.x-t.x,w.y-t.y);if(!used.has(t)&&d<bd&&i-t.i<20){best=t;bd=d}});
+    if(!best){best={list:[],move:0,x:w.x,y:w.y};tracks.push(best)}else best.move+=bd;
+    used.add(best);best.x=w.x;best.y=w.y;best.i=i;best.list[i]=o})});
+  const top=tracks.sort((a,b)=>(b.move+b.list.filter(Boolean).length*.002)-(a.move+a.list.filter(Boolean).length*.002))[0];
+  return all.map((_,i)=>top&&top.list[i]||null);
+}
+async function run(n,box,label){
+  const c=document.createElement('canvas'),sw=box.w*vid.videoWidth,sh=box.h*vid.videoHeight,k=640/Math.max(sw,sh);
+  c.width=sw*k;c.height=sh*k;const g=c.getContext('2d'),all=[],me=job;hands.reset();
+  for(let i=0;i<n;i++){
+    await seek(Math.min(i/FPS+.001,vid.duration-.001));
+    g.drawImage(vid,box.x*vid.videoWidth,box.y*vid.videoHeight,sw,sh,0,0,c.width,c.height);result=null;await hands.send({image:c});
+    if(me!==job)throw new Error('cancel');
+    const L=result&&result.multiHandLandmarks||[];
+    all.push(L.map((p,j)=>({img:p.map(q=>({x:box.x+q.x*box.w,y:box.y+q.y*box.h})),world:result.multiHandWorldLandmarks[j].map(q=>[q.x,q.y,q.z])})));
+    msg.textContent=`${label} ${Math.round((i+1)/n*100)}%`;
+  }
+  return all;
+}
+async function scan(file){
+  const me=++job;setPlay(false);frames=[];$('#stage').style.display='none';
+  try{
+    msg.textContent='Đang mở video…';
+    // iPhone/iPad chỉ tải video sau khi được phát thử, nên phải gọi play() ngay lúc chọn file
+    vid.src=URL.createObjectURL(file);const meta=within(vid,'loadedmetadata',10000);
+    vid.play().then(()=>vid.pause()).catch(()=>{});await meta;
+    if(!vid.videoWidth)throw new Error('decode');
+    msg.textContent='Đang tải bộ nhận diện tay…';
+    if(!hands){const h=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'+f});
+      h.setOptions({maxNumHands:2,modelComplexity:1,minDetectionConfidence:.4,minTrackingConfidence:.4});h.onResults(r=>result=r);await h.initialize();hands=h}
+    await within(vid,'canplay',1500);vid.pause();
+    const n=Math.max(1,Math.floor(Math.min(vid.duration,MAX)*FPS));
+    let best=pick(await run(n,{x:0,y:0,w:1,h:1},'Bước 1/2: tìm tay…'));
+    const seen=best.filter(Boolean);
+    if(!seen.length){msg.textContent='Không thấy bàn tay nào trong video. Thử video rõ tay, sáng hơn, nền gọn hơn.';return}
+    // phóng to vùng có bàn tay rồi quét lại cho chính xác hơn
+    const xs=seen.flatMap(o=>o.img.map(q=>q.x)),ys=seen.flatMap(o=>o.img.map(q=>q.y));
+    const x0=Math.max(0,Math.min(...xs)-.08),y0=Math.max(0,Math.min(...ys)-.08),box={x:x0,y:y0,w:Math.min(1,Math.max(...xs)+.08)-x0,h:Math.min(1,Math.max(...ys)+.08)-y0};
+    if(box.w*box.h<.6){const again=pick(await run(n,box,'Bước 2/2: quét kỹ…'));if(again.filter(Boolean).length>=seen.length*.9)best=again}
+    window.scanned=best;
+    const raw=best.map(o=>o&&o.world);let prev=raw.find(Boolean);
+    const held=raw.map(p=>({p:p?(prev=p):prev,found:!!p}));
+    frames=held.map((f,i)=>{const a=held[i-1]||f,b=held[i+1]||f;return{found:f.found,p:f.p.map((q,j)=>q.map((v,x)=>(a.p[j][x]+2*v+b.p[j][x])/4)),img:best[i]&&best[i].img}});
+    bar.max=frames.length-1;$('#stage').style.display='block';show(0);
+    msg.textContent=`Xong. Máy thấy tay ở ${raw.filter(Boolean).length}/${n} khung.`;setPlay(true);
+  }catch(e){if(me!==job)return;console.error(e);msg.textContent=e.message==='decode'?'Trình duyệt này không đọc được định dạng video (thường là HEVC, hay gặp ở video tải từ TikTok). Mở bằng Safari trên iPhone/iPad, hoặc đổi video sang MP4 H.264.':'Bị lỗi khi xử lý: '+e.message}
+}
+$('#file').onchange=e=>e.target.files[0]&&scan(e.target.files[0]);
+bar.oninput=()=>{setPlay(false);show(+bar.value)};
+$('#play').onclick=()=>setPlay(!playing);
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{[yaw,pitch]=b.dataset.view.split(',').map(Number);draw()});
+const pts=new Map();let gap=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
+cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,e);
+  if(pts.size==1){yaw+=(e.clientX-o.clientX)*.01;pitch=Math.max(-1.57,Math.min(1.57,pitch-(e.clientY-o.clientY)*.01))}
+  else{const[a,b]=[...pts.values()],g=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)zoom=Math.max(.5,Math.min(3,zoom*g/gap));gap=g}draw()};
+cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*(e.deltaY<0?1.08:.93)));draw()};
+addEventListener('resize',draw);
+</script>
+</html>
