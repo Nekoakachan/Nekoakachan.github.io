@@ -37,72 +37,193 @@ import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
 const $=s=>document.querySelector(s),cv=$('#cv'),vid=$('#vid'),bar=$('#bar'),msg=$('#msg');
 const FPS=30,MAX=15;let frames=[],cur=0,yaw=0,pitch=0,zoom=1,speed=.5,playing=false,last=0,job=0,hands,result;
 const FINGERS=[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]];
-let gl,cam,scene,root,shown,rigs={},arm,nails,pen,right=true,penLen=.2;
-const V=()=>new THREE.Vector3(),URLS='https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0.20/dist/profiles/generic-hand/';
+// ===== Chuyển động: dựng lại tay theo khớp thật, lọc khung đoán sai =====
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
+const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const MCP=[5,9,13,17];
+const median=(a,r)=>a.map((_,i)=>med(a.slice(Math.max(0,i-r),i+r+1)));
+const gauss=(a,s)=>{const r=Math.ceil(s*2.5);return a.map((_,i)=>{let t=0,w=0;for(let k=-r;k<=r;k++){const j=clamp(i+k,0,a.length-1),g=Math.exp(-k*k/2/s/s);t+=a[j]*g;w+=g}return t/w})};
+const smooth=(series,s=2,m=2)=>gauss(median(series,m),s);
+function palmQuat(p,sign){
+  const x=p[9].clone().sub(p[0]).normalize();
+  const n=p[5].clone().sub(p[0]).cross(p[17].clone().sub(p[0])).multiplyScalar(sign);
+  const z=n.addScaledVector(x,-n.dot(x)).normalize(),y=z.clone().cross(x);
+  return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+}
+// Bỏ những khung lật úp/ngửa đột ngột (một camera hay đoán nhầm), rồi làm mượt
+function steadyQuats(qs,found){
+  const n=qs.length,keep=new Array(n).fill(false);
+  // chọn chuỗi khung dài nhất mà hướng tay đổi hợp lý giữa các khung liền nhau
+  const score=new Array(n).fill(-1e9),from=new Array(n).fill(-1);
+  for(let i=0;i<n;i++){if(!found[i])continue;score[i]=1;for(let j=Math.max(0,i-30);j<i;j++){if(!found[j]||qs[i].angleTo(qs[j])>Math.min(2.4,.4+.2*(i-j)))continue;
+    const v=score[j]+1-.15*(i-j-1)-.25*qs[i].angleTo(qs[j]);if(v>score[i]){score[i]=v;from[i]=j}}}
+  for(let i=score.indexOf(Math.max(...score));i>=0;i=from[i])keep[i]=true;
+  const idx=keep.map((k,i)=>k?i:-1).filter(i=>i>=0);
+  const filled=qs.map((_,i)=>{let a=idx[0],b=idx[idx.length-1];for(const j of idx){if(j<=i)a=j;if(j>=i){b=j;break}}
+    if(i<a)return qs[a].clone();if(i>b)return qs[b].clone();return a===b?qs[a].clone():qs[a].clone().slerp(qs[b],(i-a)/(b-a))});
+  let prev=filled[0];filled.forEach(q=>{if(q.dot(prev)<0)q.set(-q.x,-q.y,-q.z,-q.w);prev=q});
+  const c=['x','y','z','w'].map(k=>gauss(filled.map(q=>q[k]),2.5));
+  return{quats:filled.map((_,i)=>Q().set(c[0][i],c[1][i],c[2][i],c[3][i]).normalize()),keep};
+}
+let model;
+function analyse(best){
+  const raw=[];let prev=best.find(Boolean).world;
+  best.forEach(o=>raw.push((o?(prev=o.world):prev).map(([x,y,z])=>V(x,-y,-z))));
+  const sign=right?-1:1,found=best.map(Boolean);
+  const {quats,keep}=steadyQuats(raw.map(p=>palmQuat(p,sign)),found);
+  // toạ độ trong lòng bàn tay của từng khung
+  const rawQ=raw.map(p=>palmQuat(p,sign).invert());
+  const loc=raw.map((p,i)=>p.map(v=>v.clone().sub(p[0]).applyQuaternion(rawQ[i])));
+  const good=loc.filter((_,i)=>keep[i]);
+  const len=(a,b)=>med(good.map(p=>p[a].distanceTo(p[b])));
+  const size=len(0,9);
+  const base={};[1,...MCP].forEach(j=>{base[j]=V(...['x','y','z'].map(k=>med(good.map(p=>p[j][k]*size/p[9].length()))))});
+  const bones={};[[2,1],[3,2],[4,3]].forEach(([b,a])=>bones[b]=len(a,b));
+  MCP.forEach(m=>{bones[m+1]=len(m,m+1);bones[m+2]=len(m+1,m+2);bones[m+3]=len(m+2,m+3)});
+  const series=[];const add=a=>series.push(a);
+  // bốn ngón dài: dạng/khép + gập 3 khớp, trong giới hạn người thật
+  MCP.forEach(m=>{
+    const d=(p,a,b)=>p[b].clone().sub(p[a]).normalize();
+    const splay=Math.atan2(base[m].y,base[m].x);
+    const abd=[],f1=[],f2=[],f3=[];
+    loc.forEach(p=>{const d1=d(p,m,m+1),d2=d(p,m+1,m+2),d3=d(p,m+2,m+3);
+      const a=clamp(Math.asin(clamp(d1.y,-1,1)),splay-.3,splay+.3),mcp=clamp(Math.atan2(-d1.z,d1.x),-.35,1.55),pip=clamp(d1.angleTo(d2),0,1.75);
+      abd.push(a);f1.push(mcp);f2.push(pip);f3.push(clamp(d2.angleTo(d3)*.35+pip*.43,0,1.35))});
+    [abd,f1,f2,f3].forEach(s=>add(smooth(s,2.2)));
+  });
+  // ngón cái: hướng từng đốt, không cho bẻ quá góc
+  const tdir=[[1,2],[2,3],[3,4]].map(([a,b])=>loc.map(p=>p[b].clone().sub(p[a]).normalize()));
+  const mean0=V(...['x','y','z'].map(k=>med(tdir[0].filter((_,i)=>keep[i]).map(v=>v[k])))).normalize();
+  const limit=(v,ref,max)=>{const a=ref.angleTo(v);return a>max?ref.clone().lerp(v,max/a).normalize():v};
+  const t0=tdir[0].map(v=>limit(v,mean0,.8));
+  const ts=v=>{const c=['x','y','z'].map(k=>smooth(v.map(q=>q[k]),2.2));return v.map((_,i)=>V(c[0][i],c[1][i],c[2][i]).normalize())};
+  const s0=ts(t0),s1=ts(tdir[1].map((v,i)=>limit(v,t0[i],.9))),s2=ts(tdir[2].map((v,i)=>limit(v,tdir[1][i],1.1)));
+  model={quats,base,bones,series,thumb:[s0,s1,s2],found:keep,k:size/.095,raw};
+  return model;
+}
+// dựng 21 điểm từ bộ tham số (đã lọc) tại thời điểm t, có nội suy giữa hai khung
+function pose(t){
+  const n=model.quats.length,i=clamp(Math.floor(t),0,n-1),j=Math.min(n-1,i+1),u=clamp(t-i,0,1),L=s=>s[i]+(s[j]-s[i])*u;
+  const q=model.quats[i].clone().slerp(model.quats[j],u),P=Array(21);P[0]=V();
+  MCP.forEach((m,f)=>{P[m]=model.base[m].clone();const a=L(model.series[f*4]);let flex=0,p=P[m];
+    for(let s=0;s<3;s++){flex+=L(model.series[f*4+1+s]);p=p.clone().addScaledVector(V(Math.cos(a)*Math.cos(flex),Math.sin(a),-Math.cos(a)*Math.sin(flex)),model.bones[m+1+s]);P[m+1+s]=p}});
+  P[1]=model.base[1].clone();let p=P[1];
+  model.thumb.forEach((d,s)=>{p=p.clone().addScaledVector(d[i].clone().lerp(d[j],u).normalize(),model.bones[2+s]);P[2+s]=p});
+  P.forEach(v=>v.applyQuaternion(q));
+  const mid=[0,5,9,13,17].reduce((s,x)=>s.add(P[x]),V()).divideScalar(5).lerp(P[9],.4);
+  P.forEach(v=>v.sub(mid));
+  return P;
+}
+// ===== Bút: làm mượt và không cho đi xuyên qua tay =====
+const PENR=.0063;
+function capsules(P){const k=model.k,list=[];
+  for(const m of MCP){list.push([P[0],P[m],.0135*k],[P[m],P[m+1],.0098*k],[P[m+1],P[m+2],.0088*k],[P[m+2],P[m+3],.0078*k])}
+  list.push([P[0],P[1],.015*k],[P[1],P[2],.0125*k],[P[2],P[3],.0105*k],[P[3],P[4],.009*k],[P[5],P[17],.0125*k],[P[1],P[5],.01*k]);return list}
+const line=new THREE.Line3(),ta=V(),tb=V();
+function closest(a,b,c,d){ // cặp điểm gần nhất giữa hai đoạn thẳng
+  const d1=b.clone().sub(a),d2=d.clone().sub(c),r=a.clone().sub(c),A=d1.dot(d1),E=d2.dot(d2),F=d2.dot(r),C=d1.dot(r),B=d1.dot(d2),den=A*E-B*B;
+  let s=den>1e-12?clamp((B*F-C*E)/den,0,1):0,t=(B*s+F)/E;if(t<0){t=0;s=clamp(-C/A,0,1)}else if(t>1){t=1;s=clamp((B-C)/A,0,1)}
+  return[a.clone().addScaledVector(d1,s),c.clone().addScaledVector(d2,t),s]}
+function resolve(center,dir,half,caps,side,rounds){
+  const off=V();
+  for(let it=0;it<rounds;it++){let moved=false;
+    for(const[a,b,r]of caps){const c=center.clone().add(off),[x,y]=closest(c.clone().addScaledVector(dir,-half),c.clone().addScaledVector(dir,half),a,b),need=r+PENR,d=x.distanceTo(y);
+      if(d>=need)continue;
+      // đẩy chủ yếu theo chiều sâu (chiều camera không đo được)
+      const n=d>1e-5?x.clone().sub(y).divideScalar(d):V(0,0,side);n.z+=side*1.2;n.normalize();off.addScaledVector(n,(need-d)*.9);moved=true}
+    if(!moved)break}
+  return off}
+function penetration(c,dir,half,caps){let w=0;for(const[a,b,r]of caps){const[x,y]=closest(c.clone().addScaledVector(dir,-half),c.clone().addScaledVector(dir,half),a,b);w=Math.max(w,r+PENR-x.distanceTo(y))}return w}
+function planPen(best,{pen,L,P}){
+  const W=model.raw,n=W.length,mean=a=>a.reduce((s,v)=>s.add(v),V()).divideScalar(a.length);
+  const scale=med(W.map((w,i)=>{const c=mean(w.slice()),ix=P[i].reduce((s,q)=>s+q[0],0)/21,iy=P[i].reduce((s,q)=>s+q[1],0)/21;let a=0,b=0;for(let j=0;j<21;j++){a+=(w[j].x-c.x)**2+(w[j].y-c.y)**2;b+=(P[i][j][0]-ix)**2+(P[i][j][1]-iy)**2}return Math.sqrt(a/b)}));
+  const have=pen.map((p,i)=>p?i:-1).filter(i=>i>=0);if(have.length<n*.25){model.pen=null;return}
+  const rel=[],ang=[];let last=null;
+  for(let i=0;i<n;i++){let a=have[0],b=have[have.length-1];for(const j of have){if(j<=i)a=j;if(j>=i){b=j;break}}
+    const u=b>a?clamp((i-a)/(b-a),0,1):0,f=k=>{const p=pen[k],ix=P[k].reduce((s,q)=>s+q[0],0)/21,iy=P[k].reduce((s,q)=>s+q[1],0)/21;return[(p[0]-ix)*scale,-(p[1]-iy)*scale,-p[2]]};
+    const A=f(a),B=f(b);let d=B[2]-A[2];d-=Math.PI*Math.round(d/Math.PI);let an=A[2]+d*u;if(last!==null)an+=Math.PI*Math.round((last-an)/Math.PI);last=an;
+    rel.push([A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u]);ang.push(an)}
+  const x=smooth(rel.map(r=>r[0]),1.2,1),y=smooth(rel.map(r=>r[1]),1.2,1),an=gauss(ang,.9),half=L*scale/2;
+  // vị trí ngang theo video (tính từ tâm bàn tay), chiều sâu theo khớp gần nhất
+  const frames=[];let side=1,zp=null;
+  for(let i=0;i<n;i++){const H=pose(i),hc=mean(H.slice()),c=V(hc.x+x[i],hc.y+y[i],0),dir=V(Math.cos(an[i]),Math.sin(an[i]),0),caps=capsules(H);
+    const near=H.map(v=>[Math.hypot(v.x-c.x,v.y-c.y),v.z]).sort((a,b)=>a[0]-b[0]).slice(0,3);c.z=near.reduce((s,v)=>s+v[1],0)/3;
+    // chọn nằm trước hay sau ngón: ít phải dời nhất, và ít đổi bên
+    const cost=s=>{const o=resolve(c,dir,half,caps,s,24),p=c.clone().add(o);return{p,v:o.length()+(zp===null?0:Math.abs(p.z-zp)*1.5)+(s!==side?.006:0)+penetration(p,dir,half,caps)*3,s}};
+    const a=cost(1),b=cost(-1),best_=a.v<=b.v?a:b;side=best_.s;zp=best_.p.z;frames.push({c:best_.p,dir,caps,side})}
+  const sm=['x','y','z'].map(k=>gauss(frames.map(f=>f.c[k]),1.3));
+  model.pen={half,frames:frames.map((f,i)=>{const c=V(sm[0][i],sm[1][i],sm[2][i]);c.add(resolve(c,f.dir,half,f.caps,f.side,30));return{c,a:an[i]}})};
+}
+// ===== Vẽ =====
+let gl,cam,scene,root,rigs={},shown,arm,nails,pen,right=true,data0;
+const URLS='https://cdn.jsdelivr.net/npm/@webxr-input-profiles/assets@1.0.20/dist/profiles/generic-hand/';
 const NAMES=['wrist','thumb-metacarpal','thumb-phalanx-proximal','thumb-phalanx-distal','thumb-tip'];
 for(const f of['index','middle','ring','pinky'])for(const s of['metacarpal','phalanx-proximal','phalanx-intermediate','phalanx-distal','tip'])NAMES.push(f+'-finger-'+s);
 const TIPS=[4,9,14,19,24];
-// đổi 21 điểm của bộ nhận diện thành 25 khớp của mô hình
-function joints(P){const J=[P[0],P[1],P[2],P[3],P[4]];for(const m of[5,9,13,17]){J.push(P[0].clone().lerp(P[m],.3),P[m],P[m+1],P[m+2],P[m+3])}return J}
+function joints(P){const J=[P[0],P[1],P[2],P[3],P[4]];for(const m of MCP){J.push(P[0].clone().lerp(P[m],.3),P[m],P[m+1],P[m+2],P[m+3])}return J}
 const dorsal=(J,s)=>J[6].clone().sub(J[0]).cross(J[21].clone().sub(J[0])).normalize().multiplyScalar(s);
 function bases(J){const across=J[21].clone().sub(J[6]),thumbSide=J[6].clone().sub(J[0]);
   return J.map((p,i)=>{const tip=i==4||(i>4&&(i-4)%5==0),x=(i==0?J[11].clone().sub(p):tip?p.clone().sub(J[i-1]):J[i+1].clone().sub(p)).normalize();
     const side=i>0&&i<5?thumbSide:across,y=side.clone().addScaledVector(x,-side.dot(x)).normalize(),z=x.clone().cross(y);
-    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))})}
+    return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))})}
 function loadHand(isRight){
   const key=isRight?'right':'left';
   return rigs[key]||(rigs[key]=fetchHand(isRight,key).catch(e=>{delete rigs[key];throw e}));
 }
 async function fetchHand(isRight,key){
   const g=await new GLTFLoader().loadAsync(URLS+key+'.glb');let mesh;g.scene.traverse(o=>{if(o.isSkinnedMesh)mesh=o});g.scene.updateMatrixWorld(true);
-  const bones=NAMES.map(n=>g.scene.getObjectByName(n)),rest=bones.map(b=>b.getWorldPosition(V())),bind=bones.map(b=>b.getWorldQuaternion(new THREE.Quaternion()));
+  const bones=NAMES.map(n=>g.scene.getObjectByName(n)),rest=bones.map(b=>b.getWorldPosition(V())),bind=bones.map(b=>b.getWorldQuaternion(Q()));
   const s=isRight?-1:1,d=dorsal(rest,s),basis=bases(rest);
-  // mu bàn tay sẫm hơn, lòng bàn tay hồng sáng hơn
   const N=mesh.geometry.attributes.normal,col=new Float32Array(N.count*3),back=new THREE.Color(0xc4825f),palm=new THREE.Color(0xf6c3ae),c=new THREE.Color(),n=V();
-  for(let i=0;i<N.count;i++){n.fromBufferAttribute(N,i).transformDirection(mesh.matrixWorld);const t=Math.max(0,Math.min(1,.5+n.dot(d)*1.4));c.copy(palm).lerp(back,t);col.set([c.r,c.g,c.b],i*3)}
+  for(let i=0;i<N.count;i++){n.fromBufferAttribute(N,i).transformDirection(mesh.matrixWorld);const t=clamp(.5+n.dot(d)*1.4,0,1);c.copy(palm).lerp(back,t);col.set([c.r,c.g,c.b],i*3)}
   mesh.geometry.setAttribute('color',new THREE.BufferAttribute(col,3));mesh.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55});mesh.frustumCulled=false;
-  const size=rest[0].distanceTo(rest[11]);
-  const nailDir=TIPS.map(i=>d.clone().applyQuaternion(basis[i].clone().invert()));
-  return {scene:g.scene,bones,bind,basis,s,size,nailDir};
+  return{scene:g.scene,bones,bind,basis,s,size:rest[0].distanceTo(rest[11]),nailDir:TIPS.map(i=>d.clone().applyQuaternion(basis[i].clone().invert()))};
 }
-async function init(){
+function init(){
+  if(gl)return;
   gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});gl.setPixelRatio(Math.min(devicePixelRatio||1,2));
   scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,.01,10);
   scene.add(new THREE.HemisphereLight(0xfff4ec,0x2c2a55,2.1));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-1,1.5,2);scene.add(sun);
   const rim=new THREE.DirectionalLight(0x6fd8ff,1.1);rim.position.set(2,0,-1.5);scene.add(rim);
   root=new THREE.Group();scene.add(root);
-  arm=new THREE.Mesh(new THREE.CylinderGeometry(.021,.025,.085,32),new THREE.MeshStandardMaterial({color:0xd89c7c,roughness:.6}));root.add(arm);
+  // cẳng tay mờ dần về phía khuỷu
+  const a=document.createElement('canvas');a.width=4;a.height=64;const g=a.getContext('2d'),gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,4,64);
+  arm=new THREE.Mesh(new THREE.CylinderGeometry(.021,.026,.1,32,1,true),new THREE.MeshStandardMaterial({color:0xd49a7a,roughness:.6,alphaMap:new THREE.CanvasTexture(a),transparent:true,side:THREE.DoubleSide}));arm.rotation.order='XYZ';root.add(arm);
   const nm=new THREE.MeshStandardMaterial({color:0xffdcd6,roughness:.25});
-  nails=TIPS.map((_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),nm);m.scale.set(.0062,i?.0045:.0058,.0018);root.add(m);return m});
+  nails=TIPS.map((_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),nm);root.add(m);return m});
   pen=new THREE.Group();root.add(pen);
   const part=(r,from,to,color)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,to-from,24),new THREE.MeshStandardMaterial({color,roughness:.35}));m.position.y=(from+to)/2;pen.add(m)};
   part(.0042,-.5,.5,0xf4f4f4);part(.0062,-.5,-.34,0x35d6f5);part(.0062,.34,.5,0xff4fa3);part(.0064,-.34,-.31,0x222222);part(.0064,.31,.34,0x222222);
 }
-async function draw(){
-  const f=frames[cur];if(!f||!f.p)return;if(!gl)await init();
-  const rig=await loadHand(right);if(shown!==rig){if(shown)root.remove(shown.scene);root.add(rig.scene);shown=rig}
-  if(f!==frames[cur])return; // đã sang khung khác trong lúc chờ
-  const w=cv.clientWidth,h=cv.clientHeight;gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  const P=f.p.map(([x,y,z])=>new THREE.Vector3(x,-y,-z));
-  const mid=[0,5,9,13,17].reduce((s,i)=>s.add(P[i]),V()).divideScalar(5).lerp(P[9],.4);
-  P.forEach(v=>v.sub(mid));
-  const J=joints(P),B=bases(J),k=J[0].distanceTo(J[11])/rig.size;
+async function useHand(){init();const rig=await loadHand(right);if(shown!==rig){if(shown)root.remove(shown.scene);root.add(rig.scene);shown=rig}}
+function draw(t=cur){
+  if(!shown||!model)return;const rig=shown;
+  const w=cv.clientWidth,h=cv.clientHeight;if(gl.domElement.width!==Math.round(w*gl.getPixelRatio())||gl.domElement.height!==Math.round(h*gl.getPixelRatio()))gl.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const P=pose(t),J=joints(P),B=bases(J),k=J[0].distanceTo(J[11])/rig.size;
   rig.bones.forEach((b,i)=>{b.position.copy(J[i]);b.quaternion.copy(B[i]).multiply(rig.basis[i].clone().invert()).multiply(rig.bind[i]);b.scale.setScalar(k)});
   TIPS.forEach((i,n)=>{const out=rig.nailDir[n].clone().applyQuaternion(B[i]),along=J[i].clone().sub(J[i-1]).normalize();out.addScaledVector(along,-out.dot(along)).normalize();
-    nails[n].position.copy(J[i]).addScaledVector(along,-.011*k).addScaledVector(out,.0048*k);const y=out.clone().cross(along);nails[n].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(along,y,along.clone().cross(y)))});
-  const up=new THREE.Vector3(0,1,0),back=P[0].clone().sub(P[9]).normalize();arm.scale.setScalar(k);arm.position.copy(J[0]).addScaledVector(back,.04*k);arm.quaternion.setFromUnitVectors(up,back.clone().negate());
-  pen.visible=!!f.pen;
-  if(f.pen){pen.position.set(f.pen.x,-f.pen.y,-f.pen.z).sub(mid);pen.quaternion.setFromUnitVectors(up,new THREE.Vector3(Math.cos(f.pen.a),-Math.sin(f.pen.a),0));pen.scale.set(1,penLen,1)}
+    nails[n].position.copy(J[i]).addScaledVector(along,-.011*k).addScaledVector(out,.0048*k);nails[n].scale.set(.006*k,(n?.0044:.0056)*k,.0017*k);const y=out.clone().cross(along);nails[n].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(along,y,along.clone().cross(y)))});
+  const back=P[0].clone().sub(P[9]).normalize();arm.scale.setScalar(k);arm.position.copy(J[0]).addScaledVector(back,.046*k);arm.quaternion.setFromUnitVectors(V(0,1,0),back.clone().negate());
+  pen.visible=!!model.pen;
+  if(model.pen){const F=model.pen.frames,i=clamp(Math.floor(t),0,F.length-1),j=Math.min(F.length-1,i+1),u=clamp(t-i,0,1),a=F[i].a+(F[j].a-F[i].a)*u;
+    pen.position.copy(F[i].c).lerp(F[j].c,u);pen.quaternion.setFromUnitVectors(V(0,1,0),V(Math.cos(a),Math.sin(a),0));pen.scale.set(1,model.pen.half*2,1)}
   root.rotation.set(-pitch,yaw,0,'XYZ');
   cam.position.set(0,0,.72/zoom*Math.max(1,.9/cam.aspect));cam.lookAt(0,0,0);gl.render(scene,cam);
-  // ghi rõ tay úp hay ngửa
   const d=dorsal(J,rig.s),seen=d.clone().applyEuler(root.rotation).z,updown=d.y*.82+d.z*.57; // giả định máy quay chéo từ trên xuống
-  $('#face').textContent=(updown>.35?'Tay ÚP':updown<-.35?'Tay NGỬA':'Tay NGHIÊNG')+' · đang nhìn '+(seen>.25?'MU bàn tay':seen<-.25?'LÒNG bàn tay':'cạnh bàn tay');
+  const text=(updown>.35?'Tay ÚP':updown<-.35?'Tay NGỬA':'Tay NGHIÊNG')+' · đang nhìn '+(seen>.25?'MU bàn tay':seen<-.25?'LÒNG bàn tay':'cạnh bàn tay');
+  if($('#face').textContent!==text)$('#face').textContent=text;
 }
-function show(i){cur=i;bar.value=i;const t=i/FPS;if(Math.abs(vid.currentTime-t)>.02)vid.currentTime=t;draw();
-  msg.textContent=frames[i]&&frames[i].found?'':'Khung này máy không thấy rõ tay, đang giữ dáng gần nhất.'}
-function tick(now){if(playing){const step=Math.floor((now-last)/1000*FPS*speed);if(step>0){last=now;show((cur+step)%frames.length)}requestAnimationFrame(tick)}}
-function setPlay(v){playing=v;$('#play').textContent=v?'⏸ Dừng':'▶ Phát';if(v){last=performance.now();requestAnimationFrame(tick)}}
+// ===== Phát: video tự chạy, hình 3D bám theo từng nhịp màn hình =====
+function status(){const sure=model.found.filter(Boolean).length,t=model.found[Math.round(cur)]?`Máy đọc chắc ${Math.round(sure/model.found.length*100)}% số khung.`:'Đoạn này máy đoán không chắc, đang nối mượt từ khung gần đó.';if(msg.textContent!==t)msg.textContent=t}
+function show(i){cur=i;bar.value=i;vid.currentTime=i/FPS;draw();status()}
+function tick(now){
+  if(!playing)return;const n=model.quats.length,dt=(now-last)/1000;last=now;
+  if(!vid.paused){const t=vid.currentTime*FPS;if(t>=n-1){vid.currentTime=0;cur=0}else cur=Math.abs(t-cur)>4?t:Math.max(cur+dt*FPS*speed*.5,Math.min(t,cur+dt*FPS*speed*1.5))}
+  else cur=(cur+dt*FPS*speed)%(n-1);
+  bar.value=Math.round(cur);draw(cur);status();requestAnimationFrame(tick)}
+function setPlay(v){playing=v;$('#play').textContent=v?'⏸ Dừng':'▶ Phát';
+  if(v){last=performance.now();vid.playbackRate=speed;vid.play().catch(()=>{});requestAnimationFrame(tick)}else vid.pause()}
+async function build(best,found){data0=[best,found];analyse(best);planPen(best,found);await useHand()}
 const wait=(el,ev)=>new Promise((ok,no)=>{el.addEventListener(ev,ok,{once:true});el.addEventListener('error',no,{once:true})});
 
 // Dò cây bút: tìm vạch sáng, mảnh, đang chuyển động ở gần bàn tay
@@ -164,24 +285,6 @@ async function run(n,box,label,keep){
   return all;
 }
 
-const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
-function build(best,{pen,L,P}){
-  let prev=best.find(Boolean).world;
-  const held=best.map(o=>({p:o?(prev=o.world):prev,found:!!o}));
-  const W=held.map((f,i)=>{const a=held[i-1]||f,b=held[i+1]||f;return f.p.map((q,j)=>q.map((v,x)=>(a.p[j][x]+2*v+b.p[j][x])/4))});
-  // đổi tọa độ bút từ ảnh sang không gian 3D cùng tỉ lệ với bàn tay
-  const mean=(a,k)=>a.reduce((s,q)=>s+q[k],0)/a.length;
-  const scale=med(W.map((w,i)=>{const ix=mean(P[i],0),iy=mean(P[i],1),wx=mean(w,0),wy=mean(w,1);let a=0,b=0;for(let j=0;j<21;j++){a+=(w[j][0]-wx)**2+(w[j][1]-wy)**2;b+=(P[i][j][0]-ix)**2+(P[i][j][1]-iy)**2}return Math.sqrt(a/b)}));
-  const pens=pen.map((p,i)=>{
-    if(!p){let a=i,b=i;while(a>=0&&!pen[a])a--;while(b<pen.length&&!pen[b])b++;
-      if(a<0||b>=pen.length||b-a>12)return null;const t=(i-a)/(b-a);let d=pen[b][2]-pen[a][2];d-=Math.PI*Math.round(d/Math.PI);
-      p=[pen[a][0]+(pen[b][0]-pen[a][0])*t,pen[a][1]+(pen[b][1]-pen[a][1])*t,pen[a][2]+d*t]}
-    const w=W[i],near=P[i].map((q,j)=>[Math.hypot(q[0]-p[0],q[1]-p[1]),j]).sort((a,b)=>a[0]-b[0]).slice(0,3);
-    return{x:mean(w,0)+(p[0]-mean(P[i],0))*scale,y:mean(w,1)+(p[1]-mean(P[i],1))*scale,z:near.reduce((s,n)=>s+w[n[1]][2],0)/3-.012,a:p[2]}});
-  // giữ đầu bút không bị đảo giữa hai khung
-  let last=null;pens.forEach(p=>{if(!p)return;if(last!==null)p.a+=Math.PI*Math.round((last-p.a)/Math.PI);last=p.a});
-  frames=W.map((p,i)=>({p,found:held[i].found,pen:pens[i]}));penLen=L*scale;
-}
 async function scan(file){
   const me=++job;setPlay(false);frames=[];$('#stage').style.display='none';
   try{
@@ -206,17 +309,17 @@ async function scan(file){
     const found=await findPen(best);if(me!==job)return;window.pens=found.pen;
     // đoán tay trái/phải (bộ nhận diện giả định ảnh bị lật gương)
     right=best.reduce((s,o)=>s+(o?(o.label==='Left'?1:-1):0),0)>=0;
-    build(best,found);
-    bar.max=frames.length-1;$('#stage').style.display='block';show(0);
+    await build(best,found);if(me!==job)return;
+    frames=best;bar.max=best.length-1;$('#stage').style.display='block';vid.loop=true;show(0);
     msg.textContent=`Xong. Máy thấy tay ở ${best.filter(Boolean).length}/${n} khung.`;setPlay(true);
   }catch(e){if(me!==job)return;console.error(e);msg.textContent=e.message==='decode'?'Trình duyệt này không đọc được định dạng video (thường là HEVC, hay gặp ở video tải từ TikTok). Mở bằng Safari trên iPhone/iPad, hoặc đổi video sang MP4 H.264.':'Bị lỗi khi xử lý: '+e.message}
 }
 $('#file').onchange=e=>e.target.files[0]&&scan(e.target.files[0]);
 bar.oninput=()=>{setPlay(false);show(+bar.value)};
 $('#play').onclick=()=>setPlay(!playing);
-document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;vid.playbackRate=speed;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))});
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{[yaw,pitch]=b.dataset.view.split(',').map(Number);draw()});
-$('#flip').onclick=()=>{right=!right;draw()};
+$('#flip').onclick=async()=>{right=!right;await build(...data0);draw()};
 const pts=new Map();let gap=0;
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
