@@ -215,6 +215,7 @@ header .btn{white-space:nowrap}@media(max-width:440px){header .brand{font-size:1
 
 
 <a class="tile" href="#" onclick="showPage('experience');return false"><div class="ico"><span aria-hidden="true" class="ps-icon experience" style="--icon-color:#ff7aa8"><svg role="img" viewbox="0 0 64 64"><ellipse class="orbit" cx="32" cy="32" rx="25" ry="13" transform="rotate(-38 32 32)"></ellipse><g transform="rotate(-38 32 32)"><rect class="barrel" height="10" rx="5" width="40" x="9" y="27"></rect><rect class="grip" height="10" rx="2" width="12" x="22" y="27"></rect><path class="tip" d="M49 27 L58 32 L49 37 Z"></path><path class="cap" d="M9 27 L4 32 L9 37 Z"></path></g><circle class="spark" cx="48" cy="12" r="3"></circle><path class="trail" d="M12 49 Q22 57 34 52"></path></svg></span></div><div><h3>Chia sẻ kinh nghiệm</h3><p>Mẹo tập luyện và góc nhìn từ người chơi.</p></div><div class="arrow">Đọc thêm →</div></a>
+<a class="tile" href="./tap-trick.html"><div><h3>Tập theo video</h3><p>Dán link YouTube để lật gương, lặp lại đoạn khó.</p></div><div class="arrow">Mở công cụ →</div></a>
 
 </div></div>
 <div class="hub-group"><div class="group-head"><span class="group-icon">🖊️</span><div><h3>Bút quay</h3><p>Làm bút, pen mod và review.</p></div></div><div class="tiles">
@@ -657,4 +658,10 @@ fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():n
  }
 }).catch(()=>{});
 })();</script>
+<script>
+/* Nút lật gương, lặp đoạn dưới các video hướng dẫn */
+['basic','advanced','linkage','mod'].forEach(k=>{const f=document.getElementById(k+'-iframe');if(!f)return;const a=document.createElement('a');a.href='./tap-trick.html';a.textContent='⇋ Lật gương, lặp đoạn video này';a.style.cssText='display:block;margin:12px auto 4px;padding:12px 18px;width:max-content;max-width:100%;border:2px solid #38e1ff;border-radius:999px;color:#38e1ff;font-weight:700;text-align:center;text-decoration:none';
+a.onclick=()=>{const m=f.src.match(/embed\/([\w-]{11})/);if(m)a.href='./tap-trick.html?from='+k+'&v='+m[1]};
+const g=f.closest('.page').querySelector('.video-grid');if(g){a.style.position='relative';a.style.marginBottom='18px';g.before(a)}else f.parentElement.after(a)});
+</script>
 </body></html>

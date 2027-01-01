@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tập theo video - Neko</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0a24;color:#eef0ff;font-family:Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 16px 40px}a{color:#38e1ff}h1{font-size:26px;margin:10px 0 6px}p{color:#b9b6e0;font-size:15px;line-height:1.5;margin:0 0 14px}
+form{display:flex;gap:8px}input[type=text]{flex:1;min-width:0;background:#17153d;border:2px solid #3a3580;border-radius:12px;color:#fff;font-size:16px;padding:12px 14px}
+button{background:#17153d;border:2px solid #3a3580;border-radius:12px;color:#fff;font:600 15px inherit;font-family:inherit;padding:11px 14px;min-height:46px;cursor:pointer}
+button.main{background:#ff3d9a;border-color:#ff3d9a}button.on{background:#38e1ff;border-color:#38e1ff;color:#0b0a24}button:disabled{opacity:.45}
+#err{color:#ffd23f;font-size:14px;min-height:20px;margin:8px 0}
+#box{display:none}#frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:0 auto}#frame.tall{aspect-ratio:9/16;max-height:70vh}
+#flip,#flip iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#flip.m{transform:scaleX(-1)}
+#track{position:relative;height:34px;margin:10px 0 2px;touch-action:none;cursor:pointer}#track:before{content:"";position:absolute;left:0;right:0;top:14px;height:6px;border-radius:6px;background:#2b2864}
+#part{position:absolute;top:10px;height:14px;background:#ffd23f66;border-left:3px solid #ffd23f;border-right:3px solid #ffd23f;border-radius:3px;display:none}#done{position:absolute;left:0;top:14px;height:6px;border-radius:6px;background:#ff3d9a}#dot{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff}
+#time{display:flex;justify-content:space-between;font-size:13px;color:#b9b6e0;font-variant-numeric:tabular-nums;min-height:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row>*{flex:1 1 auto}
+</style></head><body><main>
+<a href="./" id="back">← Trang chủ</a>
+<h1>Tập theo video</h1>
+<p>Dán link YouTube vào để lật gương video hoặc lặp đi lặp lại đúng đoạn bạn đang tập.</p>
+<form id="f"><input id="url" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube..." aria-label="Link YouTube"><button class="main">Mở</button></form>
+<div id="err" role="status"></div>
+<div id="box">
+<div id="frame"><div id="flip"><div id="yt"></div></div></div>
+<div id="track" role="slider" tabindex="0" aria-label="Thời điểm trong video" aria-valuemin="0"><div id="part"></div><div id="done"></div><div id="dot"></div></div>
+<div id="time"><span id="now">0:00.0</span><span id="loop"></span><span id="end">0:00</span></div>
+<div class="row"><button id="play" class="main">▶ Phát</button><button id="b1">−1 giây</button><button id="f1">+1 giây</button><button id="mir" aria-pressed="false">⇋ Lật gương</button></div>
+<div class="row"><button id="A">Bắt đầu đoạn (A)</button><button id="B">Hết đoạn (B)</button><button id="clr" disabled>Bỏ lặp</button></div>
+<div class="row" id="sp"><button data-s="0.25">0.25×</button><button data-s="0.5">0.5×</button><button data-s="0.75">0.75×</button><button data-s="1" class="on">1×</button></div>
+</div></main>
+<script>
+const $=s=>document.getElementById(s),q=new URLSearchParams(location.search);
+let p=null,ready=false,a=null,b=null,dur=0,drag=false,api=null,speed=1,jump=0;
+const fmt=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0')};
+function idOf(s){s=(s||'').trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(/^https?:/i.test(s)?s:'https://'+s),h=u.hostname.replace(/^(www|m|music)\./,'');if(h==='youtu.be')return ok(u.pathname.slice(1));if(h==='youtube.com'||h==='youtube-nocookie.com')return ok(u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1])}catch(e){}return null}
+const ok=v=>/^[\w-]{11}/.test(v||'')?v.slice(0,11):null;
+function loadApi(){return api||(api=new Promise((r,no)=>{window.onYouTubeIframeAPIReady=r;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)}))}
+async function open(id,tall){
+  $('err').textContent='Đang mở video…';a=b=null;dur=0;ready=false;paint();
+  try{await loadApi()}catch(e){$('err').textContent='Không kết nối được YouTube. Kiểm tra mạng rồi thử lại.';return}
+  $('box').style.display='block';$('frame').classList.toggle('tall',!!tall);if(p){try{p.destroy()}catch(e){}}$('flip').innerHTML='<div id="yt"></div>';
+  p=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,rel:0,controls:0,fs:0,disablekb:1},events:{
+    onReady(){ready=true;dur=p.getDuration();$('err').textContent='';p.setPlaybackRate(speed);if(q.get('v')===id){const x=parseFloat(q.get('a')),y=parseFloat(q.get('b'));if(x>=0&&y>x){a=x;b=y;seek(a)}if(q.get('m')==='1')mirror(true)}paint()},
+    onStateChange(e){$('play').textContent=e.data===1||e.data===3?'⏸ Dừng':'▶ Phát';if(e.data===0&&b!==null){seek(a);p.playVideo()}},
+    onError(e){$('err').textContent=[101,150].includes(e.data)?'Chủ video không cho phát ở trang khác, bạn thử video khác nhé.':e.data===100?'Video này đã bị xoá hoặc để riêng tư.':'Không mở được video này.'}}})}
+function seek(t){if(!ready)return;jump=performance.now();p.seekTo(Math.max(0,Math.min(dur?dur-.05:t,t)),true);paint(t)}
+function mirror(v){$('flip').classList.toggle('m',v);$('mir').classList.toggle('on',v);$('mir').setAttribute('aria-pressed',v)}
+function paint(t){if(t===undefined)t=ready?p.getCurrentTime():0;if(ready&&!dur)dur=p.getDuration();const f=x=>(dur?Math.min(1,x/dur)*100:0)+'%';$('done').style.width=$('dot').style.left=f(t);$('now').textContent=fmt(t);$('end').textContent=fmt(dur);
+  $('track').setAttribute('aria-valuemax',Math.round(dur));$('track').setAttribute('aria-valuenow',Math.round(t));
+  const on=a!==null&&b!==null;$('part').style.display=a===null?'none':'block';if(a!==null){$('part').style.left=f(a);$('part').style.width=dur?((on?b:a)-a)/dur*100+'%':0}
+  $('loop').textContent=on?'Đang lặp '+fmt(a)+' → '+fmt(b):a!==null?'Chọn tiếp điểm hết đoạn (B)':'';$('A').classList.toggle('on',a!==null);$('B').classList.toggle('on',b!==null);$('clr').disabled=a===null&&b===null}
+setInterval(()=>{if(!ready||drag)return;const t=p.getCurrentTime();if(a!==null&&b!==null&&performance.now()-jump>350&&(t>=b||t<a-.6)){seek(a);return}paint(t)},40);
+$('f').onsubmit=e=>{e.preventDefault();const s=$('url').value,id=idOf(s);if(!id){$('err').textContent=/tiktok|facebook|fb\.watch|instagram/i.test(s)?'Hiện chỉ mở được link YouTube, chưa hỗ trợ TikTok và Facebook.':'Link này không đúng dạng YouTube, bạn kiểm tra lại nhé.';return}$('url').blur();open(id,/\/shorts\//.test(s))};
+$('play').onclick=()=>{if(ready)[1,3].includes(p.getPlayerState())?p.pauseVideo():p.playVideo()};
+$('b1').onclick=()=>ready&&seek(p.getCurrentTime()-1);$('f1').onclick=()=>ready&&seek(p.getCurrentTime()+1);
+$('mir').onclick=()=>mirror(!$('flip').classList.contains('m'));
+$('A').onclick=()=>{if(!ready)return;a=p.getCurrentTime();if(b!==null&&b-a<.3)b=null;paint()};
+$('B').onclick=()=>{if(!ready)return;const t=p.getCurrentTime();if(a===null)a=0;if(t-a<.3){$('err').textContent='Điểm B phải nằm sau điểm A một chút.';setTimeout(()=>{$('err').textContent=''},2500);paint();return}b=t;seek(a);p.playVideo()};
+$('clr').onclick=()=>{a=b=null;paint()};
+$('sp').onclick=e=>{const s=e.target.dataset.s;if(!s)return;speed=+s;if(ready)p.setPlaybackRate(speed);[...$('sp').children].forEach(x=>x.classList.toggle('on',x===e.target))};
+const at=e=>{const r=$('track').getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dur};
+$('track').onpointerdown=e=>{if(!ready)return;drag=true;$('track').setPointerCapture(e.pointerId);paint(at(e))};$('track').onpointermove=e=>{if(drag)paint(at(e))};$('track').onpointerup=e=>{if(!drag)return;drag=false;const t=at(e);if(a!==null&&b!==null&&(t<a||t>b)){a=b=null}seek(t)};$('track').onpointercancel=()=>{drag=false};
+$('track').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&ready){e.preventDefault();seek(p.getCurrentTime()+d)}};
+if(q.get('from')){$('back').textContent='← Quay lại video';$('back').onclick=e=>{if(history.length>1){e.preventDefault();history.back()}}}
+const first=idOf(q.get('v'));if(first){$('url').value='https://youtu.be/'+first;open(first)}
+</script></body></html>
