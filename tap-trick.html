@@ -14,5 +14,5 @@ form{display:flex;gap:6px;padding:6px;background:#17153d;border:1px solid #fffff
 const $=s=>document.getElementById(s),idOf=Tap.linkId;let t=null;
 function open_(id,tall){$('err').textContent='';$('m').classList.add('go');$('box').classList.toggle('tall',!!tall);if(!t){$('v').setAttribute('src',Tap.embed(id));t=Tap.attach($('v'),{noLink:true,onError:m=>{$('err').textContent=m+', bạn thử video khác nhé.'}})}else t.load(id)}
 $('f').onsubmit=e=>{e.preventDefault();const s=$('url').value,id=idOf(s);if(!id){$('err').textContent=Tap.linkWhy(s)+', bạn kiểm tra lại nhé.';return}$('url').blur();open_(id,/\/shorts\//.test(s))};
-const first=idOf(new URLSearchParams(location.search).get('v'));if(first){$('url').value='https://youtu.be/'+first;open_(first)}
+const q=new URLSearchParams(location.search).get('v')||'',first=idOf(q);if(first){$('url').value='https://youtu.be/'+first;open_(first)}else if(q.trim()){$('url').value=q;$('err').textContent=Tap.linkWhy(q)+', bạn kiểm tra lại nhé.'}
 </script></body></html>
