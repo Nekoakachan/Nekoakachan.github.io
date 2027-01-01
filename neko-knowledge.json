@@ -1,6 +1,6 @@
 {
  "kb_name": "Neko AI Pen Spinning Knowledge Base",
- "version": "0.5.0",
+ "version": "0.6.0",
  "language": "vi",
  "purpose": "Khung dữ liệu nền cho chatbot Neko AI. Ưu tiên kiến thức xác minh, không bịa kỹ thuật, thông số, video hoặc thông tin cá nhân.",
  "project": {
@@ -3168,6 +3168,846 @@
    "aliases": [],
    "info": "Loại: Bút nhà máy. Bộ phận: Mua về chơi ngay. ZW-1003 và SpinPro khá nặng, vùng quay tốt. Dòng Zhigao v15, v16 bị đánh giá kém vì thân mảnh mà nặng. Hợp với: Không muốn tự làm.",
    "source": "https://coffeeluckyps.wordpress.com/2019/07/03/mod-choosing-guide-not-only-for-beginners/",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Air.Ms",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 22 cm. Nặng: Nặng. Tác giả: Nory. Bộ phận: 2 Zebra Airfit, 2 Monami Memory-S.",
+   "source": "https://penmodding.pm/archives/1466",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Akai DC",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 22,5 cm. Nặng: 13 g. Tác giả: Akai. Bộ phận: 2 Pilot G2, 2 Pilot G3, 2 Sailor Gel, 2 Dong-A Comssa, 1 Nitoms Stalogy.",
+   "source": "https://penmodding.pm/archives/5613",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "ArmaG3ddon Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19,5–20 cm. Nặng: 15 g. Tác giả: Centinex². Bộ phận: 2 Pilot G3, 2 Jimnie Gel, 1 Uniball Impact RT, 1 Anyball.",
+   "source": "https://penmodding.pm/archives/1084",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Ballsign Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 17,2 cm. Nặng: Rất nhẹ. Tác giả: Bonkura. Bộ phận: 2 Sakura Ballsign, 1 Dr. Grip, 1 Super Grip.",
+   "source": "https://penmodding.pm/archives/459",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Clear Killergel",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19,5 cm. Nặng: 16 g. Tác giả: Taeko. Bộ phận: Gel Wave, Flexgrip, Crealo, Anyball, Dr. Grip, Signo.",
+   "source": "https://penmodding.pm/archives/2966",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Colorgel.Kt",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 18,5 cm. Nặng: 17–20 g. Tác giả: khor. Bộ phận: 1 Colorgel, 2 Ulmann, 2 Dr. Grip.",
+   "source": "https://penmodding.pm/archives/757",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Meteor Pen Mod (bản 2–3 Meteor)",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: 19 g. Tác giả: RoLlnWanTeD. Bộ phận: 2–3 bút Meteor, 3 Sailor Gel, 2 Dr. Grip.",
+   "source": "https://penmodding.pm/archives/213",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Dongza's Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: 15 g. Tác giả: Dongza. Bộ phận: 2 Dong-A, Signo, Doraemon, G3, HGG, Artline Softline.",
+   "source": "https://penmodding.pm/archives/1074",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Dr.Matic",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21 cm. Nặng: 19 g. Tác giả: Neptune. Bộ phận: 2 Esquisses Ultra Lavable, 1 Dr. Grip, 2 Grip Matic.",
+   "source": "https://penmodding.pm/archives/1127",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Emboss Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21 cm. Nặng: 16 g. Bộ phận: 2 Emboss Dual Pen, 2 Signo, 1 Anyball.",
+   "source": "https://penmodding.pm/archives/1105",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Everchix Comssa",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5 cm. Nặng: 19 g. Tác giả: Everchix. Bộ phận: Dong-A Comssa, Supergrip, HGG, Anyball, Ohto, vòng Pen'zGear.",
+   "source": "https://penmodding.pm/archives/5877",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Fr.Gt",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19 cm. Nặng: Nặng. Tác giả: Sotrs. Bộ phận: Reynolds 090, G2, Uniball Signo, gôm Magic+.",
+   "source": "https://penmodding.pm/archives/262",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Flying Panda Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21,5 cm. Nặng: ~16 g. Tác giả: Penwish. Bộ phận: Supertip, 2 Reynolds 094, 2 Signo, Dong-A, X-Power.",
+   "source": "https://penmodding.pm/archives/1855",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Frat MX2",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5 cm. Nặng: Nặng. Tác giả: Fratleym. Bộ phận: 4 Pilot G2, thân Tintenlöscher hoặc SuperPirat, 2 Pilot V5/V7.",
+   "source": "https://penmodding.pm/archives/158",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "G2 Vortex",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: Nhẹ. Tác giả: Zharastroh. Bộ phận: 2 G2, 2 Uniball Signo, 1 bút chì Bic.",
+   "source": "https://penmodding.pm/archives/150",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Gold Angel Pen Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5–23 cm. Nặng: 18 g. Tác giả: Exel. Bộ phận: Thân M&M hoặc Super Pirat, Dr. Grip, 2 nắp Dong-A.",
+   "source": "https://penmodding.pm/archives/665",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Grip Maniac",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,9 cm. Nặng: 16–17 g. Tác giả: Near. Bộ phận: 1 Flexgrip Ultra, 2 Bic Atlantis.",
+   "source": "https://penmodding.pm/archives/258",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "HGG Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: Ngắn. Nặng: Nhẹ. Bộ phận: Bút Pentel HGG.",
+   "source": "https://penmodding.pm/archives/1033",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "HIFIBall Bic",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: 16 g. Tác giả: Neptune. Bộ phận: 2 Bic Marking Color, 2 Hi Fi Carrefour, 2 Uniball Signo.",
+   "source": "https://penmodding.pm/archives/634",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "HyperSign",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Nặng: Nặng. Tác giả: Nix. Bộ phận: 2 Sign Pen, 2 Dr. Grip, 2 Hyperjell, 1 Flexgrip.",
+   "source": "https://penmodding.pm/archives/2483",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Invisible Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19,4 cm. Nặng: Tuỳ ngòi. Tác giả: Near. Bộ phận: 2 G1, 2 Gel Waves, 2 ngòi Dr. Grip (tuỳ chọn).",
+   "source": "https://penmodding.pm/archives/788",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Inverse Com.ssa",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 18 cm. Nặng: 12 g. Bộ phận: 1 DC Comssa, 2 Uniball Signo, Dr. Grip.",
+   "source": "https://penmodding.pm/archives/3107",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Joey's DC Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19,2 cm. Nặng: Nhẹ–vừa. Tác giả: Joey. Bộ phận: 3 Signo DX, 2 bút màu Muji, 2 Pilot G2.",
+   "source": "https://penmodding.pm/archives/2765",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Joshin Ballsign",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: ~20 cm. Nặng: ~14 g. Tác giả: Joshin. Bộ phận: 2 Old Ballsign, 4 ngòi Signo, Anyball, Needle Point.",
+   "source": "https://penmodding.pm/archives/5343",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "J-Vic DC",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: ~16 g. Tác giả: Whizz. Bộ phận: 2 Supertip, 1 Bic Round Stic, 2 Zebra Telescopic, Dr. Grip.",
+   "source": "https://penmodding.pm/archives/3183",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Kagami DC",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21 cm. Nặng: 14 g. Tác giả: Kagami. Bộ phận: Vega Gel, Sarasa, Ace Art & Pentel Color Twin, Supergrip, Anyball.",
+   "source": "https://penmodding.pm/archives/5843",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "KZZN Emboss Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: ~22 cm. Nặng: >25 g. Tác giả: KZZN. Bộ phận: 2 Emboss Dual Pen, Dr. Grip, Supergrip, Airblanc, vòng Penzgear.",
+   "source": "https://penmodding.pm/archives/5324",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "KakoGreen Grip Aviaire (KG GA)",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 22 cm. Nặng: 18 g. Tác giả: Megas. Bộ phận: 2 KakoGreen, 2 ngòi Stalogy/TUL, 2 grip G2, Bic Round Stic.",
+   "source": "https://penmodding.pm/archives/5855",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Le Mod Blanc (LMB)",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,4 cm. Nặng: 14 g. Tác giả: Twim. Bộ phận: 2 Ulmann, Dr. Grip, Gel Waves/G2, 2 Signo.",
+   "source": "https://penmodding.pm/archives/624",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Lor.Kt",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21 cm. Nặng: 20 g. Tác giả: Centinex² & Red illusion. Bộ phận: 2 Art & Graphic Twin, 2 Dr. Grip.",
+   "source": "https://penmodding.pm/archives/504",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Majora CYL",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 23 cm. Nặng: 22 g. Tác giả: Majora. Bộ phận: 3 Crayola Supertip, 2 Color Twin, Airfit, Dr. Grip, Sailor Gel.",
+   "source": "https://penmodding.pm/archives/2654",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "MaKiN.KT",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5 cm. Nặng: 20 g. Tác giả: MaKiN. Bộ phận: 2 Color Twin, 2 Dr. Grip.",
+   "source": "https://penmodding.pm/archives/948",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Meteor Pen Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: 11–12 g. Tác giả: Meteor. Bộ phận: Muji Reimei, Hi-Tec-C, Pilot G2, Office Mate.",
+   "source": "https://penmodding.pm/archives/772",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Namae Pen Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19,2 cm. Nặng: 12 g. Tác giả: Cloud Traveller. Bộ phận: 2 Namae Pen, 3 Sailor Gel, 2 G1/Signo.",
+   "source": "https://penmodding.pm/archives/161",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Nautilus Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5–22 cm. Nặng: 16 g. Tác giả: BurningFinger. Bộ phận: 2 Pentel Color Twin, Dr. Grip Shaker, Uniball Signo.",
+   "source": "https://penmodding.pm/archives/3131",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Nia Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21,3 cm. Nặng: Nhẹ hơn Dr. KT. Tác giả: Nia. Bộ phận: Anyball, MyColor, thân F-3000, G3, HGG.",
+   "source": "https://penmodding.pm/archives/1309",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "PapeR Mx",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20 cm. Nặng: 14–15 g. Tác giả: Kira. Bộ phận: Flexgrip Ultra & Elite, Reynolds 081, G2.",
+   "source": "https://penmodding.pm/archives/254",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Plastylo",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 21,5 cm. Nặng: 15–16 g. Tác giả: Littleboy. Bộ phận: Bic Velleda, Stabilo Power, đinh nhỏ, grip G2, đất nặn.",
+   "source": "https://penmodding.pm/archives/418",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Rey.As",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 18–20 cm. Nặng: ~12 g. Tác giả: A_Qui. Bộ phận: 2 Reynolds 094, Stabilo Colorgel, Signo.",
+   "source": "https://penmodding.pm/archives/583",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "RSVP.Kt",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5 cm. Nặng: 18 g. Tác giả: Myrddin. Bộ phận: Keityo, RSVP, Flexgrip Elite, Dr. Grip, Sailor Gel.",
+   "source": "https://penmodding.pm/archives/278",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Technica Vx",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Nặng: 12–21 g. Tác giả: Save. Bộ phận: 2 bút chì Technica X, grip HGG, ruột G2.",
+   "source": "https://penmodding.pm/archives/986",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Tornado",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19 cm. Tác giả: CNstar. Bộ phận: AGP12010, 2 nắp AH-2000A, 2 grip GP-8670.",
+   "source": "https://penmodding.pm/archives/1055",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Yo Mx²",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 19,5 cm. Nặng: Vừa. Tác giả: Pyralux. Bộ phận: Impega, Bic Critérium, G2, HGG, G1, Reynolds Magic+.",
+   "source": "https://penmodding.pm/archives/338",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "ZT Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 14–22 cm. Nặng: Tuỳ bản. Tác giả: K4S. Bộ phận: 2 Zebra Telescopic, Bic Round Stic, Slickpen, Sailor.",
+   "source": "https://penmodding.pm/archives/654",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "White Bonkura Kt",
+   "aliases": [],
+   "info": "Loại: mod hai đầu. Dài: 20,5 cm. Nặng: 20 g. Tác giả: Bonkura. Bộ phận: 2 bút M&M, 2 ngòi Dr. Grip, 4 grip Sailor Gel.",
+   "source": "https://penmodding.pm/archives/424",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "AITU's Mx Extend",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19 cm. Nặng: 12 g. Bộ phận: RSVP Razzle-Dazzle, HGG, Signo.",
+   "source": "https://penmodding.pm/archives/1355",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Badtzu Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19,5 cm. Nặng: 12 g. Tác giả: Badtzu. Bộ phận: Pilot BPS-GP, Bic Crystal, Signo, Mini RSVP, Flexgrip.",
+   "source": "https://penmodding.pm/archives/266",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "F1r3Fly's G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 21 cm. Nặng: 18 g. Tác giả: F1r3Fly. Bộ phận: Pilot G3 Metal, G2, Grip Matic, HGG, Dr. Grip.",
+   "source": "https://penmodding.pm/archives/651",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Megas G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19 cm. Nặng: 17,5 g. Tác giả: Megas. Bộ phận: Hyper Jell, G3, HGG, Pen REX, Jimnie Jell.",
+   "source": "https://penmodding.pm/archives/782",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Mx²",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19,5 cm. Nặng: 14 g. Tác giả: Tek. Bộ phận: 2 RSVP, 2 HGG.",
+   "source": "https://penmodding.pm/archives/23",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Colorgel SGX",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19 cm. Nặng: Nhẹ. Tác giả: WesAllen. Bộ phận: Colorgel, 2 HGG, SuperbG, Flexgrip Ultra.",
+   "source": "https://penmodding.pm/archives/137",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Flexible Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: Vừa. Nặng: Nhẹ. Tác giả: Mr.LSC. Bộ phận: Dong-A sign pen, G3, HGG, Anyball.",
+   "source": "https://penmodding.pm/archives/146",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "GJH",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19 cm. Nặng: 15–19 g. Tác giả: Mr.LSC. Bộ phận: G3, Jedo, HGG.",
+   "source": "https://penmodding.pm/archives/195",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "G2 Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 17,5 cm. Nặng: 12 g. Tác giả: Twim. Bộ phận: 1 G2, nắp G3.",
+   "source": "https://penmodding.pm/archives/264",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Hggpotax",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19,5 cm. Nặng: 13 g. Tác giả: Depotax. Bộ phận: HGG, Flexgrip Elite, Reynolds 081.",
+   "source": "https://penmodding.pm/archives/405",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "CPG1",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 17–19 cm. Nặng: Nhẹ. Tác giả: Crazy Pen. Bộ phận: 2 G1 và grip.",
+   "source": "https://penmodding.pm/archives/531",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Colorgel HAMMX",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19 cm. Nặng: 18–19 g. Tác giả: Scouto. Bộ phận: Colorgel, G3, G2, HGG, Signo, Anyball.",
+   "source": "https://penmodding.pm/archives/595",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "HGGel Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19 cm. Nặng: 16–17 g. Tác giả: Feuille. Bộ phận: 3 HGG, Jimnie Gel, Uniball Impact.",
+   "source": "https://penmodding.pm/archives/711",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Coulomb G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Nặng: Nặng. Tác giả: Coulomb. Bộ phận: G3, Signo DX, Hyper Jell, Hi-Tec, HGG.",
+   "source": "https://penmodding.pm/archives/743",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "CT Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 22 cm. Nặng: Như MSXA. Tác giả: ellusion67. Bộ phận: Color Twin, Grip Matic, G2, Hyper Jell, HGG.",
+   "source": "https://penmodding.pm/archives/961",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "dAmi G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 19,5 cm. Nặng: 14 g. Tác giả: dAmi. Bộ phận: Signo DX, Hyper Jell, HGG, G3, SGM.",
+   "source": "https://penmodding.pm/archives/1047",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "CYL 83 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 21 cm. Nặng: Vừa. Tác giả: olllDumPlllo. Bộ phận: 3 Crayola Super Tips, 2 Bk 83, Gel Waves.",
+   "source": "https://penmodding.pm/archives/1108",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "DragonFly Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu. Dài: 20,7 cm. Nặng: 13 g. Tác giả: Hybrya. Bộ phận: Flexgrip Ultra, RSVP, Signo, HGG, G2.",
+   "source": "https://penmodding.pm/archives/1471",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "s777's Black Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/1029",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Sweet Drop Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/1326",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "syMetriX",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/2883",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "TalonPlay",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/4004",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Vicgotgame Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/1443",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "VGG Emboss Mod Replica",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/5280",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Yelo Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/2719",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Zółty Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/1825",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Oribia Fitline",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/5880",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Ivabra Pen Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/2963",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Pitt Pen Mod",
+   "aliases": [],
+   "info": "Loại: mod hai đầu.",
+   "source": "https://penmodding.pm/archives/1139",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "41RFLOW G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/5305",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Ajisai's SC Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2592",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Animal G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1932",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Any-X",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2695",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Baaron's SC Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1420",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Beige G3",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/4715",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Burhyan Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2536",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Cafca G3",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/4024",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Com.Ssa MMT",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/804",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Dago Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1162",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Di*Vain",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/4653",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Dopamine's Needle Point Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1243",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Enot Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1092",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Energel Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1065",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Evo Sunburst",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1863",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "EXVP",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1114",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Flash G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1059",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Flexcyl Mx",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2903",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "G3-M Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1278",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Grizzly",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2018",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "HGG²",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/60",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "iMaker",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1263",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Impact Gel",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2222",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Joey Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1320",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "K7 Hybrid",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1869",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Key3 G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/538",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Lakubo G4",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1313",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Lakubo Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/1233",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Limit G3 Mod",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2771",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Malimo G3",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/5353",
+   "verified": true
+  },
+  {
+   "type": "mod",
+   "name": "Nachoaddict SC",
+   "aliases": [],
+   "info": "Loại: mod một đầu.",
+   "source": "https://penmodding.pm/archives/2917",
    "verified": true
   }
  ]
