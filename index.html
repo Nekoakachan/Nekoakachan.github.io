@@ -135,7 +135,7 @@ h1,h2,.group-head h3,.tile h3{font-family:'Be Vietnam Pro',system-ui,sans-serif;
 .info .tall{max-height:65vh;overflow:auto}.faq-nav button[data-k=specs]{grid-column:1/-1}#faq-specs table{min-width:0}#faq-specs .tbl table:first-child th:first-child{min-width:130px}#faq-specs td{white-space:nowrap}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.mat{display:flex;flex-direction:column;background:#17153d;border-radius:18px;padding:10px}.mat[hidden]{display:none}.pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}.pic img{width:100%;height:100%;object-fit:contain}.pic.none{background:#221f55}.pic.none:after{content:"🖊️ Chưa có ảnh";color:#b9b6e0;font-size:13px}.mat h3{font-size:16px;margin:10px 0 4px}#faq .mat p{font-size:13px;margin:0 0 10px;flex:1}#faq .mat .buy{display:block;text-align:center;background:#ee4d2d;color:#fff;border-radius:99px;padding:9px;font-weight:600;font-size:13px;text-decoration:none}
 </style>
-  <link rel="stylesheet" href="./ai-assistant.css?v=34">
+  <link rel="stylesheet" href="./ai-assistant.css?v=35">
 <style id="v32">
 /* Hỏi đáp */
 .qa-hero{text-align:center;padding:30px 18px 26px;border-radius:28px;background:radial-gradient(ellipse at 15% 0,#ff3d9a33,transparent 55%),radial-gradient(ellipse at 90% 100%,#38e1ff33,transparent 55%),#17153d;border:1px solid #4a4691;margin-bottom:16px}
@@ -342,63 +342,10 @@ header .btn{white-space:nowrap}@media(max-width:440px){header .brand{font-size:1
 <script>document.querySelector('#linkage .lk-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('#linkage [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('#linkage [data-panel]').forEach(x=>x.hidden=x.dataset.panel!==b.dataset.tab);});</script>
 <script>function playLinkageVideo(id,card){document.getElementById('linkage-iframe').src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';document.getElementById('linkage-playing-title').textContent='Đang phát: '+card.querySelector('h3').textContent;document.getElementById('linkage-iframe').scrollIntoView({behavior:'smooth',block:'start'});}</script>
 <div class="page" id="mods"><a class="back" href="#" onclick="showHome();return false">← Trang chủ</a><div class="tag">MAKE YOUR OWN</div>
-<section id="owner-add-video" class="owner-add-video" style="display:none">
-  <h3>＋ Thêm video (chỉ lưu trên máy của bạn)</h3>
-  <p class="owner-note">Nhập link YouTube và tiêu đề. Video mới sẽ hiện ngay trong trang này trên trình duyệt hiện tại. Muốn đưa lên website công khai, cần cập nhật file HTML/GitHub.</p>
-  <div class="owner-add-fields">
-    <input id="owner-video-title" type="text" placeholder="Tên video / trick" aria-label="Tên video">
-    <input id="owner-video-url" type="url" placeholder="Link YouTube hoặc mã video" aria-label="Link YouTube">
-    <button id="owner-add-video-btn" type="button">Thêm video</button>
-    <span id="owner-add-video-status" role="status"></span>
-  </div>
-</section>
+
 <style>
-.owner-add-video{margin:26px auto;padding:18px;max-width:1050px;border:1px solid #2e5c91;border-radius:14px;background:#081a31;color:#eaf3ff}
-.owner-add-video h3{margin:0 0 8px;font-size:18px;color:#fff}.owner-note{font-size:13px;color:#a9c2df;line-height:1.5}
-.owner-add-fields{display:flex;gap:10px;flex-wrap:wrap}.owner-add-fields input{flex:1 1 220px;min-width:0;padding:11px 12px;border-radius:8px;border:1px solid #31557b;background:#061326;color:#fff}
-.owner-add-fields button{padding:11px 18px;border:0;border-radius:8px;background:#2478ef;color:white;font-weight:700;cursor:pointer}
-#owner-add-video-status{align-self:center;color:#9be7bd;font-size:13px}
 </style>
-<script>
-(function(){
-  const btn=document.getElementById('owner-add-video-btn');
-  if(!btn)return;
-  function getId(raw){
-    raw=(raw||'').trim();
-    if(/^[A-Za-z0-9_-]{11}$/.test(raw))return raw;
-    try{
-      const u=new URL(raw);
-      if(u.hostname.includes('youtu.be'))return u.pathname.split('/').filter(Boolean)[0]||'';
-      if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()||'';
-    }catch(e){}
-    return '';
-  }
-  btn.addEventListener('click',function(){
-    const title=document.getElementById('owner-video-title').value.trim();
-    const raw=document.getElementById('owner-video-url').value.trim();
-    const id=getId(raw),status=document.getElementById('owner-add-video-status');
-    if(!title||!id||id.length!==11){status.textContent='Nhập tiêu đề và link/mã YouTube hợp lệ nhé.';return;}
-    const page=document.getElementById('mods');
-    if(!page){status.textContent='Không tìm thấy trang Làm bút (mods).';return;}
-    const grid=page.querySelector('.video-grid, .videos-grid, .playlist-grid, .cards-grid');
-    if(!grid){status.textContent='Chưa xác định được khung video trên trang này.';return;}
-    const card=document.createElement('article');
-    card.className='video-card';
-    card.dataset.videoId=id;card.dataset.videoTitle=title;
-    card.tabIndex=0;card.setAttribute('role','button');
-    card.innerHTML='<img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><div class="video-card-info"><h4></h4></div>';
-    card.querySelector('h4').textContent=title;
-    grid.appendChild(card);
-    const player=page.querySelector('iframe');
-    if(player)player.src='https://www.youtube.com/embed/'+id+'?autoplay=1';
-    const playing=page.querySelector('#mod-playing-title');
-    if(playing)playing.textContent=title;
-    status.textContent='Đã thêm video vào danh sách tạm trong trình duyệt này.';
-    document.getElementById('owner-video-title').value='';
-    document.getElementById('owner-video-url').value='';
-  });
-})();
-</script>
+
 <h1>Làm bút / Pen Mod</h1><p class="pageintro">Danh sách video hướng dẫn làm bút và mod bút. Chọn video để phát trực tiếp trên website.</p><div class="playlist-frame mod-player"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" id="mod-iframe" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9QBVUyqDm4c?rel=0" title="Pen Mod video player"></iframe></div><h2 class="playing-title" id="mod-playing-title">Đang phát: Hướng dẫn làm bút quay | Kiều mod version 3</h2><div class="video-grid mod-grid"><button aria-label="Phát video: Hướng dẫn làm bút quay | Kiều mod version 3" class="video-card" data-video-id="9QBVUyqDm4c" data-video-title="Hướng dẫn làm bút quay | Kiều mod version 3" type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay | Kiều mod version 3" loading="lazy" src="https://i.ytimg.com/vi/9QBVUyqDm4c/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay | Kiều mod version 3</h3><span>PEN MOD · 00:05:29</span></div></button><button aria-label="Phát video: Hướng dẫn làm MOD/Bút quay | KIỀU 2 MOD" class="video-card" data-video-id="geZjBEFKBBI" data-video-title="Hướng dẫn làm MOD/Bút quay | KIỀU 2 MOD" type="button"><div class="thumb"><img alt="Hướng dẫn làm MOD/Bút quay | KIỀU 2 MOD" loading="lazy" src="https://i.ytimg.com/vi/geZjBEFKBBI/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm MOD/Bút quay | KIỀU 2 MOD</h3><span>PEN MOD · 00:04:13</span></div></button><button aria-label='Phát video: Hướng dẫn làm bút quay "KIỀU" mod' class="video-card" data-video-id="A1Z8Mn76trM" data-video-title='Hướng dẫn làm bút quay "KIỀU" mod' type="button"><div class="thumb"><img alt='Hướng dẫn làm bút quay "KIỀU" mod' loading="lazy" src="https://i.ytimg.com/vi/A1Z8Mn76trM/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay "KIỀU" mod</h3><span>PEN MOD · 00:06:14</span></div></button><button aria-label="Phát video: Hướng dẫn làm Dr.KT mod và phân biệt nó với HAL KT" class="video-card" data-video-id="DeZOMvdRNDM" data-video-title="Hướng dẫn làm Dr.KT mod và phân biệt nó với HAL KT" type="button"><div class="thumb"><img alt="Hướng dẫn làm Dr.KT mod và phân biệt nó với HAL KT" loading="lazy" src="https://i.ytimg.com/vi/DeZOMvdRNDM/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm Dr.KT mod và phân biệt nó với HAL KT</h3><span>PEN MOD · 00:07:33</span></div></button><button aria-label="Phát video: Hướng dẫn làm MOD (BÚT QUAY) - NekoAC nâng cấp" class="video-card" data-video-id="YkkieMlvf8E" data-video-title="Hướng dẫn làm MOD (BÚT QUAY) - NekoAC nâng cấp" type="button"><div class="thumb"><img alt="Hướng dẫn làm MOD (BÚT QUAY) - NekoAC nâng cấp" loading="lazy" src="https://i.ytimg.com/vi/YkkieMlvf8E/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm MOD (BÚT QUAY) - NekoAC nâng cấp</h3><span>PEN MOD · 00:08:57</span></div></button><button aria-label="Phát video: Hướng dẫn làm MOD (Bút quay) - Yuikato (NekoAC mod)" class="video-card" data-video-id="eXK3BcUubBk" data-video-title="Hướng dẫn làm MOD (Bút quay) - Yuikato (NekoAC mod)" type="button"><div class="thumb"><img alt="Hướng dẫn làm MOD (Bút quay) - Yuikato (NekoAC mod)" loading="lazy" src="https://i.ytimg.com/vi/eXK3BcUubBk/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm MOD (Bút quay) - Yuikato (NekoAC mod)</h3><span>PEN MOD · 00:03:31</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay // Ivan - trắng như OMO" class="video-card" data-video-id="4LZ3JJEIj8M" data-video-title="Hướng dẫn làm bút quay // Ivan - trắng như OMO" type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay // Ivan - trắng như OMO" loading="lazy" src="https://i.ytimg.com/vi/4LZ3JJEIj8M/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay // Ivan - trắng như OMO</h3><span>PEN MOD · 00:04:11</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay dễ nhất quả đất//comssa mod" class="video-card" data-video-id="xQPfGAqqIas" data-video-title="Hướng dẫn làm bút quay dễ nhất quả đất//comssa mod" type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay dễ nhất quả đất//comssa mod" loading="lazy" src="https://i.ytimg.com/vi/xQPfGAqqIas/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay dễ nhất quả đất//comssa mod</h3><span>PEN MOD · 00:00:47</span></div></button><button aria-label="Phát video: Hướng dẫn làm mod (bút quay)//Mx mod" class="video-card" data-video-id="wP93WDWj9_U" data-video-title="Hướng dẫn làm mod (bút quay)//Mx mod" type="button"><div class="thumb"><img alt="Hướng dẫn làm mod (bút quay)//Mx mod" loading="lazy" src="https://i.ytimg.com/vi/wP93WDWj9_U/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm mod (bút quay)//Mx mod</h3><span>PEN MOD · 00:03:58</span></div></button><button aria-label="Phát video: Hướng dẫn làm mod (bút quay)//Gumi g3 mod" class="video-card" data-video-id="vrP228GsaLU" data-video-title="Hướng dẫn làm mod (bút quay)//Gumi g3 mod" type="button"><div class="thumb"><img alt="Hướng dẫn làm mod (bút quay)//Gumi g3 mod" loading="lazy" src="https://i.ytimg.com/vi/vrP228GsaLU/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm mod (bút quay)//Gumi g3 mod</h3><span>PEN MOD · 00:04:49</span></div></button><button aria-label="Phát video: Neko solo 2016" class="video-card" data-video-id="6cUoPD-WBzE" data-video-title="Neko solo 2016" type="button"><div class="thumb"><img alt="Neko solo 2016" loading="lazy" src="https://i.ytimg.com/vi/6cUoPD-WBzE/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Neko solo 2016</h3><span>PEN MOD · 00:03:57</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay // Neko g3 mod" class="video-card" data-video-id="x5qs_3BI93I" data-video-title="Hướng dẫn làm bút quay // Neko g3 mod" type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay // Neko g3 mod" loading="lazy" src="https://i.ytimg.com/vi/x5qs_3BI93I/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay // Neko g3 mod</h3><span>PEN MOD · 00:05:26</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay // Gumi mod" class="video-card" data-video-id="00lbjJg_4js" data-video-title="Hướng dẫn làm bút quay // Gumi mod" type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay // Gumi mod" loading="lazy" src="https://i.ytimg.com/vi/00lbjJg_4js/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay // Gumi mod</h3><span>PEN MOD · 00:01:43</span></div></button><button aria-label="Phát video: So sánh các kiểu RSVP của Neko" class="video-card" data-video-id="-Viai3timyo" data-video-title="So sánh các kiểu RSVP của Neko" type="button"><div class="thumb"><img alt="So sánh các kiểu RSVP của Neko" loading="lazy" src="https://i.ytimg.com/vi/-Viai3timyo/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>So sánh các kiểu RSVP của Neko</h3><span>PEN MOD · 00:01:44</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay - Namako mod" class="video-card" data-video-id="yoBQGFxaoJY" data-video-title="Hướng dẫn làm bút quay - Namako mod" type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay - Namako mod" loading="lazy" src="https://i.ytimg.com/vi/yoBQGFxaoJY/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay - Namako mod</h3><span>PEN MOD · 00:04:13</span></div></button><button aria-label="Phát video: Hướng dẫn làm MOD (Bút quay) - Dr.Neku mod v3" class="video-card" data-video-id="6AaVQEQ5Uwo" data-video-title="Hướng dẫn làm MOD (Bút quay) - Dr.Neku mod v3" type="button"><div class="thumb"><img alt="Hướng dẫn làm MOD (Bút quay) - Dr.Neku mod v3" loading="lazy" src="https://i.ytimg.com/vi/6AaVQEQ5Uwo/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm MOD (Bút quay) - Dr.Neku mod v3</h3><span>PEN MOD · 00:04:31</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay (MOD) - Dr.Neku v2 ._____." class="video-card" data-video-id="kB7YCbBM7g4" data-video-title="Hướng dẫn làm bút quay (MOD) - Dr.Neku v2 ._____." type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay (MOD) - Dr.Neku v2 ._____." loading="lazy" src="https://i.ytimg.com/vi/kB7YCbBM7g4/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay (MOD) - Dr.Neku v2 ._____.</h3><span>PEN MOD · 00:01:56</span></div></button><button aria-label="Phát video: Hướng dẫn làm bút quay (MOD) - thể loại tạm bợ .___." class="video-card" data-video-id="sCLQwFno5I8" data-video-title="Hướng dẫn làm bút quay (MOD) - thể loại tạm bợ .___." type="button"><div class="thumb"><img alt="Hướng dẫn làm bút quay (MOD) - thể loại tạm bợ .___." loading="lazy" src="https://i.ytimg.com/vi/sCLQwFno5I8/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm bút quay (MOD) - thể loại tạm bợ .___.</h3><span>PEN MOD · 00:01:11</span></div></button><button aria-label="Phát video: [Tutorial] Dr.Neku Mod" class="video-card" data-video-id="qAEwSwYQDeQ" data-video-title="[Tutorial] Dr.Neku Mod" type="button"><div class="thumb"><img alt="[Tutorial] Dr.Neku Mod" loading="lazy" src="https://i.ytimg.com/vi/qAEwSwYQDeQ/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>[Tutorial] Dr.Neku Mod</h3><span>PEN MOD · 00:03:20</span></div></button><button aria-label="Phát video: Hướng dẫn làm Neko DC - cây bút quay quen thuộc trong các video của mình" class="video-card" data-video-id="JIB6dKPUpXM" data-video-title="Hướng dẫn làm Neko DC - cây bút quay quen thuộc trong các video của mình" type="button"><div class="thumb"><img alt="Hướng dẫn làm Neko DC - cây bút quay quen thuộc trong các video của mình" loading="lazy" src="https://i.ytimg.com/vi/JIB6dKPUpXM/hqdefault.jpg"/><span class="play">▶</span></div><div class="video-meta"><h3>Hướng dẫn làm Neko DC - cây bút quay quen thuộc trong các video của mình</h3><span>PEN MOD · 00:02:46</span></div></button></div><script>(()=>{const page=document.getElementById('mods');if(!page)return;page.addEventListener('click',e=>{const card=e.target.closest('.video-card[data-video-id]');if(!card)return;const player=document.getElementById('mod-iframe');const title=document.getElementById('mod-playing-title');if(!player||!title)return;player.src='https://www.youtube.com/embed/'+encodeURIComponent(card.dataset.videoId)+'?autoplay=1&rel=0';title.textContent='Đang phát: '+card.dataset.videoTitle;});page.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const card=e.target.closest('.video-card[data-video-id]');if(card){e.preventDefault();card.click();}});})();</script><div class="playlist-link"><a href="https://www.youtube.com/playlist?list=PLOA_adCdntjHxMVc4Ekxgm4NlVmkM5ea7" rel="noopener" target="_blank">Mở playlist Làm bút trên YouTube ↗</a></div></div>
 
 <div class="page" id="videos"><a class="back" href="#" onclick="showHome();return false">← Trang chủ</a><div class="tag">WATCH &amp; PRACTICE</div><h1>Video hướng dẫn</h1><p class="pageintro">Video sẽ được phân loại theo trick, cấp độ và chủ đề để tìm nhanh bài cần luyện.</p><a class="btn" href="https://youtube.com/@nekookenakachan?si=x33A1d24dLSOSi2F" target="_blank">Mở kênh YouTube ↗</a></div>
@@ -632,46 +579,10 @@ document.addEventListener('click',function(e){
 
 
 <style>
-#owner-unlock{margin:14px auto 8px;max-width:1050px;text-align:right}
-#owner-unlock button{background:transparent;border:1px solid #294766;color:#8ca8c7;border-radius:7px;padding:7px 10px;font-size:12px;cursor:pointer}
-#owner-unlock button:hover{color:#fff;border-color:#4a83bb}
-#owner-auth-modal{display:none;position:fixed;inset:0;z-index:99999;background:#020914dd;align-items:center;justify-content:center;padding:18px}
-#owner-auth-modal .auth-box{width:min(360px,100%);background:#0a1c32;border:1px solid #31557b;border-radius:14px;padding:22px;color:#eef6ff}
-#owner-auth-modal input{width:100%;box-sizing:border-box;margin:12px 0;padding:11px;border-radius:8px;border:1px solid #31557b;background:#061326;color:#fff}
-#owner-auth-modal button{padding:10px 14px;border:0;border-radius:8px;background:#2478ef;color:white;cursor:pointer}
-#owner-auth-error{color:#ff9c9c;font-size:13px}
 </style>
-<div id="owner-unlock"><button type="button" id="owner-unlock-btn">Quản trị viên</button></div>
-<div id="owner-auth-modal">
-  <div class="auth-box">
-    <h3>Quyền quản trị</h3>
-    <p>Nhập mật khẩu để mở chức năng thêm video.</p>
-    <input type="password" id="owner-password" placeholder="Mật khẩu quản trị">
-    <button type="button" id="owner-login-btn">Đăng nhập</button>
-    <button type="button" id="owner-cancel-btn" style="background:#263b55">Hủy</button>
-    <p id="owner-auth-error"></p>
-  </div>
-</div>
-<script>
-(function(){
-  const modal=document.getElementById('owner-auth-modal');
-  const form=document.getElementById('owner-add-video');
-  document.getElementById('owner-unlock-btn').addEventListener('click',()=>{modal.style.display='flex';document.getElementById('owner-password').focus();});
-  document.getElementById('owner-cancel-btn').addEventListener('click',()=>{modal.style.display='none';});
-  document.getElementById('owner-login-btn').addEventListener('click',()=>{
-    const pass=document.getElementById('owner-password').value;
-    // Client-side gate only: replace this placeholder with your own password.
-    if(pass==='0853778183'){
-      form.style.display='block';modal.style.display='none';
-      document.getElementById('owner-password').value='';
-      document.getElementById('owner-auth-error').textContent='';
-    }else{
-      document.getElementById('owner-auth-error').textContent='Mật khẩu không đúng.';
-    }
-  });
-  document.getElementById('owner-password').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('owner-login-btn').click();});
-})();
-</script>
+
+
+
 
 <script>(()=>{const m=document.querySelector('main');document.querySelectorAll('.page').forEach(x=>m.appendChild(x));})();</script>
 <script>(()=>{
@@ -721,6 +632,24 @@ document.addEventListener('click',e=>{if(!e.target.closest('.finder'))o.hidden=t
  const c=[...document.querySelectorAll('.page .video-card')].find(x=>x.outerHTML.includes('/vi/'+id+'/'));if(!c)return;
  const b=document.createElement('button');b.type='button';b.textContent='▶ '+(c.querySelector('h3')?.textContent||c.dataset.videoTitle).trim();
  b.onclick=()=>{showPage(c.closest('.page').id);const panel=c.closest('[data-panel]');if(panel)document.querySelector('#linkage [data-tab="'+panel.dataset.panel+'"]').click();c.click()};box.append(b)})})})();</script>
-  <script src="./ai-assistant.js?v=34" defer></script>
+  <script src="./ai-assistant.js?v=35" defer></script>
 
+<script>(()=>{
+fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():null).then(data=>{if(!data||!data.sections)return;
+ for(const [key,list] of Object.entries(data.sections)){
+  const page=document.getElementById(key==='linkage_easy'?'linkage':key);if(!page)return;
+  const scope=key==='linkage_easy'?page.querySelector('[data-panel="easy"]'):page.querySelector('[data-panel="all"]')||page;
+  const grid=scope&&scope.querySelector('.video-grid');if(!grid)continue;
+  const have=grid.innerHTML,fresh=list.filter(v=>/^[\w-]{11}$/.test(v.id)&&!have.includes('/vi/'+v.id+'/'));
+  grid.prepend(...fresh.map(v=>{const b=document.createElement('button');b.type='button';b.className='video-card';
+   const t=document.createElement('div');t.className='thumb';const img=document.createElement('img');img.loading='lazy';img.alt=v.title;img.src='https://img.youtube.com/vi/'+v.id+'/hqdefault.jpg';
+   const p=document.createElement('span');p.className='play';p.textContent='▶';t.append(img,p);
+   const m=document.createElement('div');m.className='video-meta';const h3=document.createElement('h3');h3.textContent=v.title;const s=document.createElement('span');s.textContent='Mới thêm';m.append(h3,s);b.append(t,m);
+   b.addEventListener('click',e=>{e.stopPropagation();const f=scope.querySelector('iframe')||page.querySelector('iframe');if(!f)return;
+    f.src='https://www.youtube.com/embed/'+v.id+'?autoplay=1&rel=0';const name=(scope.querySelector('iframe')?scope:page).querySelector('.playing-title,[id$="playing-title"],[id$="vtitle"],[id$="review-title"]');if(name)name.textContent='Đang phát: '+v.title;
+    f.scrollIntoView({behavior:'smooth',block:'start'})});
+   return b}));
+ }
+}).catch(()=>{});
+})();</script>
 </body></html>
