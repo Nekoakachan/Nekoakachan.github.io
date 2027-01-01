@@ -7,13 +7,12 @@ form{display:flex;gap:6px;padding:6px;background:#17153d;border:1px solid #fffff
 #err{color:#ffd23f;font-size:14px;line-height:20px;min-height:20px;margin:8px 4px}
 .video-player{display:none;width:100%;max-width:max(320px,calc(56vh * 16 / 9));aspect-ratio:16/9;margin:0 auto 12px;background:#000;border-radius:18px;overflow:hidden}.video-player.tall{aspect-ratio:9/16;max-width:min(100%,calc(58vh * 9 / 16))}.video-player iframe{width:100%;height:100%;border:0;display:block}.tap{display:none}.go .video-player,.go .tap{display:block}
 </style></head><body><main id="m">
-<a href="./">← Trang chủ</a><h1>Tập theo video</h1><p>Dán link YouTube bất kỳ để lật gương, lặp đoạn khó và rà từng khung hình.</p>
+<a href="./">← Trang chủ</a><h1>Tập theo video</h1><p>Dán link YouTube bất kỳ để xem siêu chậm, rà từng khung hình và lật gương.</p>
 <form id="f"><input id="url" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube" aria-label="Link YouTube"><button>Mở</button></form><div id="err" role="status"></div>
 <div class="video-player" id="box"><iframe id="v" title="Video đang tập" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-</main><script src="./tap.js?v=1"></script><script>
-const $=s=>document.getElementById(s),ok=v=>/^[\w-]{11}/.test(v||'')?v.slice(0,11):null;let t=null;
-function idOf(s){s=(s||'').trim();if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(/^https?:/i.test(s)?s:'https://'+s),h=u.hostname.replace(/^(www|m|music)\./,'');if(h==='youtu.be')return ok(u.pathname.slice(1));if(h==='youtube.com'||h==='youtube-nocookie.com')return ok(u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1])}catch(e){}return null}
-function open_(id,tall){$('err').textContent='';$('m').classList.add('go');$('box').classList.toggle('tall',!!tall);if(!t){$('v').setAttribute('src',Tap.embed(id));t=Tap.attach($('v'),{onError:m=>{$('err').textContent=m+', bạn thử video khác nhé.'}})}else t.load(id)}
-$('f').onsubmit=e=>{e.preventDefault();const s=$('url').value,id=idOf(s);if(!id){$('err').textContent=/tiktok|facebook|fb\.watch|instagram/i.test(s)?'Hiện chỉ mở được link YouTube, chưa hỗ trợ TikTok và Facebook.':'Link này không đúng dạng YouTube, bạn kiểm tra lại nhé.';return}$('url').blur();open_(id,/\/shorts\//.test(s))};
+</main><script src="./tap.js?v=2"></script><script>
+const $=s=>document.getElementById(s),idOf=Tap.linkId;let t=null;
+function open_(id,tall){$('err').textContent='';$('m').classList.add('go');$('box').classList.toggle('tall',!!tall);if(!t){$('v').setAttribute('src',Tap.embed(id));t=Tap.attach($('v'),{noLink:true,onError:m=>{$('err').textContent=m+', bạn thử video khác nhé.'}})}else t.load(id)}
+$('f').onsubmit=e=>{e.preventDefault();const s=$('url').value,id=idOf(s);if(!id){$('err').textContent=Tap.linkWhy(s)+', bạn kiểm tra lại nhé.';return}$('url').blur();open_(id,/\/shorts\//.test(s))};
 const first=idOf(new URLSearchParams(location.search).get('v'));if(first){$('url').value='https://youtu.be/'+first;open_(first)}
 </script></body></html>
