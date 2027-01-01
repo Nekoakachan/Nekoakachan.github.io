@@ -17,9 +17,9 @@ button.on{background:#2563eb}#msg{margin-top:10px;font-size:14px}#face{position:
 <main>
 <a href="./">← Về trang chủ</a>
 <h1>Quét tay quay bút 3D (bản thử)</h1>
-<p>Chọn video quay bút ngắn (tối đa 15 giây), thấy rõ một bàn tay, bút màu sáng. Quay slow motion và để máy gần tay thì càng đúng. Video chỉ xử lý trên máy bạn, không gửi đi đâu. Chỗ nào bị che hay nhoè, máy suy ra theo khớp người và quán tính của bút.</p>
+<p>Chọn video quay bút ngắn (tối đa 15 giây), thấy rõ một bàn tay, bút màu nào cũng được, miễn khác màu da. Quay slow motion và để máy gần tay thì càng đúng. Video chỉ xử lý trên máy bạn, không gửi đi đâu. Chỗ nào bị che hay nhoè, máy suy ra theo khớp người và quán tính của bút.</p>
 <label class="pick">Chọn video<input id="file" type="file" accept="video/*"></label>
-<div id="msg"></div>
+<div id="msg"></div><div id="diag" style="font-size:13px;color:#b3b6e0;margin-top:4px"></div>
 <div id="stage">
 <canvas id="cv"></canvas><div id="face"></div><video id="vid" muted playsinline preload="auto"></video>
 <div class="row"><input id="bar" type="range" min="0" value="0" aria-label="Thời điểm"></div>
@@ -249,41 +249,49 @@ let data0;
 async function build(raw){data0=raw;msg.textContent='Đang tải mô hình bàn tay…';await ready;
   const m=await solveMotion(raw,x=>msg.textContent=x);mirror.scale.x=m.right?1:-1;
   // cẳng tay đi chậm hơn bàn tay, cổ tay gập tối đa khoảng 50 độ
-  const q=m.q.map(v=>v.clone()),c=['x','y','z','w'].map(k=>gauss(q.map(v=>v[k]),4.5));armQ=q.map((v,i)=>{const a=Q().set(c[0][i],c[1][i],c[2][i],c[3][i]).normalize(),g=v.angleTo(a);return g>.7?v.clone().slerp(a,.7/g):a});
+  const q=m.q.map(v=>v.clone()),c=['x','y','z','w'].map(k=>gauss(q.map(v=>v[k]),4.5));
+  {const h=Math.round(raw.best.filter(Boolean).length/m.n*100),p=Math.round(m.penSure.filter(Boolean).length/m.n*100);$('#diag').textContent=`Thấy tay ${h}% · thấy bút ${p}% số khung.`+(p<60?' Bút khó thấy: thử nền khác màu bút, sáng hơn.':h<60?' Tay khó thấy: thử để trọn bàn tay và cổ tay trong khung.':'')}
+  armQ=q.map((v,i)=>{const a=Q().set(c[0][i],c[1][i],c[2][i],c[3][i]).normalize(),g=v.angleTo(a);return g>.7?v.clone().slerp(a,.7/g):a});
   const xs=m.pen.map((o,i)=>o.c.x+m.pos[i].x),ys=m.pen.map((o,i)=>o.c.y+m.pos[i].y),hx=m.pos.map(p=>p.x),hy=m.pos.map(p=>p.y),lo=a=>a.slice().sort((x,y)=>x-y)[a.length*.06|0],hi=a=>a.slice().sort((x,y)=>x-y)[a.length*.94|0];
   const x0=Math.min(lo(xs),lo(hx)),x1=Math.max(hi(xs),hi(hx)),y0=Math.min(lo(ys),lo(hy)),y1=Math.max(hi(ys),hi(hy));m.mid={x:(x0+x1)/2,y:(y0+y1)/2};M=m;
   $('#stage').style.display='block';size();reach=clamp(Math.max(x1-x0,(y1-y0)*cam.aspect)+.2,.36,.6)/2/Math.tan(.28)*.95;view(0,0)}
 const wait=(el,ev)=>new Promise((ok,no)=>{el.addEventListener(ev,ok,{once:true});el.addEventListener('error',no,{once:true})});
 
-// Dò cây bút: tìm vạch sáng, mảnh, đang chuyển động ở gần bàn tay
-const PW=640;let grays,whites,PH,bg;
-// nền đứng yên = trung vị theo thời gian; bút là thứ sáng, mảnh và khác nền
-let shift;
-// bù rung máy: tìm độ lệch của từng khung so với khung giữa
-function stabilise(){const n=grays.length,ref=grays[n>>1],S=6,sad=(g,dx,dy)=>{const d=[];let t=0,c=0;for(let y=16;y<PH-16;y+=S)for(let x=16;x<PW-16;x+=S){t+=Math.min(40,Math.abs(g[(y+dy)*PW+x+dx]-ref[y*PW+x]));c++}return t/c};
-  shift=Array(n);const mid=n>>1;shift[mid]=[0,0];
-  for(const dir of[1,-1])for(let i=mid+dir;i>=0&&i<n;i+=dir){let[bx,by]=shift[i-dir],bv=1e9;for(const st of[4,2,1]){const ox=bx,oy=by;for(let u=-2;u<=2;u++)for(let v=-2;v<=2;v++){const x=clampI(ox+u*st,-15,15),y=clampI(oy+v*st,-15,15),e=sad(grays[i],x,y);if(e<bv){bv=e;bx=x;by=y}}}shift[i]=[bx,by]}}
-const clampI=(v,a,b)=>Math.max(a,Math.min(b,v));
-function background(){stabilise();const n=grays.length,K=Math.min(25,n),pick=Array.from({length:K},(_,k)=>Math.floor((k+.5)*n/K)),b=new Uint8Array(PW*PH),t=new Uint8Array(K);
-  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){for(let k=0;k<K;k++){const[dx,dy]=shift[pick[k]];t[k]=grays[pick[k]][clampI(y+dy,0,PH-1)*PW+clampI(x+dx,0,PW-1)]}t.sort();b[y*PW+x]=t[K>>1]}return filt(b,1,true)}
-function grab(c2){const d=c2.getImageData(0,0,PW,PH).data,g=new Uint8Array(PW*PH),w=new Uint8Array(PW*PH);
-  for(let i=0,j=0;i<g.length;i++,j+=4){const r=d[j],gg=d[j+1],b=d[j+2],v=Math.max(r,gg,b),m=Math.min(r,gg,b);g[i]=(r+gg+b)/3;w[i]=v>150&&(v-m)<.35*(v+1)?1:0}
-  grays.push(g);whites.push(w)}
+// Dò cây bút, màu nào cũng được: vật mảnh và dài, khác nền, khác màu da của chính bàn tay trong video
+let PW=640,PH,pics,shift,bgs,bgL,skin,light=false;
+const clampI=(v,a,b)=>Math.max(a,Math.min(b,v)),r5=v=>(v>>11)*8.226|0,g6=v=>((v>>5)&63)*4.048|0,b5=v=>(v&31)*8.226|0;
+function grab(c2){const d=c2.getImageData(0,0,PW,PH).data,o=new Uint16Array(PW*PH);for(let i=0,j=0;i<o.length;i++,j+=4)o[i]=(d[j]>>3)<<11|(d[j+1]>>2)<<5|d[j+2]>>3;pics.push(o)}
+// quay gần thì bút to: thu hình lại để cây bút luôn mảnh như nhau
+function rescale(f){const w=Math.round(PW*f),h=Math.round(PH*f);pics=pics.map(p=>{const o=new Uint16Array(w*h);for(let y=0;y<h;y++){const y0=y/f|0,y1=Math.min(PH,Math.max(y0+1,(y+1)/f|0));for(let x=0;x<w;x++){const x0=x/f|0,x1=Math.min(PW,Math.max(x0+1,(x+1)/f|0));let r=0,g=0,b=0,n=0;for(let Y=y0;Y<y1;Y++)for(let X=x0;X<x1;X++){const v=p[Y*PW+X];r+=v>>11;g+=(v>>5)&63;b+=v&31;n++}o[y*w+x]=Math.round(r/n)<<11|Math.round(g/n)<<5|Math.round(b/n)}}return o});PW=w;PH=h}
 function filt(src,r,max){let a=src;for(const[step,len,lines,jump]of[[1,PW,PH,PW],[PW,PH,PW,1]]){const o=new Uint8Array(a.length);
   for(let l=0;l<lines;l++)for(let i=0;i<len;i++){let v=max?0:255;for(let k=Math.max(0,i-r);k<=Math.min(len-1,i+r);k++){const x=a[l*jump+k*step];if(max?x>v:x<v)v=x}o[l*jump+i*step]=v}a=o}return a}
-function penMask(i){const g=grays[i],open=filt(filt(g,6,false),6,true),m=new Uint8Array(g.length),[dx,dy]=shift[i];
-  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=y*PW+x;if(!whites[i][k])continue;const top=Math.min(1,Math.max(0,(g[k]-open[k]-6)/26));if(!top)continue;
-    const b=bg[clampI(y-dy,0,PH-1)*PW+clampI(x-dx,0,PW-1)];m[k]=top*Math.min(1,Math.max(.04,(g[k]-b-3)/18))*255}
-  return filt(m,1,true)}
+// bù rung máy: tìm độ lệch của từng khung so với khung giữa
+function stabilise(){const n=pics.length,ref=pics[n>>1],S=6,sad=(g,dx,dy)=>{let t=0,c=0;for(let y=16;y<PH-16;y+=S)for(let x=16;x<PW-16;x+=S){t+=Math.min(40,Math.abs(g6(g[(y+dy)*PW+x+dx])-g6(ref[y*PW+x])));c++}return t/c};
+  shift=Array(n);const mid=n>>1;shift[mid]=[0,0];
+  for(const dir of[1,-1])for(let i=mid+dir;i>=0&&i<n;i+=dir){let[bx,by]=shift[i-dir],bv=1e9;for(const st of[4,2,1]){const ox=bx,oy=by;for(let u=-2;u<=2;u++)for(let v=-2;v<=2;v++){const x=clampI(ox+u*st,-15,15),y=clampI(oy+v*st,-15,15),e=sad(pics[i],x,y);if(e<bv){bv=e;bx=x;by=y}}}shift[i]=[bx,by]}}
+function background(){stabilise();const n=pics.length,K=Math.min(25,n),pick=Array.from({length:K},(_,k)=>Math.floor((k+.5)*n/K)),t=new Uint8Array(K),med1=f=>{const b=new Uint8Array(PW*PH);for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){for(let k=0;k<K;k++){const[dx,dy]=shift[pick[k]];t[k]=f(pics[pick[k]][clampI(y+dy,0,PH-1)*PW+clampI(x+dx,0,PW-1)])}t.sort();b[y*PW+x]=t[K>>1]}return b};bgs=[r5,g6,b5].map(f=>{const b=med1(f);return[filt(b,1,false),filt(b,1,true)]});bgL=filt(med1(lum),1,true)}
+const lum=v=>(r5(v)+g6(v)+b5(v))/3|0;
+// màu da: lấy mẫu ngay trên lòng/mu bàn tay, bỏ mẫu lạc (bút đè lên)
+function learnSkin(P){const u=[],v=[],l=[];P.forEach((p,i)=>{if(i%2)return;const at=(x,y)=>{x|=0;y|=0;if(x<0||y<0||x>=PW||y>=PH)return;const c=pics[i][y*PW+x],r=r5(c),g=g6(c),b=b5(c),s=r+g+b+1;u.push(r/s);v.push(g/s);l.push(s/3)};for(const k of[5,9,13,17])for(const t of[.35,.6,.85])at(p[0][0]+(p[k][0]-p[0][0])*t,p[0][1]+(p[k][1]-p[0][1])*t)});
+  const m=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],mu=m(u),mv=m(v),ml=m(l);skin={u:mu,v:mv,l:ml,su:Math.max(.016,m(u.map(x=>Math.abs(x-mu)))*2.2),sv:Math.max(.012,m(v.map(x=>Math.abs(x-mv)))*2.2)}}
+const penMask=i=>light?maskLight(i):maskAny(i);
+// bút sáng trên nền sáng: dựa vào độ sáng
+function maskLight(i){const p=pics[i],g=new Uint8Array(p.length),m=new Uint8Array(p.length),[dx,dy]=shift[i];for(let k=0;k<p.length;k++)g[k]=lum(p[k]);const open=filt(filt(g,6,false),6,true);
+  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=y*PW+x,c=p[k],r=r5(c),G=g6(c),b=b5(c),v=Math.max(r,G,b);if(v<150||v-Math.min(r,G,b)>.35*(v+1))continue;const top=Math.min(1,Math.max(0,(g[k]-open[k]-6)/26));if(!top)continue;
+    m[k]=top*Math.min(1,Math.max(.04,(g[k]-bgL[clampI(y-dy,0,PH-1)*PW+clampI(x-dx,0,PW-1)]-3)/18))*255}return filt(m,1,true)}
+// bút màu bất kỳ: khác nền và không phải da
+function maskAny(i){const g=pics[i],m=new Uint8Array(g.length),[dx,dy]=shift[i],[[r0,r1],[g0,g1],[b0,b1]]=bgs,out=(v,lo,hi)=>v<lo?lo-v:v>hi?v-hi:0;
+  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=y*PW+x,c=g[k],r=r5(c),G=g6(c),b=b5(c),j=clampI(y-dy,0,PH-1)*PW+clampI(x-dx,0,PW-1),d=(out(r,r0[j],r1[j])+out(G,g0[j],g1[j])+out(b,b0[j],b1[j]))/3;
+    if(d<6)continue;const s=r+G+b+1,l=s/3,z=Math.hypot((r/s-skin.u)/skin.su,(G/s-skin.v)/skin.sv),ns=l<skin.l*.4?1:Math.min(1,Math.max(0,(z-1.6)/1.6));if(ns<=0)continue;m[k]=Math.min(1,(d-6)/26)*ns*255}
+  const open=filt(filt(m,6,false),6,true);for(let k=0;k<m.length;k++)m[k]=Math.max(0,m[k]-open[k]);return filt(m,1,true)}
 async function findPen(track){
-  bg=background();
-  const P=track.map(o=>o&&o.img.map(q=>[q.x*PW,q.y*PH]));let last=P.find(Boolean);for(let i=0;i<P.length;i++)P[i]?last=P[i]:P[i]=last;
-  const lens=P.map(p=>Math.hypot(p[12][0]-p[0][0],p[12][1]-p[0][1])).sort((a,b)=>a-b),L=lens[lens.length*.8|0]*1.45;
+  const pts=()=>{const P=track.map(o=>o&&o.img.map(q=>[q.x*PW,q.y*PH]));let last=P.find(Boolean);for(let i=0;i<P.length;i++)P[i]?last=P[i]:P[i]=last;return P};
+  const size=P=>{const a=P.map(p=>Math.hypot(p[12][0]-p[0][0],p[12][1]-p[0][1])).sort((x,y)=>x-y);return a[a.length*.8|0]*1.45};
+  let P=pts(),L=size(P);if(L>150){msg.textContent='Đang chuẩn bị hình…';await new Promise(r=>setTimeout(r));rescale(130/L);P=pts();L=size(P)}
+  background();learnSkin(P);
   const A=45,T=33,cs=[],sn=[];for(let a=0;a<A;a++){cs.push(Math.cos(a*Math.PI/A));sn.push(Math.sin(a*Math.PI/A))}
   // mỗi khung giữ điểm tốt nhất cho từng góc; chọn góc nào để sau, theo quán tính của bút
-  const cand=[],masks=[];
-  for(let i=0;i<P.length;i++){
-    const m=penMask(i);masks.push(m);const c=[0,0];[0,5,9,13,17,8,12].forEach(k=>{c[0]+=P[i][k][0]/7;c[1]+=P[i][k][1]/7});
+  const scoreFrame=(i,m)=>{const c=[0,0];[0,5,9,13,17,8,12].forEach(k=>{c[0]+=P[i][k][0]/7;c[1]+=P[i][k][1]/7});
     // vùng bàn tay che bút: không thấy thì không tính là sai
     const hid=new Uint8Array(PW*PH),H=P[i],hr=Math.max(5,L*.055),line=(u,v,r)=>{const k=Math.ceil(Math.hypot(u[0]-v[0],u[1]-v[1])/3)+1;for(let q=0;q<=k;q++){const x=u[0]+(v[0]-u[0])*q/k,y=u[1]+(v[1]-u[1])*q/k;for(let Y=Math.max(0,y-r|0);Y<=Math.min(PH-1,y+r);Y++)for(let X=Math.max(0,x-r|0);X<=Math.min(PW-1,x+r);X++)if((X-x)**2+(Y-y)**2<r*r)hid[Y*PW+X]=1}};
     for(const g of[[0,1,2,3,4],[0,5,6,7,8],[0,9,10,11,12],[0,13,14,15,16],[0,17,18,19,20]])for(let q=0;q<g.length-1;q++)line(H[g[q]],H[g[q+1]],q?hr:hr*1.5);
@@ -299,15 +307,20 @@ async function findPen(track){
       // dọc thân bút: 0 ngoài bàn tay, 1 bị tay che, 2 thấy bút đè lên tay
       let occ='';for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*br,X0=bx+cs[a]*f,Y0=by+sn[a]*f;let h=0,v=0;for(const o of[-4,-2,0,2,4]){const X=X0-sn[a]*o|0,Y=Y0+cs[a]*o|0;if(X<0||Y<0||X>=PW||Y>=PH)continue;const k=Y*PW+X;if(!o&&hid[k])h=1;if(m[k]>v)v=m[k]}occ+=h?(v>85?2:1):0}
       row.push([bs,bx,by,br,occ])}
+    return row};
+  // chọn cách dò hợp với cây bút trong video này
+  const tr=[...Array(Math.min(14,P.length))].map((_,k,a)=>Math.floor((k+.5)*P.length/a.length)),trial=[false,true].map(v=>{light=v;const t=tr.map(i=>Math.max(...scoreFrame(i,penMask(i)).map(x=>x[0]))).sort((a,b)=>a-b);return t[t.length>>1]+t[t.length*.25|0]});light=trial[1]>trial[0]*.78;window.penMode={light,trial};
+  const cand=[],masks=[];
+  for(let i=0;i<P.length;i++){const m=penMask(i);masks.push(m);const row=scoreFrame(i,m);
     cand.push(row);
     if(i%4==0){msg.textContent=`Đang dò cây bút… ${Math.round(i/P.length*100)}%`;await new Promise(r=>setTimeout(r))}
   }
   // vạch sáng nằm lì một chỗ (nếp quần, chân ghế) thì trừ điểm, vì bút luôn di chuyển
   const along=(k,a,q)=>{const m=masks[k],[u,v]=shift[k];let s=0;for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*q[3],X=q[1]+u+cs[a]*f|0,Y=q[2]+v+sn[a]*f|0;if(X>=0&&Y>=0&&X<PW&&Y<PH)s+=m[Y*PW+X]}return s/T/255};
-  const still=cand.map((row,i)=>row.map((c,a)=>{const q=[0,c[1]-shift[i][0],c[2]-shift[i][1],c[3]],v=[];for(const d of[-9,-6,6,9])if(i+d>=0&&i+d<cand.length)v.push(along(i+d,a,q));v.sort((x,y)=>x-y);return v.length?v[v.length>>1]:0}));
+  const still=cand.map((row,i)=>row.map((c,a)=>{const q=[0,c[1]-shift[i][0],c[2]-shift[i][1],c[3]],v=[];for(const d of[-45,-25,-12,12,25,45])if(i+d>=0&&i+d<cand.length)v.push(along(i+d,a,q));v.sort((x,y)=>x-y);return v.length?v[v.length>>1]:0}));
   cand.forEach((row,i)=>row.forEach((c,a)=>c[0]-=.8*still[i][a]));
   const out=null;
-  grays=whites=null;return{cand,L,P};
+  pics=bgs=bgL=null;return{cand,L,P};
 }
 const within=(el,ev,ms)=>new Promise((ok,no)=>{const end=()=>{clearTimeout(t);el.removeEventListener(ev,yes);el.removeEventListener('error',bad)},yes=()=>{end();ok()},bad=()=>{end();no(new Error('decode'))},t=setTimeout(yes,ms);el.addEventListener(ev,yes);el.addEventListener('error',bad)});
 async function seek(t){const s=within(vid,'seeked',3000);vid.currentTime=t;await s}
@@ -322,7 +335,7 @@ function pick(all){
   return all.map((_,i)=>top&&top.list[i]||null);
 }
 async function run(n,box,label,keep){
-  const pc=document.createElement('canvas');PH=Math.round(PW*vid.videoHeight/vid.videoWidth);pc.width=PW;pc.height=PH;const pg=pc.getContext('2d',{willReadFrequently:true});if(keep){grays=[];whites=[]}
+  const pc=document.createElement('canvas');if(keep)PW=640;PH=Math.round(PW*vid.videoHeight/vid.videoWidth);pc.width=PW;pc.height=PH;const pg=pc.getContext('2d',{willReadFrequently:true});if(keep)pics=[]
   const c=document.createElement('canvas'),sw=box.w*vid.videoWidth,sh=box.h*vid.videoHeight,k=640/Math.max(sw,sh);
   c.width=sw*k;c.height=sh*k;const g=c.getContext('2d'),all=[],me=job;hands.reset();
   for(let i=0;i<n;i++){
