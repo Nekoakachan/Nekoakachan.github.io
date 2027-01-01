@@ -490,6 +490,11 @@ dialog h2, dialog h3 { font-weight: 600; }
   .nogap header > #tabs { margin-left: -12px; }
   #srcbar button, #srcbar .btn { padding: 0 10px; }
 }
+
+/* Vùng vẽ và các nút không bị Safari bôi chọn; khung mã, dòng lệnh, thông báo vẫn chọn và chép được */
+body { -webkit-user-select: none; user-select: none; }
+#scr { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#code, #inp, #log, #ask, #chk, #info pre, #dbody { -webkit-user-select: text; user-select: text; }
 </style></head>
 <body data-tab="code">
 <header><a id="back" href="./quan-tri.html">Khu làm việc</a><h1>Thử LISP CAD</h1><div id="tabs" role="tablist"><button role="tab" id="tCode" aria-selected="true">Mã LISP</button><button role="tab" id="tCad" aria-selected="false">Bản vẽ</button></div><button id="help" aria-label="Hướng dẫn: trang này chạy được gì">Hướng dẫn</button></header>
@@ -6958,7 +6963,9 @@ var _a;
     }
     if (e.ctrlKey || e.metaKey) {
       const k = K.toLowerCase();
-      if (t === I && I.value || !cad) return;
+      if (t === I && I.value) return;
+      if (k === "a") e.preventDefault();
+      if (!cad) return;
       if (k === "z") {
         e.preventDefault();
         e.shiftKey ? redo() : undo();
@@ -7577,9 +7584,25 @@ var _a;
     e.preventDefault();
     if (lastType === "mouse") right();
   };
-  cv.onmousedown = (e) => {
-    if (e.button === 1) e.preventDefault();
+  cv.onmousedown = (e) => e.preventDefault();
+  let hold = false;
+  const unselect = () => {
+    const g = getSelection();
+    if (g && g.rangeCount && !g.isCollapsed) g.removeAllRanges();
   };
+  for (const t of ["selectstart", "dragstart"]) document.addEventListener(t, (e) => {
+    if (hold || $("scr").contains(e.target)) e.preventDefault();
+  });
+  document.addEventListener("selectionchange", () => {
+    if (hold) unselect();
+  });
+  cv.addEventListener("pointerdown", () => {
+    hold = true;
+    unselect();
+  });
+  for (const t of ["pointerup", "pointercancel", "blur"]) addEventListener(t, () => {
+    hold = false;
+  });
   cv.ondblclick = (e) => {
     if (lastType !== "mouse" || need || !cad) return;
     const r = cad.pickAt(toW(e.offsetX, e.offsetY), 6 / view.s);
