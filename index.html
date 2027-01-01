@@ -135,7 +135,7 @@ h1,h2,.group-head h3,.tile h3{font-family:'Be Vietnam Pro',system-ui,sans-serif;
 .info .tall{max-height:65vh;overflow:auto}.faq-nav button[data-k=specs]{grid-column:1/-1}#faq-specs table{min-width:0}#faq-specs .tbl table:first-child th:first-child{min-width:130px}#faq-specs td{white-space:nowrap}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.mat{display:flex;flex-direction:column;background:#17153d;border-radius:18px;padding:10px}.mat[hidden]{display:none}.pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}.pic img{width:100%;height:100%;object-fit:contain}.pic.none{background:#221f55}.pic.none:after{content:"🖊️ Chưa có ảnh";color:#b9b6e0;font-size:13px}.mat h3{font-size:16px;margin:10px 0 4px}#faq .mat p{font-size:13px;margin:0 0 10px;flex:1}#faq .mat .buy{display:block;text-align:center;background:#ee4d2d;color:#fff;border-radius:99px;padding:9px;font-weight:600;font-size:13px;text-decoration:none}
 </style>
-  <link rel="stylesheet" href="./ai-assistant.css?v=35">
+  <link rel="stylesheet" href="./ai-assistant.css?v=36">
 <style id="v32">
 /* Hỏi đáp */
 .qa-hero{text-align:center;padding:30px 18px 26px;border-radius:28px;background:radial-gradient(ellipse at 15% 0,#ff3d9a33,transparent 55%),radial-gradient(ellipse at 90% 100%,#38e1ff33,transparent 55%),#17153d;border:1px solid #4a4691;margin-bottom:16px}
@@ -632,7 +632,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.finder'))o.hidden=t
  const c=[...document.querySelectorAll('.page .video-card')].find(x=>x.outerHTML.includes('/vi/'+id+'/'));if(!c)return;
  const b=document.createElement('button');b.type='button';b.textContent='▶ '+(c.querySelector('h3')?.textContent||c.dataset.videoTitle).trim();
  b.onclick=()=>{showPage(c.closest('.page').id);const panel=c.closest('[data-panel]');if(panel)document.querySelector('#linkage [data-tab="'+panel.dataset.panel+'"]').click();c.click()};box.append(b)})})})();</script>
-  <script src="./ai-assistant.js?v=35" defer></script>
+  <script src="./ai-assistant.js?v=36" defer></script>
 
 <script>(()=>{
 fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():null).then(data=>{if(!data||!data.sections)return;

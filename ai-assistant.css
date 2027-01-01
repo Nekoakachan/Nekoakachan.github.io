@@ -11,9 +11,22 @@
 #neko-ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
 #neko-ai-suggestions button{background:#0e2945;color:#a9dfff;border:1px solid #2a5079;border-radius:20px;padding:6px 9px;font-size:11px;cursor:pointer}
 #neko-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #244263;background:#091d34}
-#neko-ai-input{min-width:0;flex:1;resize:none;max-height:100px;background:#061426;color:#edf6ff;border:1px solid #2a5079;border-radius:10px;padding:10px;font:13px inherit;outline:none}
+#neko-ai-input{min-width:0;flex:1;resize:none;max-height:100px;background:#061426;color:#edf6ff;border:1px solid #2a5079;border-radius:10px;padding:10px;font-family:inherit;font-size:16px;line-height:1.4;outline:none}
 #neko-ai-send{border:0;border-radius:10px;background:#267bfa;color:white;padding:0 14px;font-weight:800;cursor:pointer}
 #neko-ai-send:disabled{opacity:.55;cursor:wait}
 @media(max-width:480px){#neko-ai-launcher{right:15px;bottom:15px}#neko-ai-panel{right:14px;bottom:84px;height:min(600px,calc(100vh - 105px))}}
 
 .neko-ai-msg a{display:block;margin-top:8px;color:#8fe3ff;font-weight:700}
+
+/* Điện thoại / iPad: không tự zoom, khung chat co theo bàn phím */
+#neko-ai-launcher,#neko-ai-panel button{touch-action:manipulation}
+#neko-ai-head,#neko-ai-suggestions,#neko-ai-form{flex:none}
+#neko-ai-messages{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#neko-ai-send{min-width:58px;font-size:15px}
+#neko-ai-close{min-width:44px;min-height:44px}
+@media(max-width:600px){
+#neko-ai-panel{left:0;right:0;top:0;bottom:auto;width:100%;height:100vh;height:100dvh;border-radius:0;border:0}
+#neko-ai-form{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+#neko-ai-panel.kb #neko-ai-suggestions{display:none}
+#neko-ai-panel.kb #neko-ai-head{padding:6px 12px}

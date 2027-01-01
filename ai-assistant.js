@@ -67,8 +67,30 @@
     return div;
   }
   add("Chào bạn! Mình là trợ lí Pen Spinning của Neko. Bạn muốn học trick, tìm video, hỏi về linkage hay làm bút mod?", "bot");
-  launcher.onclick = () => panel.classList.toggle("open");
-  $("#neko-ai-close").onclick = () => panel.classList.remove("open");
+  // Khi bàn phím bật, ép khung chat nằm gọn trong phần màn hình còn nhìn thấy
+  const vv = window.visualViewport, phone = matchMedia("(max-width:600px)"), touch = matchMedia("(pointer:coarse)");
+  function fit() {
+    const s = panel.style;
+    s.top = s.bottom = s.height = "";
+    panel.classList.remove("kb");
+    if (!vv || !panel.classList.contains("open") || vv.scale > 1.05) return;
+    const kb = document.activeElement === input && window.innerHeight - vv.height > 120;
+    panel.classList.toggle("kb", kb);
+    if (phone.matches) { s.top = vv.offsetTop + "px"; s.height = vv.height + "px"; }
+    else if (kb) { s.top = (vv.offsetTop + 8) + "px"; s.bottom = "auto"; s.height = (vv.height - 16) + "px"; }
+    messages.scrollTop = messages.scrollHeight;
+  }
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  input.addEventListener("focus", () => setTimeout(fit, 300));
+  input.addEventListener("blur", () => setTimeout(fit, 300));
+  // Bấm Gửi không làm bàn phím tụt xuống giữa chừng
+  send.addEventListener("pointerdown", e => e.preventDefault());
+  input.setAttribute("enterkeyhint", "send");
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#neko-ai-form").requestSubmit(); }
+  });
+  launcher.onclick = () => { panel.classList.toggle("open"); fit(); };
+  $("#neko-ai-close").onclick = () => { input.blur(); panel.classList.remove("open"); fit(); };
   $("#neko-ai-suggestions").querySelectorAll("button").forEach(b => b.onclick = () => { input.value = b.textContent; input.focus(); });
   $("#neko-ai-form").addEventListener("submit", async e => {
     e.preventDefault();
@@ -92,6 +114,6 @@
     } catch (err) {
       waiting.textContent = "Chưa kết nối được AI: " + err.message + "\n\nBạn thử lại sau ít phút nhé.";
       addVideos(waiting, text);
-    } finally { send.disabled = false; send.textContent = "Gửi"; input.focus(); }
+    } finally { send.disabled = false; send.textContent = "Gửi"; if (!touch.matches) input.focus(); }
   });
 })();
