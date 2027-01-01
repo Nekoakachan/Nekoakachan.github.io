@@ -212,6 +212,21 @@ const STRANGE=[
 ['3x345x','G13','Jazz, hợp làm hợp âm át dẫn về C.'],
 ].map(([s,nick,say])=>({s:shape(s),nick,say}));
 
-const api={mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
+// ===== Tiếng đàn (Karplus-Strong), chỉ chạy trong trình duyệt =====
+let ac,out;const bufs={},live=[];
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.5;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume();return ac}
+function tone(m){if(bufs[m])return bufs[m];
+  const sr=ac.sampleRate,hz=440*2**((m-69)/12),per=sr/hz-.5,n=Math.floor(per),fr=per-n,len=Math.floor(sr*2.8),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),ring=new Float32Array(n+1);
+  let lp=0;for(let i=0;i<=n;i++){lp+=.55*((Math.random()*2-1)-lp);ring[i]=lp}
+  const pk=Math.max(1,Math.floor(n*.18)),ex=ring.slice();for(let i=0;i<=n;i++)ring[i]=ex[i]-ex[(i+pk)%(n+1)];
+  const k=Math.pow(.001,1/(hz*(m<52?5:m<64?4:3)));let a=0,prev=0,mx=0;
+  for(let i=0;i<len;i++){const p=(a+1)%(n+1),y=ring[a]*fr+ring[p]*(1-fr),v=k*.5*(y+prev);prev=y;d[i]=y;ring[a]=v;a=p;if(Math.abs(y)>mx)mx=Math.abs(y)}
+  for(let i=0;i<len;i++)d[i]*=.75/mx*Math.min(1,(len-i)/(sr*.3));return bufs[m]=b}
+function pluck(i,m,at=0){audio();const t=ac.currentTime+at,o=live[i];if(o){o.g.gain.setTargetAtTime(0,t,.012);o.s.stop(t+.1)}
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=.55;s.start(t);live[i]={s,g}}
+
+// iPhone chỉ cho bật tiếng khi nhấc tay, nên lần gảy đầu sẽ kêu lúc nhả dây
+if(typeof document!='undefined')for(const n of['touchend','click'])document.addEventListener(n,()=>{if(ac&&ac.state!='running')ac.resume()},true);
+const api={pluck,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
 if(typeof module!='undefined')module.exports=api;else window.Guitar=api;
 })();

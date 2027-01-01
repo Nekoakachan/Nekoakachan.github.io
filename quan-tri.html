@@ -46,11 +46,6 @@ main.wrap{padding-top:24px;padding-bottom:80px}
 .tool b{display:block;font-weight:600}.tool small{display:block;font-size:14px;color:var(--muted)}.tool em{font-style:normal;font-weight:500;color:var(--acc);margin-left:12px}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
 h2{font-size:18px}
-#tabs{display:flex;margin-bottom:28px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
-#tabs button{flex:1;min-height:60px;padding:10px;border:0;border-radius:0;background:none;color:var(--muted);font-size:18px;font-weight:600}
-#tabs button+button{border-left:1px solid var(--line)}
-#tabs button[aria-selected=true]{background:var(--fill);color:#fff}
-#tabs button:focus-visible{outline-offset:-4px}
 .head h2{margin:4px 12px 4px 0}
 label{display:block;font-weight:500;font-size:14px;margin:0 0 14px}
 input,textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--field);border-radius:4px;background:var(--panel);font-size:16px;font-weight:400;-webkit-appearance:none;appearance:none}
@@ -97,15 +92,6 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 <div id="work" hidden>
   <header><div class="wrap"><h1>Khu làm việc</h1><div class="row"><a class="btn text" href="./index.html">Trang chủ</a><button class="btn text" id="relock" type="button">Khoá</button></div></div></header>
   <main class="wrap">
-    <div id="tabs" role="tablist" aria-label="Khu vực"><button type="button" role="tab" id="t-music" aria-controls="p-music">Âm nhạc</button><button type="button" role="tab" id="t-job" aria-controls="p-job">Công việc</button></div>
-    <p id="say" role="status"></p>
-
-    <div id="p-music" role="tabpanel" aria-labelledby="t-music" hidden>
-    <h2>Công cụ</h2>
-    <a class="tool" href="./guitar.html"><span><b>Guitar tìm hợp âm</b><small>Bấm nốt ra tên hợp âm, kèm thư viện thế bấm</small></span><em>Mở</em></a>
-    </div>
-
-    <div id="p-job" role="tabpanel" aria-labelledby="t-job">
     <h2>Công cụ</h2>
     <a class="tool" href="./thu-lisp-cad.html"><span><b>Thử LISP CAD</b><small>Dán mã LISP và chạy thử trên bản vẽ giả lập</small></span><em>Mở</em></a>
 
@@ -141,10 +127,10 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 
     <input id="picker" type="file" tabindex="-1" aria-hidden="true">
     <input id="q" type="search" placeholder="Tìm trong tài liệu" aria-label="Tìm trong tài liệu" autocomplete="off">
+    <p id="say" role="status"></p>
     <div id="list"></div>
     <p class="empty" id="empty"></p>
     <p class="where" id="where"></p>
-    </div>
   </main>
 </div>
 
@@ -184,19 +170,6 @@ document.addEventListener('keydown',function(e){
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('back');
 });
 $('relock').onclick=function(){setOpen(false);fresh=null;opened={};closeForm();closeLogin();$('move').hidden=true;$('m-text').value='';$('q').value='';say('');show(false)};
-
-/* Hai khu: âm nhạc và công việc. Nhớ khu mở lần trước, link #am-nhac và #cong-viec mở thẳng */
-var TAB='neko-workspace-tab';
-function tab(k,keep){
-  ['music','job'].forEach(function(x){var on=x===k;$('t-'+x).setAttribute('aria-selected',String(on));$('t-'+x).tabIndex=on?0:-1;$('p-'+x).hidden=!on});
-  if(keep){try{localStorage.setItem(TAB,k)}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname)}
-}
-['music','job'].forEach(function(k,i){
-  $('t-'+k).onclick=function(){tab(k,true)};
-  $('t-'+k).onkeydown=function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var o=i?'music':'job';tab(o,true);$('t-'+o).focus()}};
-});
-(function(){var k='';try{k=localStorage.getItem(TAB)}catch(e){}
-  tab(location.hash==='#am-nhac'?'music':location.hash==='#cong-viec'?'job':k==='music'?k:'job')})();
 
 /* Dữ liệu */
 var hide;function say(t){clearTimeout(hide);$('say').textContent=t;if(t)hide=setTimeout(function(){$('say').textContent=''},5000)}
