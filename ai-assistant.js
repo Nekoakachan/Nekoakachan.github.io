@@ -108,6 +108,11 @@
       if (!res.ok) throw new Error(data.error || "AI server đang bận, thử lại sau nhé.");
       const answer = data.reply || "Mình chưa có câu trả lời cho câu này.";
       waiting.textContent = answer;
+      (data.sources || []).filter(s => /^https?:\/\//.test(s.url)).forEach(s => {
+        const a = document.createElement("a");
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "🌐 " + s.title;
+        waiting.append(a);
+      });
       addVideos(waiting, text);
       history.push({role:"user",content:text},{role:"assistant",content:answer});
       history = history.slice(-8);
