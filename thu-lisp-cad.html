@@ -408,7 +408,7 @@ dialog:not([open]) {
   <div class="row"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="run" class="go">Chạy</button></div>
 </section>
 <section id="vCad">
-  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button></div><div id="info" hidden></div></div>
+  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div></div>
   <div id="log" role="log"></div>
   <div id="ask"></div>
   <div class="row" id="chips"></div>
@@ -423,10 +423,16 @@ Nhập liệu: getpoint, getdist, getstring, getkword, initget, entsel, ssget c�
 Đối tượng: entget, entmake, entmod, tblsearch, block có thuộc tính, xdata.
 Visual LISP: vla-get, vla-put, vla-add, vlax-curve, vlax-for, safearray.
 Ghi và đọc file chữ (csv, txt): nội dung hiện trong khung kết quả.</p>
+<h3>Dùng chuột và bàn phím</h3><p>Chuột trái: chọn điểm, chọn đối tượng, kéo để quét khung (trái sang phải là Window, phải sang trái là Crossing). Giữ Shift để bỏ chọn.
+Chuột phải, Enter hoặc phím cách: như Enter. Khi không có lệnh nào chạy thì lặp lại lệnh vừa rồi.
+Con lăn: lăn để zoom, giữ để pan, bấm đúp để vừa màn hình. Chuột không có con lăn: gõ P hoặc bấm nút Pan rồi kéo chuột trái.
+Gõ lệnh là chữ tự vào ô nhập. Đưa chuột về một hướng rồi gõ số để lấy điểm theo khoảng cách.
+U hoặc Ctrl+Z hoàn tác, Ctrl+Y làm lại, Ctrl+A chọn hết, Delete xóa, Esc hủy, F3 bắt điểm, F7 lưới, F8 Ortho, phím mũi tên lên gọi lại lệnh cũ.
+Bấm đúp đối tượng để xem thông số. Gõ CURSORSIZE rồi 100 để con trỏ chữ thập dài hết màn hình.</p>
 <h3>Lệnh CAD gọi bằng command</h3><p>Vẽ: LINE, PLINE, CIRCLE, ARC, RECTANG, POLYGON, ELLIPSE, SPLINE, POINT, DONUT, SOLID, XLINE, TEXT, MTEXT, HATCH, BOUNDARY, LEADER, DIMLINEAR, DIMALIGNED, DIMRADIUS, DIMDIAMETER, INSERT, BLOCK, ATTDEF.
 Sửa: MOVE, COPY, ROTATE, SCALE, MIRROR, ERASE, OFFSET, TRIM, EXTEND, FILLET, BREAK, STRETCH, ARRAY, JOIN, PEDIT, EXPLODE, CHPROP, MATCHPROP, DIVIDE, MEASURE.
 Khác: LAYER, STYLE, LINETYPE, COLOR, AREA, ZOOM.</p>
-<h3>Chưa chạy được</h3><p>Hộp thoại DCL, file .fas và .vlx, kết nối Excel, hệ tọa độ UCS, đối tượng 3D, layout và in ấn, block động, reactor, Express Tools (acet-...), file DWG.
+<h3>Chưa chạy được</h3><p>Hộp thoại DCL, file .fas và .vlx, kết nối Excel, hệ tọa độ UCS, đối tượng 3D, layout và in ấn, block động, reactor, Express Tools (acet-...), file DWG. Chưa có kéo grip, copy dán bằng Ctrl+C và Ctrl+V, bảng Properties, Ribbon, polar và object tracking.
 Gặp lệnh hoặc hàm chưa hỗ trợ, trang báo rõ tên trong khung kết quả.</p>
 <h3>Gần đúng</h3><p>Font chữ và bề rộng chữ, mẫu hatch, kiểu nét đứt và kiểu kích thước chỉ vẽ gần giống.</p></template>
 <script>
@@ -3262,6 +3268,7 @@ class Cad extends Lisp {
   }
   resume() {
     this.byUser = false;
+    this.swallow = false;
     this.ic = 0;
     this.line = 0;
     this.stack.length = 0;
@@ -4462,15 +4469,25 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
   CMD.ZOOM = function* (L) {
     L.swallow = true;
     L.zoom++;
-    const o = yield st("Zoom [All/Extents/Window/Object/Previous/Scale]: ");
-    if (/^_?o/i.test(o)) yield* sel(L);
-    else if (/^_?w/i.test(o)) {
-      yield pt("First corner: ");
-      yield pt("Opposite corner: ");
+    L.zoomTo = null;
+    const o = (yield st("Zoom [All/Extents/Window/Object/Previous/Scale]: ")).trim();
+    if (/^_?o/i.test(o)) {
+      const b = L.bbox(yield* sel(L));
+      if (b) L.zoomTo = b;
+    } else if (/^_?w/i.test(o)) {
+      const a = yield pt("First corner: "), b = a === "" ? "" : yield { ...pt("Opposite corner: ", a), box: true };
+      if (b !== "") L.zoomTo = [a, b];
     } else if (/^_?c/i.test(o)) {
       yield pt("Center: ");
       yield st("Magnification: ");
-    } else if (/,/.test(o)) yield pt("Opposite corner: ");
+    } else if (/^_?p/i.test(o)) L.zoomTo = "P";
+    else if (/,/.test(o)) {
+      const a = L.parsePt(o), b = yield { ...pt("Opposite corner: ", a || void 0), box: true };
+      if (a && b !== "") L.zoomTo = [a, b];
+    } else {
+      const k = /^_?s/i.test(o) ? yield st("Enter a scale factor (nX): ") : o;
+      if (/^\d*\.?\d+x?p?$/i.test(k) && parseFloat(k) > 0) L.zoomTo = parseFloat(k);
+    }
   };
   CMD.UCS = function* (L) {
     const o = yield st("Specify origin of UCS or [World/...]: ");
@@ -6040,6 +6057,11 @@ var _a;
     return w;
   };
   let cad = null, need = null, view = { x: 60, y: 40, s: 3 }, list_ = [], picks = [], win = null, hover = null, snap = true, orth = false, dxf = null, history = [], seen = 0, errLine = 0, hl = null, zoomSeen = 0, err = null, W = 0, H = 0, started = false;
+  let mouse = null, native = false, future = [], recall = [], ri = 0, lastCmd = "", pan = false, grid = true, pv = null, pvKey = "", slow = false, views = [], wheelAt = 0, curs = 5;
+  try {
+    curs = +localStorage.getItem("lisp-cursor") || 5;
+  } catch {
+  }
   const gut = () => {
     const n = code.value.split("\n").length, a = [];
     for (let i = 1; i <= n; i++) a.push(i === errLine ? "<b>".concat(i, "</b>") : i);
@@ -6184,7 +6206,11 @@ var _a;
   const newCad = () => {
     cad = new Cad();
     cad.measure = measure;
+    cad.vars.CURSORSIZE = curs;
     history = [];
+    future = [];
+    native = false;
+    pv = null;
     picks = [];
     win = null;
     err = null;
@@ -6230,18 +6256,88 @@ var _a;
       if (c.length === 1) exec(c[0]);
     }
   };
+  const say = (t) => cad.out.push({ k: "i", s: t + "\n" });
   const exec = (s) => {
-    s = s.trim();
+    var _a2;
+    s = s.trim() || lastCmd;
     if (!s) return;
+    if (recall[recall.length - 1] !== s) recall.push(s);
+    ri = recall.length;
+    const expr = /^[(!]/.test(s), u = s.replace(/^['_.]+/, "").toUpperCase(), own = !expr && ((_a2 = syms.get("C:" + u)) == null ? void 0 : _a2.v);
+    if (!expr) lastCmd = s;
+    if (!own && !expr) {
+      if (u === "U" || u === "UNDO") return undo();
+      if (u === "REDO" || u === "MREDO") return redo();
+      if (u === "P" || u === "PAN") return setPan(true);
+      if (u === "ORTHO") {
+        setOrth(!orth);
+        say("Command: ".concat(s, "\nOrtho ").concat(orth ? "on" : "off"));
+        panel();
+        return;
+      }
+      if (u === "OSNAP" || u === "OS") {
+        setSnap(!snap);
+        say("Command: ".concat(s, "\nOsnap ").concat(snap ? "on" : "off"));
+        panel();
+        return;
+      }
+    }
+    const pre = picks;
+    picks = [];
+    win = null;
     hl = null;
+    slow = false;
+    setPan(false);
+    $("info").hidden = true;
+    native = !expr && !own;
     history.push(cad.snap());
-    if (history.length > 30) history.shift();
+    if (history.length > 50) history.shift();
+    future = [];
     seen = 0;
     err = null;
-    cad.out.push({ k: "i", s: "Command: ".concat(s, "\n") });
-    const b = cad.out.length;
-    done(cad.run(s));
-    void b;
+    say("Command: ".concat(s));
+    done(cad.run(own ? u : s));
+    if (native && pre.length && need && need.k === "sel" && !need.one) answer({ sel: pre.filter((h) => cad.live(h)) });
+  };
+  const diff = (a, b) => {
+    const m = (x, y) => {
+      if (x.size !== y.size) return true;
+      for (const [k, v] of x) if (y.get(k) !== v) return true;
+      return false;
+    };
+    return m(a.ents, b.ents) || Object.keys(a.tables).some((k) => !b.tables[k] || m(a.tables[k], b.tables[k]));
+  };
+  const step = (from, to, name, none) => {
+    if (!cad) return;
+    picks = [];
+    win = null;
+    hl = null;
+    $("info").hidden = true;
+    let ok = false;
+    while (from.length && !ok) {
+      const s = from.pop(), now = cad.snap(), o = cad.out.slice();
+      to.push(now);
+      cad.back(s);
+      cad.out = o;
+      ok = diff(now, s);
+    }
+    err = null;
+    say("Command: ".concat(name, "\n").concat(ok ? name === "U" ? "Đã hoàn tác." : "Đã làm lại." : none));
+    rebuild();
+    panel();
+    draw();
+  };
+  const undo = () => {
+    if (need) {
+      if (cad.inputs.length) {
+        picks = [];
+        win = null;
+        done(cad.undoInput());
+      }
+    } else step(history, future, "U", "Không còn gì để hoàn tác.");
+  };
+  const redo = () => {
+    if (!need) step(future, history, "REDO", "Không có gì để làm lại.");
   };
   const answer = (a) => {
     picks = [];
@@ -6278,7 +6374,7 @@ var _a;
         cad.out.push({ k: "e", e });
       }
     }
-    if (r.done && !load && cad.out.length) {
+    if (r.done && !load && cad.out.length && !(native && mouse)) {
       const t = {};
       let n = 0;
       for (const e of cad.model()) {
@@ -6294,12 +6390,40 @@ var _a;
     panel();
     if ((need == null ? void 0 : need.k) === "sel" || r.done) {
     }
-    const w = [...cad.model()].length;
-    if (cad.zoom !== zoomSeen || r.done && !load && outside()) {
-      zoomSeen = cad.zoom;
-      fit();
+    if (cad.vars.CURSORSIZE !== curs) {
+      curs = Math.min(100, Math.max(1, num(cad.vars.CURSORSIZE) || 5));
+      try {
+        localStorage.setItem("lisp-cursor", curs);
+      } catch {
+      }
     }
+    pv = null;
+    pvKey = "";
+    if (cad.zoom !== zoomSeen && (need == null ? void 0 : need.cmd) !== "ZOOM") {
+      const z = cad.zoomTo;
+      zoomSeen = cad.zoom;
+      {
+        if (z === "P") {
+          const v = views.pop();
+          if (v) {
+            view = v;
+            sync();
+          }
+        } else {
+          keepView();
+          if (Array.isArray(z)) fitBox(z);
+          else if (z) {
+            view.s *= z;
+            sync();
+          } else fit();
+        }
+      }
+    } else if (r.done && !load && !(native && mouse) && outside()) fit();
     draw();
+  };
+  const keepView = () => {
+    views.push({ ...view });
+    if (views.length > 30) views.shift();
   };
   const outside = () => {
     const b = cad.bbox([...cad.model()]);
@@ -6308,6 +6432,7 @@ var _a;
     return a[0] < -2 || c[0] > W + 2 || c[1] < -2 || a[1] > H + 2 || big < 30;
   };
   const TIP = { pt: "Chạm lên bản vẽ, hoặc gõ tọa độ: 10,20 · @50,0 · @100<45", dist: "Gõ số, hoặc chạm hai điểm", num: "Gõ số", int: "Gõ số nguyên", ang: "Gõ góc theo độ, hoặc chạm điểm", str: "Gõ chữ rồi Enter", kw: "Chọn một mục bên dưới", ent: "Chạm vào một đối tượng", sel: "Chạm từng đối tượng, hoặc chạm hai góc ở chỗ trống để quét khung" };
+  const MTIP = { num: "Gõ số, hoặc bấm chuột để lấy khoảng cách", pt: "Bấm chuột trên bản vẽ, gõ tọa độ, hoặc đưa chuột về một hướng rồi gõ khoảng cách", ent: "Bấm vào một đối tượng", sel: "Bấm hoặc quét khung, chuột phải để xong" };
   const panel = () => {
     const L = $("log");
     L.replaceChildren();
@@ -6349,7 +6474,7 @@ var _a;
     };
     if (need) {
       A.append(document.createTextNode((need.msg || "").trim() || { pt: "Chọn điểm", ent: "Chọn đối tượng", sel: "Chọn đối tượng" }[need.k] || "Nhập giá trị"));
-      A.append(el("small", "", cad.badMsg || TIP[need.k] || ""));
+      A.append(el("small", "", cad.badMsg || mouse && MTIP[need.k] || TIP[need.k] || ""));
       if (need.k === "sel" && !need.one) {
         chip(picks.length ? "Xong (".concat(picks.length, ")") : "Xong", () => answer(picks.length ? { sel: picks } : ""), "go");
         chip("Chọn hết", () => {
@@ -6381,14 +6506,16 @@ var _a;
       const c = cad.commands();
       A.append(document.createTextNode(c.length ? "Chọn lệnh để chạy" : "Gõ lệnh hoặc biểu thức LISP"));
       for (const k of c) chip(k, () => exec(k), "go");
-      if (history.length) chip("Hoàn tác", () => {
-        cad.back(history.pop());
-        err = null;
-        cad.out.push({ k: "i", s: "Đã hoàn tác.\n" });
-        rebuild();
-        panel();
-        draw();
-      });
+      if (picks.length) {
+        chip("Xóa (".concat(picks.length, ")"), () => exec("ERASE"));
+        chip("Bỏ chọn", () => {
+          picks = [];
+          panel();
+          draw();
+        });
+      }
+      if (history.length) chip("Hoàn tác", undo);
+      if (future.length) chip("Làm lại", redo);
       chip("Chạy lại từ đầu", run);
       $("inp").placeholder = "LINE, hoặc (+ 1 2)";
       $("inp").inputMode = "text";
@@ -6397,22 +6524,123 @@ var _a;
       chip("Chạy", run, "go");
     }
   };
-  $("f").onsubmit = (e) => {
-    e.preventDefault();
-    const i = $("inp"), v = i.value;
+  const submit = () => {
+    const i = $("inp"), v = i.value, t = v.trim();
     i.value = "";
+    if (pan) {
+      setPan(false);
+      if (!t) return;
+    }
     if (!cad) {
       newCad();
       rebuild();
       panel();
     }
-    if (need) {
-      if (need.k === "sel" && !v.trim() && picks.length) answer({ sel: picks });
-      else answer(v);
-    } else exec(normal(v));
+    if (!need) {
+      if (!t && picks.length && !lastCmd) return;
+      exec(normal(v));
+      return;
+    }
+    if (need.k === "sel" && !t) {
+      win = null;
+      answer(picks.length ? { sel: picks } : "");
+      return;
+    }
+    if (need.k === "pt" && need.base && mouse && /^\d*\.?\d+$/.test(t) && (native || !(need.kw || []).length)) {
+      const q = aim(mouse[0], mouse[1], 10).p, l = d2(need.base, q);
+      if (l > 1e-9) {
+        answer({ p: [need.base[0] + (q[0] - need.base[0]) / l * t, need.base[1] + (q[1] - need.base[1]) / l * t, 0] });
+        return;
+      }
+    }
+    answer(v);
   };
+  $("f").onsubmit = (e) => {
+    e.preventDefault();
+    submit();
+  };
+  const wide = matchMedia("(min-width:900px)");
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && need && !$("dlg").open) answer(Cad.ESC);
+    var _a2;
+    const t = e.target, I = $("inp"), K = e.key;
+    if ($("dlg").open || e.isComposing || K === "Process") return;
+    if (K === "Escape") {
+      if (t === I) I.value = "";
+      setPan(false);
+      win = null;
+      if (need) answer(Cad.ESC);
+      else {
+        picks = [];
+        if (cad) {
+          info(null);
+          panel();
+        }
+      }
+      draw();
+      return;
+    }
+    if (t !== I && /^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName) || document.body.dataset.tab !== "cad" && !wide.matches) return;
+    const fn = { F3: () => setSnap(!snap), F7: () => {
+      grid = !grid;
+      draw();
+    }, F8: () => setOrth(!orth) }[K];
+    if (fn) {
+      e.preventDefault();
+      fn();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey) {
+      const k = K.toLowerCase();
+      if (t === I && I.value || !cad) return;
+      if (k === "z") {
+        e.preventDefault();
+        e.shiftKey ? redo() : undo();
+      } else if (k === "y") {
+        e.preventDefault();
+        redo();
+      } else if (k === "a" && (!need || need.k === "sel" && !need.one)) {
+        e.preventDefault();
+        picks = [...cad.model()].filter((x) => cad.visible(x) && (!(need == null ? void 0 : need.flt) || need.flt(x))).map((x) => x.h);
+        win = null;
+        panel();
+        draw();
+      }
+      return;
+    }
+    if (e.altKey) return;
+    if ((K === "Delete" && !I.value || K === "Backspace" && t !== I) && !e.repeat) {
+      if (!need && picks.length) {
+        e.preventDefault();
+        exec("ERASE");
+      }
+      return;
+    }
+    if (K === "ArrowUp" || K === "ArrowDown") {
+      if (!recall.length) return;
+      e.preventDefault();
+      ri = Math.min(recall.length, Math.max(0, ri + (K === "ArrowUp" ? -1 : 1)));
+      I.focus({ preventScroll: true });
+      I.value = recall[ri] || "";
+      return;
+    }
+    if ((K === "Enter" || K === " ") && ((_a2 = t.closest) == null ? void 0 : _a2.call(t, "button,label,summary"))) return;
+    if (K === " " && !(I.value && ((need == null ? void 0 : need.k) === "str" && (!native || /TEXT|ATTDEF|LEADER|INSERT|^DIM|LAYER/.test(need.cmd)) || /^\s*[(!]/.test(I.value)))) {
+      e.preventDefault();
+      if (!e.repeat) submit();
+      return;
+    }
+    if (K === "Enter") {
+      if (t !== I) {
+        e.preventDefault();
+        if (!e.repeat) submit();
+      }
+      return;
+    }
+    if (K.length === 1 && t !== I) {
+      e.preventDefault();
+      I.focus({ preventScroll: true });
+      I.value += K;
+    }
   });
   const toS = (p) => [(p[0] - view.x) * view.s + W / 2, H / 2 - (p[1] - view.y) * view.s], toW = (x, y) => [(x - W / 2) / view.s + view.x, (H / 2 - y) / view.s + view.y, 0];
   const ACI = (c) => {
@@ -6510,8 +6738,104 @@ var _a;
   const draw = () => {
     if (!raf) raf = requestAnimationFrame(paint);
   };
+  const preview = () => {
+    if (!cad || !native || slow || !need || !hover || need.cmd === "ZOOM" || !["pt", "dist", "ang", "num"].includes(need.k)) {
+      pv = null;
+      pvKey = "";
+      return;
+    }
+    const key = cad.inputs.length + "|" + hover.p;
+    if (key === pvKey) return;
+    pvKey = key;
+    pv = null;
+    const n = cad.inputs.length, t0 = performance.now(), z = cad.zoomTo;
+    try {
+      cad.inputs.push({ p: hover.p });
+      cad.back(cad.base);
+      const r = cad.resume();
+      if (!r.err && !r.bad) {
+        const keep = /* @__PURE__ */ new Set(), g = [];
+        for (const e of cad.model()) {
+          if (cad.base.ents.get(e.h) === e) keep.add(e.h);
+          else if (cad.visible(e)) g.push({ p: cad.prims(e), c: ACI(cad.color(e)) });
+        }
+        pv = { keep, g };
+      }
+    } catch (x) {
+      pv = null;
+      console.error(x);
+    }
+    cad.inputs.length = n;
+    cad.back(cad.base);
+    cad.resume();
+    cad.zoomTo = z;
+    if (performance.now() - t0 > 60) slow = true;
+  };
+  const glyph = (k, s) => {
+    const [x, y] = s, r = 7;
+    cx.strokeStyle = "#2f2";
+    cx.lineWidth = 2;
+    cx.beginPath();
+    if (k === "mid") {
+      cx.moveTo(x, y - r);
+      cx.lineTo(x + r, y + r - 1);
+      cx.lineTo(x - r, y + r - 1);
+      cx.closePath();
+    } else if (k === "cen") cx.arc(x, y, r, 0, 7);
+    else if (k === "qua") {
+      cx.moveTo(x, y - r);
+      cx.lineTo(x + r, y);
+      cx.lineTo(x, y + r);
+      cx.lineTo(x - r, y);
+      cx.closePath();
+    } else if (k === "int") {
+      cx.moveTo(x - r, y - r);
+      cx.lineTo(x + r, y + r);
+      cx.moveTo(x + r, y - r);
+      cx.lineTo(x - r, y + r);
+    } else cx.rect(x - r, y - r, 2 * r, 2 * r);
+    cx.stroke();
+  };
+  const tag = (t, x, y) => {
+    cx.font = "12px ui-monospace, Menlo, monospace";
+    const w = cx.measureText(t).width + 10;
+    x = Math.min(x, W - w - 4);
+    y = Math.min(y, H - 24);
+    cx.fillStyle = "#3a444e";
+    cx.fillRect(x, y, w, 19);
+    cx.fillStyle = "#fff";
+    cx.fillText(t, x + 5, y + 13.5);
+  };
+  const cross = () => {
+    const s = hover.k ? toS(hover.p) : mouse, q = !need || ["sel", "ent"].includes(need.k) ? 5 : 0, l = Math.max(22, Math.max(W, H) * curs / 100), [x, y] = [Math.round(s[0]) + 0.5, Math.round(s[1]) + 0.5], g = (need == null ? void 0 : need.k) === "sel" || (need == null ? void 0 : need.k) === "ent" ? 0 : l;
+    cx.strokeStyle = "#fff";
+    cx.lineWidth = 1;
+    cx.beginPath();
+    if (g) {
+      cx.moveTo(x - g, y);
+      cx.lineTo(x - q, y);
+      cx.moveTo(x + q, y);
+      cx.lineTo(x + g, y);
+      cx.moveTo(x, y - g);
+      cx.lineTo(x, y - q);
+      cx.moveTo(x, y + q);
+      cx.lineTo(x, y + g);
+    }
+    if (q) cx.rect(x - q, y - q, 2 * q, 2 * q);
+    cx.stroke();
+    const f = (v) => rtos(v, 2, 2, 0);
+    if ((need == null ? void 0 : need.base) && !need.box) {
+      const b = need.base, d = d2(b, hover.p), a = (Math.atan2(hover.p[1] - b[1], hover.p[0] - b[0]) * 180 / Math.PI + 360) % 360;
+      tag("".concat(f(d), " < ").concat(f(a), "°"), x + 14, y + 14);
+    } else if ((need == null ? void 0 : need.box) && need.base) tag("".concat(f(Math.abs(hover.p[0] - need.base[0])), " x ").concat(f(Math.abs(hover.p[1] - need.base[1]))), x + 14, y + 14);
+    tag("".concat(f(hover.p[0]), ", ").concat(f(hover.p[1])), 6, H - 25);
+  };
   const paint = () => {
+    var _a2;
     raf = 0;
+    hover = mouse && !pan ? aim(mouse[0], mouse[1], 10) : null;
+    if (hover && cad && (!need || ["sel", "ent"].includes(need.k)) && !win) hover.h = (_a2 = cad.pickAt(hover.raw, 6 / view.s, need == null ? void 0 : need.flt)) == null ? void 0 : _a2.e.h;
+    preview();
     const dp = devicePixelRatio || 1;
     if (cv.width !== Math.round(W * dp) || cv.height !== Math.round(H * dp)) {
       cv.width = Math.round(W * dp);
@@ -6525,7 +6849,7 @@ var _a;
     else if (g * view.s > 45) g /= 2;
     const a = toW(0, H), b = toW(W, 0);
     cx.lineWidth = 1;
-    for (const m of [0, 1]) {
+    if (grid) for (const m of [0, 1]) {
       cx.strokeStyle = m ? "#333d47" : "#29323b";
       cx.beginPath();
       const k = m ? g * 5 : g;
@@ -6554,11 +6878,15 @@ var _a;
     cx.lineTo(o[0], Math.min(o[1], 0));
     cx.stroke();
     const hot2 = /* @__PURE__ */ new Set([...picks, ...hl ? [hl] : [], ...need ? [] : (cad == null ? void 0 : cad.hi) || []]);
+    if (hover == null ? void 0 : hover.h) hot2.add(hover.h);
     for (const e of list_) {
       cx.setLineDash(e.d || []);
+      cx.globalAlpha = pv && !pv.keep.has(e.h) ? 0.35 : 1;
       for (const q of e.p) prim(q, e.c, hot2.has(e.h));
     }
     cx.setLineDash([]);
+    cx.globalAlpha = 1;
+    if (pv) for (const e of pv.g) for (const q of e.p) prim(q, e.c);
     for (const t of (cad == null ? void 0 : cad.temp) || []) {
       cx.strokeStyle = ACI(Math.abs(t.col) || 7);
       path(t.l);
@@ -6590,19 +6918,21 @@ var _a;
     }
     if (win) {
       const s = toS(win), q = hover ? toS(hover.raw) : s;
+      const cr = q[0] < s[0];
       cx.strokeStyle = "#fff";
-      cx.fillStyle = "#ffffff22";
+      cx.fillStyle = cr ? "#33dd5533" : "#4488ff33";
+      cx.lineWidth = 1;
+      cx.setLineDash(cr ? [6, 4] : []);
       cx.fillRect(s[0], s[1], q[0] - s[0], q[1] - s[1]);
       cx.strokeRect(s[0], s[1], q[0] - s[0], q[1] - s[1]);
-      cx.fillStyle = "#fff";
-      cx.fillRect(s[0] - 4, s[1] - 4, 8, 8);
+      cx.setLineDash([]);
+      if (!mouse) {
+        cx.fillStyle = "#fff";
+        cx.fillRect(s[0] - 4, s[1] - 4, 8, 8);
+      }
     }
-    if (hover == null ? void 0 : hover.k) {
-      const s = toS(hover.p);
-      cx.strokeStyle = "#2f2";
-      cx.lineWidth = 2;
-      cx.strokeRect(s[0] - 7, s[1] - 7, 14, 14);
-    }
+    if (hover == null ? void 0 : hover.k) glyph(hover.k, toS(hover.p));
+    if (hover) cross();
   };
   const fit = () => {
     const b = cad && cad.bbox([...cad.model()]);
@@ -6616,6 +6946,13 @@ var _a;
     sync();
     draw();
   };
+  const fitBox = ([a, b]) => {
+    const w = Math.abs(a[0] - b[0]), h = Math.abs(a[1] - b[1]);
+    if (w || h) {
+      view = { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, s: Math.min(W / (w || 1e-6), H / (h || 1e-6)) };
+      sync();
+    }
+  };
   const sync = () => {
     if (cad) {
       cad.vars.VIEWSIZE = R(H / view.s);
@@ -6625,21 +6962,40 @@ var _a;
   };
   const ro = new ResizeObserver(() => {
     const r = $("scr").getBoundingClientRect(), f = !W;
+    if (!f && r.width === W) {
+      view.y += (H - r.height) / 2 / view.s;
+    }
     W = r.width;
     H = r.height;
     if (f) fit();
+    else sync();
     draw();
   });
   ro.observe($("scr"));
-  $("fit").onclick = fit;
-  $("snap").onclick = () => {
-    snap = !snap;
-    $("snap").setAttribute("aria-pressed", snap);
+  const press = (i, v) => $(i).setAttribute("aria-pressed", v), setSnap = (v) => {
+    snap = v;
+    press("snap", v);
+    draw();
+  }, setOrth = (v) => {
+    orth = v;
+    press("orth", v);
+    draw();
+  }, setPan = (v) => {
+    pan = v;
+    press("pan", v);
+    cv.style.cursor = v ? "grab" : mouse ? "none" : "";
+    draw();
   };
-  $("orth").onclick = () => {
-    orth = !orth;
-    $("orth").setAttribute("aria-pressed", orth);
+  $("fit").onclick = () => {
+    keepView();
+    fit();
   };
+  $("snap").onclick = () => setSnap(!snap);
+  $("orth").onclick = () => setOrth(!orth);
+  $("pan").onclick = () => setPan(!pan);
+  $("tools").addEventListener("click", (e) => {
+    if (e.detail) document.activeElement.blur();
+  });
   const aim = (x, y, tol) => {
     const raw = toW(x, y);
     let p = raw, k = null;
@@ -6668,9 +7024,47 @@ var _a;
     I.hidden = false;
     draw();
   };
+  const pickable = () => cad && (!need || need.k === "sel" && !need.one);
+  const endWin = (p, off) => {
+    const a = win, c = p[0] < a[0];
+    win = null;
+    if ((need == null ? void 0 : need.cmd) === "STRETCH" && c) {
+      done(cad.answer("C"));
+      done(cad.answer({ p: a }));
+      done(cad.answer({ p }));
+      return;
+    }
+    const w = cad.rect(a, p), g = [...cad.model()].filter((e) => cad.visible(e) && (!(need == null ? void 0 : need.flt) || need.flt(e)) && cad.inWin(e, w, c)).map((e) => e.h);
+    picks = off ? picks.filter((h) => !g.includes(h)) : [.../* @__PURE__ */ new Set([...picks, ...g])];
+    panel();
+    draw();
+  };
+  const click = (x, y, off) => {
+    if (!cad) return;
+    if (!pickable()) {
+      tap(x, y, false);
+      return;
+    }
+    const p = toW(x, y);
+    if (win) {
+      endWin(p, off);
+      return;
+    }
+    const r = cad.pickAt(p, 6 / view.s, need == null ? void 0 : need.flt);
+    if (r) {
+      const h = r.e.h;
+      picks = off ? picks.filter((k) => k !== h) : picks.includes(h) ? picks : [...picks, h];
+    } else win = p;
+    panel();
+    draw();
+  };
   const tap = (x, y, touch) => {
     if (!cad) return;
     const tol = touch ? 22 : 10, a = aim(x, y, touch ? 13 : 10);
+    if ((need == null ? void 0 : need.cmd) === "ZOOM" && need.k === "str") {
+      answer("".concat(a.raw[0], ",").concat(a.raw[1]));
+      return;
+    }
     if (!need) {
       const r = cad.pickAt(a.raw, tol / view.s);
       info(r ? r.e.h : null);
@@ -6706,11 +7100,100 @@ var _a;
   };
   const ps = /* @__PURE__ */ new Map();
   let drag = null, moved = false;
+  let md = null, mid = 0, rc = 0, lastType = "";
+  const right = () => {
+    if (Date.now() - rc < 400) return;
+    rc = Date.now();
+    md = null;
+    if (win) {
+      win = null;
+      draw();
+      return;
+    }
+    submit();
+  };
+  const seeMouse = (e) => {
+    mouse = [e.offsetX, e.offsetY];
+    if ($("pan").hidden) {
+      $("pan").hidden = false;
+      panel();
+    }
+    cv.style.cursor = pan ? "grab" : "none";
+  };
+  const mdown = (e) => {
+    seeMouse(e);
+    const [x, y] = mouse;
+    if (e.button === 2 || e.button === 0 && e.ctrlKey) {
+      right();
+      return;
+    }
+    if (e.button === 1) {
+      const t = Date.now();
+      if (t - mid < 400) {
+        mid = 0;
+        keepView();
+        fit();
+        return;
+      }
+      mid = t;
+    }
+    if (e.button === 1 || pan) {
+      md = { pan: true, x, y };
+      return;
+    }
+    if (e.button) return;
+    if (need && !pickable()) click(x, y);
+    else md = { x, y };
+  };
+  const mmove = (e) => {
+    const o = mouse;
+    seeMouse(e);
+    if ((md == null ? void 0 : md.pan) && o) {
+      view.x -= (mouse[0] - o[0]) / view.s;
+      view.y += (mouse[1] - o[1]) / view.s;
+      sync();
+    } else if (md && !md.w && !win && pickable() && Math.hypot(mouse[0] - md.x, mouse[1] - md.y) > 6) {
+      md.w = true;
+      win = toW(md.x, md.y);
+    }
+    draw();
+  };
+  const mup = (e) => {
+    seeMouse(e);
+    const m = md;
+    md = null;
+    if (!m || m.pan) return;
+    if (m.w) {
+      if (win) endWin(toW(...mouse), e.shiftKey);
+    } else click(m.x, m.y, e.shiftKey);
+  };
+  cv.oncontextmenu = (e) => {
+    e.preventDefault();
+    if (lastType === "mouse") right();
+  };
+  cv.onmousedown = (e) => {
+    if (e.button === 1) e.preventDefault();
+  };
+  cv.ondblclick = (e) => {
+    if (lastType !== "mouse" || need || !cad) return;
+    const r = cad.pickAt(toW(e.offsetX, e.offsetY), 6 / view.s);
+    if (r) {
+      win = null;
+      info(r.e.h);
+    }
+  };
   cv.onpointerdown = (e) => {
+    if (document.activeElement && document.activeElement !== $("inp")) document.activeElement.blur();
+    lastType = e.pointerType;
     try {
       cv.setPointerCapture(e.pointerId);
     } catch {
     }
+    if (e.pointerType === "mouse") {
+      mdown(e);
+      return;
+    }
+    mouse = null;
     ps.set(e.pointerId, [e.offsetX, e.offsetY]);
     if (ps.size === 1) {
       moved = false;
@@ -6718,14 +7201,12 @@ var _a;
     } else moved = true;
   };
   cv.onpointermove = (e) => {
-    const o = ps.get(e.pointerId);
-    if (!o) {
-      if (e.pointerType === "mouse" && need) {
-        hover = aim(e.offsetX, e.offsetY, 10);
-        draw();
-      }
+    if (e.pointerType === "mouse") {
+      mmove(e);
       return;
     }
+    const o = ps.get(e.pointerId);
+    if (!o) return;
     const n = [e.offsetX, e.offsetY];
     if (ps.size === 1) {
       if (!moved && Math.hypot(n[0] - drag[0], n[1] - drag[1]) < 9) return;
@@ -6744,23 +7225,32 @@ var _a;
     draw();
   };
   cv.onpointerup = (e) => {
+    if (e.pointerType === "mouse") {
+      mup(e);
+      return;
+    }
     const o = ps.get(e.pointerId);
     ps.delete(e.pointerId);
-    hover = null;
-    if (o && !moved && !ps.size) tap(e.offsetX, e.offsetY, e.pointerType !== "mouse");
+    if (o && !moved && !ps.size) tap(e.offsetX, e.offsetY, true);
   };
   cv.onpointercancel = (e) => {
     ps.delete(e.pointerId);
     moved = true;
+    md = null;
   };
-  cv.onpointerleave = () => {
-    hover = null;
-    draw();
+  cv.onpointerleave = (e) => {
+    if (e.pointerType === "mouse" && !md) {
+      mouse = null;
+      draw();
+    }
   };
   cv.onwheel = (e) => {
     e.preventDefault();
+    const t = Date.now();
+    if (t - wheelAt > 600) keepView();
+    wheelAt = t;
     const w = toW(e.offsetX, e.offsetY);
-    view.s *= Math.exp(-e.deltaY * 15e-4);
+    view.s = Math.min(1e6, Math.max(1e-6, view.s * Math.exp(-e.deltaY * (e.deltaMode ? 30 : 1) * 15e-4)));
     const v = toW(e.offsetX, e.offsetY);
     view.x += w[0] - v[0];
     view.y += w[1] - v[1];
