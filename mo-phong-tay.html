@@ -62,7 +62,7 @@ const LIM=[[-.28,.28],[-.35,1.5],[0,1.85]],TLIM=[[-.15,1.25],[.0,1.15],[-.45,1.3
 function fitHand(obs,world,found,note){ // obs: [[x,y(lên)]×21], đơn vị theo cỡ bàn tay
   const n=obs.length,wq=world.map(palmQuat),keep=chainKeep(wq,found),q=[],P=[];
   for(let i=0;i<n;i++){const[a,b,u]=between(keep,i);q.push(wq[a].clone().slerp(wq[b],u))}
-  for(let i=0;i<n;i++){const k=found[i]?i:between(found,i)[0],inv=wq[k].clone().invert(),w=world[k].map(v=>v.clone().sub(world[k][0]).applyQuaternion(inv)),p=Array(NP).fill(0);
+  for(let i=0;i<n;i++){const[fa,fb,fu]=between(found,i),k=found[i]?i:fu>.5?fb:fa,inv=wq[k].clone().invert(),w=world[k].map(v=>v.clone().sub(world[k][0]).applyQuaternion(inv)),p=Array(NP).fill(0);
     for(let f=0;f<4;f++){const m=5+f*4,d=[0,1,2].map(s=>w[m+s+1].clone().sub(w[m+s]).normalize());p[3+f*3]=clamp(Math.asin(clamp(d[0].y,-1,1))-SP[f],-.2,.2);p[4+f*3]=clamp(Math.atan2(-d[0].z,d[0].x),-.3,1.45);p[5+f*3]=clamp(d[0].angleTo(d[1]),.05,1.75)}
     for(let s=0;s<3;s++){const d=w[s+2].clone().sub(w[s+1]).normalize();p[15+s*2]=clamp(Math.atan2(-d.z,d.x),...TLIM[s*2]);p[16+s*2]=clamp(Math.asin(clamp(d.y,-1,1)),...TLIM[s*2+1])}
     const J=local(p).map(v=>v.applyQuaternion(q[i])),o=obs[i],mx=o.reduce((s,v)=>s+v[0],0)/21,my=o.reduce((s,v)=>s+v[1],0)/21,jx=J.reduce((s,v)=>s+v.x,0)/21,jy=J.reduce((s,v)=>s+v.y,0)/21;let A=0,B=0;
@@ -77,9 +77,9 @@ function fitHand(obs,world,found,note){ // obs: [[x,y(lên)]×21], đơn vị th
     if(n>1){const mid=(i==0?q[b].clone():i==n-1?q[a].clone():q[a].clone().slerp(q[b],.5)),e=logq(mid.invert().multiply(qq));const w=1/.10;out[k++]=e[0]*w;out[k++]=e[1]*w;out[k++]=e[2]*w;
       for(let m=0;m<NP;m++){const pr=i==0?P[b][m]:i==n-1?P[a][m]:(P[a][m]+P[b][m])/2;out[k++]=(p[m]-pr)/sigT[m]}}
     out[k++]=(p[0]-ms)/.12;
-    for(let f=0;f<4;f++)for(let m=0;m<3;m++){const v=p[3+f*3+m],[lo,hi]=LIM[m];out[k++]=(v<lo?v-lo:v>hi?v-hi:0)/.03;out[k++]=(v-[0,.45,.6][m])/[.25,1.6,1.6][m]}
+    for(let f=0;f<4;f++)for(let m=0;m<3;m++){const v=p[3+f*3+m],[lo,hi]=LIM[m];out[k++]=(v<lo?v-lo:v>hi?v-hi:0)/.03;out[k++]=ok?(v-[0,.45,.6][m])/[.25,1.6,1.6][m]:0}
     for(let f=0;f<3;f++){out[k++]=(p[4+f*3]-p[7+f*3])/.8;out[k++]=(p[5+f*3]-p[8+f*3])/.9;const d=(SP[f]+p[3+f*3])-(SP[f+1]+p[6+f*3]);out[k++]=d<-.02?(d+.02)/.03:0}
-    for(let m=0;m<6;m++){const v=p[15+m],[lo,hi]=TLIM[m];out[k++]=(v<lo?v-lo:v>hi?v-hi:0)/.04;out[k++]=(v-TREF[m])/.9}
+    for(let m=0;m<6;m++){const v=p[15+m],[lo,hi]=TLIM[m];out[k++]=(v<lo?v-lo:v>hi?v-hi:0)/.04;out[k++]=ok?(v-TREF[m])/.9:0}
     for(const m of[2,3]){const d=p[15+m]-p[13+m];out[k++]=Math.max(0,Math.abs(d)-.75)/.08}for(const m of[4,5]){const d=p[15+m]-p[13+m];out[k++]=Math.max(0,Math.abs(d)-.95)/.08}
     if(extra)k=extra(i,J,out,k);
     return k}
@@ -98,13 +98,14 @@ function fitHand(obs,world,found,note){ // obs: [[x,y(lên)]×21], đơn vị th
   const err=()=>{const e=[];for(let i=0;i<n;i++)if(found[i]){const s=Math.exp(P[i][0]),J=local(P[i]).map(v=>v.applyQuaternion(q[i]));let t=0;for(let j=0;j<21;j++)t+=Math.hypot(J[j].x+P[i][1]/s-obs[i][j][0]/s,J[j].y+P[i][2]/s-obs[i][j][1]/s)/21;e.push(t)}return e};
   const cost=i=>{const m=residual(i,q[i],P[i],r0);let c=0;for(let k=0;k<m;k++)c+=Math.min(9,r0[k]*r0[k]);return c};
   function retry(){let a=0,won=0;while(a<n){if(keep[a]){a++;continue}let b=a;while(b+1<n&&!keep[b+1])b++;
-      if(b-a>=1){const lo=Math.max(0,a-2),hi=Math.min(n-1,b+2),sum=()=>{let c=0;for(let i=lo;i<=hi;i++)c+=cost(i);return c},save=()=>{const r=[];for(let i=lo;i<=hi;i++)r.push([q[i].clone(),P[i].slice()]);return r},load=r=>r.forEach((v,k)=>{q[lo+k]=v[0].clone();P[lo+k]=v[1].slice()});
+      let hv=0;for(let i=a;i<=b;i++)hv+=found[i]?1:0;if(b-a>=1&&hv>(b-a+1)*.4){const lo=Math.max(0,a-2),hi=Math.min(n-1,b+2),sum=()=>{let c=0;for(let i=lo;i<=hi;i++)c+=cost(i);return c},save=()=>{const r=[];for(let i=lo;i<=hi;i++)r.push([q[i].clone(),P[i].slice()]);return r},load=r=>r.forEach((v,k)=>{q[lo+k]=v[0].clone();P[lo+k]=v[1].slice()});
         let best=save(),bc=sum();const base=save();
         for(const mode of['world','x1','x-1','x2','y1','y-1']){load(base);for(let i=a;i<=b;i++){if(mode=='world'){if(found[i])q[i]=wq[i].clone()}else q[i].multiply(mode[0]=='x'?expq(mode=='x2'?Math.PI:+mode.slice(1)*1.2,0,0):expq(0,+mode.slice(1)*.9,0));lam[i]=.02}
           for(let k=0;k<9;k++)for(const o of[0,1])for(let i=lo+o;i<=hi;i+=2)step(i);
           const c=sum();if(c<bc*.9){bc=c;best=save();won++}}
         load(best)}a=b+1}return won}
-  return{q,P,keep,sweep,robust,retry,err,n,found,setExtra:f=>extra=f}}
+  const total=()=>{let c=0;for(let i=0;i<n;i++)if(found[i])c+=cost(i);return c/Math.max(1,found.filter(Boolean).length)};
+  return{total,q,P,keep,sweep,robust,retry,err,n,found,setExtra:f=>extra=f}}
 // ===== Bút: góc và tốc độ góc phải liên tục (không đổi chiều hay giật vô cớ) =====
 function penPath(cand,Lp){
   const n=cand.length,A=cand[0].length,VM=12,NV=2*VM+1,S=A*NV;let prev=new Float64Array(S),back=[];
@@ -142,11 +143,13 @@ function pushOut(o,caps,half,rounds){const c=o.c.clone();for(let r=0;r<rounds;r+
 // ===== Tất cả các bước =====
 async function solveMotion(raw,say=()=>{}){
   const{best,cand,L:Lp,P,PH}=raw,n=best.length,W=640,tick=()=>new Promise(r=>setTimeout(r));
-  const lab=best.reduce((s,o)=>s+(o?(o.label==='Left'?1:-1):0),0)*(raw.swap?-1:1),right=lab>=0,mx=right?1:-1;
-  const found=best.map(Boolean);let last=best.find(Boolean);const world=best.map(o=>{if(o)last=o;return last.world.map(([x,y,z])=>V(x*mx,-y,-z))});
-  const obs=P.map(p=>p.map(([x,y])=>[x*mx,-y]));
+  const found=best.map(Boolean),hand=m=>{let last=best.find(Boolean);return fitHand(P.map(p=>p.map(([x,y])=>[x*m,-y])),best.map(o=>{if(o)last=o;return last.world.map(([x,y,z])=>V(x*m,-y,-z))}),found)};
+  // tay phải hay trái: nhãn của bộ nhận diện hay nhầm, nên khớp thử cả hai rồi xem bên nào hợp lý hơn
+  say('Đang xem tay trái hay phải…');await tick();
+  const vote=best.reduce((s,o)=>s+(o?(o.label==='Left'?1:-1):0),0)/Math.max(1,found.filter(Boolean).length),try_=m=>{const H=hand(m);for(let k=0;k<5;k++){H.sweep();if(k>1)H.robust()}return H.total()+40*(1-H.keep.filter(Boolean).length/Math.max(1,found.filter(Boolean).length))},cr=try_(1),cl=try_(-1);
+  let right=cr*(1-.25*vote)<=cl*(1+.25*vote);if(raw.swap)right=!right;const mx=right?1:-1;
   say('Đang khớp bàn tay…');await tick();
-  const H=fitHand(obs,world,found);for(let k=0;k<10;k++){H.sweep();if(k>=2)H.robust();say(`Đang khớp bàn tay… ${(k+1)*10}%`);await tick()}
+  const H=hand(mx);for(let k=0;k<10;k++){H.sweep();if(k>=2)H.robust();say(`Đang khớp bàn tay… ${(k+1)*10}%`);await tick()}
   say('Đang thử lại đoạn khó…');await tick();const won=H.retry();for(let k=0;k<3;k++)H.sweep();
   const sc=Math.exp(med(H.P.map(p=>p[0])));
   const pp=penPath(cand,Lp),half=Lp/sc/2;
@@ -165,7 +168,7 @@ async function solveMotion(raw,say=()=>{}){
   ['x','y','z'].forEach(k=>{const g=gauss(pen.map(o=>o.c[k]),.7);pen.forEach((o,i)=>o.c[k]=g[i])});pen.forEach((o,i)=>o.c=pushOut(o,capsules(Jf[i]),half,60));
   const pos=Jf.map((_,i)=>{const s=Math.exp(H.P[i][0])/sc,o=off(i);return V(o[0]*s,o[1]*s,0)}),c0=V(med(pos.map(p=>p.x)),med(pos.map(p=>p.y)),0);pos.forEach(p=>p.sub(c0));
   ['x','y'].forEach(k=>{const v=pos.map(p=>p[k]),g=gauss(v,1),slow=gauss(v,6);pos.forEach((p,i)=>p[k]=g[i]-slow[i])});
-  return{n,right,won,H,q:H.q,P:H.P,pos,pen,half,sure:found.map((f,i)=>f&&H.keep[i]),penSure:pp.sure,ang:pp.ang,sc,pp}}
+  return{n,right,vote,cr,cl,won,H,q:H.q,P:H.P,pos,pen,half,sure:found.map((f,i)=>f&&H.keep[i]),penSure:pp.sure,ang:pp.ang,sc,pp}}
 
 // ===== Cảnh =====
 const NAMES=['wrist','thumb-metacarpal','thumb-phalanx-proximal','thumb-phalanx-distal','thumb-tip'];
@@ -282,8 +285,9 @@ function maskLight(i){const p=pics[i],g=new Uint8Array(p.length),m=new Uint8Arra
 // bút màu bất kỳ: khác nền và không phải da
 function maskAny(i){const g=pics[i],m=new Uint8Array(g.length),[dx,dy]=shift[i],[[r0,r1],[g0,g1],[b0,b1]]=bgs,out=(v,lo,hi)=>v<lo?lo-v:v>hi?v-hi:0;
   for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=y*PW+x,c=g[k],r=r5(c),G=g6(c),b=b5(c),j=clampI(y-dy,0,PH-1)*PW+clampI(x-dx,0,PW-1),d=(out(r,r0[j],r1[j])+out(G,g0[j],g1[j])+out(b,b0[j],b1[j]))/3;
-    if(d<6)continue;const s=r+G+b+1,l=s/3,z=Math.hypot((r/s-skin.u)/skin.su,(G/s-skin.v)/skin.sv),ns=l<skin.l*.4?1:Math.min(1,Math.max(0,(z-1.6)/1.6));if(ns<=0)continue;m[k]=Math.min(1,(d-6)/26)*ns*255}
+    if(d<6)continue;const s=r+G+b+1,l=s/3,bs=r1[j]+g1[j]+b1[j]+1,rt=s/bs,sh=rt<.97&&rt>.42&&Math.abs(r/s-r1[j]/bs)+Math.abs(G/s-g1[j]/bs)+Math.abs(b/s-b1[j]/bs)<.055?.25:1,z=Math.hypot((r/s-skin.u)/skin.su,(G/s-skin.v)/skin.sv),ns=l<skin.l*.4?1:Math.min(1,Math.max(0,(z-1.6)/1.6));if(ns<=0)continue;m[k]=Math.min(1,(d-6)/26)*ns*sh*255}
   const open=filt(filt(m,6,false),6,true);for(let k=0;k<m.length;k++)m[k]=Math.max(0,m[k]-open[k]);return filt(m,1,true)}
+function skinMask(i){const g=pics[i],o=new Uint8Array(g.length);for(let k=0;k<o.length;k++){const c=g[k],r=r5(c),G=g6(c),b=b5(c),s=r+G+b+1;if(s/3>skin.l*.35&&Math.hypot((r/s-skin.u)/skin.su,(G/s-skin.v)/skin.sv)<2)o[k]=1}return o}
 async function findPen(track){
   const pts=()=>{const P=track.map(o=>o&&o.img.map(q=>[q.x*PW,q.y*PH]));let last=P.find(Boolean);for(let i=0;i<P.length;i++)P[i]?last=P[i]:P[i]=last;return P};
   const size=P=>{const a=P.map(p=>Math.hypot(p[12][0]-p[0][0],p[12][1]-p[0][1])).sort((x,y)=>x-y);return a[a.length*.8|0]*1.45};
@@ -297,33 +301,39 @@ async function findPen(track){
     for(const g of[[0,1,2,3,4],[0,5,6,7,8],[0,9,10,11,12],[0,13,14,15,16],[0,17,18,19,20]])for(let q=0;q<g.length-1;q++)line(H[g[q]],H[g[q+1]],q?hr:hr*1.5);
     const arm=[H[0][0]*2.6-H[9][0]*1.6,H[0][1]*2.6-H[9][1]*1.6];line(H[0],arm,hr*1.6);
     const row=[],R=L*1.12;
-    for(let a=0;a<A;a++){let bs=-9,bx=c[0],by=c[1],br=1;for(const rt of[1,.58]){const dx=cs[a]*L*rt,dy=sn[a]*L*rt,off=new Float32Array(T*2);for(let t=0;t<T;t++){off[t*2]=dx*(t/(T-1)-.5);off[t*2+1]=dy*(t/(T-1)-.5)}
+    for(let a=0;a<A;a++){let bs=-9,bx=c[0],by=c[1],br=1;for(const rt of[1,.78,.58]){const dx=cs[a]*L*rt,dy=sn[a]*L*rt,off=new Float32Array(T*2);for(let t=0;t<T;t++){off[t*2]=dx*(t/(T-1)-.5);off[t*2+1]=dy*(t/(T-1)-.5)}
       for(let y=c[1]-R;y<=c[1]+R;y+=6)for(let x=c[0]-R;x<=c[0]+R;x+=6){let s=0,n=0,e1=0,e2=0,n1=0,n2=0;
         for(let t=0;t<T;t++){const X=x+off[t*2]|0,Y=y+off[t*2+1]|0;if(X<0||Y<0||X>=PW||Y>=PH){n+=.5;continue}const k=Y*PW+X,v=m[k];if(hid[k]&&v<60)continue;n++;s+=v;if(t<8){e1+=v;n1++}if(t>=T-8){e2+=v;n2++}}
         // cần thấy ít nhất một phần; thấy càng ít càng kém tin
         const see=n/T;if(see<.25)continue;
         const E1=n1>2?e1/n1/255:-1,E2=n2>2?e2/n2/255:-1,en=E1<0?(E2<0?0:E2*.7):E2<0?E1*.7:Math.min(E1,E2);
-        const sc=(s/n/255+.6*en)*Math.min(1,.55+.6*see)-.05*Math.hypot(x-c[0],y-c[1])/L-(rt<1?.4:0);if(sc>bs){bs=sc;bx=x;by=y;br=rt}}}
+        const sc=(s/n/255+.6*en)*Math.min(1,.55+.6*see)-.05*Math.hypot(x-c[0],y-c[1])/L-(rt<.7?.4:rt<1?.14:0);if(sc>bs){bs=sc;bx=x;by=y;br=rt}}}
       // dọc thân bút: 0 ngoài bàn tay, 1 bị tay che, 2 thấy bút đè lên tay
       let occ='';for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*br,X0=bx+cs[a]*f,Y0=by+sn[a]*f;let h=0,v=0;for(const o of[-4,-2,0,2,4]){const X=X0-sn[a]*o|0,Y=Y0+cs[a]*o|0;if(X<0||Y<0||X>=PW||Y>=PH)continue;const k=Y*PW+X;if(!o&&hid[k])h=1;if(m[k]>v)v=m[k]}occ+=h?(v>85?2:1):0}
       row.push([bs,bx,by,br,occ])}
     return row};
-  // chọn cách dò hợp với cây bút trong video này
-  const tr=[...Array(Math.min(14,P.length))].map((_,k,a)=>Math.floor((k+.5)*P.length/a.length)),trial=[false,true].map(v=>{light=v;const t=tr.map(i=>Math.max(...scoreFrame(i,penMask(i)).map(x=>x[0]))).sort((a,b)=>a-b);return t[t.length>>1]+t[t.length*.25|0]});light=trial[1]>trial[0]*.78;window.penMode={light,trial};
-  const cand=[],masks=[];
-  for(let i=0;i<P.length;i++){const m=penMask(i);masks.push(m);const row=scoreFrame(i,m);
+  // trừ điểm những thứ không phải bút
+  const along=(m,k,a,q)=>{const[u,v]=shift[k];let s=0;for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*q[3],X=q[1]+u+cs[a]*f|0,Y=q[2]+v+sn[a]*f|0;if(X>=0&&Y>=0&&X<PW&&Y<PH)s+=m[Y*PW+X]}return s/T/255};
+  const judge=(row,i,far,fm)=>{const sk=skinMask(i);
+    const st=row.map((c,a)=>{const q=[0,c[1]-shift[i][0],c[2]-shift[i][1],c[3]],v=[];far.forEach((k,n)=>{if(Math.abs(k-i)>8)v.push(along(fm[n],k,a,q))});v.sort((x,y)=>x-y);return v.length?v[v.length*.55|0]:0}); // nằm lì suốt clip: nền, nếp quần
+    row.forEach((c,a)=>{c[0]-=.8*st[a];let p=0,q=0,n=0;for(let t=1;t<T-1;t++){const f=(t/(T-1)-.5)*L*c[3],X=c[1]+cs[a]*f,Y=c[2]+sn[a]*f,at=o=>{const x=X-sn[a]*o|0,y=Y+cs[a]*o|0;return x<0||y<0||x>=PW||y>=PH?-1:sk[y*PW+x]},u=at(7),v=at(-7);if(u<0||v<0)continue;n++;p+=u;q+=v}
+      if(n>6)c[0]-=Math.max(0,Math.abs(p-q)/n-.35)*1.3}); // mép tay: một bên toàn da, bên kia không
+    // chạy dọc theo cẳng tay thì gần như chắc là cánh tay
+    const w=P[i][0],mm=P[i][9],al=Math.hypot(w[0]-mm[0],w[1]-mm[1])||1,ax=(w[0]-mm[0])/al,ay=(w[1]-mm[1])/al;row.forEach((c,a)=>{const par=Math.abs(cs[a]*ax+sn[a]*ay);if(par<.8)return;let n=0;for(let t=0;t<T;t+=2){const f=(t/(T-1)-.5)*L*c[3],dx=c[1]+cs[a]*f-w[0],dy=c[2]+sn[a]*f-w[1],u=dx*ax+dy*ay;if(u>-L*.05&&Math.abs(dx*ay-dy*ax)<L*.26)n++}c[0]-=Math.max(0,n/17-.15)*1.5*Math.min(1,(par-.8)*8)});
+    return row};
+  // thử hai cách dò trên vài khung, cách nào thấy bút rõ hơn thì dùng
+  const far=[...Array(Math.min(18,P.length))].map((_,k,a)=>Math.floor((k+.5)*P.length/a.length)),modes=[false,true].map(v=>{light=v;const fm=far.map(penMask),t=far.map((i,n)=>Math.max(...judge(scoreFrame(i,fm[n]),i,far,fm).map(x=>x[0]))).sort((a,b)=>a-b);return{fm,v:t[t.length>>1]+t[t.length*.25|0]}});
+  light=modes[1].v>modes[0].v;window.penMode={light,trial:modes.map(m=>m.v)};const fm=modes[+light].fm;
+  const cand=[];
+  for(let i=0;i<P.length;i++){const row=judge(scoreFrame(i,penMask(i)),i,far,fm);
     cand.push(row);
     if(i%4==0){msg.textContent=`Đang dò cây bút… ${Math.round(i/P.length*100)}%`;await new Promise(r=>setTimeout(r))}
   }
-  // vạch sáng nằm lì một chỗ (nếp quần, chân ghế) thì trừ điểm, vì bút luôn di chuyển
-  const along=(k,a,q)=>{const m=masks[k],[u,v]=shift[k];let s=0;for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*q[3],X=q[1]+u+cs[a]*f|0,Y=q[2]+v+sn[a]*f|0;if(X>=0&&Y>=0&&X<PW&&Y<PH)s+=m[Y*PW+X]}return s/T/255};
-  const still=cand.map((row,i)=>row.map((c,a)=>{const q=[0,c[1]-shift[i][0],c[2]-shift[i][1],c[3]],v=[];for(const d of[-45,-25,-12,12,25,45])if(i+d>=0&&i+d<cand.length)v.push(along(i+d,a,q));v.sort((x,y)=>x-y);return v.length?v[v.length>>1]:0}));
-  cand.forEach((row,i)=>row.forEach((c,a)=>c[0]-=.8*still[i][a]));
   const out=null;
   pics=bgs=bgL=null;return{cand,L,P};
 }
 const within=(el,ev,ms)=>new Promise((ok,no)=>{const end=()=>{clearTimeout(t);el.removeEventListener(ev,yes);el.removeEventListener('error',bad)},yes=()=>{end();ok()},bad=()=>{end();no(new Error('decode'))},t=setTimeout(yes,ms);el.addEventListener(ev,yes);el.addEventListener('error',bad)});
-async function seek(t){const s=within(vid,'seeked',3000);vid.currentTime=t;await s}
+async function seek(t){const s=within(vid,'seeked',3000);let drawn=null;if(vid.requestVideoFrameCallback)drawn=new Promise(r=>{const k=setTimeout(r,90);vid.requestVideoFrameCallback(()=>{clearTimeout(k);r()})});vid.currentTime=t;await s;if(drawn)await drawn}
 // chọn bàn tay chuyển động nhiều nhất (tay đang quay), bỏ tay đang để yên
 function pick(all){
   const tracks=[];
@@ -334,12 +344,12 @@ function pick(all){
   const top=tracks.sort((a,b)=>(b.move+b.list.filter(Boolean).length*.002)-(a.move+a.list.filter(Boolean).length*.002))[0];
   return all.map((_,i)=>top&&top.list[i]||null);
 }
-async function run(n,box,label,keep){
+async function run(n,box,label,keep,order){
   const pc=document.createElement('canvas');if(keep)PW=640;PH=Math.round(PW*vid.videoHeight/vid.videoWidth);pc.width=PW;pc.height=PH;const pg=pc.getContext('2d',{willReadFrequently:true});if(keep)pics=[]
   const c=document.createElement('canvas'),sw=box.w*vid.videoWidth,sh=box.h*vid.videoHeight,k=640/Math.max(sw,sh);
   c.width=sw*k;c.height=sh*k;const g=c.getContext('2d'),all=[],me=job;hands.reset();
   for(let i=0;i<n;i++){
-    await seek(Math.min(i/FPS+.001,vid.duration-.001));
+    await seek(Math.min((order?order[i]:i)/FPS+.001,vid.duration-.001));
     if(keep){pg.drawImage(vid,0,0,PW,PH);grab(pg)}
     g.drawImage(vid,box.x*vid.videoWidth,box.y*vid.videoHeight,sw,sh,0,0,c.width,c.height);result=null;await hands.send({image:c});
     if(me!==job)throw new Error('cancel');
@@ -369,7 +379,10 @@ async function scan(file){
     // phóng to vùng có bàn tay rồi quét lại cho chính xác hơn
     const xs=seen.flatMap(o=>o.img.map(q=>q.x)),ys=seen.flatMap(o=>o.img.map(q=>q.y));
     const x0=Math.max(0,Math.min(...xs)-.08),y0=Math.max(0,Math.min(...ys)-.08),box={x:x0,y:y0,w:Math.min(1,Math.max(...xs)+.08)-x0,h:Math.min(1,Math.max(...ys)+.08)-y0};
-    if(box.w*box.h<.6){const again=pick(await run(n,box,'Bước 2/2: quét kỹ…'));if(again.filter(Boolean).length>=seen.length*.9)best=again}
+    if(box.w*box.h<.6){const again=pick(await run(n,box,'Bước 2/2: quét kỹ…'));const merged=again.map((o,i)=>o||best[i]);best=merged;
+      const gaps=[];for(let i=0;i<n;i++)if(!best[i]){let e=i;while(e+1<n&&!best[e+1])e++;if(e+1<n)gaps.push([i,e]);i=e}
+      if(gaps.length){const order=gaps.flatMap(([a,b])=>{const r=[];for(let k=Math.min(n-1,b+3);k>=a;k--)r.push(k);return r}),back=await run(order.length,box,'Bước 3: tìm lại chỗ mất tay…',false,order),want=best.slice();
+        order.forEach((f,k)=>{if(want[f])return;let ref=null;for(let d=1;d<12&&!ref;d++)ref=best[f+d]||best[f-d];const c=back[k].map(o=>[ref?Math.hypot(o.img[0].x-ref.img[0].x,o.img[0].y-ref.img[0].y):0,o]).sort((x,y)=>x[0]-y[0])[0];if(c&&c[0]<.25)best[f]=c[1]})}}
         const found=await findPen(best);if(me!==job)return;
     await build({best,cand:found.cand,L:found.L,P:found.P,PH});if(me!==job)return;
     bar.max=best.length-1;vid.loop=true;show(0);
