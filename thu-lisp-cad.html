@@ -1,40 +1,24 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Thử LISP CAD</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#252c35">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root {
   color-scheme: light;
-  --bg:#fff;
-  --ink:#171b1f;
-  --soft:#eceef0;
-  --mute:#59626b;
-  --red:#c5162e;
-  --err:#b00d24;
-  --warn:#7c5200;
+  --bg:#f2f4f6;--ink:#1b232b;--soft:#fff;--line:#cdd4db;--mute:#566370;--acc:#235f94;--fill:#235f94;--err:#a3261f;--warn:#765000;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
     color-scheme: dark;
-    --bg:#161a1e;
-    --ink:#eceff1;
-    --soft:#262c32;
-    --mute:#a2adb6;
-    --red:#e5354c;
-    --err:#ff8d9b;
-    --warn:#e9c46a;
+    --bg:#1c2229;--ink:#e6eaee;--soft:#252c35;--line:#3a444f;--mute:#9fabb7;--acc:#8dbbe3;--fill:#37709f;--err:#f0988f;--warn:#dcc184;
   }
 }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --bg:#161a1e;
-  --ink:#eceff1;
-  --soft:#262c32;
-  --mute:#a2adb6;
-  --red:#e5354c;
-  --err:#ff8d9b;
-  --warn:#e9c46a;
+  --bg:#1c2229;--ink:#e6eaee;--soft:#252c35;--line:#3a444f;--mute:#9fabb7;--acc:#8dbbe3;--fill:#37709f;--err:#f0988f;--warn:#dcc184;
 }
 * {
   box-sizing: border-box;
@@ -52,7 +36,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    16px/1.5 "Be Vietnam Pro",
+    16px/1.5 "IBM Plex Sans",
     system-ui,
     sans-serif;
   display: grid;
@@ -85,11 +69,11 @@ button:disabled {
   opacity: .45;
 }
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--acc);
   outline-offset: 1px;
 }
 .go {
-  background: var(--red);
+  background: var(--acc);
   color: #fff;
   font-weight: 600;
 }
@@ -152,7 +136,7 @@ body[data-tab=cad] #vCode {
   min-height: 0;
   background: var(--soft);
   font:
-    14px/21px "JetBrains Mono",
+    14px/21px "IBM Plex Mono",
     ui-monospace,
     monospace;
 }
@@ -168,7 +152,7 @@ body[data-tab=cad] #vCode {
 }
 #gut b {
   color: #fff;
-  background: var(--red);
+  background: var(--acc);
   border-radius: 3px;
   padding: 0 2px;
 }
@@ -179,7 +163,7 @@ body[data-tab=cad] #vCode {
   background: none;
   padding: 12px 12px 12px 6px;
   font:
-    16px/21px "JetBrains Mono",
+    16px/21px "IBM Plex Mono",
     ui-monospace,
     monospace;
   white-space: pre;
@@ -250,7 +234,7 @@ canvas {
   overflow: auto;
 }
 #info pre {
-  font: 12px/1.5 "JetBrains Mono", monospace;
+  font: 12px/1.5 "IBM Plex Mono", monospace;
   margin: 6px 0 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -266,7 +250,7 @@ canvas {
   height: clamp(84px, 20vh, 190px);
   overflow: auto;
   padding: 8px 16px;
-  font: 13.5px/1.5 "JetBrains Mono", monospace;
+  font: 13.5px/1.5 "IBM Plex Mono", monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   flex: none;
@@ -355,7 +339,7 @@ canvas {
 #log button {
   min-height: 36px;
   margin-top: 4px;
-  font: 600 14px "Be Vietnam Pro", sans-serif;
+  font: 600 14px "IBM Plex Sans", sans-serif;
 }
 #ask {
   padding: 4px 16px 0;
@@ -458,15 +442,63 @@ dialog:not([open]) {
 .nogap header > h1 {
   margin-right: auto;
 }
+
+/* Giao diện khu làm việc */
+button, select, .btn { border: 1px solid var(--line); border-radius: 4px; font-size: 15px; font-weight: 500; }
+:focus-visible { outline-width: 2px; }
+.go { background: var(--fill); border-color: var(--fill); color: #fff; }
+header { background: var(--soft); border-bottom: 1px solid var(--line); padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+h1 { font-size: 17px; font-weight: 600; }
+#back { color: var(--acc); text-decoration: none; font-size: 15px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+#back { margin-right: 12px; }
+#help { background: none; border-color: transparent; color: var(--acc); padding: 0 4px; }
+#tabs { border: 1px solid var(--line); border-radius: 4px; background: var(--bg); overflow: hidden; }
+#tabs button { border: 0; border-radius: 0; }
+#tabs button:focus-visible { outline-offset: -3px; }
+#ed { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#gut b { background: #b3362d; }
+#scr { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#tools button, #pal button { background: #2d3640; border-color: #4a5662; }
+#tools [aria-pressed=true] { background: #e6eaee; border-color: #e6eaee; color: #1b232b; }
+#cap { background: #37709f; border-radius: 4px; font-weight: 500; }
+#info { border-radius: 4px; }
+form input { border: 1px solid var(--mute); border-radius: 4px; background: var(--soft); }
+dialog { border: 1px solid var(--line); border-radius: 6px; }
+dialog h2, dialog h3 { font-weight: 600; }
+@media (max-width: 899px) {
+  header { flex-wrap: wrap; padding-bottom: 0; }
+  #back { order: 1; margin-right: 0; }
+  h1 { order: 2; margin: 0 auto; }
+  #help { order: 3; }
+  .nogap header > h1 { margin: 0 auto; }
+  #tabs { order: 4; flex: 0 0 calc(100% + 32px); max-width: none; margin: 0 -16px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  .nogap header > #tabs { margin-left: -16px; }
+  #tabs button { flex: 1; box-shadow: none; }
+  #tabs [aria-selected=true] { background: none; color: var(--ink); box-shadow: inset 0 -3px var(--acc); }
+  #runbar { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); overflow: visible; }
+  #runbar > * { margin: 0 !important; }
+  #runbar select { grid-column: 1 / -1; }
+  #srcbar { overflow: visible; }
+  #srcbar select { flex: 1 1 0; }
+}
+@media (max-width: 360px) {
+  header { padding-left: 12px; padding-right: 12px; }
+  h1 { font-size: 15px; }
+  #back, #help { font-size: 14px; }
+  header { gap: 4px; }
+  #tabs { flex-basis: calc(100% + 24px); margin: 0 -12px; }
+  .nogap header > #tabs { margin-left: -12px; }
+  #srcbar button, #srcbar .btn { padding: 0 10px; }
+}
 </style></head>
 <body data-tab="code">
-<header><h1>Thử LISP CAD</h1><div id="tabs" role="tablist"><button role="tab" id="tCode" aria-selected="true">Mã LISP</button><button role="tab" id="tCad" aria-selected="false">Bản vẽ</button></div><button id="help" aria-label="Chạy được những gì">?</button></header>
+<header><a id="back" href="./quan-tri.html">Khu làm việc</a><h1>Thử LISP CAD</h1><div id="tabs" role="tablist"><button role="tab" id="tCode" aria-selected="true">Mã LISP</button><button role="tab" id="tCad" aria-selected="false">Bản vẽ</button></div><button id="help" aria-label="Hướng dẫn: trang này chạy được gì">Hướng dẫn</button></header>
 <main>
 <section id="vCode">
-  <div class="row"><select id="sample" aria-label="LISP ví dụ"><option value="">LISP ví dụ</option></select><button id="clear">Xóa</button><label class="btn" tabindex="0">Mở file .lsp<input id="flsp" type="file" hidden></label></div>
+  <div class="row" id="srcbar"><select id="sample" aria-label="LISP ví dụ"><option value="">LISP ví dụ</option></select><button id="clear">Xóa</button><label class="btn" tabindex="0">Mở file .lsp<input id="flsp" type="file" hidden></label></div>
   <div id="ed"><div id="gut" aria-hidden="true">1</div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Mã LISP" placeholder="Dán mã LISP vào đây"></textarea></div>
   <div id="chk" role="status"></div>
-  <div class="row"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="demo" class="go">Xem demo</button><button id="run">Chạy tay</button></div>
+  <div class="row" id="runbar"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="demo" class="go">Xem demo</button><button id="run">Chạy tay</button></div>
 </section>
 <section id="vCad">
   <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div><div id="pal" hidden></div><div id="cap" role="status" hidden></div></div>
