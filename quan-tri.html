@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Không gian làm việc | NekoOkenAkachan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+/* Viết cho cả iOS cũ: không dùng <dialog>, inset, flex gap, aspect-ratio */
+:root{--bg:#0b0a24;--panel:#17153d;--line:#4a4691;--cyan:#38e1ff;--pink:#ff3d9a;--sun:#ffd23f;--text:#edf6ff;--muted:#b9b6e0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,a{touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+h1,h2{font-weight:800;line-height:1.25;margin:0}
+.btn{display:inline-block;min-height:44px;padding:8px 18px;border:2px solid var(--line);border-radius:99px;background:none;color:#fff;font-weight:600;text-decoration:none}
+.btn.main{background:var(--pink);border-color:var(--pink);font-weight:800}
+.btn.warn{border-color:var(--sun);color:var(--sun)}
+.row{display:flex;flex-wrap:wrap;margin:-5px}.row>*{margin:5px}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+
+#lock{max-width:330px;margin:0 auto;padding:9vh 18px 40px;text-align:center}
+#lock h1{font-size:27px}
+#dots{display:flex;justify-content:center;margin:26px 0 8px}
+#dots i{width:18px;height:18px;margin:0 9px;border:2px solid var(--cyan);border-radius:50%}
+#dots i.on{background:var(--cyan)}
+#pin-msg{min-height:26px;margin:0 0 12px;color:var(--sun);font-size:14px}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:12px;margin-bottom:26px}
+#keys button{height:66px;border:0;border-radius:20px;background:var(--panel);font-size:25px;font-weight:600}
+#keys button:active{background:#2b2870}
+#keys .small{font-size:15px;background:none}
+
+header{border-bottom:1px solid #ffffff17;padding:14px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:19px;margin-right:8px}header .row{flex-wrap:nowrap;flex:none}
+main{padding:24px 0 70px}
+.tool{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:22px;text-decoration:none;color:#0b0a24;background:linear-gradient(100deg,#38e1ff,#ffd23f);margin-bottom:34px}
+.tool b{display:block;font-size:20px}.tool small{font-weight:600}.tool i{font-style:normal;font-size:24px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.head h2{font-size:24px;margin:5px 12px 5px 0}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 14px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:11px 16px;border:2px solid var(--line);border-radius:16px;background:var(--bg);font-size:16px;font-weight:400;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{border-color:var(--cyan);outline:0}
+::placeholder{color:#8d89bd}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+.box{background:var(--panel);border-radius:22px;padding:20px;margin-bottom:18px}
+.box h2{font-size:19px;margin-bottom:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-gap:12px;margin-top:14px}
+.doc{min-width:0;background:var(--panel);border-radius:18px;padding:16px 18px;overflow-wrap:anywhere;word-break:break-word}
+.doc h3{margin:0;font-size:17px;line-height:1.35}
+.doc .grp{display:inline-block;font-size:12px;font-weight:600;color:var(--sun)}
+.doc pre{max-height:170px;overflow:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.doc .row{margin-top:9px}.doc .btn{font-size:14px;padding:7px 14px}
+.empty{padding:30px 20px;border:2px dashed var(--line);border-radius:20px;text-align:center;color:var(--muted);margin-top:14px}
+.where{margin-top:26px;color:var(--muted);font-size:14px}
+#say{position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:10px 18px;border-radius:18px;background:var(--sun);color:#0b0a24;font-weight:600;font-size:15px}
+#say:empty{display:none}
+@media(max-width:480px){header h1{font-size:16px}header .btn{padding:8px 13px;font-size:14px}}
+</style></head><body>
+
+<section id="lock">
+  <h1>Không gian làm việc</h1>
+  <p class="sub">Nhập mã 4 số để vào</p>
+  <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p id="pin-msg" role="status"></p>
+  <div id="keys"></div>
+  <a class="btn" href="./index.html">← Về trang chủ</a>
+</section>
+
+<div id="work" hidden>
+  <header><div class="wrap"><h1>Không gian làm việc</h1><div class="row"><a class="btn" href="./index.html">Trang chủ</a><button class="btn" id="relock" type="button">Khoá</button></div></div></header>
+  <main class="wrap">
+    <a class="tool" href="./thu-lisp-cad.html"><span><small>Dán code LISP, xem kết quả</small><b>Thử LISP CAD</b></span><i aria-hidden="true">→</i></a>
+
+    <div class="head"><h2>Tài liệu làm việc</h2><div class="row"><button class="btn main" id="add" type="button">+ Thêm</button><button class="btn" id="open-move" type="button">Sao lưu</button></div></div>
+
+    <form class="box" id="form" hidden>
+      <h2 id="form-title">Thêm tài liệu</h2>
+      <label>Tên<input id="f-name" required maxlength="200" autocomplete="off" placeholder="Ví dụ: LISP kéo dim"></label>
+      <label>Nhóm (không bắt buộc)<input id="f-group" maxlength="60" autocomplete="off" placeholder="Ví dụ: LISP, Bản vẽ, Hồ sơ"></label>
+      <label>Link (không bắt buộc)<input id="f-url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Link Google Drive, iCloud…"></label>
+      <label>Ghi chú hoặc code (không bắt buộc)<textarea id="f-text" autocapitalize="off" spellcheck="false"></textarea></label>
+      <div class="row"><button class="btn main" type="submit">Lưu</button><button class="btn" id="cancel" type="button">Huỷ</button></div>
+    </form>
+
+    <div class="box" id="move" hidden>
+      <h2>Sao lưu và chuyển sang máy khác</h2>
+      <p class="sub" style="margin:0 0 12px">Chép đoạn dưới đây rồi cất đi, hoặc gửi sang máy kia, dán vào ô này và bấm Nhập vào.</p>
+      <label>Dữ liệu sao lưu<textarea id="m-text" autocapitalize="off" spellcheck="false"></textarea></label>
+      <div class="row"><button class="btn main" id="m-copy" type="button">Chép</button><button class="btn" id="m-clear" type="button">Xoá ô để dán</button><button class="btn" id="m-in" type="button">Nhập vào</button><button class="btn" id="m-close" type="button">Đóng</button></div>
+    </div>
+
+    <input id="q" type="search" placeholder="Tìm trong tài liệu" aria-label="Tìm trong tài liệu" autocomplete="off">
+    <p id="say" role="status"></p>
+    <div id="list"></div>
+    <p class="empty" id="empty"></p>
+    <p class="where">Danh sách này chỉ lưu trong trình duyệt của máy đang dùng, không đưa lên mạng. Máy khác sẽ không thấy. Safari có thể tự xoá nếu lâu không mở trang, nên nhớ bấm Sao lưu.</p>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+// Mã này chỉ để che màn hình: ai xem mã nguồn cũng đọc được.
+// Đừng đưa tài liệu thật vào repo, vì repo này công khai.
+var PIN='1111',KEY='neko-workspace-docs',OPEN='neko-workspace-open';
+var $=function(id){return document.getElementById(id)};
+var typed='',docs=[],editing=null;
+
+/* Khoá */
+function setOpen(v){try{v?sessionStorage.setItem(OPEN,'1'):sessionStorage.removeItem(OPEN)}catch(e){}}
+function isOpen(){try{return sessionStorage.getItem(OPEN)==='1'}catch(e){return false}}
+function dots(){var d=$('dots').children;for(var i=0;i<4;i++)d[i].className=i<typed.length?'on':''}
+function show(open){$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){load();draw()}window.scrollTo(0,0)}
+function press(k){
+  if(k==='back')typed=typed.slice(0,-1);
+  else if(typed.length<4){typed+=k;$('pin-msg').textContent=''}
+  dots();
+  if(typed.length===4)setTimeout(function(){
+    if(typed.length!==4)return;
+    if(typed===PIN){setOpen(true);show(true)}
+    else{typed='';dots();$('pin-msg').textContent='Sai mã, thử lại nhé.'}
+  },120);
+}
+['1','2','3','4','5','6','7','8','9','','0','back'].forEach(function(k){
+  if(!k){$('keys').appendChild(document.createElement('span'));return}
+  var b=document.createElement('button');b.type='button';b.textContent=k==='back'?'Xoá':k;if(k==='back')b.className='small';
+  b.onclick=function(){press(k)};$('keys').appendChild(b);
+});
+document.addEventListener('keydown',function(e){
+  if($('lock').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('back');
+});
+$('relock').onclick=function(){setOpen(false);closeForm();$('move').hidden=true;$('m-text').value='';$('q').value='';say('');show(false)};
+
+/* Dữ liệu */
+var hide;function say(t){clearTimeout(hide);$('say').textContent=t;if(t)hide=setTimeout(function(){$('say').textContent=''},5000)}
+function clean(d){
+  if(!d||typeof d!=='object'||!d.name)return null;
+  return{id:String(d.id||newId()),name:String(d.name),group:String(d.group||''),url:safeUrl(d.url),text:String(d.text||''),at:Number(d.at)||0};
+}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function safeUrl(u){
+  u=String(u||'').trim();if(!u)return'';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
+  return/^https?:\/\/[^\s]+$/i.test(u)?u:'';
+}
+function load(){
+  try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');docs=Array.isArray(a)?a.map(clean).filter(Boolean):[]}
+  catch(e){docs=[];say('Không đọc được dữ liệu đã lưu trên máy này.')}
+}
+function save(next){
+  try{localStorage.setItem(KEY,JSON.stringify(next));docs=next;return true}
+  catch(e){say('Chưa lưu được: trình duyệt hết chỗ hoặc đang chặn lưu dữ liệu.');return false}
+}
+function copy(text,box){
+  function old(){
+    var t=box;if(!t){t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t)}
+    t.focus();t.setSelectionRange(0,t.value.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(!box)document.body.removeChild(t);say(ok?'Đã chép.':'Không chép được, bạn bôi đen rồi chép tay nhé.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){say('Đã chép.')},old);else old();
+}
+
+/* Danh sách */
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
+function btn(text,fn){var b=el('button','btn',text);b.type='button';b.onclick=function(){fn(b)};return b}
+function plain(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase()}
+function draw(){
+  var q=plain($('q').value.trim()),list=$('list');list.textContent='';
+  var hit=docs.filter(function(d){return!q||plain(d.name+' '+d.group+' '+d.text+' '+d.url).indexOf(q)>=0})
+    .sort(function(a,b){return b.at-a.at});
+  hit.forEach(function(d){
+    var c=el('article','doc');if(d.group)c.appendChild(el('span','grp',d.group));
+    c.appendChild(el('h3','',d.name));if(d.text)c.appendChild(el('pre','',d.text));
+    var r=el('div','row');
+    if(d.url){var a=el('a','btn','Mở link ↗');a.href=d.url;a.target='_blank';a.rel='noopener noreferrer';r.appendChild(a)}
+    if(d.text)r.appendChild(btn('Chép',function(){copy(d.text)}));
+    r.appendChild(btn('Sửa',function(){openForm(d)}));
+    r.appendChild(btn('Xoá',function(b){
+      if(!b.sure){b.sure=true;b.textContent='Bấm lại để xoá';b.className='btn warn';setTimeout(function(){b.sure=false;b.textContent='Xoá';b.className='btn'},4000);return}
+      if(save(docs.filter(function(x){return x.id!==d.id}))){if(editing===d.id)closeForm();say('Đã xoá “'+d.name+'”.');draw()}
+    }));
+    c.appendChild(r);list.appendChild(c);
+  });
+  $('empty').hidden=hit.length>0;
+  $('empty').textContent=docs.length?'Không tìm thấy tài liệu nào khớp.':'Chưa có tài liệu nào. Bấm “+ Thêm” để lưu link, ghi chú hoặc code LISP.';
+}
+$('q').oninput=draw;
+
+/* Thêm, sửa */
+function openForm(d){
+  editing=d?d.id:null;$('move').hidden=true;$('form').hidden=false;say('');
+  $('form-title').textContent=d?'Sửa tài liệu':'Thêm tài liệu';
+  $('f-name').value=d?d.name:'';$('f-group').value=d?d.group:'';$('f-url').value=d?d.url:'';$('f-text').value=d?d.text:'';
+  $('form').scrollIntoView();$('f-name').focus();
+}
+function closeForm(){$('form').hidden=true;$('form').reset();editing=null}
+$('add').onclick=function(){openForm(null)};
+$('cancel').onclick=closeForm;
+$('form').noValidate=true;
+$('form').onsubmit=function(e){
+  e.preventDefault();
+  var name=$('f-name').value.trim(),raw=$('f-url').value.trim(),url=safeUrl(raw);
+  if(!name){say('Nhập tên đã nhé.');$('f-name').focus();return}
+  if(raw&&!url){say('Link chưa đúng, cần dạng https://…');$('f-url').focus();return}
+  var d={id:editing||newId(),name:name,group:$('f-group').value.trim(),url:url,text:$('f-text').value,at:Date.now()};
+  load();
+  if(save(docs.filter(function(x){return x.id!==d.id}).concat(d))){closeForm();$('q').value='';say('Đã lưu “'+name+'”.');draw()}
+};
+
+/* Sao lưu */
+$('open-move').onclick=function(){closeForm();say('');$('m-text').value=JSON.stringify(docs);$('move').hidden=false;$('move').scrollIntoView()};
+$('m-close').onclick=function(){$('move').hidden=true};
+$('m-clear').onclick=function(){$('m-text').value='';$('m-text').focus()};
+$('m-copy').onclick=function(){copy($('m-text').value,$('m-text'))};
+$('m-in').onclick=function(){
+  var a;try{a=JSON.parse($('m-text').value)}catch(e){}
+  if(!Array.isArray(a)){say('Đoạn dán vào không đúng, hãy chép lại đủ từ máy kia.');return}
+  load();var by={},n=0;docs.forEach(function(d){by[d.id]=d});
+  a.map(clean).filter(Boolean).forEach(function(d){if(!by[d.id]||by[d.id].at<d.at){by[d.id]=d;n++}});
+  if(save(Object.keys(by).map(function(k){return by[k]}))){$('move').hidden=true;say(n?'Đã nhập '+n+' tài liệu.':'Không có gì mới để nhập.');draw()}
+};
+
+show(isOpen());
+})();
+</script>
+</body></html>
