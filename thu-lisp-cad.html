@@ -495,6 +495,20 @@ dialog h2, dialog h3 { font-weight: 600; }
 body { -webkit-user-select: none; user-select: none; }
 #scr { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #code, #inp, #log, #ask, #chk, #info pre, #dbody { -webkit-user-select: text; user-select: text; }
+
+/* Nút ẩn khung mã: chỉ cần khi hai khung nằm cạnh nhau */
+@media (max-width: 899px) { #wide { display: none; } }
+@media (min-width: 900px) {
+  body.nocode main { grid-template-columns: minmax(0, 1fr); }
+  body.nocode #vCode { display: none; }
+  body.nocode #vCad { grid-area: 1/1; display: grid; grid-template: "scr scr" minmax(0, 1fr) "grp chips" auto "log ask" auto "log f" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  body.nocode #scr { grid-area: scr; }
+  body.nocode #grp { grid-area: grp; padding-bottom: 0; }
+  body.nocode #chips { grid-area: chips; padding-bottom: 0; }
+  body.nocode #log { grid-area: log; height: 100px; }
+  body.nocode #ask { grid-area: ask; padding-top: 8px; }
+  body.nocode #f { grid-area: f; align-self: end; }
+}
 </style></head>
 <body data-tab="code">
 <header><a id="back" href="./quan-tri.html">Khu làm việc</a><h1>Thử LISP CAD</h1><div id="tabs" role="tablist"><button role="tab" id="tCode" aria-selected="true">Mã LISP</button><button role="tab" id="tCad" aria-selected="false">Bản vẽ</button></div><button id="help" aria-label="Hướng dẫn: trang này chạy được gì">Hướng dẫn</button></header>
@@ -506,7 +520,7 @@ body { -webkit-user-select: none; user-select: none; }
   <div class="row" id="runbar"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="demo" class="go">Xem demo</button><button id="run">Chạy tay</button></div>
 </section>
 <section id="vCad">
-  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div><div id="pal" hidden></div><div id="cap" role="status" hidden></div></div>
+  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="wide" aria-pressed="false">Ẩn mã</button><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div><div id="pal" hidden></div><div id="cap" role="status" hidden></div></div>
   <div class="row" id="grp" role="toolbar" aria-label="Nhóm lệnh vẽ"></div>
   <div id="log" role="log"></div>
   <div id="ask"></div>
@@ -528,6 +542,7 @@ Chạm vào bản vẽ lúc demo đang chạy là tự làm tiếp bằng tay. M
 Hình chỉ nằm trong trang đang mở, tải lại trang là mất.</p>
 <h3>Dùng chuột và bàn phím</h3><p>Chuột trái: chọn điểm, chọn đối tượng, kéo để quét khung (trái sang phải là Window, phải sang trái là Crossing). Giữ Shift để bỏ chọn.
 Chuột phải, Enter hoặc phím cách: như Enter. Khi không có lệnh nào chạy thì lặp lại lệnh vừa rồi.
+Màn hình ngang: bấm Ẩn mã để bản vẽ rộng hết trang, bấm Hiện mã để mở lại khung mã.
 Con lăn: lăn để zoom, giữ để pan, bấm đúp để vừa màn hình. Chuột không có con lăn: gõ P hoặc bấm nút Pan rồi kéo chuột trái.
 Gõ lệnh là chữ tự vào ô nhập. Đưa chuột về một hướng rồi gõ số để lấy điểm theo khoảng cách.
 U hoặc Ctrl+Z hoàn tác, Ctrl+Y làm lại, Ctrl+A chọn hết, Delete xóa, Esc hủy, F3 bắt điểm, F7 lưới, F8 Ortho, phím mũi tên lên gọi lại lệnh cũ.
@@ -6289,7 +6304,23 @@ var _a;
     len0 = code.value.length;
     edited();
   };
+  const setWide = (on) => {
+    document.body.classList.toggle("nocode", on);
+    $("wide").textContent = on ? "Hiện mã" : "Ẩn mã";
+    $("wide").setAttribute("aria-pressed", on);
+    if (on) code.blur();
+    try {
+      localStorage.setItem("lisp-wide", on ? 1 : "");
+    } catch {
+    }
+  };
+  $("wide").onclick = () => setWide(!document.body.classList.contains("nocode"));
+  try {
+    if (localStorage.getItem("lisp-wide")) setWide(true);
+  } catch {
+  }
   const jump = (n) => {
+    setWide(false);
     tab("code");
     errLine = n;
     gut();
