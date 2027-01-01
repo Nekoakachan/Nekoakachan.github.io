@@ -722,15 +722,15 @@ fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():n
 })();</script>
 <script>(()=>{const go=()=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.src=e.target.dataset.src}}),{rootMargin:'400px'});document.querySelectorAll('iframe[data-src]').forEach(f=>o.observe(f))};document.readyState==='complete'?go():addEventListener('load',go)})()</script>
 <script src="./tap.js?v=2"></script>
-<script src="./guitar.js?v=3"></script>
+<script src="./guitar.js?v=4"></script>
 <script>(()=>{
-const $=i=>document.getElementById(i),H=document.documentElement,isOn=()=>H.classList.contains('music'),home=()=>$('home').style.display!=='none',title=document.title,HASH='#am-nhac';
+const G=window.Guitar,$=i=>document.getElementById(i),H=document.documentElement,isOn=()=>H.classList.contains('music'),home=()=>$('home').style.display!=='none',title=document.title,HASH='#am-nhac';
 let keep=0,mine=false,moving=false;
 function put(on){if(on===isOn())return;if(on)keep=scrollY;H.classList.toggle('music',on);document.title=on?'Thế giới âm nhạc của Neko':title;scrollTo({top:on?0:keep,behavior:'instant'})}
 // lật: trình duyệt chụp hai mặt rồi xoay, máy cũ không có thì đổi mặt luôn
 function turn(on){if(on===isOn()||moving)return;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return put(on);
  moving=true;H.style.setProperty('--way',on?1:-1);H.classList.add('turn');const end=()=>{moving=false;H.classList.remove('turn')};document.startViewTransition(()=>put(on)).finished.then(end,end)}
-function toMusic(){if(isOn()||moving)return;turn(true);try{history.pushState({},'',HASH);mine=true}catch(e){}}
+function toMusic(){if(isOn()||moving)return;G.unlock();turn(true);try{history.pushState({},'',HASH);mine=true}catch(e){}}
 function toPen(){if(!isOn()||moving)return;turn(false);if(mine){mine=false;history.back()}else try{history.replaceState({},'','#home')}catch(e){}}
 addEventListener('popstate',()=>{const on=location.hash===HASH;if(!on)mine=false;const was=isOn()||moving;if(!moving)put(on);if(was&&!on)setTimeout(()=>scrollTo({top:keep,behavior:'instant'}),30)});
 if(location.hash===HASH)put(true);
@@ -742,7 +742,7 @@ addEventListener('touchstart',e=>{const t=e.touches[0];t0=e.touches.length===1&&
 addEventListener('touchcancel',()=>{t0=null});
 addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],d=(t.clientX-t0.x)*(isOn()?1:-1),dy=Math.abs(t.clientY-t0.y),q=e.timeStamp-t0.at;t0=null;if(d>60&&d>dy*1.8&&q<900)isOn()?toPen():toMusic()});
 // ===== Gảy đàn =====
-const G=window.Guitar,STD=G.TUNINGS[0],SET=['x32000','x05500','133200','x02420','x5355x','x20220','x7678x','021002'].map(G.shape),lines=[...document.querySelectorAll('#strings .s')],box=$('strings');let n=0,lastY=null;
+const STD=G.TUNINGS[0],SET=['x32000','x05500','133200','x02420','x5355x','x20220','x7678x','021002'].map(G.shape),lines=[...document.querySelectorAll('#strings .s')],box=$('strings');let n=0,lastY=null;
 function chord(){const s=SET[n];$('m-name').textContent=G.read(s,STD)[0].name;$('m-open').href='./guitar.html#'+s.map(f=>f<0?'x':f).join('-');lines.forEach((l,i)=>l.classList.toggle('off',s[i]<0))}
 function hit(i,at=0){const f=SET[n][i];if(f<0)return;G.pluck(i,STD.m[i]+f,at);setTimeout(()=>{const l=lines[i];l.classList.remove('hit');void l.getBoundingClientRect();l.classList.add('hit')},at*1000)}
 const strum=()=>{let k=0;SET[n].forEach((f,i)=>{if(f>=0)hit(i,k++*.035)})},ys=()=>lines.map(l=>{const b=l.getBoundingClientRect();return b.top+b.height/2});

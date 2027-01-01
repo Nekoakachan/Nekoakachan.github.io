@@ -214,19 +214,32 @@ const STRANGE=[
 
 // ===== Tiếng đàn (Karplus-Strong), chỉ chạy trong trình duyệt =====
 let ac,out;const bufs={},live=[];
-function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.5;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume();return ac}
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=1;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{});return ac}
+/* Mở tiếng, gọi trong lúc nhấc tay hoặc bấm vì iPhone chỉ cho phép lúc đó.
+   iPhone gạt im lặng thì tắt tiếng web, trừ khi trang báo là đang phát nhạc: máy mới có audioSession, máy cũ phải phát kèm một đoạn lặng */
+let quiet=null;
+function unlock(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';
+    else if(!quiet&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){const n=8000,b=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+      w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128);
+      quiet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));quiet.loop=true}
+    if(quiet&&quiet.paused)quiet.play().catch(()=>{})}catch(e){}
+  audio()}
 function tone(m){if(bufs[m])return bufs[m];
   const sr=ac.sampleRate,hz=440*2**((m-69)/12),per=sr/hz-.5,n=Math.floor(per),fr=per-n,len=Math.floor(sr*2.8),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),ring=new Float32Array(n+1);
-  let lp=0;for(let i=0;i<=n;i++){lp+=.55*((Math.random()*2-1)-lp);ring[i]=lp}
+  let lp=0;for(let i=0;i<=n;i++){lp+=.72*((Math.random()*2-1)-lp);ring[i]=lp}
   const pk=Math.max(1,Math.floor(n*.18)),ex=ring.slice();for(let i=0;i<=n;i++)ring[i]=ex[i]-ex[(i+pk)%(n+1)];
   const k=Math.pow(.001,1/(hz*(m<52?5:m<64?4:3)));let a=0,prev=0,mx=0;
   for(let i=0;i<len;i++){const p=(a+1)%(n+1),y=ring[a]*fr+ring[p]*(1-fr),v=k*.5*(y+prev);prev=y;d[i]=y;ring[a]=v;a=p;if(Math.abs(y)>mx)mx=Math.abs(y)}
   for(let i=0;i<len;i++)d[i]*=.75/mx*Math.min(1,(len-i)/(sr*.3));return bufs[m]=b}
 function pluck(i,m,at=0){audio();const t=ac.currentTime+at,o=live[i];if(o){o.g.gain.setTargetAtTime(0,t,.012);o.s.stop(t+.1)}
-  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=.55;s.start(t);live[i]={s,g}}
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=.8;s.start(t);live[i]={s,g}}
 
-// iPhone chỉ cho bật tiếng khi nhấc tay, nên lần gảy đầu sẽ kêu lúc nhả dây
-if(typeof document!='undefined')for(const n of['touchend','click'])document.addEventListener(n,()=>{if(ac&&ac.state!='running')ac.resume()},true);
-const api={pluck,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
+// chỉ mở tiếng ở mặt âm nhạc và trang guitar, để trang quay bút không ngắt nhạc đang nghe
+if(typeof document!='undefined'){
+  const here=()=>document.getElementById('neck')||document.documentElement.classList.contains('music');
+  for(const n of['touchend','click','keydown'])document.addEventListener(n,()=>{if(here()&&(!ac||ac.state!='running'||quiet&&quiet.paused))unlock()},true);
+  document.addEventListener('visibilitychange',()=>{if(quiet&&document.hidden)quiet.pause()})}
+const api={unlock,pluck,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
 if(typeof module!='undefined')module.exports=api;else window.Guitar=api;
 })();
