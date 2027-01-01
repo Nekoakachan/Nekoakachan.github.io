@@ -9,9 +9,9 @@ label.pick,button{background:#1b1d4a;border:1px solid #2e3170;color:#fff;border-
 label.pick{display:block;text-align:center;background:#ff4fa3;border:0;font-weight:700}input[type=file]{display:none}
 #stage{position:relative;margin-top:12px;display:none}
 canvas{width:100%;height:min(70vh,560px);background:radial-gradient(circle at 50% 45%,#262a70,#12143a 75%);border-radius:16px;touch-action:none;cursor:grab;display:block}
-video{position:absolute;right:8px;top:8px;width:30%;max-height:40%;border-radius:10px;border:1px solid #fff5;background:#000}
+video{position:absolute;right:8px;top:8px;width:auto;height:auto;max-width:32%;max-height:170px;border-radius:10px;border:1px solid #fff5;background:#000}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}input[type=range]{width:100%;accent-color:#ff4fa3}
-button.on{background:#2563eb}#msg{margin-top:10px;font-size:14px}#face{position:absolute;left:10px;top:10px;max-width:62%;background:#000a;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+button.on{background:#2563eb}#msg{margin-top:10px;font-size:14px}#state{position:absolute;left:10px;top:46px;max-width:60%;background:#000a;border-radius:8px;padding:6px 10px;font-size:12px;color:#cfd2f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#face{pointer-events:none;white-space:nowrap;position:absolute;left:10px;top:10px;max-width:62%;background:#000a;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
 </style>
 <main>
@@ -21,7 +21,7 @@ button.on{background:#2563eb}#msg{margin-top:10px;font-size:14px}#face{position:
 <label class="pick">Chọn video<input id="file" type="file" accept="video/*"></label>
 <div id="msg"></div><div id="diag" style="font-size:13px;color:#b3b6e0;margin-top:4px"></div>
 <div id="stage">
-<canvas id="cv"></canvas><div id="face"></div><video id="vid" muted playsinline preload="auto"></video>
+<canvas id="cv"></canvas><div id="face"></div><div id="state"></div><video id="vid" muted playsinline preload="auto"></video>
 <div class="row"><input id="bar" type="range" min="0" value="0" aria-label="Thời điểm"></div>
 <div class="row"><button id="play">▶ Phát</button><button data-sp="0.25">0.25×</button><button data-sp="0.5" class="on">0.5×</button><button data-sp="1">1×</button></div>
 <div class="row"><button data-view="0,0">Góc camera</button><button data-view="1.5708,0">Nhìn ngang</button><button data-view="3.1416,0">Phía sau</button><button data-view="0,1.45">Từ trên</button><button id="flip">Đổi tay trái/phải</button></div>
@@ -42,8 +42,8 @@ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion(),cla
 const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
 const gauss=(a,s)=>{const r=Math.ceil(s*2.5);return a.map((_,i)=>{let t=0,w=0;for(let k=-r;k<=r;k++){const j=clamp(i+k,0,a.length-1),g=Math.exp(-k*k/2/s/s);t+=a[j]*g;w+=g}return t/w})};
 const ROOT=[6,11,16,21],FR=[.0092,.0082,.0072],TRAD=[.0125,.0105,.0088],PENR=.0048;
-let L,LEN,SP; // mẫu bàn tay (phải): x dọc ngón, y phía ngón cái, z mu bàn tay
-function template(l){L=l;LEN=i=>L[i].distanceTo(L[i+1]);SP=ROOT.map(r=>Math.atan2(L[r].y,L[r].x)*.5)}
+let L,LEN,SP,BS; // mẫu bàn tay (phải): x dọc ngón, y phía ngón cái, z mu bàn tay
+function template(l){L=l;BS=Array(25).fill(1);LEN=i=>L[i].distanceTo(L[i+1])*BS[i];SP=ROOT.map(r=>Math.atan2(L[r].y,L[r].x)*.5)}
 // tham số: s,tx,ty | 4 ngón × (dạng, gập gốc, gập giữa) | ngón cái 3 đốt × (phương vị, cao)
 const NP=21,TREF=[.60,.60,.34,.52,.12,.50];
 const sph=(az,el)=>V(Math.cos(el)*Math.cos(az),Math.sin(el),-Math.cos(el)*Math.sin(az));
@@ -140,6 +140,42 @@ function penDepth(hands,pen,half){
   const z=gauss(st.map((s,i)=>info[i].mz+Z[s/nt|0]),1.1),t=gauss(st.map(s=>T[s%nt]),1.3);
   return pen.map((c,i)=>{const d=V(Math.cos(c.a)*Math.cos(t[i]),Math.sin(c.a)*Math.cos(t[i]),Math.sin(t[i]));return{c:V(c.x,c.y,z[i]),d,near:info[i].nearC.length>0}})}
 function pushOut(o,caps,half,rounds){const c=o.c.clone();for(let r=0;r<rounds;r++){let m=0;for(const k of caps){const e=segseg(c.clone().addScaledVector(o.d,-half),c.clone().addScaledVector(o.d,half),k.a,k.b),w=k.r+PENR-e.d;if(w>1e-4){const v=e.d>1e-5?e.p.clone().sub(e.q).divideScalar(e.d):V(0,0,1);v.z*=2;c.addScaledVector(v.normalize(),w*.7);m=1}}if(!m)break}return c}
+// ===== Luồn bút vào tay =====
+// Trong video bút vắt qua ngón nào, ở đoạn nào của ngón, nằm trên hay bị ngón che: giữ đúng y vậy trên tay 3D
+const BONES=[];for(let f=0;f<4;f++)for(let s=0;s<3;s++)BONES.push([5+f*4+s,6+f*4+s,FR[s],f,s]);BONES.push([2,3,TRAD[1],4,1],[3,4,TRAD[2],4,2]);for(let f=0;f<4;f++)BONES.push([0,5+f*4,.0125,5+f,0]);
+function seg2(a,b,c,d){const e=segseg(V(a[0],a[1],0),V(b[0],b[1],0),V(c[0],c[1],0),V(d[0],d[1],0));return e}
+function crossings(obs,rel,found,Lp){ // rel: bút trong ảnh (px, y lên)
+  const n=obs.length,raw=obs.map((o,i)=>{const r=rel[i],h=Lp/2*r.r,A=[r.px-Math.cos(r.a)*h,r.py-Math.sin(r.a)*h],B=[r.px+Math.cos(r.a)*h,r.py+Math.sin(r.a)*h],best={};if(!found[i]||!r.ok)return best;
+    for(const[a,b,rad,g,s]of BONES){const p=o[a],q=o[b],tip=s==2?.18:0,e=seg2(A,B,p,[q[0]+(q[0]-p[0])*tip,q[1]+(q[1]-p[1])*tip]),d=e.d/Lp,t=Math.min(1,e.t*(1+tip));if(d>.05)continue;if(g>=5&&(t<.3))continue;
+      let w=0,c=0;if(r.o)for(let k=-2;k<=2;k++){const x=r.o[Math.round(e.s*32)+k];const gw=3-Math.abs(k);if(x=='2'){w+=gw;c+=gw}else if(x=='1'){w-=gw;c+=gw}}
+      if(!best[g]||d<best[g].d)best[g]={d,a,b,t,u:e.s*2-1,side:c?w/c:0,rad,g}}
+    const fingers=Object.keys(best).filter(k=>k<5);if(fingers.length>=2)for(let k=5;k<9;k++)delete best[k];return best});
+  // trên/dưới không được nhấp nháy: lấy theo đa số các khung liền nhau
+  return raw.map((b,i)=>Object.values(b).map(c=>{let s=0,w=0;for(let k=-3;k<=3;k++){const o=raw[i+k]&&raw[i+k][c.g];if(o){const g=Math.exp(-k*k/5);s+=o.side*g;w+=g}}const v=w?s/w:0;return{...c,side:Math.abs(v)<.12?0:Math.sign(v),sure:Math.min(1,Math.abs(v)+.35)}}))}
+function thread(J,cr,rel,half){ // trả về tâm + hướng bút từng khung
+  const n=J.length,D=[];
+  for(let i=0;i<n;i++){const r=rel[i],ca=Math.cos(r.a),sa=Math.sin(r.a),pts=[];let un=0;
+    for(const c of cr[i]){const X=J[i][c.a].clone().lerp(J[i][c.b],c.t),bone=J[i][c.b].clone().sub(J[i][c.a]).normalize(),nrm=bone.cross(V(ca,sa,0));if(nrm.length()<.25)nrm.set(0,0,1);nrm.normalize();if(nrm.z<0)nrm.negate();nrm.lerp(V(0,0,1),.35).normalize();
+      pts.push({X,nrm,c,w:c.sure*(c.g>=5?.5:1)})}
+    D.push(pts)}
+  // dời ngang: cho thân bút đi qua đúng điểm trên ngón
+  const dx=Array(n).fill(0),dy=Array(n).fill(0);
+  for(let it=0;it<120;it++)for(let q=0;q<n;q++){const i=it%2?n-1-q:q,r=rel[i],ca=Math.cos(r.a),sa=Math.sin(r.a),a=Math.max(0,i-1),b=Math.min(n-1,i+1);let sx=0,sy=0,w=0;
+    for(const p of D[i]){const h=p.c.u*half*r.r;sx+=(p.X.x-r.x-ca*h)*p.w;sy+=(p.X.y-r.y-sa*h)*p.w;w+=p.w}
+    const sm=.5,ex=w?0:.05;dx[i]=(sx+sm*(dx[a]+dx[b]))/(w+2*sm+ex);dy[i]=(sy+sm*(dy[a]+dy[b]))/(w+2*sm+ex)}
+  // chiều sâu + độ nghiêng: chạm đúng ngón, đúng trên/dưới, không xuyên ngón nào, và đổi từ từ
+  const Z=[],M=[];for(let z=-.052;z<=.0521;z+=.004)Z.push(z);for(let k=-1.15;k<=1.151;k+=.115)M.push(k);const nm=M.length,S=Z.length*nm,cost=[],mid=[];
+  for(let i=0;i<n;i++){const r=rel[i],caps=capsules(J[i]).map(k=>({...k,r:k.id<0?k.r*.8:k.r})),cx=r.x+dx[i],cy=r.y+dy[i],ca=Math.cos(r.a),sa=Math.sin(r.a),z0=D[i].length?D[i].reduce((s,p)=>s+p.X.z*p.w,0)/D[i].reduce((s,p)=>s+p.w,0):(J[i][0].z+J[i][9].z*2)/3;mid.push(z0);
+    const hx=half,A2=V(cx-ca*hx,cy-sa*hx,0),B2=V(cx+ca*hx,cy+sa*hx,0),nearC=caps.filter(k=>segseg(A2,B2,V(k.a.x,k.a.y,0),V(k.b.x,k.b.y,0)).d<k.r+PENR+.002),row=new Float64Array(S);
+    for(let s=0;s<S;s++){const t=M[s%nm],c=Math.cos(t),d=V(ca*c,sa*c,Math.sin(t)),o=V(cx,cy,z0+Z[s/nm|0]),p=o.clone().addScaledVector(d,-half),q=o.clone().addScaledVector(d,half);let v=0;
+      for(const k of nearC){const e=segseg(p,q,k.a,k.b).d-k.r-PENR;if(e<0)v+=Math.min(.014,-e)*(k.id<0?420:620)}
+      for(const g of D[i]){const h=clamp(g.X.clone().sub(o).dot(d),-half,half),y=o.clone().addScaledVector(d,h),f=y.distanceTo(g.X)-g.c.rad-PENR;v+=Math.min(.025,Math.max(0,f))*190*g.w;if(g.c.side&&(y.z-g.X.z)*g.c.side<0)v+=2.6*g.w}
+      row[s]=v+sq(Math.abs(t)-r.t)*.7+t*t*.25+(D[i].length?0:Math.abs(Z[s/nm|0])*8)}
+    cost.push(row)}
+  let prev=cost[0];const bk=[];for(let i=1;i<n;i++){const cur=new Float64Array(S),b=new Int32Array(S),sh=Math.round((mid[i]-mid[i-1])/.004);for(let z=0;z<Z.length;z++)for(let t=0;t<nm;t++){let bv=1e9,bi=0;for(let a=-5;a<=5;a++)for(let u=-3;u<=3;u++){const y=z+a+sh,w=t+u;if(y<0||w<0||y>=Z.length||w>=nm)continue;const v=prev[y*nm+w]+.05*a*a+.13*u*u;if(v<bv){bv=v;bi=y*nm+w}}if(bv>1e8){bi=Math.max(0,Math.min(Z.length-1,z+sh))*nm+t;bv=prev[bi]+2}cur[z*nm+t]=bv+cost[i][z*nm+t];b[z*nm+t]=bi}bk.push(b);prev=cur}
+  let s=prev.indexOf(Math.min(...prev));const st=[];for(let i=n-1;i>=0;i--){st[i]=s;if(i)s=bk[i-1][s]}
+  const zz=gauss(st.map((s,i)=>mid[i]+Z[s/nm|0]),.8),tt=gauss(st.map(s=>M[s%nm]),.9);
+  return rel.map((r,i)=>{const c=Math.cos(tt[i]);return{c:V(r.x+dx[i],r.y+dy[i],zz[i]),d:V(Math.cos(r.a)*c,Math.sin(r.a)*c,Math.sin(tt[i])),near:D[i].length>0}})}
 // ===== Tất cả các bước =====
 async function solveMotion(raw,say=()=>{}){
   const{best,cand,L:Lp,P,PH}=raw,n=best.length,W=640,tick=()=>new Promise(r=>setTimeout(r));
@@ -149,26 +185,29 @@ async function solveMotion(raw,say=()=>{}){
   const vote=best.reduce((s,o)=>s+(o?(o.label==='Left'?1:-1):0),0)/Math.max(1,found.filter(Boolean).length),try_=m=>{const H=hand(m);for(let k=0;k<5;k++){H.sweep();if(k>1)H.robust()}return H.total()+40*(1-H.keep.filter(Boolean).length/Math.max(1,found.filter(Boolean).length))},cr=try_(1),cl=try_(-1);
   let right=cr*(1-.25*vote)<=cl*(1+.25*vote);if(raw.swap)right=!right;const mx=right?1:-1;
   say('Đang khớp bàn tay…');await tick();
+  {const w0=best.filter(Boolean).map(o=>o.world),len=(a,b)=>med(w0.map(w=>Math.hypot(w[a][0]-w[b][0],w[a][1]-w[b][1],w[a][2]-w[b][2]))),k=L[11].length()/len(0,9);BS.fill(1);
+    const fix=(i,a,b)=>{const now=L[i].distanceTo(L[i+1]);BS[i]=clamp(len(a,b)*k/now,.85,1.3)};for(let f=0;f<4;f++)for(let s=0;s<3;s++)fix(ROOT[f]+s,5+f*4+s,6+f*4+s);for(let s=0;s<3;s++)fix(1+s,1+s,2+s)}
   const H=hand(mx);for(let k=0;k<10;k++){H.sweep();if(k>=2)H.robust();say(`Đang khớp bàn tay… ${(k+1)*10}%`);await tick()}
   say('Đang thử lại đoạn khó…');await tick();const won=H.retry();for(let k=0;k<3;k++)H.sweep();
-  const sc=Math.exp(med(H.P.map(p=>p[0])));
-  const pp=penPath(cand,Lp),half=Lp/sc/2;
-  // mọi thứ về cùng hệ: mét, gốc ở cổ tay từng khung
+  const sc=Math.exp(med(H.P.map(p=>p[0]))),pp=penPath(cand,Lp),half=Lp/sc/2;
   const off=i=>[H.P[i][1]/Math.exp(H.P[i][0]),H.P[i][2]/Math.exp(H.P[i][0])];
-  const rel=i=>{const s=Math.exp(H.P[i][0]),o=off(i);return{x:pp.x[i]*mx/s-o[0],y:-pp.y[i]/s-o[1],a:mx>0?-pp.ang[i]:Math.PI+pp.ang[i],t:Math.acos(clamp(pp.rat[i],.5,1))*.95,r:pp.rat[i],o:pp.occ[i]}};
+  const rel=()=>H.P.map((_,i)=>{const s=Math.exp(H.P[i][0]),o=off(i),px=pp.x[i]*mx,py=-pp.y[i];return{px,py,x:px/s-o[0],y:py/s-o[1],a:mx>0?-pp.ang[i]:Math.PI+pp.ang[i],t:Math.acos(clamp(pp.rat[i],.5,1))*.95,r:pp.rat[i],o:pp.occ[i],ok:pp.sure[i]}});
   const J=()=>H.P.map((p,i)=>local(p).map(v=>v.applyQuaternion(H.q[i])));
-  say('Đang đặt bút vào tay…');await tick();
-  let pen=penDepth(J(),pp.x.map((_,i)=>rel(i)),half);
-  // ngón nào đang sát bút thì cho chạm hẳn vào thân bút
-  H.setExtra((i,Jt,out,k)=>{const o=pen[i],a=o.c.clone().addScaledVector(o.d,-half),b=o.c.clone().addScaledVector(o.d,half);
-    for(const c of capsules(Jt)){let v=0;if(c.id>=0){const e=segseg(a,b,c.a,c.b).d-c.r-PENR;v=e<0?e/.0016:e<.009?e/.004*(1-e/.009):0}out[k++]=v}return k});
-  for(let k=0;k<4;k++){H.sweep();say(`Đang cho ngón chạm bút… ${(k+1)*25}%`);await tick();if(k==1)pen=penDepth(J(),pp.x.map((_,i)=>rel(i)),half)}
+  say('Đang luồn bút vào tay…');await tick();
+  const obs=P.map(p=>p.map(([x,y])=>[x*mx,-y])),xs=crossings(obs,rel(),found,Lp);let pen=thread(J(),xs,rel(),half);
+  // ngón nào bút vắt qua thì ngón tự co/duỗi để ôm sát thân bút
+  H.setExtra((i,Jt,out,k)=>{const o=pen[i],A=o.c.clone().addScaledVector(o.d,-half),B=o.c.clone().addScaledVector(o.d,half),hit={};for(const c of xs[i])hit[c.g]=c;
+    for(let g=0;g<5;g++){const c=hit[g];let v=0;if(c){const X=Jt[c.a].clone().lerp(Jt[c.b],c.t),e=X.clone().sub(o.c).dot(o.d),Y=o.c.clone().addScaledVector(o.d,clamp(e,-half,half));v=clamp((Y.distanceTo(X)-c.rad-PENR)/.0022,-5,5)}out[k++]=v}
+    for(const c of capsules(Jt)){if(c.id<0)continue;const e=segseg(A,B,c.a,c.b).d-c.r-PENR;out[k++]=e<0?Math.max(-5,e/.0016):0}return k});
+  for(let k=0;k<6;k++){H.sweep();say(`Đang cho ngón ôm bút… ${Math.round((k+1)/6*100)}%`);await tick();if(k%2)pen=thread(J(),xs,rel(),half)}
   {let p=H.q[0];H.q.forEach(v=>{if(v.dot(p)<0)v.set(-v.x,-v.y,-v.z,-v.w);p=v});const c=['x','y','z','w'].map(k=>gauss(H.q.map(v=>v[k]),1.5));H.q.forEach((v,i)=>v.set(c[0][i],c[1][i],c[2][i],c[3][i]).normalize());for(let m=3;m<NP;m++){const g=gauss(H.P.map(p=>p[m]),.9);H.P.forEach((p,i)=>p[m]=g[i])}}
-  const Jf=J();pen.forEach((o,i)=>o.c=pushOut(o,capsules(Jf[i]),half,12));
-  ['x','y','z'].forEach(k=>{const g=gauss(pen.map(o=>o.c[k]),.7);pen.forEach((o,i)=>o.c[k]=g[i])});pen.forEach((o,i)=>o.c=pushOut(o,capsules(Jf[i]),half,60));
+  const Jf=J();pen=thread(Jf,xs,rel(),half);
+  // gỡ phần còn xuyên nhẹ, không hất bút ra khỏi tay
+  const nudge=n=>pen.forEach((o,i)=>{const p=pushOut(o,capsules(Jf[i]),half,n),d=p.clone().sub(o.c);if(d.length()>.008)d.setLength(.008);o.c.add(d)});
+  nudge(8);['x','y','z'].forEach(k=>{const g=gauss(pen.map(o=>o.c[k]),.8);pen.forEach((o,i)=>o.c[k]=g[i])});nudge(10);
   const pos=Jf.map((_,i)=>{const s=Math.exp(H.P[i][0])/sc,o=off(i);return V(o[0]*s,o[1]*s,0)}),c0=V(med(pos.map(p=>p.x)),med(pos.map(p=>p.y)),0);pos.forEach(p=>p.sub(c0));
   ['x','y'].forEach(k=>{const v=pos.map(p=>p[k]),g=gauss(v,1),slow=gauss(v,6);pos.forEach((p,i)=>p[k]=g[i]-slow[i])});
-  return{n,right,vote,cr,cl,won,H,q:H.q,P:H.P,pos,pen,half,sure:found.map((f,i)=>f&&H.keep[i]),penSure:pp.sure,ang:pp.ang,sc,pp}}
+  return{n,right,xs,vote,cr,cl,won,H,q:H.q,P:H.P,pos,pen,half,sure:found.map((f,i)=>f&&H.keep[i]),penSure:pp.sure,ang:pp.ang,sc,pp}}
 
 // ===== Cảnh =====
 const NAMES=['wrist','thumb-metacarpal','thumb-phalanx-proximal','thumb-phalanx-distal','thumb-tip'];
@@ -240,7 +279,7 @@ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;gl.setSize
 let reach=.5;
 function view(y,p){const r=reach/Math.min(1,cam.aspect);ctl.target.set(0,0,0);if(M){ctl.target.set(M.mid.x*mirror.scale.x,M.mid.y,0)}cam.position.set(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)).multiplyScalar(r).add(ctl.target);ctl.update()}
 // ===== Phát: video chạy, hình 3D bám theo =====
-function status(){const i=clamp(Math.round(cur),0,M.n-1),a=M.sure[i],b=M.penSure[i],x=a&&b?'Khung này máy thấy rõ.':`${a?'Bút':b?'Bàn tay':'Tay và bút'} đang được suy ra theo khớp người và quán tính.`;if(msg.textContent!==x)msg.textContent=x}
+function status(){const i=clamp(Math.round(cur),0,M.n-1),a=M.sure[i],b=M.penSure[i],x=a&&b?'Máy thấy rõ':'Đang suy ra '+(a?'bút':b?'bàn tay':'tay và bút');if($('#state').textContent!==x)$('#state').textContent=x}
 function show(i){cur=i;bar.value=i;vid.currentTime=i/FPS;status()}
 let lastF=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-lastF)/1000);lastF=now;if(!M||$('#stage').style.display==='none')return;
@@ -308,13 +347,15 @@ async function findPen(track){
         const see=n/T;if(see<.25)continue;
         const E1=n1>2?e1/n1/255:-1,E2=n2>2?e2/n2/255:-1,en=E1<0?(E2<0?0:E2*.7):E2<0?E1*.7:Math.min(E1,E2);
         const sc=(s/n/255+.6*en)*Math.min(1,.55+.6*see)-.05*Math.hypot(x-c[0],y-c[1])/L-(rt<.7?.4:rt<1?.14:0);if(sc>bs){bs=sc;bx=x;by=y;br=rt}}}
-      // dọc thân bút: 0 ngoài bàn tay, 1 bị tay che, 2 thấy bút đè lên tay
-      let occ='';for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*br,X0=bx+cs[a]*f,Y0=by+sn[a]*f;let h=0,v=0;for(const o of[-4,-2,0,2,4]){const X=X0-sn[a]*o|0,Y=Y0+cs[a]*o|0;if(X<0||Y<0||X>=PW||Y>=PH)continue;const k=Y*PW+X;if(!o&&hid[k])h=1;if(m[k]>v)v=m[k]}occ+=h?(v>85?2:1):0}
-      row.push([bs,bx,by,br,occ])}
+      row.push([bs,bx,by,br,''])}
     return row};
   // trừ điểm những thứ không phải bút
   const along=(m,k,a,q)=>{const[u,v]=shift[k];let s=0;for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*q[3],X=q[1]+u+cs[a]*f|0,Y=q[2]+v+sn[a]*f|0;if(X>=0&&Y>=0&&X<PW&&Y<PH)s+=m[Y*PW+X]}return s/T/255};
   const judge=(row,i,far,fm)=>{const sk=skinMask(i);
+    // dọc thân bút: 0 ngoài bàn tay, 1 bị ngón che (chỉ thấy da), 2 thấy bút đè lên tay, 3 không rõ
+    {const H=P[i],segs=[];for(const g of[[0,1,2,3,4],[0,5,6,7,8],[0,9,10,11,12],[0,13,14,15,16],[0,17,18,19,20]])for(let q=0;q<4;q++)segs.push([H[g[q]],H[g[q+1]],q?L*.05:L*.085]);segs.push([H[5],H[17],L*.06]);
+    const inHand=(x,y)=>segs.some(([u,v,r])=>{const dx=v[0]-u[0],dy=v[1]-u[1],t=Math.max(0,Math.min(1,((x-u[0])*dx+(y-u[1])*dy)/(dx*dx+dy*dy+1e-6)));return Math.hypot(x-u[0]-dx*t,y-u[1]-dy*t)<r});
+    row.forEach((c,a)=>{let o='';for(let t=0;t<T;t++){const f=(t/(T-1)-.5)*L*c[3],X=c[1]+cs[a]*f,Y=c[2]+sn[a]*f;if(!inHand(X,Y)){o+=0;continue}let n=0,m=0;for(let e=-4;e<=4;e++){const x=X-sn[a]*e|0,y=Y+cs[a]*e|0;if(x<0||y<0||x>=PW||y>=PH)continue;m++;if(!sk[y*PW+x])n++}o+=!m?0:n/m>=.42?2:n/m<=.15?1:3}c[4]=o})}
     const st=row.map((c,a)=>{const q=[0,c[1]-shift[i][0],c[2]-shift[i][1],c[3]],v=[];far.forEach((k,n)=>{if(Math.abs(k-i)>8)v.push(along(fm[n],k,a,q))});v.sort((x,y)=>x-y);return v.length?v[v.length*.55|0]:0}); // nằm lì suốt clip: nền, nếp quần
     row.forEach((c,a)=>{c[0]-=.8*st[a];let p=0,q=0,n=0;for(let t=1;t<T-1;t++){const f=(t/(T-1)-.5)*L*c[3],X=c[1]+cs[a]*f,Y=c[2]+sn[a]*f,at=o=>{const x=X-sn[a]*o|0,y=Y+cs[a]*o|0;return x<0||y<0||x>=PW||y>=PH?-1:sk[y*PW+x]},u=at(7),v=at(-7);if(u<0||v<0)continue;n++;p+=u;q+=v}
       if(n>6)c[0]-=Math.max(0,Math.abs(p-q)/n-.35)*1.3}); // mép tay: một bên toàn da, bên kia không
@@ -386,7 +427,7 @@ async function scan(file){
         const found=await findPen(best);if(me!==job)return;
     await build({best,cand:found.cand,L:found.L,P:found.P,PH});if(me!==job)return;
     bar.max=best.length-1;vid.loop=true;show(0);
-    msg.textContent=`Xong. Máy thấy tay ở ${best.filter(Boolean).length}/${n} khung.`;setPlay(true);
+msg.textContent='Xong.';setPlay(true);
   }catch(e){if(me!==job)return;console.error(e);msg.textContent=e.message==='decode'?'Trình duyệt này không đọc được định dạng video (thường là HEVC, hay gặp ở video tải từ TikTok). Mở bằng Safari trên iPhone/iPad, hoặc đổi video sang MP4 H.264.':'Bị lỗi khi xử lý: '+e.message}
 }
 $('#file').onchange=e=>e.target.files[0]&&scan(e.target.files[0]);
