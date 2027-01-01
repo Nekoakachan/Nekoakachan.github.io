@@ -271,6 +271,41 @@ canvas {
   overflow-wrap: anywhere;
   flex: none;
 }
+#grp {
+  padding: 8px 16px 0;
+}
+#grp button {
+  flex: 1 0 auto;
+}
+#grp [aria-expanded=true] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+#pal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 100%;
+  overflow: auto;
+  background: #171c21;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  grid-gap: 6px;
+}
+#pal button {
+  background: #3a444e;
+  color: #fff;
+  font-size: 14px;
+  padding: 0 4px;
+}
+@media (max-width: 899px) {
+  #log {
+    height: 96px;
+  }
+}
 #log .i {
   color: var(--mute);
 }
@@ -408,7 +443,8 @@ dialog:not([open]) {
   <div class="row"><select id="base" aria-label="Bản vẽ nền"><option value="auto">Nền: tự chọn</option><option value="blank">Nền: trống</option><option value="demo">Nền: có sẵn hình mẫu</option><option value="dxf">Nền: mở file DXF…</option></select><input id="fdxf" type="file" hidden><button id="run" class="go">Chạy</button></div>
 </section>
 <section id="vCad">
-  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div></div>
+  <div id="scr"><canvas id="cv" aria-label="Bản vẽ"></canvas><div id="tools"><button id="fit">Vừa màn hình</button><button id="snap" aria-pressed="true">Bắt điểm</button><button id="orth" aria-pressed="false">Ortho</button><button id="pan" aria-pressed="false" hidden>Pan</button></div><div id="info" hidden></div><div id="pal" hidden></div></div>
+  <div class="row" id="grp" role="toolbar" aria-label="Nhóm lệnh vẽ"></div>
   <div id="log" role="log"></div>
   <div id="ask"></div>
   <div class="row" id="chips"></div>
@@ -423,6 +459,8 @@ Nhập liệu: getpoint, getdist, getstring, getkword, initget, entsel, ssget c�
 Đối tượng: entget, entmake, entmod, tblsearch, block có thuộc tính, xdata.
 Visual LISP: vla-get, vla-put, vla-add, vlax-curve, vlax-for, safearray.
 Ghi và đọc file chữ (csv, txt): nội dung hiện trong khung kết quả.</p>
+<h3>Tự vẽ hình để thử LISP</h3><p>Sang mục Bản vẽ, bấm Vẽ, Dim, Sửa hoặc Khác rồi chọn lệnh. Vẽ xong mới bấm Chạy thì hình vẫn còn, LISP chạy ngay trên hình đó. Muốn đổi sang bản vẽ khác thì chọn lại ô Nền, muốn xóa sạch thì bấm Xóa hết.
+Hình chỉ nằm trong trang đang mở, tải lại trang là mất.</p>
 <h3>Dùng chuột và bàn phím</h3><p>Chuột trái: chọn điểm, chọn đối tượng, kéo để quét khung (trái sang phải là Window, phải sang trái là Crossing). Giữ Shift để bỏ chọn.
 Chuột phải, Enter hoặc phím cách: như Enter. Khi không có lệnh nào chạy thì lặp lại lệnh vừa rồi.
 Con lăn: lăn để zoom, giữ để pan, bấm đúp để vừa màn hình. Chuột không có con lăn: gõ P hoặc bấm nút Pan rồi kéo chuột trái.
@@ -3863,7 +3901,7 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
         g += TAU / n;
       }
     } else {
-      const t = yield st("Enter an option [Inscribed/Circumscribed]: "), r = yield { ...nm("Specify radius of circle: ", c) };
+      const t = yield st("Enter an option [Inscribed/Circumscribed]: ", ["Inscribed", "Circumscribed"]), r = yield { ...nm("Specify radius of circle: ", c) };
       const R0 = /^_?c/i.test(t) ? r / Math.cos(Math.PI / n) : r;
       for (let i = 0; i < n; i++) v.push({ p: polar(c, -Math.PI / 2 - Math.PI / n + i * TAU / n, R0) });
     }
@@ -4232,6 +4270,7 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
       if (a === "RADIUS") {
         r = yield nm("Specify fillet radius: ");
         L.vars.FILLETRAD = R(r);
+        if (L.byUser) continue;
         return;
       }
       if (a === "TRIM") {
@@ -4377,13 +4416,13 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
     return isNaN(k) ? 7 : k;
   };
   CMD.LAYER = function* (L) {
-    const O = { M: "Make", S: "Set", N: "New", C: "Color", L: "Ltype", LT: "Ltype", LW: "LWeight", ON: "ON", OFF: "OFF", F: "Freeze", T: "Thaw", LO: "LOck", U: "Unlock", P: "Plot" }, LR = (n) => [...L.tables.LAYER.values()].map((h) => L.live(h)).filter((r) => r && wcmatch(L.get(r, 2).toUpperCase(), n.toUpperCase())), ck = (n) => {
+    const O = { M: "Make", S: "Set", N: "New", C: "Color", L: "Ltype", LT: "Ltype", LW: "LWeight", ON: "ON", OFF: "OFF", F: "Freeze", T: "Thaw", LO: "LOck", U: "Unlock", P: "Plot" }, LR = (n) => [...L.tables.LAYER.values()].map((h) => L.live(h)).filter((r) => r && wcmatch(L.get(r, 2).toUpperCase(), n.toUpperCase())), nm_ = () => [...L.tables.LAYER.values()].map((h) => L.live(h)).filter(Boolean).map((r) => L.get(r, 2)), ck = (n) => {
       const b = !n || /[<>\/\\":;?*|=`]/.test(n);
       if (b) L.warn('Tên layer không hợp lệ: "'.concat(n, '".'));
       return !b;
     };
     for (; ; ) {
-      const o = yield st("Enter an option [?/Make/Set/New/ON/OFF/Color/Ltype/LWeight/Plot/Freeze/Thaw/LOck/Unlock]: ");
+      const o = yield st("Enter an option [?/Make/Set/New/ON/OFF/Color/Ltype/LWeight/Plot/Freeze/Thaw/LOck/Unlock]: ", ["Make", "Set", "New", "Color", "ON", "OFF", "Freeze", "Thaw", "LOck", "Unlock"]);
       if (o === "") return;
       const u = o.replace(/^_/, "").toUpperCase(), k = O[u] || Object.values(O).find((x) => x.toUpperCase().startsWith(u) && u.length > 1);
       if (!k) {
@@ -4402,18 +4441,18 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
         L.upd(r, { 62: Math.abs(L.get(r, 62)), 70: L.get(r, 70, 0) & ~1 });
         L.vars.CLAYER = L.get(r, 2);
       } else if (k === "Set") {
-        const n = yield st("Enter layer name to make current: "), r = L.rec("LAYER", n);
+        const n = yield st("Enter layer name to make current: ", nm_()), r = L.rec("LAYER", n);
         if (r) L.vars.CLAYER = L.get(r, 2);
         else L.warn('LAYER Set: không có layer "'.concat(n, '".'));
       } else if (k === "New") {
         for (const n of (yield st("Enter name list for new layer(s): ")).split(",")) if (ck(n)) L.needLayer(n.trim());
       } else if (k === "Color") {
-        let c = yield st("New color: ");
+        let c = yield st("New color: ", ["1", "2", "3", "4", "5", "6", "7"]);
         if (/^_?t/i.test(c)) {
           c = yield st("RGB: ");
           c = "7";
         }
-        const n = (yield st("Enter name list of layer(s): ")) || L.vars.CLAYER;
+        const n = (yield st("Enter name list of layer(s) <".concat(L.vars.CLAYER, ">: "), nm_())) || L.vars.CLAYER;
         for (const r of LR(n)) L.upd(r, { 62: cnum(L, c) * (L.get(r, 62) < 0 ? -1 : 1) });
       } else if (k === "Ltype") {
         const t = yield st("Enter loaded linetype name: "), n = (yield st("Enter name list of layer(s): ")) || L.vars.CLAYER;
@@ -4426,7 +4465,7 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
         const w = yield st("Plot/No plot: "), n = (yield st("Enter layer name(s): ")) || L.vars.CLAYER;
         for (const r of LR(n)) L.upd(r, { 290: /^_?n/i.test(w) ? 0 : 1 });
       } else {
-        const ns = yield st("Enter name list of layer(s) (".concat(k, "): "));
+        const ns = yield st("Enter name list of layer(s) (".concat(k, "): "), nm_());
         for (const n of ns.split(",")) for (const r of LR(n)) {
           const c = L.get(r, 62), f = L.get(r, 70, 0);
           if (k === "ON") L.upd(r, { 62: Math.abs(c) });
@@ -4448,7 +4487,7 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
       if (!o) return;
       let ch;
       if (/^C/.test(o)) {
-        let c = yield st("New color: ");
+        let c = yield st("New color: ", ["1", "2", "3", "4", "5", "6", "7"]);
         ch = { 62: cnum(L, c) };
       } else if (/^LA/.test(o)) {
         const n = yield st("Enter new layer name: ");
@@ -4551,7 +4590,7 @@ const KNOWN = new Set("STRETCH CHAMFER BOUNDARY REGION UNION SUBTRACT INTERSECT 
     L.swallow = true;
   };
   CMD.INSERT = function* (L) {
-    let n = yield st("Enter block name: ");
+    let n = yield st("Enter block name: ", [...L.tables.BLOCK.values()].map((h) => L.live(h)).filter(Boolean).map((r) => L.get(r, 2)).filter((x) => !/^\*/.test(x)));
     n = n.split("=")[0];
     const ex = n[0] === "*";
     n = n.replace(/^\*/, "");
@@ -6112,7 +6151,7 @@ var _a;
     return w;
   };
   let cad = null, need = null, view = { x: 60, y: 40, s: 3 }, list_ = [], picks = [], win = null, hover = null, snap = true, orth = false, dxf = null, history = [], seen = 0, errLine = 0, hl = null, zoomSeen = 0, err = null, W = 0, H = 0, started = false;
-  let mouse = null, native = false, future = [], recall = [], ri = 0, lastCmd = "", pan = false, grid = true, pv = null, pvKey = "", slow = false, views = [], wheelAt = 0, gm = null, grp = null, curs = 5;
+  let mouse = null, native = false, future = [], recall = [], ri = 0, lastCmd = "", pan = false, grid = true, pv = null, pvKey = "", slow = false, views = [], wheelAt = 0, gm = null, grp = null, drawn = false, baseDirty = false, saved = null, curs = 5;
   try {
     curs = +localStorage.getItem("lisp-cursor") || 5;
   } catch {
@@ -6211,6 +6250,7 @@ var _a;
     }
   };
   $("base").onchange = (e) => {
+    baseDirty = true;
     if (e.target.value === "dxf") $("fdxf").click();
   };
   $("fdxf").onchange = async (e) => {
@@ -6226,6 +6266,7 @@ var _a;
       dxf = t;
       cad = null;
       need = null;
+      drawn = false;
       rebuild();
       panel();
       draw();
@@ -6272,6 +6313,17 @@ var _a;
     seen = 0;
     zoomSeen = 0;
   };
+  const KEEP = ["ents", "tables", "next", "vars", "files", "enames", "dicts", "ldata", "last", "prev", "zoom", "env"];
+  const grab = () => {
+    const o = {};
+    for (const k of KEEP) o[k] = cad[k];
+    return o;
+  }, count = () => cad ? [...cad.model()].length : 0;
+  const adopt = (o) => {
+    Object.assign(cad, o);
+    zoomSeen = cad.zoom;
+    drawn = true;
+  };
   const baseKind = () => {
     const v = $("base").value;
     return v === "auto" ? /ssget|entsel|boundary|ssname/i.test(code.value) ? "demo" : "blank" : v;
@@ -6286,8 +6338,18 @@ var _a;
       code.value = src;
       edited();
     }
+    if (need) {
+      const c = cad.answer(Cad.ESC);
+      need = null;
+      if (c.need) cad.back(cad.base);
+    }
+    const own = drawn && count() ? grab() : null, keep = own && !baseDirty;
+    if (own && !keep) saved = own;
+    baseDirty = false;
     newCad();
-    const k = baseKind();
+    if (keep) adopt(own);
+    else drawn = false;
+    const k = keep ? "" : baseKind();
     if (k === "demo") {
       const r = cad.loadCode(DEMO);
       cad.out = [];
@@ -6302,10 +6364,11 @@ var _a;
     tab("cad");
     started = true;
     cad.exact = 1;
+    if (keep) cad.out.push({ k: "i", s: "Giữ nguyên bản vẽ đang có: ".concat(count(), " đối tượng.\n") }), history.push(cad.snap());
     cad.out.push({ k: "i", s: "Đã nạp LISP.\n" });
     const n0 = cad.next;
     done(cad.loadCode(src), true);
-    fit();
+    if (!keep) fit();
     if (!need && !err) {
       const c = cad.commands();
       if (c.length === 1) exec(c[0]);
@@ -6470,6 +6533,7 @@ var _a;
         cad.out.push({ k: "e", e });
       }
     }
+    if (r.done && !load && native) drawn = true;
     if (r.done && !load && cad.out.length && !(native && mouse)) {
       const t = {};
       let n = 0;
@@ -6515,7 +6579,7 @@ var _a;
           } else fit();
         }
       }
-    } else if (r.done && !load && !(native && mouse) && outside()) fit();
+    } else if (r.done && !load && !(native && (mouse || cad.inputs.some((i) => i.p))) && outside()) fit();
     draw();
   };
   const keepView = () => {
@@ -6530,6 +6594,45 @@ var _a;
   };
   const TIP = { pt: "Chạm lên bản vẽ, hoặc gõ tọa độ: 10,20 · @50,0 · @100<45", dist: "Gõ số, hoặc chạm hai điểm", num: "Gõ số", int: "Gõ số nguyên", ang: "Gõ góc theo độ, hoặc chạm điểm", str: "Gõ chữ rồi Enter", kw: "Chọn một mục bên dưới", ent: "Chạm vào một đối tượng", sel: "Chạm từng đối tượng, hoặc chạm hai góc ở chỗ trống để quét khung" };
   const MTIP = { num: "Gõ số, hoặc bấm chuột để lấy khoảng cách", pt: "Bấm chuột trên bản vẽ, gõ tọa độ, hoặc đưa chuột về một hướng rồi gõ khoảng cách", ent: "Bấm vào một đối tượng", sel: "Bấm hoặc quét khung, chuột phải để xong" };
+  const ENDS = /^(LINE|PLINE|SPLINE|COPY|TRIM|EXTEND|HATCH|LEADER|MTEXT|TEXT|OFFSET|LAYER)$/;
+  const GROUPS = { "Vẽ": "Line Pline Circle Arc Rectang Polygon Ellipse Spline Point Hatch Text Mtext Leader", "Dim": "Dimlinear Dimaligned Dimradius Dimdiameter Dimscale", "Sửa": "Move Copy Rotate Scale Mirror Offset Trim Extend Fillet Stretch Explode Erase", "Khác": "Layer Block Insert" };
+  const closePal = () => {
+    $("pal").hidden = true;
+    for (const b of $("grp").children) b.setAttribute("aria-expanded", false);
+  };
+  const start = (c) => {
+    closePal();
+    if (!cad) {
+      newCad();
+      rebuild();
+    }
+    if (need) {
+      done(cad.answer(Cad.ESC));
+      if (need) return;
+    }
+    exec(c);
+  };
+  for (const g in GROUPS) {
+    const b = el("button", "", g);
+    b.type = "button";
+    b.setAttribute("aria-expanded", false);
+    b.onclick = () => {
+      const on = b.getAttribute("aria-expanded") === "true";
+      closePal();
+      if (on) return;
+      b.setAttribute("aria-expanded", true);
+      const P = $("pal");
+      P.replaceChildren();
+      for (const c of GROUPS[g].split(" ")) {
+        const x = el("button", "", c);
+        x.type = "button";
+        x.onclick = () => start(c.toUpperCase());
+        P.append(x);
+      }
+      P.hidden = false;
+    };
+    $("grp").append(b);
+  }
   const panel = () => {
     const L = $("log");
     L.replaceChildren();
@@ -6560,6 +6663,7 @@ var _a;
       } else L.append(el(x.k === "w" ? "div" : "span", x.k, x.k === "a" ? "[alert] ".concat(x.s, "\n") : x.s));
     }
     L.scrollTop = L.scrollHeight;
+    for (const b of $("grp").children) b.disabled = !!(need == null ? void 0 : need.gr);
     const A = $("ask"), C = $("chips");
     A.replaceChildren();
     C.replaceChildren();
@@ -6595,6 +6699,7 @@ var _a;
           draw();
         });
       }
+      if (native && need.k !== "sel" && cad.inputs.length && (ENDS.test(need.cmd) || /<[^>]+>/.test(need.msg))) chip(/<[^>]+>/.test(need.msg) ? "Dùng mặc định" : "Xong", () => answer(""), "go");
       for (const k of need.kw || []) chip(k, () => answer(k));
       if (need.def) {
         $("inp").value = need.def;
@@ -6605,6 +6710,7 @@ var _a;
         done(cad.undoInput());
       });
       chip("Hủy (Esc)", () => answer(Cad.ESC));
+      if (need.k === "str" && native && !mouse && !(need.kw || []).length) $("inp").focus({ preventScroll: true });
       $("ent").textContent = "Enter";
       $("inp").placeholder = "";
       $("inp").inputMode = need.k === "int" ? "numeric" : "text";
@@ -6622,11 +6728,24 @@ var _a;
       }
       if (history.length) chip("Hoàn tác", undo);
       if (future.length) chip("Làm lại", redo);
-      chip("Chạy lại từ đầu", run);
+      if (count()) chip("Xóa hết", () => {
+        picks = [...cad.model()].map((e) => e.h);
+        exec("ERASE");
+      });
+      if (saved && !need) chip("Lấy lại hình đã vẽ", () => {
+        history.push(cad.snap());
+        adopt(saved);
+        saved = null;
+        say("Đã lấy lại hình đã vẽ.");
+        rebuild();
+        panel();
+        fit();
+      });
+      if (code.value.trim()) chip(drawn && count() ? "Nạp lại LISP" : "Chạy lại từ đầu", run);
       $("inp").placeholder = "LINE, hoặc (+ 1 2)";
       $("inp").inputMode = "text";
     } else {
-      A.append(document.createTextNode("Bấm Chạy để nạp LISP và xem kết quả"));
+      A.append(document.createTextNode("Vẽ hình bằng các nút bên trên, hoặc bấm Chạy để nạp LISP"));
       chip("Chạy", run, "go");
     }
   };
@@ -7217,10 +7336,8 @@ var _a;
     }
     if (need.k === "sel") {
       if (win) {
-        const w = cad.rect(win, a.raw), c = a.raw[0] < win[0];
-        win = null;
-        const g = [...cad.model()].filter((e) => cad.visible(e) && (!need.flt || need.flt(e)) && cad.inWin(e, w, c)).map((e) => e.h);
-        picks = [.../* @__PURE__ */ new Set([...picks, ...g])];
+        endWin(a.raw);
+        return;
       } else {
         const r = cad.pickAt(a.raw, tol / view.s, need.flt);
         if (r) {
@@ -7311,6 +7428,9 @@ var _a;
       if (win) endWin(toW(...mouse), e.shiftKey);
     } else click(m.x, m.y, e.shiftKey);
   };
+  cv.addEventListener("touchend", (e) => {
+    if (e.cancelable) e.preventDefault();
+  });
   cv.oncontextmenu = (e) => {
     e.preventDefault();
     if (lastType === "mouse") right();
