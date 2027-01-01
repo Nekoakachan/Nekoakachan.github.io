@@ -193,14 +193,13 @@ header .btn{white-space:nowrap}@media(max-width:440px){header .brand{font-size:1
 </style>
 <style id="music-css">
 /* Mặt kia của trang chủ: thế giới âm nhạc */
-.side{position:fixed;z-index:60;top:50%;right:0;display:grid;justify-items:center;gap:8px;width:34px;padding:14px 0;border:0;border-radius:14px 0 0 14px;background:var(--sun);color:#3b0c27;font:800 14px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px #0008;transform:translate(calc(var(--pull,0px)*-1),-50%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.side::before{content:"";position:absolute;inset:0 0 0 -10px}
-.side span{writing-mode:vertical-rl}.side svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.side.l{right:auto;left:0;border-radius:0 14px 14px 0;background:#38e1ff;color:#0b0a24;position:absolute;top:80px;transform:translate(var(--pull,0px),-50%)}.side.l::before{inset:0 -10px 0 0}.side.l span{transform:rotate(180deg)}
-.side:focus-visible,#music :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#to-music{display:grid;place-items:center;flex:none;width:42px;height:42px;margin-left:auto;padding:0;border:2px solid #4a4691;border-radius:50%;background:none;color:var(--sun);cursor:pointer}#to-music:hover{border-color:var(--sun)}#to-music svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:440px){header .nav{gap:8px}header .brand{letter-spacing:0!important;font-size:clamp(11.500px,3.5vw,14px)!important}header .btn{padding:8px 10px!important}}
+#to-pen{display:block;margin:-10px 0 4px -10px;min-height:44px;padding:8px 10px;border:0;background:none;color:#f3c9b4;font:600 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+#to-music:focus-visible,#music :focus-visible{outline:3px solid #fff;outline-offset:2px}
 #music{position:relative;display:none;min-height:100vh;min-height:100svh;background:#4a1030;color:#fff3e4;font-family:'Be Vietnam Pro',system-ui,sans-serif;flex-direction:column}
 html.music,html.music body{background:#4a1030}html.music body>*:not(#music){display:none!important}html.music #music{display:flex}
-#music .mtop{padding:22px 48px 18px;text-align:center}#music h1{font-size:clamp(32px,6.4vw,60px);line-height:1.15;margin:0;color:var(--sun);text-wrap:balance}#music .mtop p{margin:8px 0 0;color:#f3c9b4;font-size:16px}
+#music .mtop{padding:18px 18px 18px;text-align:center}#music h1{font-size:clamp(32px,6.4vw,60px);line-height:1.15;margin:0;color:var(--sun);text-wrap:balance}#music .mtop p{margin:8px 0 0;color:#f3c9b4;font-size:16px}
 #strings{position:relative;height:clamp(300px,50vh,500px);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden}
 #strings svg{display:block;width:100%;height:100%}#strings .s{stroke:#fff1cf;transition:stroke-opacity .2s}#strings .s.w{stroke:#d9a765}#strings .s.off{stroke-opacity:.3}
 #strings .s.hit{animation:mhit .07s 9 alternate}@keyframes mhit{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
@@ -218,8 +217,7 @@ html.turn::view-transition-old(root){animation:flip-out .3s cubic-bezier(.5,0,.9
 </style>
 </head><body>
 <section id="music" aria-label="Thế giới âm nhạc của Neko">
-<button class="side l" id="to-pen" type="button" aria-label="Về trang quay bút"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l3.500-1L19 7.500 16.500 5 6 15.500z"/></svg><span>Quay bút</span></button>
-<div class="mtop"><h1><span style="white-space:nowrap">Thế giới âm nhạc</span> của Neko</h1><p>Quẹt dọc qua dây để gảy đàn.</p></div>
+<div class="mtop"><button id="to-pen" type="button">← Quay bút</button><h1><span style="white-space:nowrap">Thế giới âm nhạc</span> của Neko</h1><p>Quẹt dọc qua dây để gảy đàn.</p></div>
 <div id="strings" role="button" tabindex="0" aria-label="Gảy đàn"><svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="mw" x2="0" y2="1"><stop stop-color="#f7ae4a"/><stop offset="1" stop-color="#d9742c"/></linearGradient><linearGradient id="mn" x2="0" y2="1"><stop stop-color="#5a2a22"/><stop offset="1" stop-color="#35130f"/></linearGradient></defs>
 <path d="M176 268C176 66 330-4 440 26 530 51 560 56 640 26 760-54 1100-54 1180 126 1230 246 1230 286 1180 406 1100 586 760 586 640 506 560 476 530 481 440 506 330 536 176 466 176 268Z" fill="#2a071a"/>
@@ -232,12 +230,11 @@ html.turn::view-transition-old(root){animation:flip-out .3s cubic-bezier(.5,0,.9
 <div class="now"><b id="m-name" aria-live="polite"></b><button id="m-next" type="button">Đổi hợp âm</button><a id="m-open" href="./guitar.html">Xem thế bấm</a></div>
 <div class="doors"><a href="./guitar.html"><span><small>Bấm nốt, ra tên hợp âm</small><b>Guitar tìm hợp âm</b></span><i>→</i></a><a href="./guitar.html#la-va-hay"><span><small>Hendrix, So What, Tristan…</small><b>Hợp âm lạ và hay</b></span><i>→</i></a></div>
 </section>
-<header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">NEKO<em>OKEN</em>AKACHAN</a><a class="btn" href="https://youtube.com/@nekookenakachan?si=x33A1d24dLSOSi2F" target="_blank">YouTube ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">NEKO<em>OKEN</em>AKACHAN</a><button id="to-music" type="button" aria-label="Sang thế giới âm nhạc của Neko" title="Thế giới âm nhạc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15" r="3"/></svg></button><a class="btn" href="https://youtube.com/@nekookenakachan?si=x33A1d24dLSOSi2F" target="_blank">YouTube ↗</a></div></header>
 <div class="finder"><input id="finder-q" type="search" placeholder="🔍 Tìm trick hoặc dán link YouTube" aria-label="Tìm video trong web hoặc dán link YouTube" autocomplete="off"><div id="finder-out" hidden></div></div>
 
 <main class="wrap">
 <div id="home">
-<button class="side" id="to-music" type="button" aria-label="Sang thế giới âm nhạc của Neko"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15" r="3"/></svg><span>Âm nhạc</span></button>
 <section class="hero brand-hero">
 <canvas id="spin" aria-label="Cây bút đang xoay, vuốt để xoay nhanh hơn"></canvas>
 <div class="hero-copy"><div class="tag">PERSONAL PEN SPINNING SPACE</div>
@@ -733,18 +730,17 @@ function put(on){if(on===isOn())return;if(on)keep=scrollY;H.classList.toggle('mu
 // lật: trình duyệt chụp hai mặt rồi xoay, máy cũ không có thì đổi mặt luôn
 function turn(on){if(on===isOn()||moving)return;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return put(on);
  moving=true;H.style.setProperty('--way',on?1:-1);H.classList.add('turn');const end=()=>{moving=false;H.classList.remove('turn')};document.startViewTransition(()=>put(on)).finished.then(end,end)}
-function toMusic(){if(isOn()||moving||!home())return;turn(true);try{history.pushState({},'',HASH);mine=true}catch(e){}}
+function toMusic(){if(isOn()||moving)return;turn(true);try{history.pushState({},'',HASH);mine=true}catch(e){}}
 function toPen(){if(!isOn()||moving)return;turn(false);if(mine){mine=false;history.back()}else try{history.replaceState({},'','#home')}catch(e){}}
-addEventListener('popstate',()=>{const on=location.hash===HASH;if(!on)mine=false;if(!moving)put(on);else setTimeout(()=>{if(!on)scrollTo({top:keep,behavior:'instant'})})});
+addEventListener('popstate',()=>{const on=location.hash===HASH;if(!on)mine=false;const was=isOn()||moving;if(!moving)put(on);if(was&&!on)setTimeout(()=>scrollTo({top:keep,behavior:'instant'}),30)});
 if(location.hash===HASH)put(true);
 $('to-music').onclick=toMusic;$('to-pen').onclick=toPen;
 // vuốt ngang để lật. Chừa cây bút xoay, ô nhập, khung trượt ngang và mép màn hình (cử chỉ lùi trang của điện thoại)
-let t0=null;const pull=v=>{$('to-music').style.setProperty('--pull',v+'px');$('to-pen').style.setProperty('--pull',v+'px')};
+let t0=null;
 function free(el){if(el.closest('#spin,input,textarea,select,iframe,dialog,.tap,.finder,#neko-ai-panel'))return false;for(;el&&el!==document.body;el=el.parentElement)if(el.scrollWidth>el.clientWidth+4&&/auto|scroll/.test(getComputedStyle(el).overflowX))return false;return true}
 addEventListener('touchstart',e=>{const t=e.touches[0];t0=e.touches.length===1&&t.clientX>20&&t.clientX<innerWidth-20&&(isOn()||home())&&free(e.target)?{x:t.clientX,y:t.clientY,at:e.timeStamp}:null},{passive:true});
-addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],d=(t.clientX-t0.x)*(isOn()?1:-1),dy=Math.abs(t.clientY-t0.y);pull(d>12&&d>dy*1.8?Math.min(46,d*.4):0)},{passive:true});
-addEventListener('touchcancel',()=>{t0=null;pull(0)});
-addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],d=(t.clientX-t0.x)*(isOn()?1:-1),dy=Math.abs(t.clientY-t0.y),q=e.timeStamp-t0.at;t0=null;pull(0);if(d>60&&d>dy*1.8&&q<900)isOn()?toPen():toMusic()});
+addEventListener('touchcancel',()=>{t0=null});
+addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],d=(t.clientX-t0.x)*(isOn()?1:-1),dy=Math.abs(t.clientY-t0.y),q=e.timeStamp-t0.at;t0=null;if(d>60&&d>dy*1.8&&q<900)isOn()?toPen():toMusic()});
 // ===== Gảy đàn =====
 const G=window.Guitar,STD=G.TUNINGS[0],SET=['x32000','x05500','133200','x02420','x5355x','x20220','x7678x','021002'].map(G.shape),lines=[...document.querySelectorAll('#strings .s')],box=$('strings');let n=0,lastY=null;
 function chord(){const s=SET[n];$('m-name').textContent=G.read(s,STD)[0].name;$('m-open').href='./guitar.html#'+s.map(f=>f<0?'x':f).join('-');lines.forEach((l,i)=>l.classList.toggle('off',s[i]<0))}
