@@ -55,6 +55,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
 .doc .row{margin-top:9px}.doc .btn{font-size:14px;padding:7px 14px}
 .empty{padding:30px 20px;border:2px dashed var(--line);border-radius:20px;text-align:center;color:var(--muted);margin-top:14px}
 .where{margin-top:26px;color:var(--muted);font-size:14px}
+.cloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--muted);font-size:14px}.cloud span{margin:4px 12px 4px 0}.cloud .btn{font-size:14px;padding:7px 14px}
 #say{position:fixed;z-index:9;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:10px 18px;border-radius:18px;background:var(--sun);color:#0b0a24;font-weight:600;font-size:15px}
 #say:empty{display:none}
 @media(max-width:480px){header h1{font-size:16px}header .btn{padding:8px 13px;font-size:14px}}
@@ -76,6 +77,15 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
 
     <div class="head"><h2>Tài liệu làm việc</h2><div class="row"><button class="btn main" id="add" type="button">+ Thêm</button><button class="btn" id="open-move" type="button">Sao lưu</button></div></div>
 
+    <div class="cloud"><span id="c-msg" role="status"></span><div class="row"><button class="btn" id="c-now" type="button">Đồng bộ ngay</button><button class="btn" id="c-in" type="button">Đăng nhập</button><button class="btn" id="c-out" type="button">Đăng xuất</button></div></div>
+    <form class="box" id="c-form" hidden>
+      <h2>Đăng nhập để đồng bộ</h2>
+      <p class="sub" style="margin:0 0 12px">Dùng email và mật khẩu đã tạo trong Firebase. Mỗi máy chỉ cần đăng nhập một lần.</p>
+      <label>Email<input id="c-mail" type="email" autocomplete="username" autocapitalize="off"></label>
+      <label>Mật khẩu<input id="c-pass" type="password" autocomplete="current-password"></label>
+      <div class="row"><button class="btn main" id="c-go" type="submit">Đăng nhập</button><button class="btn" id="c-cancel" type="button">Huỷ</button></div>
+    </form>
+
     <form class="box" id="form" hidden>
       <h2 id="form-title">Thêm tài liệu</h2>
       <label>Tên<input id="f-name" required maxlength="200" autocomplete="off" placeholder="Ví dụ: LISP kéo dim"></label>
@@ -96,7 +106,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
     <p id="say" role="status"></p>
     <div id="list"></div>
     <p class="empty" id="empty"></p>
-    <p class="where">Danh sách này chỉ lưu trong trình duyệt của máy đang dùng, không đưa lên mạng. Máy khác sẽ không thấy. Safari có thể tự xoá nếu lâu không mở trang, nên nhớ bấm Sao lưu.</p>
+    <p class="where" id="where"></p>
   </main>
 </div>
 
@@ -107,13 +117,15 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
 // Đừng đưa tài liệu thật vào repo, vì repo này công khai.
 var PIN='1111',KEY='neko-workspace-docs',OPEN='neko-workspace-open';
 var $=function(id){return document.getElementById(id)};
+// Cấu hình Firebase này không phải bí mật. Tài liệu được bảo vệ bằng đăng nhập và quy tắc Firestore.
+var API='AIzaSyADy3qAcZobm64FBWI7ea1QoDwh5MvozKY',PROJECT='neko-web-dd822',AUTH='neko-workspace-auth',MAX=300000;
 var typed='',docs=[],editing=null;
 
 /* Khoá */
 function setOpen(v){try{v?sessionStorage.setItem(OPEN,'1'):sessionStorage.removeItem(OPEN)}catch(e){}}
 function isOpen(){try{return sessionStorage.getItem(OPEN)==='1'}catch(e){return false}}
 function dots(){var d=$('dots').children;for(var i=0;i<4;i++)d[i].className=i<typed.length?'on':''}
-function show(open){$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){load();draw()}window.scrollTo(0,0)}
+function show(open){$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){load();draw();cloudUi();sync()}window.scrollTo(0,0)}
 function press(k){
   if(k==='back')typed=typed.slice(0,-1);
   else if(typed.length<4){typed+=k;$('pin-msg').textContent=''}
@@ -133,13 +145,17 @@ document.addEventListener('keydown',function(e){
   if($('lock').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('back');
 });
-$('relock').onclick=function(){setOpen(false);closeForm();$('move').hidden=true;$('m-text').value='';$('q').value='';say('');show(false)};
+$('relock').onclick=function(){setOpen(false);closeForm();closeLogin();$('move').hidden=true;$('m-text').value='';$('q').value='';say('');show(false)};
 
 /* Dữ liệu */
 var hide;function say(t){clearTimeout(hide);$('say').textContent=t;if(t)hide=setTimeout(function(){$('say').textContent=''},5000)}
 function clean(d){
-  if(!d||typeof d!=='object'||!d.name)return null;
-  return{id:String(d.id||newId()),name:String(d.name),group:String(d.group||''),url:safeUrl(d.url),text:String(d.text||''),at:Number(d.at)||0};
+  if(!d||typeof d!=='object')return null;
+  var id=String(d.id||newId()).replace(/[^\w-]/g,'_').slice(0,100),at=Number(d.at)||0;
+  // Giữ dấu vết của tài liệu đã xoá để máy khác cũng xoá theo
+  if(d.del)return{id:id,name:'',group:'',url:'',text:'',at:at,del:true};
+  if(!d.name)return null;
+  return{id:id,name:String(d.name),group:String(d.group||''),url:safeUrl(d.url),text:String(d.text||''),at:at};
 }
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function safeUrl(u){
@@ -151,6 +167,9 @@ function load(){
   try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');docs=Array.isArray(a)?a.map(clean).filter(Boolean):[]}
   catch(e){docs=[];say('Không đọc được dữ liệu đã lưu trên máy này.')}
 }
+function live(){return docs.filter(function(d){return!d.del})}
+function without(id){return docs.filter(function(x){return x.id!==id})}
+function stamp(id){var at=Date.now();docs.forEach(function(x){if(x.id===id&&x.at>=at)at=x.at+1});return at}
 function save(next){
   try{localStorage.setItem(KEY,JSON.stringify(next));docs=next;return true}
   catch(e){say('Chưa lưu được: trình duyệt hết chỗ hoặc đang chặn lưu dữ liệu.');return false}
@@ -170,7 +189,7 @@ function btn(text,fn){var b=el('button','btn',text);b.type='button';b.onclick=fu
 function plain(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase()}
 function draw(){
   var q=plain($('q').value.trim()),list=$('list');list.textContent='';
-  var hit=docs.filter(function(d){return!q||plain(d.name+' '+d.group+' '+d.text+' '+d.url).indexOf(q)>=0})
+  var hit=live().filter(function(d){return!q||plain(d.name+' '+d.group+' '+d.text+' '+d.url).indexOf(q)>=0})
     .sort(function(a,b){return b.at-a.at});
   hit.forEach(function(d){
     var c=el('article','doc');if(d.group)c.appendChild(el('span','grp',d.group));
@@ -181,12 +200,12 @@ function draw(){
     r.appendChild(btn('Sửa',function(){openForm(d)}));
     r.appendChild(btn('Xoá',function(b){
       if(!b.sure){b.sure=true;b.textContent='Bấm lại để xoá';b.className='btn warn';setTimeout(function(){b.sure=false;b.textContent='Xoá';b.className='btn'},4000);return}
-      if(save(docs.filter(function(x){return x.id!==d.id}))){if(editing===d.id)closeForm();say('Đã xoá “'+d.name+'”.');draw()}
+      load();if(save(without(d.id).concat(clean({id:d.id,del:true,at:stamp(d.id)})))){if(editing===d.id)closeForm();say('Đã xoá “'+d.name+'”.');draw();sync()}
     }));
     c.appendChild(r);list.appendChild(c);
   });
   $('empty').hidden=hit.length>0;
-  $('empty').textContent=docs.length?'Không tìm thấy tài liệu nào khớp.':'Chưa có tài liệu nào. Bấm “+ Thêm” để lưu link, ghi chú hoặc code LISP.';
+  $('empty').textContent=live().length?'Không tìm thấy tài liệu nào khớp.':'Chưa có tài liệu nào. Bấm “+ Thêm” để lưu link, ghi chú hoặc code LISP.';
 }
 $('q').oninput=draw;
 
@@ -206,13 +225,14 @@ $('form').onsubmit=function(e){
   var name=$('f-name').value.trim(),raw=$('f-url').value.trim(),url=safeUrl(raw);
   if(!name){say('Nhập tên đã nhé.');$('f-name').focus();return}
   if(raw&&!url){say('Link chưa đúng, cần dạng https://…');$('f-url').focus();return}
-  var d={id:editing||newId(),name:name,group:$('f-group').value.trim(),url:url,text:$('f-text').value,at:Date.now()};
+  if($('f-text').value.length>MAX){say('Ghi chú dài quá, tối đa '+MAX.toLocaleString('vi')+' ký tự.');return}
   load();
-  if(save(docs.filter(function(x){return x.id!==d.id}).concat(d))){closeForm();$('q').value='';say('Đã lưu “'+name+'”.');draw()}
+  var d={id:editing||newId(),name:name,group:$('f-group').value.trim(),url:url,text:$('f-text').value,at:editing?stamp(editing):Date.now()};
+  if(save(without(d.id).concat(d))){closeForm();$('q').value='';say('Đã lưu “'+name+'”.');draw();sync()}
 };
 
 /* Sao lưu */
-$('open-move').onclick=function(){closeForm();say('');$('m-text').value=JSON.stringify(docs);$('move').hidden=false;$('move').scrollIntoView()};
+$('open-move').onclick=function(){closeForm();say('');load();$('m-text').value=JSON.stringify(live());$('move').hidden=false;$('move').scrollIntoView()};
 $('m-close').onclick=function(){$('move').hidden=true};
 $('m-clear').onclick=function(){$('m-text').value='';$('m-text').focus()};
 $('m-copy').onclick=function(){copy($('m-text').value,$('m-text'))};
@@ -220,9 +240,124 @@ $('m-in').onclick=function(){
   var a;try{a=JSON.parse($('m-text').value)}catch(e){}
   if(!Array.isArray(a)){say('Đoạn dán vào không đúng, hãy chép lại đủ từ máy kia.');return}
   load();var by={},n=0;docs.forEach(function(d){by[d.id]=d});
-  a.map(clean).filter(Boolean).forEach(function(d){if(!by[d.id]||by[d.id].at<d.at){by[d.id]=d;n++}});
-  if(save(Object.keys(by).map(function(k){return by[k]}))){$('move').hidden=true;say(n?'Đã nhập '+n+' tài liệu.':'Không có gì mới để nhập.');draw()}
+  a.map(clean).filter(Boolean).forEach(function(d){
+    var old=by[d.id];if(d.del)return;
+    if(old&&old.del){d.at=Math.max(Date.now(),old.at+1);by[d.id]=d;n++}
+    else if(!old||old.at<d.at){by[d.id]=d;n++}
+  });
+  if(save(Object.keys(by).map(function(k){return by[k]}))){$('move').hidden=true;say(n?'Đã nhập '+n+' tài liệu.':'Không có gì mới để nhập.');draw();sync()}
 };
+
+/* Đồng bộ qua Firebase, gọi thẳng REST để chạy được trên iOS cũ */
+var token=null,busy=false,again=false,lastMsg='';
+function account(){try{var a=JSON.parse(localStorage.getItem(AUTH)||'null');return a&&a.refresh&&a.uid?a:null}catch(e){return null}}
+function setAccount(a){try{a?localStorage.setItem(AUTH,JSON.stringify(a)):localStorage.removeItem(AUTH);return true}catch(e){return false}}
+function cloudUi(msg){
+  var a=account();if(msg!==undefined)lastMsg=msg;
+  $('c-in').hidden=!!a;$('c-out').hidden=$('c-now').hidden=!a;
+  $('c-msg').textContent=lastMsg||(a?'Đã đăng nhập '+a.email:'Chưa bật đồng bộ');
+  $('where').textContent=a?'Tài liệu được lưu trên máy này và trong tài khoản Firebase của bạn.'
+    :'Danh sách này chỉ lưu trong trình duyệt của máy đang dùng, máy khác sẽ không thấy. Safari có thể tự xoá nếu lâu không mở trang, nên hãy đăng nhập để đồng bộ hoặc bấm Sao lưu.';
+}
+function post(url,body,headers){
+  var h=headers||{};if(body)h['Content-Type']=typeof body==='string'?'application/x-www-form-urlencoded':'application/json';
+  var ask=fetch(url,{method:body?'POST':'GET',headers:h,body:body?(typeof body==='string'?body:JSON.stringify(body)):undefined})
+    .then(function(r){return r.text().then(function(t){
+      var j={};try{j=JSON.parse(t)}catch(e){}
+      if(r.ok)return j;
+      var x=(Array.isArray(j)?j[0]:j).error||{},e=new Error(x.message||'HTTP '+r.status);e.http=r.status;e.status=x.status||'';throw e;
+    })});
+  return Promise.race([ask,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},20000)})]);
+}
+function signIn(email,pass){
+  return post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API,{email:email,password:pass,returnSecureToken:true}).then(function(j){
+    token={uid:j.localId,id:j.idToken,until:Date.now()+(Number(j.expiresIn)-120)*1000};
+    if(!setAccount({uid:j.localId,email:j.email||email,refresh:j.refreshToken}))throw new Error('storage');
+  });
+}
+function getToken(a){
+  if(token&&token.uid===a.uid&&Date.now()<token.until)return Promise.resolve(token.id);
+  return post('https://securetoken.googleapis.com/v1/token?key='+API,'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.refresh)).then(function(j){
+    token={uid:a.uid,id:j.id_token,until:Date.now()+(Number(j.expires_in)-120)*1000};
+    var now=account();if(now&&now.uid===a.uid){now.refresh=j.refresh_token||now.refresh;setAccount(now)}
+    return token.id;
+  });
+}
+var ROOT='projects/'+PROJECT+'/databases/(default)/documents',STORE='https://firestore.googleapis.com/v1/';
+function pull(a,id,page,out){
+  return post(STORE+ROOT+'/users/'+a.uid+'/docs?pageSize=300'+(page?'&pageToken='+encodeURIComponent(page):''),null,{Authorization:'Bearer '+id}).then(function(j){
+    (j.documents||[]).forEach(function(x){
+      var f=x.fields||{},s=function(k){return f[k]&&f[k].stringValue||''};
+      var d=clean({id:x.name.split('/').pop(),name:s('name'),group:s('group'),url:s('url'),text:s('text'),at:f.at&&f.at.integerValue,del:!!(f.del&&f.del.booleanValue)});
+      if(d)out[d.id]={doc:d,time:x.updateTime};
+    });
+    return j.nextPageToken?pull(a,id,j.nextPageToken,out):out;
+  });
+}
+function push(a,id,list){
+  if(!list.length)return Promise.resolve();
+  return post(STORE+ROOT+':commit',{writes:list.slice(0,400).map(function(x){var d=x.doc;return{
+    update:{name:ROOT+'/users/'+a.uid+'/docs/'+d.id,fields:{name:{stringValue:d.name},group:{stringValue:d.group},url:{stringValue:d.url},text:{stringValue:d.text},at:{integerValue:String(d.at)},del:{booleanValue:!!d.del}}},
+    // Máy khác vừa sửa thì từ chối, để tải lại rồi mới gộp
+    currentDocument:x.time?{updateTime:x.time}:{exists:false}}})},{Authorization:'Bearer '+id}).then(function(){return push(a,id,list.slice(400))});
+}
+function once(a){
+  return getToken(a).then(function(id){return pull(a,id,'',{}).then(function(far){
+    var now=account();if(!now||now.uid!==a.uid)return 0;
+    load();var by={},changed=false,up=[],big=0;
+    docs.forEach(function(d){by[d.id]=d});
+    Object.keys(far).forEach(function(k){if(!by[k]||far[k].doc.at>by[k].at){by[k]=far[k].doc;changed=true}});
+    var next=Object.keys(by).map(function(k){return by[k]});
+    if(changed){if(!save(next))throw new Error('storage');if(!$('work').hidden)draw()}
+    next.forEach(function(d){if(far[d.id]&&far[d.id].doc.at>=d.at)return;if(d.text.length>MAX){big++;return}up.push({doc:d,time:far[d.id]&&far[d.id].time})});
+    return push(a,id,up).then(function(){return big});
+  })});
+}
+function sync(){
+  var a=account();if(!a)return;
+  if(busy){again=true;return}
+  busy=true;cloudUi('Đang đồng bộ…');
+  var conflict=function(e){return e.status==='FAILED_PRECONDITION'||e.status==='ALREADY_EXISTS'||e.status==='ABORTED'};
+  once(a).catch(function(e){
+    if(e.http===401){token=null;return once(a)}
+    if(conflict(e))return once(a);
+    throw e;
+  }).then(function(big){
+    var t=new Date(),m=t.getMinutes();
+    return big?big+' tài liệu quá dài, chỉ lưu trên máy này':'Đã đồng bộ lúc '+t.getHours()+':'+(m<10?'0':'')+m;
+  },function(e){
+    var m=e.message||'';
+    if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|USER_DISABLED/.test(m)){var now=account();if(now&&now.uid===a.uid){setAccount(null);token=null}return'Cần đăng nhập lại để đồng bộ'}
+    if(m==='storage')return'Máy này hết chỗ lưu, chưa đồng bộ được';
+    if(e.http===403)return'Firebase chưa cho phép đọc. Kiểm tra lại quy tắc (Rules)';
+    if(e.http===404)return'Chưa tạo Firestore Database';
+    if(e.http===429)return'Hết lượt miễn phí hôm nay, mai thử lại';
+    return'Chưa đồng bộ được, tài liệu vẫn còn trên máy này';
+  }).then(function(msg){
+    busy=false;cloudUi(account()||/đăng nhập lại/.test(msg)?msg:'');
+    if(again){again=false;sync()}
+  });
+}
+function closeLogin(){$('c-form').hidden=true;$('c-form').reset()}
+$('c-in').onclick=function(){closeForm();$('move').hidden=true;$('c-form').hidden=false;$('c-mail').focus()};
+$('c-cancel').onclick=closeLogin;
+$('c-now').onclick=sync;
+$('c-out').onclick=function(){setAccount(null);token=null;cloudUi('');say('Đã đăng xuất. Tài liệu vẫn còn trên máy này.')};
+$('c-form').noValidate=true;
+$('c-form').onsubmit=function(e){
+  e.preventDefault();var mail=$('c-mail').value.trim(),pass=$('c-pass').value;
+  if(!mail||!pass){say('Nhập đủ email và mật khẩu nhé.');return}
+  $('c-go').disabled=true;
+  signIn(mail,pass).then(function(){closeLogin();sync()},function(x){
+    var m=x.message||'';
+    say(/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m)?'Sai email hoặc mật khẩu.':
+      /CONFIGURATION_NOT_FOUND|OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(m)?'Firebase chưa bật đăng nhập bằng Email/Password.':
+      /TOO_MANY/.test(m)?'Thử sai nhiều lần quá, đợi một lúc rồi thử lại.':
+      /USER_DISABLED/.test(m)?'Tài khoản này đang bị khoá trong Firebase.':'Chưa đăng nhập được, kiểm tra mạng rồi thử lại.');
+  }).then(function(){$('c-go').disabled=false});
+};
+window.addEventListener('online',function(){if(!$('work').hidden)sync()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('work').hidden)sync()});
 
 show(isOpen());
 })();
