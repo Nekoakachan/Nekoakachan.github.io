@@ -17,7 +17,7 @@ const BAI=[
  {h:'Nối thành dây chuyền'},'Để hợp âm át này kéo sang hợp âm át kế tiếp, chưa cho về nhà vội. Mỗi lần đều hụt một chút nên câu nhạc cứ trôi tới.',
  {v:['Dây chuyền át','E7=020100=V7/vi','A7=x02020=V7/ii','D7=xx0212=V7/V','G7=320001=V7','C=x32010=I']},
  {nho:'Chèn át phụ ở nửa sau ô nhịp, ngay trước hợp âm đích. Nốt lạ trong nó luôn đi nửa cung vào đích.'},
- {di:[['Ghép thử vào vòng của mình',LD+'vong-hoa-thanh/0/truong']]}]},
+ {di:[['Chèn vào giữa hai hợp âm','./noi-hop-am.html'],['Ghép thử vào vòng của mình',LD+'vong-hoa-thanh/0/truong']]}]},
 {id:'hai-nam-mot',ten:'ii V I và các biến thể',tom:'Câu nói thường gặp nhất của jazz',k:[
  '<b>ii V I</b> là chuẩn bị, căng, về nhà. Ở giọng C là Dm7, G7, Cmaj7. Nốt gốc mỗi lần nhảy một quãng 4, còn các nốt trên gần như đứng yên.',
  {v:['Giọng trưởng','Dm7=x5756x=ii','G7=3x343x=V','Cmaj7=x3545x=I']},
@@ -37,7 +37,7 @@ const BAI=[
  {v:['Thay tritone','Dm9=x5355x=ii','Db9=x4344x=subV','Cmaj9=x3243x=I']},
  'Nhìn tay trái ở vòng dưới: cả dáng gần như tụt thẳng từ ngăn 5 xuống 4 rồi 3. Bass đi D, Db, C.',
  {h:'Dùng cho mọi hợp âm át'},'Át phụ cũng thay được. Cột cuối bảng là hợp âm thay tritone của từng đích.',{w:'at'},
- {nho:'Giai điệu đang đứng ở F hoặc B thì thay gần như luôn an toàn. Đứng ở nốt khác thì nghe thử trước.'}]},
+ {nho:'Giai điệu đang đứng ở F hoặc B thì thay gần như luôn an toàn. Đứng ở nốt khác thì nghe thử trước.'},{di:[['Chèn vào giữa hai hợp âm','./noi-hop-am.html']]}]},
 {id:'muon-song-song',ten:'Mượn từ giọng song song',tom:'Modal interchange, trộn C trưởng với C thứ',k:[
  'C trưởng và C thứ chung nốt gốc nên gọi là <b>cùng gốc</b> (parallel). Đang ở C trưởng vẫn lấy được hợp âm của C thứ mà không mất cảm giác nhà, vì nhà vẫn là C.',
  {bang:[['iiø','Dm7b5','Buồn hơn Dm7, kéo về G7'],['bIII','Ebmaj7','Rộng, bất ngờ'],['iv','Fm6','Nghẹn, hợp trước khi về I'],['bVI','Abmaj7','Điện ảnh'],['bVII','Bb7','Phóng khoáng, về I không gắt']]},
@@ -165,7 +165,7 @@ const BAI=[
  {h:'Thêm nốt biến đổi ở V'},{tab:{ten:'Ô hai dùng altered',bpm:92,hop:'Dm7 G7#5 Cmaj7 Cmaj7',cau:'2.6 - 2.8 1.5 - 2.6 3.7 3.5|3.4 - 3.8 2.6 - 2.9 - 2.6|2.5 - 3.5 - 3.4 - - -|2.5 - - - - - - -'}},
  {h:'Cách tập'},'Mỗi ô chỉ chơi một nốt bậc 3. Quen rồi thì nối hai bậc 3 bằng nốt ở giữa, sau cùng mới thêm bao vây. Chậm cũng được, đừng trượt phách một.',
  {nho:'Nghĩ tới nốt đích của hợp âm sau trước khi nghĩ tới nốt đang chơi.'},
- {di:[['Phát ii V I làm nền',LD+'vong-hoa-thanh/0/truong/8']]}]},
+ {di:[['Xem nốt solo giữa hai hợp âm','./noi-hop-am.html#solo'],['Phát ii V I làm nền',LD+'vong-hoa-thanh/0/truong/8']]}]},
 ]},
 {nhom:'Gom lại',bai:[
 {id:'mo-xe',ten:'Mổ xẻ một vòng',tom:'Một vòng dùng gần hết các ý ở trên',k:[
