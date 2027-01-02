@@ -189,6 +189,9 @@ html.dark .hub-group .tile .k{filter:brightness(.9)}html.dark .hub-group .tile{b
 @media(max-width:400px){.khu a,.khu button,header .khu #to-music,.mbar .khu #to-pen{min-width:46px;padding:0 8px!important}}
 @media(max-width:350px){.khu a,.khu button,header .khu #to-music,.mbar .khu #to-pen{min-width:38px;padding:0 5px!important;font-size:14px}header .brand,.mbar .brand{font-size:10px!important;padding-inline:0!important}}
 
-/* Hỏi AI: thẻ nhỏ nép sát mép phải, luôn hiện mà không đè lên chữ */
-#neko-ai-launcher{right:0;width:34px;height:58px;padding:0;border-radius:var(--r) 0 0 var(--r);font-size:15px;line-height:1.25;touch-action:manipulation}#neko-ai-launcher::after{content:'';position:absolute;inset:0 0 0 -10px}#neko-ai-launcher span{display:block;margin:0;font-size:12px}#neko-ai-launcher i{display:none;font-style:normal}
-@media(min-width:1240px){#neko-ai-launcher{width:62px}#neko-ai-launcher i{display:inline}}
+/* Hỏi AI: nút nổi tách khỏi mép và nằm cao hơn thanh công cụ của Safari trên iPhone cho dễ bấm */
+#neko-ai-launcher{right:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:54px;height:52px;padding:0;border-radius:var(--r);background:var(--btn,#14305c);color:#fff;font-size:17px;line-height:1.15;touch-action:manipulation}#neko-ai-launcher::after{content:'';position:absolute;inset:-8px}#neko-ai-launcher span{display:block;margin:0;font-size:13px}#neko-ai-launcher i{display:none;font-style:normal}
+@media(min-width:1240px){#neko-ai-launcher{width:66px;right:14px;bottom:24px}#neko-ai-launcher i{display:inline}}
+@media(max-width:440px){.hero .hero-copy .actions .btn{padding-inline:14px}}
+/* ô tìm trôi dưới thanh đầu trang chứ không đè lên; mở thẳng một mục thì đứng ở đầu trang */
+body>header:has(.nav){z-index:21}.page{scroll-margin-top:300px}
