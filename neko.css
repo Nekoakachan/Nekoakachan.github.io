@@ -168,13 +168,18 @@ html:not(.dark) #music .mtop{--t:15,23,42;background:radial-gradient(60% 90% at 
 #spin{overflow:hidden}
 /* ô chọn mục: ảnh ở trên, tên và số video ở dưới */
 .hub-group .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile,.z-pen .tile{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0;overflow:hidden;border-radius:10px}
-.tile .k{width:auto;height:auto;aspect-ratio:16/10;border-radius:0;box-shadow:none;background:linear-gradient(150deg,#e9f4ff,#b9d9ff)}.tile .k svg{width:100%;height:100%;stroke:none;stroke-width:1;fill:none}
-.tile .k img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}@media(hover:hover){.tile:hover .k img{transform:scale(1.04)}}
-.tile>div:nth-child(2){flex:1;padding:12px 14px 0}.tile h3{font-size:16px;line-height:1.25}.tile p{display:none}.tile .arrow,.tile .arrow[class]{padding:4px 14px 13px}
-.z-show .tile:last-child{grid-column:1/-1}.z-show .tile:last-child .k{aspect-ratio:16/7}.z-show .tile:last-child p{display:block}
-html.dark .tile .k{filter:brightness(.86)}
-@media(min-width:900px){.hub-group .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.z-pen .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:calc(50% - 8px)}.z-show .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}.z-show .tile:last-child{grid-column:auto}.z-show .tile:last-child .k{aspect-ratio:16/10}.tile p{display:block}}
+.hub-group .tile,.z-pen .tile{--tc:#0c1f45;--ts:#3d5075;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;min-height:0;aspect-ratio:3/4;padding:16px 14px;overflow:hidden;border-radius:14px;background:#a9cdfb;box-shadow:0 1px 2px rgba(10,30,70,.12),0 14px 30px -14px rgba(10,30,70,.38);color:var(--tc);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.hub-group .tile:is([data-k=advanced],[data-k=experience],[data-k=mods],[data-k=dna],[data-k=playneko]){--tc:#fff;--ts:#dbe8ff;background:#1d4f9e}
+.hub-group .tile:is([data-k=basic],[data-k=experience],[data-k=playneko]){grid-column:1/-1;aspect-ratio:5/3;padding:20px 18px}
+.tile .k{position:absolute;inset:0;z-index:-1;width:auto;height:auto;border-radius:0;box-shadow:none;background:none;display:block}
+.tile .k img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile>div:nth-child(2){flex:0 0 auto;padding:0}.hub-group .tile h3{margin:0;font-size:17px;line-height:1.2;text-wrap:balance;letter-spacing:-.02em;color:var(--tc)}.hub-group .tile p{display:none;text-wrap:balance;margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--ts)}.hub-group .tile .arrow,.hub-group .tile .arrow[class]{margin:0!important;padding:5px 0 0;font-size:14px;color:var(--ts)}
+.hub-group .tile:is([data-k=basic],[data-k=experience],[data-k=playneko]) h3{max-width:7em;font-size:25px;line-height:1.1}
+.hub-group .tile:active{transform:scale(.98)}
+html.dark .hub-group .tile .k{filter:brightness(.9)}html.dark .hub-group .tile{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 36px -16px rgba(0,0,0,.7)}
+@media(hover:hover){.hub-group .tile:hover,.z-pen .tile:hover{background:#a9cdfb;transform:translateY(-3px)}.hub-group .tile:hover .k img{transform:scale(1.035)}}
+@media(min-width:900px){.hub-group .tiles,.z-pen .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none;gap:18px}.z-show .tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hub-group .tile,.hub-group .tile[data-k]{aspect-ratio:auto;height:380px;padding:26px 24px;border-radius:18px}.hub-group .tile:is([data-k=basic],[data-k=experience],[data-k=playneko],[data-k=review]){grid-column:span 2}.hub-group .tile h3{font-size:23px}.hub-group .tile:is([data-k=basic],[data-k=experience],[data-k=playneko],[data-k=review]) h3{max-width:none;font-size:32px}.hub-group .tile:is([data-k=basic],[data-k=experience],[data-k=playneko],[data-k=review]) p{display:block;max-width:17em;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hub-group .tile,.tile .k img{transition:none}}
 /* bốn lối đi phụ gom thành hai hàng */
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.links .akai{align-items:flex-start;padding:14px}.links .akai b{display:block;font-size:16px;line-height:1.25}.links .akai small{margin-top:4px;font-size:13px;line-height:1.35}.links .akai span{display:flex;flex-direction:column-reverse}
 @media(min-width:900px){.links{grid-template-columns:repeat(4,minmax(0,1fr))}}
