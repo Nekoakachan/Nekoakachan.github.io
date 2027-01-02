@@ -1,0 +1,15 @@
+/* Tab Giao dịch trong khu làm việc. Dùng màu của quan-tri.html, không dùng flex gap cho iOS cũ */
+:root{--up:#08704a}:root.dark{--up:#4fd39a}
+#p-gd .gd-top{margin:0 0 22px}#p-gd .gd-top h2{font-size:24px;line-height:1.25;margin:0 0 6px}#p-gd p{margin:6px 0}
+#p-gd .up{color:var(--up)}#p-gd .dn{color:var(--warn)}#p-gd a{color:var(--acc)}
+#p-gd .gd-loc{margin:14px -4px}#p-gd .gd-loc .btn[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+#p-gd .gd-von{display:flex;margin:0 -6px}#p-gd .gd-von label{flex:1;min-width:0;margin:0 6px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+#gd-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-gap:14px}
+#p-gd .gd-ma{min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px}
+.gd-h{display:flex;justify-content:space-between;align-items:flex-start}.gd-h h3{font-size:26px;line-height:1.1}.gd-h h3 small{display:block;font-size:14px;font-weight:600;margin-top:6px;color:var(--muted)}.gd-h h3 small.up{color:var(--up)}.gd-h h3 small.dn{color:var(--warn)}.gd-h>div{text-align:right}
+.gd-ma svg{display:block;width:100%;height:170px;margin-top:10px;touch-action:pan-y}.gd-ma svg text{font-size:13px;fill:var(--text)}
+.gd-tip{min-height:40px;font-size:13px;line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gd-ma dl{margin:10px 0}.gd-ma dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.gd-ma dt{color:var(--muted);font-size:14px;margin-right:12px}.gd-ma dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#p-gd .gd-sau{margin-top:36px}#p-gd table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+#p-gd th,#p-gd td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}#p-gd th:first-child,#p-gd td:first-child{text-align:left}
