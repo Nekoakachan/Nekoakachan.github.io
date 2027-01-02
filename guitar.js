@@ -235,15 +235,18 @@ function tone(m){if(bufs[m])return bufs[m];
 /* vel: độ mạnh, len: tắt tiếng sau ngần ấy giây (0 là để ngân) */
 function pluck(i,m,at=0,vel=.8,len=0){audio();const t=ac.currentTime+at,o=live[i];if(o){o.g.gain.setTargetAtTime(0,t,.012);o.s.stop(t+.1)}
   const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=vel;if(len){g.gain.setTargetAtTime(0,t+len,.02);s.stop(t+len+.2)}s.start(t);live[i]={s,g}}
+/* Phát một tiếng dựng sẵn cho piano và trống: make(tần số mẫu) trả về Float32Array, chỉ dựng một lần. Cùng id thì tiếng sau ngắt tiếng trước */
+function hit(key,make,at=0,vel=.8,id){audio();let b=bufs[key];if(!b){const d=make(ac.sampleRate);b=ac.createBuffer(1,d.length,ac.sampleRate);b.getChannelData(0).set(d);bufs[key]=b}
+  const t=ac.currentTime+at,o=id!=null&&live[id],s=ac.createBufferSource(),g=ac.createGain();if(o){o.g.gain.setTargetAtTime(0,t,.015);o.s.stop(t+.12)}s.buffer=b;s.connect(g);g.connect(out);g.gain.value=vel;s.start(t);if(id!=null)live[id]={s,g}}
 // tiếng gõ đếm nhịp
 function tick(at=0,strong){audio();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=strong?1760:1175;g.gain.setValueAtTime(strong?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(out);o.start(t);o.stop(t+.06)}
 const now=()=>audio().currentTime;
 // tắt hết, kể cả nốt đã hẹn mà chưa kêu
-function hush(){if(!ac)return;const g=out;out=ac.createGain();out.connect(comp);g.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>g.disconnect(),300);live.length=0}
+function hush(){if(!ac)return;const g=out;out=ac.createGain();out.connect(comp);g.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>g.disconnect(),300);live.length=0;for(const k in live)delete live[k]}
 
 // chỉ mở tiếng ở mặt âm nhạc và trang guitar, để trang quay bút không ngắt nhạc đang nghe
 if(typeof document!='undefined'){
-  const here=()=>document.getElementById('neck')||document.documentElement.classList.contains('music');
+  const here=()=>document.querySelector('#neck,[data-am]')||document.documentElement.classList.contains('music');
   for(const n of['touchend','click','keydown'])document.addEventListener(n,()=>{if(here()&&(!ac||ac.state!='running'||quiet&&quiet.paused))unlock()},true);
   document.addEventListener('visibilitychange',()=>{if(quiet&&document.hidden)quiet.pause()})}
 // hình thế bấm nhỏ
@@ -254,6 +257,6 @@ function pic(s,left){const fg=fingers(s),pr=s.filter(f=>f>0),hi=Math.max(0,...pr
   s.forEach((f,i)=>{if(f>0)o+=`<circle cx="${X(i)}" cy="${Y(f)}" r="6.5" fill="var(--pink)"/>`+(fg?`<text x="${X(i)}" y="${Y(f)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${fg.f[i]}</text>`:'')});
   if(b>1)o+=`<text x="${left?4:94}" text-anchor="${left?'end':'start'}" y="${Y(b)+4}" font-size="11" fill="var(--ink)">${b}</text>`;
   return`<svg viewBox="${left?-10:0} 0 108 112" aria-hidden="true">${o}</svg>`}
-const api={unlock,pluck,tick,now,hush,pic,deg,spell,pcOf,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
+const api={unlock,pluck,hit,tick,now,hush,pic,deg,spell,pcOf,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
 if(typeof module!='undefined')module.exports=api;else window.Guitar=api;
 })();

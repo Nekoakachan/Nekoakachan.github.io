@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Neko"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="./theme.js?v=5"></script>
+<title>Ukulele tìm hợp âm - Neko</title>
+<meta name="description" content="Ukulele ảo: bấm nốt là ra tên hợp âm, thư viện thế bấm từ cơ bản đến nâng cao, bấm là nghe được.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=3"><link rel="stylesheet" href="./nhac-cu.css?v=1"></head><body class="uke" data-am>
+<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Chơi đàn</h1><button class="theme" type="button" data-theme-btn></button></header>
+<nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html" aria-current="page">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
+<nav class="tabs" aria-label="Nhạc cụ"><a href="./guitar.html">Guitar</a><a href="./ukulele.html" aria-selected="true">Ukulele</a><a href="./piano.html">Piano</a><a href="./trong.html">Trống</a></nav>
+<section class="res" id="stage"><div aria-live="polite"><div id="name"></div><p id="vi"></p></div><div><div id="notes"></div><div id="alt"></div></div></section>
+<div class="ukebox" id="box"><div id="neck" role="group" aria-label="Cần đàn ukulele, dây 1 ở trên, dây 4 ở dưới"></div></div>
+<div class="tools"><button class="b main" id="gay" type="button">Gảy</button><button class="b" id="rai" type="button">Rải từng dây</button><button class="b" id="bo" type="button">Bỏ hết nốt</button><select id="len" aria-label="Kiểu lên dây"></select></div>
+<p class="in">Dây không bấm vẫn kêu như dây buông.</p>
+<section class="more" id="kv"><h3 id="kt"></h3><p>Cùng hợp âm này, bấm ở chỗ khác. Số trong chấm là ngón tay, 1 là ngón trỏ.</p><div class="row" id="khac"></div></section>
+<section class="lib" id="thu-vien"></section>
+<script src="./guitar.js?v=6"></script><script src="./nhac-cu.js?v=1"></script>
+<script>
+{
+const G=window.Guitar,N=window.NhacCu,$=i=>document.getElementById(i),KEY='neko-ukulele',F=12;
+let cur=[0,0,0,3],len=N.LEN[0];const ok=s=>Array.isArray(s)&&s.length==4&&s.every(f=>Number.isInteger(f)&&f>=0&&f<=F);
+try{const m=JSON.parse(localStorage.getItem(KEY))||{};if(ok(m.cur))cur=m.cur;len=N.LEN.find(l=>l.id==m.len)||len}catch{}
+{const h=location.hash.slice(1).split('-').map(Number);if(ok(h)){cur=h;len=N.LEN[0]}}
+const neck=$('neck');neck.style.gridTemplateColumns='56px '+Array.from({length:F},(_,i)=>`minmax(0,${(.965**i).toFixed(3)}fr)`).join(' ');
+{let h='';for(let r=0;r<4;r++)for(let f=0;f<=F;f++)h+=`<button type="button" class="f${f?'':' o'}" data-s="${3-r}" data-f="${f}"><span></span></button>`;h+='<div class="num nn">Ngăn</div>';for(let f=1;f<=F;f++)h+=`<div class="num">${f}${[5,7,10,12].includes(f)?' •':''}</div>`;neck.innerHTML=h}
+const o=[...neck.querySelectorAll('.f')],o1=(s,f)=>o[(3-s)*(F+1)+f],sang=(s,ms=350)=>{const e=o1(s,cur[s]);e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),ms)};
+// dây G cao nằm đầu nên quạt xuống đi từ dây 4 tới dây 1
+const gay=(g=.02)=>cur.forEach((f,s)=>{G.pluck(s,len.m[s]+f,s*g,.8);setTimeout(()=>sang(s),s*g*1000)});
+function ve(){const mid=cur.map((f,i)=>len.m[i]+f),l=N.goiTen(mid),c=l[0];N.ketQua(document,l,mid,'Chưa đủ nốt để gọi tên');
+  for(const e of o){const s=+e.dataset.s,f=+e.dataset.f,p=G.mod(len.m[s]+f),on=cur[s]==f,r=c?G.role(c,p):null;e.classList.toggle('on',on);e.classList.toggle('r',on&&c&&p==c.root);e.firstChild.textContent=on&&r?r.note:G.rootName(p);e.setAttribute('aria-label',`Dây ${4-s} ${f?'ngăn '+f:'buông'}, nốt ${G.rootName(p)}`);e.setAttribute('aria-pressed',on)}
+  const q=c&&!c.type.odd?N.theUke(c.root,c.type,len):[];$('kv').hidden=q.length<2;if(c)$('kt').textContent='Các thế bấm '+c.rootName+c.type.sym;$('khac').innerHTML=q.map(v=>`<button type="button" class="card${v.s.join()==cur.join()?' cur':''}" data-v="${v.s.join()}">${N.hinhUke(v.s)}<small>${v.lo>1?'ngăn '+v.lo:'đầu cần'}</small></button>`).join('');
+  try{localStorage.setItem(KEY,JSON.stringify({cur,len:len.id}))}catch{}}
+function cuon(){const p=cur.filter(Boolean),lo=p.length?Math.min(...p):1,hi=Math.max(0,...p),e=o1(0,lo),x=o1(0,hi);$('box').scrollTo({left:x.offsetLeft+x.offsetWidth<=$('box').clientWidth?0:e.offsetLeft-72,behavior:'smooth'})}
+neck.onclick=e=>{const b=e.target.closest('.f');if(!b)return;G.unlock();const s=+b.dataset.s,f=+b.dataset.f;cur[s]=cur[s]==f?0:f;ve();G.pluck(s,len.m[s]+cur[s]);sang(s)};
+const dat=s=>{cur=s.slice();ve();cuon();G.unlock();gay()};
+$('gay').onclick=()=>{G.unlock();gay()};$('rai').onclick=()=>{G.unlock();gay(.24)};$('bo').onclick=()=>{cur=[0,0,0,0];ve();cuon()};$('khac').onclick=e=>{const b=e.target.closest('.card');if(b){const x=$('khac').scrollLeft;dat(b.dataset.v.split(',').map(Number));$('khac').scrollLeft=x}};
+$('len').innerHTML=N.LEN.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');$('len').value=len.id;
+const tv=N.thuVien($('thu-vien'),{hinh:(r,t)=>{const v=N.theUke(r,t,len)[0];return v&&{svg:N.hinhUke(v.s)}},chon:(r,t)=>{$('stage').scrollIntoView({behavior:'smooth',block:'center'});dat(N.theUke(r,t,len)[0].s)}});
+$('len').onchange=e=>{len=N.LEN.find(l=>l.id==e.target.value);ve();tv.ve()};ve();cuon();
+}
+</script>
+</body></html>

@@ -18,3 +18,4 @@ body>header{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;padding:10
 .d{cursor:pointer}.d circle{fill:#5c372c}.d.goc circle{fill:#fff}.d.goc text,.d.hop text{fill:#0b1a30}.d.hop circle{fill:#6db6f7}.d.luot{opacity:.5}.d.luot circle{fill:none;stroke:#d9c8bd;stroke-dasharray:3 3}.d.hit circle{fill:#ffd23f!important}.d.hit text{fill:#0b1a30!important}.d.hit{opacity:1}
 .d.dich circle{fill:#6db6f7}.d.dich text{fill:#0b1a30}.d.hop circle{fill:#bfe0ff}.d.chu circle{stroke:#fff;stroke-width:2.5}
 @media(max-width:400px){.tabs{gap:20px}}
+@media(min-width:800px){body[data-am] .tabs{gap:34px}}

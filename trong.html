@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Neko"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="./theme.js?v=5"></script>
+<title>Trống - Neko</title>
+<meta name="description" content="Bộ trống ảo gõ bằng ngón tay, 15 mẫu điệu từ rock, funk tới bossa nova và swing, sửa từng nốt được.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=3"><link rel="stylesheet" href="./nhac-cu.css?v=1"></head><body class="trong" data-am>
+<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Chơi đàn</h1><button class="theme" type="button" data-theme-btn></button></header>
+<nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html" aria-current="page">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
+<nav class="tabs" aria-label="Nhạc cụ"><a href="./guitar.html">Guitar</a><a href="./ukulele.html">Ukulele</a><a href="./piano.html">Piano</a><a href="./trong.html" aria-selected="true">Trống</a></nav>
+<main><div class="in"><svg id="botrong" viewBox="0 0 400 330" role="group" aria-label="Bộ trống"></svg><p id="phim-tat"></p></div>
+<section class="in" style="padding-top:22px"><h2 id="ten"></h2><p id="say"></p><div class="chips" id="dieu"></div><div class="luois" id="luoi"></div><p>Chạm ô để đổi: thường, nhấn, thật nhẹ, tắt.</p><div class="chips"><button class="b" id="them" type="button" aria-pressed="false">Hiện đủ trống</button><button class="b" id="goc" type="button">Về mẫu gốc</button><button class="b" id="xoa" type="button">Xoá trắng</button></div></section></main>
+<div class="thanh"><button class="b main" id="go" type="button">Phát</button><label><span id="bt"></span><input id="bpm" type="range" min="40" max="220" aria-label="Tốc độ"></label></div>
+<script src="./guitar.js?v=6"></script><script src="./nhac-cu.js?v=1"></script>
+<script>
+{
+const G=window.Guitar,N=window.NhacCu,$=i=>document.getElementById(i),KEY='neko-trong',HANG=['crash','ride','mo','hat','rim','snare','tom1','tom2','tom3','kick'],COBAN=['hat','snare','kick'];
+let S={id:'rock',sua:{},bpm:{},them:false};try{const m=JSON.parse(localStorage.getItem(KEY))||{};if(N.DIEU.some(d=>d.id==m.id))S.id=m.id;if(m.bpm&&typeof m.bpm=='object')S.bpm=m.bpm;S.them=m.them===true;if(m.sua&&typeof m.sua=='object')for(const d of N.DIEU){const r=m.sua[d.id];if(r&&HANG.every(k=>r[k]==null||typeof r[k]=='string'&&r[k].length==d.n&&/^[xXo.]+$/.test(r[k])))S.sua[d.id]=r}}catch{}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},D=()=>N.DIEU.find(d=>d.id==S.id),R=()=>S.sua[S.id]||D().r,toc=()=>Math.min(220,Math.max(40,+S.bpm[S.id]||D().bpm)),VEL={X:1,x:.68,o:.26};
+// ===== Bộ trống nhìn từ trên xuống =====
+{const la=(k,x,y,r,t)=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#dong)" stroke="#8a6a1f"/>${[.82,.62,.42].map(q=>`<circle cx="${x}" cy="${y}" r="${r*q}" fill="none" stroke="#8a6a1f" stroke-opacity=".35"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r*.2}" fill="#e9c766" stroke="#8a6a1f" stroke-opacity=".6"/><circle class="l" cx="${x}" cy="${y}" r="${r}" fill="#fff"/></g><text x="${x}" y="${y+r*.72}" fill="#2b1d00">${t}</text></g>`;
+const mat=(k,x,y,r,t,vo='#1d4680')=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="${vo}"/><circle cx="${x}" cy="${y}" r="${r-7}" fill="url(#da)" stroke="#aeb6c4"/><circle class="l" cx="${x}" cy="${y}" r="${r-7}" fill="#6db6f7"/></g><text x="${x}" y="${y+5}" fill="#15171d">${t}</text></g>`;
+$('botrong').innerHTML=`<defs><radialGradient id="dong"><stop stop-color="#f3d98a"/><stop offset=".55" stop-color="#d9b04c"/><stop offset="1" stop-color="#c2953a"/></radialGradient><radialGradient id="da"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3e7ee"/></radialGradient></defs>`
++mat('kick',205,262,62,'Kick')+mat('tom1',158,112,42,'Tom 1')+mat('tom2',248,112,45,'Tom 2')+mat('tom3',330,206,58,'Tom đứng')
++`<g data-k="rim"><circle cx="102" cy="200" r="54" fill="#c9d0db" stroke="#7d8799"/><circle class="l" cx="102" cy="200" r="54" fill="#6db6f7"/></g>`+mat('snare',102,200,46,'Snare','#8a93a5')
++la('crash',76,58,52,'Crash')+la('ride',336,64,58,'Ride')+la('hat',40,140,36,'Hi-hat')+la('mo',38,284,34,'Hat mở')}
+const nhom=k=>$('botrong').querySelector(`[data-k="${k}"]`),sang=k=>{const e=nhom(k);e.classList.add('hit');clearTimeout(e.h);e.h=setTimeout(()=>e.classList.remove('hit'),110)};
+$('botrong').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-k]');if(!g)return;e.preventDefault();G.unlock();N.trong(g.dataset.k);sang(g.dataset.k)});
+const PHIM={f:'kick',' ':'kick',j:'snare',d:'rim',k:'hat',l:'mo',t:'tom1',y:'tom2',u:'tom3',r:'crash',i:'ride'};addEventListener('keydown',e=>{const k=PHIM[e.key.toLowerCase()];if(!k||e.repeat||e.metaKey||e.ctrlKey||e.target.closest('button')&&e.key==' ')return;if(e.key==' ')e.preventDefault();G.unlock();N.trong(k);sang(k)});
+$('phim-tat').textContent=matchMedia('(hover:hover)').matches?'Gõ bằng bàn phím: F kick, J snare, D cạnh trống, K hi-hat, L hat mở, T Y U tom, R crash, I ride.':'Gõ được nhiều ngón cùng lúc. Vành ngoài của snare là tiếng cạnh trống.';
+// ===== Lưới nhịp =====
+function ve(){const d=D(),r=R(),h=HANG.filter(k=>S.them||COBAN.includes(k)||/[xXo]/.test(r[k]||'')),half=d.n/2;$('ten').textContent=d.name;$('say').textContent=d.say;$('dieu').innerHTML=N.DIEU.map(x=>`<button type="button" class="b" data-id="${x.id}" aria-pressed="${x.id==S.id}">${x.name}</button>`).join('');
+  const dem=i=>i%d.sub==0?i/d.sub+1:d.sub==4&&i%4==2?'&':'';$('luoi').innerHTML=[0,1].map(p=>{const c=Array.from({length:half},(_,i)=>p*half+i);return`<div class="nhip" style="--n:${half}"><span></span>${c.map(i=>`<i${i%d.sub?'':' class="g"'}>${dem(i)}</i>`).join('')}${h.map(k=>`<small>${N.TRONG[k][0]}</small>${c.map(i=>{const v=(r[k]||'')[i]||'.';return`<button type="button" data-k="${k}" data-i="${i}" data-v="${v}"${i%d.sub?'':' class="g"'} aria-label="${N.TRONG[k][0]}, bước ${i+1}, ${{'.':'tắt',x:'thường',X:'nhấn',o:'nhẹ'}[v]}"></button>`}).join('')}`).join('')}</div>`}).join('');
+  $('them').setAttribute('aria-pressed',S.them);$('goc').disabled=!S.sua[S.id];$('bpm').value=toc();$('bt').textContent=toc()+' BPM';store()}
+$('luoi').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,i,v}=b.dataset,m={'.':'x',x:'X',X:'o',o:'.'}[v],d=D(),r=S.sua[S.id]=S.sua[S.id]||{...d.r},a=[...(r[k]||'.'.repeat(d.n))];a[i]=m;r[k]=a.join('');b.dataset.v=m;b.setAttribute('aria-label',`${N.TRONG[k][0]}, bước ${+i+1}, ${{'.':'tắt',x:'thường',X:'nhấn',o:'nhẹ'}[m]}`);$('goc').disabled=false;store();if(m!='.'&&!run){G.unlock();N.trong(k,0,VEL[m]);sang(k)}};
+$('dieu').onclick=e=>{const b=e.target.closest('.b');if(!b)return;S.id=b.dataset.id;buoc=0;ve();if(!run)phat()};$('them').onclick=()=>{S.them=!S.them;ve()};$('goc').onclick=()=>{delete S.sua[S.id];ve()};$('xoa').onclick=()=>{S.sua[S.id]=Object.fromEntries(Object.keys(D().r).map(k=>[k,'.'.repeat(D().n)]));ve()};
+$('bpm').oninput=e=>{S.bpm[S.id]=+e.target.value;$('bt').textContent=e.target.value+' BPM';store()};
+let run=0,toi=0,buoc=0,luot=0;
+function nhay(){const now=G.now();if(toi<now-.3)toi=now+.05;while(toi<now+.16){const d=D(),r=R(),i=buoc%d.n,w=Math.max(0,toi-now),me=luot;const l=HANG.filter(k=>(r[k]||'')[i]&&r[k][i]!='.');for(const k of l)N.trong(k,w,VEL[r[k][i]]);
+    setTimeout(()=>{if(me!=luot||!run)return;l.forEach(sang);document.querySelectorAll('.chay').forEach(e=>e.classList.remove('chay'));document.querySelectorAll(`#luoi [data-i="${i}"]`).forEach(e=>e.classList.add('chay'))},w*1000);toi+=60/toc()/d.sub;buoc=(i+1)%d.n}}
+function phat(){G.unlock();luot++;buoc=0;toi=G.now()+.12;run=setInterval(nhay,30);nhay();$('go').textContent='Dừng'}
+function dung(){if(!run)return;clearInterval(run);run=0;luot++;G.hush();document.querySelectorAll('.chay').forEach(e=>e.classList.remove('chay'));$('go').textContent='Phát'}
+$('go').onclick=()=>run?dung():phat();document.addEventListener('visibilitychange',()=>{if(document.hidden)dung()});ve();
+}
+</script>
+</body></html>

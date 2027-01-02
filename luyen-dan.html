@@ -50,7 +50,7 @@ main>section{padding:24px 0 40px}.in{padding-inline:var(--g)}main.bar{padding-bo
 #bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px 14px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #go{flex:none;min-width:76px}#bar label{display:flex;align-items:center;gap:8px;flex:1;max-width:340px;font-size:14px;color:var(--muted);white-space:nowrap}#bar input{flex:1;width:60px;height:44px;accent-color:#2b5fa5}#bar select{width:132px;padding-inline:8px}#click{padding-inline:12px}
 @media(max-width:520px){#bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#bar label{max-width:none;grid-column:span 2}#bar select{order:3;grid-column:span 2;width:100%}#bar select+select{grid-column:span 2}main.bar{padding-bottom:150px}}
-</style><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=2"></head><body>
+</style><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=3"></head><body>
 <header><a href="./index.html#am-nhac">← Âm nhạc</a><h1 id="khu-t">Sáng tác</h1><button class="theme" type="button" data-theme-btn></button></header>
 <nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
 <nav class="tabs" role="tablist"><button role="tab" data-v="vong-hoa-thanh">Vòng hoà thanh</button><button role="tab" data-v="dieu-dan">Điệu đàn</button><a href="./noi-hop-am.html" data-v="noi">Nối hợp âm</a><a href="./kien-thuc.html">Bài học</a><button role="tab" data-v="scale">Scale</button><button role="tab" data-v="vong-bac-5">Vòng bậc 5</button></nav>
@@ -70,7 +70,7 @@ main>section{padding:24px 0 40px}.in{padding-inline:var(--g)}main.bar{padding-bo
 <section id="v-dieu-dan" class="in" hidden><h2>Điệu đàn</h2><p>Mẫu cơ bản để bắt nhịp. Mỗi người đệm một kiểu, quen rồi thì thêm thắt theo ý mình.</p><div id="beat" aria-live="off"></div><div class="list" id="b-list"></div></section>
 </main>
 <div id="bar" hidden><button class="b main" id="go">Phát</button><select id="b-sel" aria-label="Điệu đàn"></select><select id="l-sel" aria-label="Vòng hoà thanh"></select><button class="b" id="click" aria-pressed="false">Gõ nhịp</button><label><span id="bpm-t"></span><input id="bpm" type="range" min="40" max="180" aria-label="Tốc độ"></label></div>
-<script src="./guitar.js?v=5"></script><script src="./nhac.js?v=2"></script>
+<script src="./guitar.js?v=6"></script><script src="./nhac.js?v=2"></script>
 <script>
 {
 const G=window.Guitar,M=window.Nhac,$=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],KEY='neko-luyen-dan',N=M.MAX,VIEWS=['scale','vong-bac-5','vong-hoa-thanh','dieu-dan'];
