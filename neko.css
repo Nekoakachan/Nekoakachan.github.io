@@ -203,3 +203,4 @@ body>header:has(.nav){z-index:21}.page{scroll-margin-top:300px}
 #neko-ai-launcher{background:var(--face);color:var(--ink);box-shadow:var(--up)}
 #neko-ai-input[rows="3"]{height:auto;max-height:none}
 #neko-ai-suggestions button{min-height:36px;padding:6px 12px;border-radius:var(--r);font:500 14px 'Inter Tight',system-ui,sans-serif}#neko-ai-suggestions button[hidden]{display:none}#neko-ai-suggestions #neko-ai-contact{display:flex;align-items:center;min-height:36px;border-radius:var(--r);font-size:14px;font-weight:600}
+#finder-out{top:100%}
