@@ -23,8 +23,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pink);touch
 <header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Chơi đàn</h1><button class="theme" type="button" data-theme-btn></button></header>
 <nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html" aria-current="page">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
 <main>
-<h2>Tách nhạc</h2><p>Chọn một bài, trang tách ra giọng hát, trống, bass và phần còn lại (guitar, piano…). Tắt phần nào thì tự chơi phần đó. Bài nhạc ở nguyên trong máy, không gửi đi đâu.</p>
-<div class="mo"><div><input type="file" id="tep" accept="audio/*,video/mp4,video/quicktime,.mp3,.m4a,.wav,.flac,.aac"><label class="b main" for="tep" id="nut">Chọn bài nhạc</label></div><span id="ten"></span></div>
+<h2>Tách nhạc</h2><p>Chọn một bài nhạc hoặc video quay màn hình, trang tách ra giọng hát, trống, bass và phần còn lại (guitar, piano…). Tắt phần nào thì tự chơi phần đó. File ở nguyên trong máy, không gửi đi đâu.</p>
+<div class="mo"><div><input type="file" id="tep" accept="audio/*,video/*,.mp3,.m4a,.wav,.flac,.aac,.mp4,.mov,.m4v"><label class="b main" for="tep" id="nut">Chọn bài hoặc video</label></div><span id="ten"></span></div>
 <p id="loi" role="alert" hidden></p>
 <div id="cho" hidden><p id="viec" aria-live="polite"></p><progress id="tien" max="1" value="0" aria-labelledby="viec"></progress><small>Giữ trang này mở và màn hình sáng cho tới khi xong.</small></div>
 <div id="kq" hidden><div class="may"><button class="b main" id="choi" type="button">Phát</button><input type="range" id="tua" min="0" max="1" step="0.1" value="0" aria-label="Vị trí trong bài"><span id="gio"></span></div><div id="ds"></div></div>
@@ -40,14 +40,26 @@ function xongViec(){$('tep').disabled=false;$('nut').style.opacity='';khoa&&khoa
 const giuSang=async()=>{try{if(tho&&$('tep').disabled)khoa=await navigator.wakeLock.request('screen')}catch(x){}};
 addEventListener('visibilitychange',()=>{if(!document.hidden)giuSang()});
 
+const giaiMa=d=>new Promise((ok,hong)=>{const p=new OfflineAudioContext(2,1,SR).decodeAudioData(d,ok,hong);p&&p.catch(hong)});
+/* độ to trung bình, đo thưa cho nhanh */
+function doTo(b){let t=0,k=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i+=37){t+=d[i]*d[i];k++}}return Math.sqrt(t/k)}
 $('tep').onchange=async()=>{
   const f=$('tep').files[0];if(!f)return;$('tep').value='';dung();loi('');$('kq').hidden=true;phan=[[],[],[],[]];dinh=[[],[],[],[]];
   ten=f.name.replace(/\.[^.]+$/,'');$('ten').textContent=ten;$('tep').disabled=true;$('nut').style.opacity=.5;$('cho').hidden=false;bao('Đang đọc bài nhạc…',0);
   let L,R;
-  try{const d=await f.arrayBuffer(),oc=new OfflineAudioContext(2,1,SR),b=await new Promise((ok,hong)=>{const p=oc.decodeAudioData(d,ok,hong);p&&p.catch(hong)});
-    n=b.length;if(n<SR)return loi('Bài này ngắn quá, chọn bài dài hơn 1 giây.');if(n>DAI*60*SR)return loi(`Bài này dài ${gio(n/SR)}. Trang tách được bài tối đa ${DAI} phút, cắt ngắn rồi chọn lại.`);
+  const qua=g=>`Bài này dài ${gio(g)}. Trang tách được bài tối đa ${DAI} phút, cắt ngắn rồi chọn lại.`,laVideo=/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name);
+  try{let b=null;
+    if(!laVideo)try{b=await giaiMa(await f.arrayBuffer())}catch(x){}
+    if(!b){bao('Đang lấy tiếng từ video…',0);const v=await(await import('./tach-nhac/video.js?v=1')).moVideo(f);
+      if(!v.duong.length)return loi('Video này không có tiếng. Khi quay màn hình, bài nhạc phải đang phát ra tiếng, và có app chặn không cho quay tiếng.');
+      if(v.giay>DAI*60)return loi(qua(v.giay));
+      /* quay màn hình có bật micro thì có hai đường tiếng: lấy đường to hơn */
+      let to=-1;for(const cach of v.duong)for(const goi of cach){let c;try{c=await giaiMa(await goi())}catch(x){continue}const m=doTo(c);if(m>to){to=m;b=c}break}
+      if(!b)throw 0}
+    n=b.length;if(n<SR)return loi('Bài này ngắn quá, chọn bài dài hơn 1 giây.');if(n>DAI*60*SR)return loi(qua(n/SR));
+    if(doTo(b)<1e-4)return loi('File này im lặng, không có tiếng để tách. Có app chặn không cho quay tiếng khi quay màn hình.');
     L=b.getChannelData(0).slice();R=b.numberOfChannels>1?b.getChannelData(1).slice():L.slice()}
-  catch(x){return loi('Không đọc được file này. Chọn file MP3, M4A hoặc WAV. Bài tải trong Apple Music hay Spotify bị khoá nên không mở được.')}
+  catch(x){return loi(laVideo?'Không lấy được tiếng từ video này. Thử lưu lại video dạng MP4 hoặc MOV rồi chọn lại.':'Không đọc được file này. Chọn file MP3, M4A, WAV hoặc video MP4, MOV. Bài tải trong Apple Music hay Spotify bị khoá nên không mở được.')}
   if(!tho){tho=new Worker('./tach-nhac/tach.js?v=1',{type:'module'});tho.onmessage=nhan;tho.onerror=()=>{tho=null;loi('Máy này không chạy được phần tách. Cập nhật trình duyệt rồi thử lại.')}}
   giuSang();bao('Đang tải bộ tách, chỉ lần đầu mới lâu…',0);tho.t0=0;tho.postMessage({L,R},[L.buffer,R.buffer]);
 };
