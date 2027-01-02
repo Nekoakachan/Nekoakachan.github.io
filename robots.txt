@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://nekoakachan.github.io/sitemap.xml
