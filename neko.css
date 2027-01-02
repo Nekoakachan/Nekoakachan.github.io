@@ -1,13 +1,13 @@
-/* Giao diện chung, hai bộ màu: trắng nhấn hồng (mặc định) và đen (html.dark, do theme.js đặt).
+/* Giao diện chung, hai bộ màu: trắng nhấn xanh navy (mặc định) và navy đậm (html.dark, do theme.js đặt).
    Góc bo nhỏ, khối nổi có bóng đổ. Nạp sau cùng nên đè lên kiểu cũ trong từng trang. */
 html{color-scheme:light;--r:6px;--bg:#f4f5f7;--panel:#fff;--p2:#eceef2;--hi:#fff;--line:#d9dce3;--muted:#5d6270;--ink:#15171d;--well:#e9ebf0;--t:15,23,42;
---acc:#c21f6b;--cyan:#c21f6b;--pink:#d92a78;--sun:#15171d;--pri:linear-gradient(#df2f7c,#c21f6b);--prit:#fff;--btn:#c21f6b;--edge:#d3d7df;--bar:#ffffffe0;
+--acc:#1d4680;--cyan:#1d4680;--pink:#2b5fa5;--sun:#15171d;--pri:linear-gradient(#2b5fa5,#1d4680);--prit:#fff;--btn:#1d4680;--edge:#d3d7df;--bar:#ffffffe0;
 --up:0 0 0 1px #0f172a12,0 1px 2px #0f172a14,0 12px 22px -10px #0f172a38;--in:inset 0 1px 3px #0f172a26,0 1px 0 #fff;
 --face:linear-gradient(#fff,#f7f8fa);--hov:#fff;--wall:linear-gradient(#fff,#eceef2 700px,#f4f5f7 1200px);--glow:#fff;--glow0:#fff0;--penshadow:drop-shadow(0 10px 9px #0f172a38) drop-shadow(0 0 1px #0009)}
-html.dark{color-scheme:dark;--bg:#111217;--panel:#1d2028;--p2:#272a33;--hi:#323642;--line:#3a3e4a;--muted:#a9abb5;--ink:#f4f2ee;--well:#0b0c10;--t:255,255,255;
---acc:#ff8cc0;--cyan:#ff8cc0;--pink:#ff4f9f;--sun:#f1efe9;--pri:linear-gradient(#ff5ca7,#d9407f);--prit:#180610;--btn:#c22f74;--edge:#000;--bar:#22252ed9;
+html.dark{color-scheme:dark;--bg:#0e1420;--panel:#182233;--p2:#202c40;--hi:#2b3a53;--line:#35455f;--muted:#a9abb5;--ink:#f4f2ee;--well:#080c14;--t:255,255,255;
+--acc:#8cc8ff;--cyan:#8cc8ff;--pink:#6db6f7;--sun:#f1efe9;--pri:linear-gradient(#86cbff,#4f9be4);--prit:#061426;--btn:#2b62a8;--edge:#000;--bar:#1a2538e6;
 --up:inset 0 1px 0 #ffffff1f,inset 0 -1px 0 #0006,0 2px 3px #0007,0 14px 26px -10px #000c;--in:inset 0 2px 5px #000a,0 1px 0 #ffffff1a;
---face:linear-gradient(170deg,#323642,#1d2028 62%);--hov:linear-gradient(170deg,#3c414f,#232732 62%);--wall:linear-gradient(#22252e,#15171d 520px,#111217 1100px);--glow:#e0a05a2e;--glow0:#e0a05a00;--penshadow:none}
+--face:linear-gradient(170deg,#2b3a53,#182233 62%);--hov:linear-gradient(170deg,#344562,#1d293d 62%);--wall:linear-gradient(#1a2538,#121a28 520px,#0e1420 1100px);--glow:#4a8ad633;--glow0:#4a8ad600;--penshadow:none}
 html,html.music,html.music body{background:var(--bg)}
 body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:radial-gradient(75% 300px at 50% 300px,var(--glow),var(--glow0) 100%) no-repeat,var(--wall) no-repeat,var(--bg)}
 button,input,select,textarea{font-family:inherit}
@@ -103,7 +103,7 @@ html,body{overscroll-behavior-x:none}
 main#m{position:relative}main#m>.theme{position:absolute;right:16px;top:12px}header>.theme{margin-left:auto}header>.theme{align-self:center}
 #spin{filter:var(--penshadow)}
 /* cần đàn luôn là gỗ sậm nên giữ màu chữ sáng ở cả hai nền */
-#neck{color:#f4f2ee;--t:255,255,255;--cyan:#ff8cc0;--acc:#ff8cc0;--ink:#f4f2ee;--bg:#1a0f0a;--line:#8b5a44}html:not(.dark) #neck{--pink:#ff4f9f;--sun:#f1efe9}
+#neck{color:#f4f2ee;--t:255,255,255;--cyan:#8cc8ff;--acc:#8cc8ff;--ink:#f4f2ee;--bg:#1a0f0a;--line:#8b5a44}html:not(.dark) #neck{--pink:#6db6f7;--sun:#f1efe9}
 .play{color:#fff}
 @media(max-width:380px){header .nav{gap:5px!important}header .btn,header #to-music{padding:0 7px!important}.nav .theme{width:40px}}
 header:not(:has(.nav)){padding-bottom:8px}
@@ -126,3 +126,4 @@ header .nav{width:100%}header .brand{margin-right:auto}@media(max-width:440px){h
 .brand{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .mbar{max-width:1116px;gap:4px;margin:-7px auto 16px}.mbar .theme{margin-right:-10px}.mbar .brand{margin-right:auto;color:var(--ink);letter-spacing:1px}@media(max-width:440px){.mbar .brand{letter-spacing:0;font-size:clamp(11.5px,3.5vw,14px)}}
 #spin{height:226px}@media(min-width:900px){#spin{height:280px}}
+header>.theme{background:none;box-shadow:none}
