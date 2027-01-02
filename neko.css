@@ -189,18 +189,18 @@ html.dark .hub-group .tile .k{filter:brightness(.9)}html.dark .hub-group .tile{b
 @media(max-width:400px){.khu a,.khu button,header .khu #to-music,.mbar .khu #to-pen{min-width:46px;padding:0 8px!important}}
 @media(max-width:350px){.khu a,.khu button,header .khu #to-music,.mbar .khu #to-pen{min-width:38px;padding:0 5px!important;font-size:14px}header .brand,.mbar .brand{font-size:10px!important;padding-inline:0!important}}
 
-/* Hỏi AI: nút nổi tách khỏi mép và nằm cao hơn thanh công cụ của Safari trên iPhone cho dễ bấm */
-#neko-ai-launcher{right:8px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:54px;height:52px;padding:0;border-radius:var(--r);background:var(--btn,#14305c);color:#fff;font-size:17px;line-height:1.15;touch-action:manipulation}#neko-ai-launcher::after{content:'';position:absolute;inset:-8px}#neko-ai-launcher span{display:block;margin:0;font-size:13px}#neko-ai-launcher i{display:none;font-style:normal}
-@media(min-width:1240px){#neko-ai-launcher{width:66px;right:14px;bottom:24px}#neko-ai-launcher i{display:inline}}
 @media(max-width:440px){.hero .hero-copy .actions .btn{padding-inline:14px}}
 /* ô tìm trôi dưới thanh đầu trang chứ không đè lên; mở thẳng một mục thì đứng ở đầu trang */
 body>header:has(.nav){z-index:21}.page{scroll-margin-top:300px}
-/* Hỏi AI cạnh ô tìm */
-.finder,body:not(:has(#home[style*=none])) .finder{display:flex;gap:8px;justify-content:center}.finder #finder-q,body:not(:has(#home[style*=none])) #finder-q{flex:1;min-width:0;margin:0}
-#ai-canh-tim{flex:none;min-height:48px;padding:0 13px;border:0;border-radius:var(--r);background:#ffffff80;box-shadow:inset 0 0 0 1.5px #14305c55;color:#14305c;font:600 15px 'Inter Tight',system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation}.dark #ai-canh-tim{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff40;color:#fff}
-@media(max-width:440px){.finder #finder-q{padding-inline:14px}}
-#neko-ai-launcher{transition:opacity .2s,visibility .2s}#neko-ai-launcher.cat{opacity:0;visibility:hidden}
-/* dưới video bài học: hỏi AI đúng lúc đang bí */
-.ai-bi{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:10px 0 18px;padding:0 14px;border:0;border-radius:8px;background:rgba(var(--t),.05);color:var(--muted);font:400 15px 'Inter Tight',system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}.ai-bi b{color:var(--acc);font-weight:600;white-space:nowrap}
-#neko-ai-launcher{background:var(--face);color:var(--ink);box-shadow:var(--up)}
-@media(min-width:760px){.ai-bi{width:min(100%,720px);margin-inline:auto}}#neko-ai-input[rows="3"]{height:auto;max-height:none}
+/* mèo trợ lí: ngồi trên cây bút ở góc dưới, chạm vào để hỏi AI */
+#neko-ai-launcher{right:8px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:66px;height:74px;padding:0;border-radius:0;background:none;box-shadow:none;touch-action:manipulation;transition:none;-webkit-tap-highlight-color:transparent}#neko-ai-launcher svg{display:block;width:100%;height:100%;overflow:visible}body:has(#neko-ai-panel.open) #neko-ai-launcher{visibility:hidden}
+@media(min-width:1240px){#neko-ai-launcher{width:84px;height:94px;right:20px}}
+.m-long{fill:#15294b}.m-than{fill:none;stroke:#15294b;stroke-width:8;stroke-linecap:round}.m-bong path{fill:#fff;stroke:#fff;stroke-width:6;stroke-linejoin:round}.m-bong .m-duoi{fill:none;stroke-width:14;stroke-linecap:round}.m-trang{fill:#eef4fc}.m-tai{fill:#7fb2ef}.m-mat>ellipse{fill:#dcecff}.m-nguoi ellipse{fill:#0a1428}.m-nguoi circle{fill:#fff}.m-mui{fill:#8cb8ee}.m-khep{fill:none;stroke:#dcecff;stroke-width:2;stroke-linecap:round}.m-mo{fill:#f2899b;stroke:#dcecff;stroke-width:1.5;opacity:0}.m-but rect{fill:#1f56a8;stroke:#fff;stroke-width:3;paint-order:stroke}.m-but path{fill:#14171d}.m-but path:last-child{fill:#fff}
+.m-nguoi{transform:translate(var(--nx,0),var(--ny,0));transition:transform .2s}.m-mat{transform-box:fill-box;transform-origin:center;animation:m-chop 5.5s infinite}.m-duoi{transform-origin:70px 92px;animation:m-duoi 5s infinite ease-in-out}
+#neko-ai-launcher.noi svg{animation:m-nhun .45s ease-out}#neko-ai-launcher.noi .m-mo{animation:m-mo .36s steps(1) 5}#neko-ai-launcher.noi .m-khep{animation:m-khep .36s steps(1) 5}
+@keyframes m-chop{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}@keyframes m-duoi{0%,55%,100%{transform:none}70%{transform:rotate(9deg)}85%{transform:rotate(-5deg)}}@keyframes m-nhun{40%{transform:translateY(-7px)}}@keyframes m-mo{0%{opacity:1}50%{opacity:0}}@keyframes m-khep{0%{opacity:0}50%{opacity:1}}
+#meo-noi{position:fixed;z-index:9998;right:78px;bottom:calc(58px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;max-width:calc(100vw - 96px);border-radius:10px 10px 2px 10px;background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px rgba(var(--t),.12),0 10px 26px -8px #0007;animation:m-hien .2s ease-out}#meo-noi[hidden]{display:none}#meo-noi button{min-height:46px;border:0;background:none;color:inherit;font:600 15px 'Inter Tight',system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}#meo-noi .n{padding:8px 0 8px 14px}#meo-noi .x{flex:none;width:42px;color:var(--muted);font-size:20px;font-weight:400;text-align:center}
+@media(min-width:1240px){#meo-noi{right:110px;bottom:76px}}@keyframes m-hien{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#neko-ai-launcher *,#neko-ai-launcher svg,#meo-noi{animation:none!important}#neko-ai-launcher.noi .m-mo{opacity:1}}
+#neko-ai-input[rows="3"]{height:auto;max-height:none}
+.m-chu{font:800 14px 'Inter Tight',system-ui,sans-serif;fill:#1f56a8}

@@ -7,8 +7,19 @@
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Chat với trợ lí Neko");
   launcher.title = "Hỏi trợ lí Pen Spinning";
-  launcher.innerHTML = "✦<span><i>Hỏi </i>AI</span>";
-  launcher.setAttribute("aria-label", "Hỏi AI");
+  launcher.innerHTML = `<svg viewBox="0 0 100 112" aria-hidden="true">
+<g class="m-bong"><path class="m-duoi" d="M70 92c16 4 24-6 20-18-2-7-9-6-9 0"/><path d="M50 50c-20 0-27 20-27 38 0 11 8 14 27 14s27-3 27-14c0-18-7-38-27-38z"/><path d="M19 39 18 12c0-4 4-5 7-3l15 11q10-2 20 0L75 9c3-2 7-1 7 3l-1 27c0 17-13 26-31 26S19 56 19 39z"/></g>
+<path class="m-duoi m-than" d="M70 92c16 4 24-6 20-18-2-7-9-6-9 0"/>
+<path class="m-long" d="M50 50c-20 0-27 20-27 38 0 11 8 14 27 14s27-3 27-14c0-18-7-38-27-38z"/>
+<path class="m-trang" d="M50 62c-8 0-11 6-10 13s5 12 10 12 9-5 10-12-2-13-10-13z"/>
+<text class="m-chu" x="50" y="82" text-anchor="middle">AI</text>
+<path class="m-trang" d="M33 102c-5 0-7-3-6-6s5-5 9-5 8 2 8 6-3 5-11 5zM67 102c5 0 7-3 6-6s-5-5-9-5-8 2-8 6 3 5 11 5z"/>
+<path class="m-long" d="M19 39 18 12c0-4 4-5 7-3l15 11q10-2 20 0L75 9c3-2 7-1 7 3l-1 27c0 17-13 26-31 26S19 56 19 39z"/>
+<path class="m-tai" d="M24 27 23.500 16l9 7zM76 27l.5-11-9 7z"/>
+<g class="m-mat"><ellipse cx="36" cy="39" rx="9" ry="9.500"/><ellipse cx="64" cy="39" rx="9" ry="9.500"/><g class="m-nguoi"><ellipse cx="36" cy="39" rx="5" ry="6.500"/><ellipse cx="64" cy="39" rx="5" ry="6.500"/><circle cx="38" cy="36" r="1.800"/><circle cx="66" cy="36" r="1.800"/></g></g>
+<path class="m-mui" d="M47 49h6l-3 3.200z"/><path class="m-khep" d="M43 53.500c2 3 6 2.500 7-1 1 3.500 5 4 7 1"/><path class="m-mo" d="M43.500 53.500q6.500-2 13 0c0 5-2.500 8-6.500 8s-6.500-3-6.500-8z"/>
+<g class="m-but"><rect x="8" y="102" width="84" height="6" rx="3"/><path d="M8 102h12v6H8zM80 102h12v6H80z"/><path d="M20 102h9v6h-9zM71 102h9v6h-9z"/></g></svg>`;
+  launcher.setAttribute("aria-label", "Hỏi mèo Neko, trợ lí AI");
   const panel = document.createElement("section");
   panel.id = "neko-ai-panel";
   panel.setAttribute("aria-label", "Trợ lí AI Neko");
@@ -18,29 +29,45 @@
     <div id="neko-ai-suggestions"><button type="button">Học trick nào đầu tiên?</button><button type="button">Tìm video ThumbAround</button><button type="button">Linkage là gì?</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
     <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Hỏi về Pen Spinning..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
   document.body.append(launcher, panel);
-  // Mỗi lúc chỉ có một lối vào AI: cạnh ô tìm, hoặc dòng hỏi dưới video bài học; không thấy cả hai thì nút nổi mới hiện
-  const seen = new Set(), watch = el => io && io.observe(el);
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target)); launcher.classList.toggle("cat", seen.size > 0); }, { rootMargin: "-66px 0px 0px" }) : null;
-  const finderInput = $(".finder #finder-q");
-  if (finderInput) {
-    const near = document.createElement("button");
-    near.id = "ai-canh-tim"; near.type = "button"; near.textContent = "✦ Hỏi AI";
-    near.onclick = () => launcher.click();
-    finderInput.after(near); watch(near);
+  // Mèo: mắt nhìn theo tay và chiều cuộn. Lướt tới lướt lui vài lần (đang tìm mà chưa thấy) thì mèo mở miệng hỏi.
+  const bubble = document.createElement("div");
+  bubble.id = "meo-noi"; bubble.hidden = true;
+  bubble.innerHTML = '<button type="button" class="n"></button><button type="button" class="x" aria-label="Để sau">×</button>';
+  document.body.append(bubble);
+  const dangXem = id => { const t = $(id); return t ? t.textContent.replace(/^Đang phát:\s*/, "").replace(/["“”]/g, "").trim() : ""; };
+  const tap = id => () => { const n = dangXem(id); return n && !/video từ link/.test(n) ? "Mình tập bài " + n + " mãi chưa được, hay sai chỗ nào?" : "Mình tập mãi một trick chưa được, nên làm sao?"; };
+  // mỗi mục: [câu mèo hỏi, câu điền sẵn cho người dùng]
+  const LOI = {
+    home: [["Kiếm gì á? Hỏi mình nè", ""], ["Chưa biết bắt đầu từ đâu hả?", "Mình mới chơi quay bút, nên bắt đầu từ đâu?"]],
+    basic: [["Tập mãi chưa được hả?", tap("#playing-title")]],
+    advanced: [["Tập mãi chưa được hả?", tap("#advanced-playing-title")]],
+    linkage: [["Nhiều quá khó chọn hả?", "Linkage nào dễ cho người mới?"], ["Tập mãi chưa được hả?", tap("#linkage-playing-title")]],
+    mods: [["Muốn tự làm bút hả?", "Mới làm mod thì nên bắt đầu với bút nào?"]],
+    review: [["Chưa biết chọn bút nào hả?", "Người mới nên chọn bút quay nào?"]]
+  };
+  const CHO = 40000, TOI_DA = 4; // cách nhau ít nhất 40 giây, tối đa 4 lần mỗi lượt xem
+  let daNoi = 0, lanCuoi = -CHO, im = false, tat = 0, dem = {}, cau = "";
+  const thoi = () => { clearTimeout(tat); bubble.hidden = true; launcher.classList.remove("noi"); };
+  function noi() {
+    const t = performance.now(), ae = document.activeElement;
+    if (im || daNoi >= TOI_DA || t - lanCuoi < CHO || panel.classList.contains("open") || !launcher.offsetParent && !launcher.getClientRects().length || ae && /INPUT|TEXTAREA/.test(ae.tagName)) return;
+    const p = document.querySelector(".page.active"), k = p && p.id || "home", ds = LOI[k] || [LOI.home[0]], c = ds[(dem[k] = (dem[k] || 0) + 1) % ds.length === 0 ? ds.length - 1 : (dem[k] % ds.length) - 1];
+    daNoi++; lanCuoi = t; cau = typeof c[1] === "function" ? c[1]() : c[1];
+    bubble.querySelector(".n").textContent = c[0]; bubble.hidden = false;
+    launcher.classList.remove("noi"); void launcher.offsetWidth; launcher.classList.add("noi");
+    clearTimeout(tat); tat = setTimeout(thoi, 7000);
   }
-  ["basic", "advanced", "linkage"].forEach(k => {
-    const box = $("#" + k + " .tap"), title = $(k === "basic" ? "#playing-title" : "#" + k + "-playing-title");
-    if (!box || !title) return;
-    const row = document.createElement("button");
-    row.className = "ai-bi"; row.type = "button"; row.innerHTML = "<span>Tập mãi chưa được?</span><b>✦ Hỏi AI</b>";
-    row.onclick = () => {
-      const name = title.textContent.replace(/^Đang phát:\s*/, "").replace(/["“”]/g, "").trim();
-      // điền sẵn câu hỏi theo bài đang xem, người dùng sửa rồi tự bấm Gửi; đang gõ dở thì giữ nguyên
-      if (!input.value.trim()) { input.value = "Mình tập bài " + name + " mãi chưa được, hay sai chỗ nào?"; input.rows = 3; }
-      panel.classList.add("open"); fit();
-    };
-    box.after(row); watch(row);
-  });
+  bubble.querySelector(".n").onclick = () => { thoi(); if (cau && !input.value.trim()) { input.value = cau; input.rows = 3; } panel.classList.add("open"); fit(); };
+  bubble.querySelector(".x").onclick = () => { im = true; thoi(); };
+  const nhin = (x, y) => { launcher.style.setProperty("--nx", x + "px"); launcher.style.setProperty("--ny", y + "px"); };
+  let yDau = scrollY, yCu = scrollY, chieu = 0, doi = [], ve = 0;
+  addEventListener("scroll", () => {
+    const y = scrollY, d = Math.sign(y - yCu); yCu = y; if (!d) return;
+    if (d !== chieu) { if (chieu && Math.abs(y - yDau) > 150) { const t = performance.now(); doi = doi.filter(x => t - x < 9000); doi.push(t); if (doi.length >= 3) { doi = []; noi(); } } chieu = d; yDau = y; nhin(0, d * 2.5); }
+    clearTimeout(ve); ve = setTimeout(() => nhin(0, 0), 900);
+  }, { passive: true });
+  addEventListener("pointerdown", e => { const r = launcher.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 3, l = Math.hypot(x, y) || 1; nhin((x / l * 3).toFixed(1), (y / l * 2.5).toFixed(1)); clearTimeout(ve); ve = setTimeout(() => nhin(0, 0), 1500); }, { passive: true });
+  addEventListener("popstate", thoi);
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");
   let history = [];
   // Link video lấy từ neko-knowledge.json, không để AI tự nghĩ ra
@@ -113,7 +140,7 @@
   input.addEventListener("keydown", e => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#neko-ai-form").requestSubmit(); }
   });
-  launcher.onclick = () => { panel.classList.toggle("open"); fit(); };
+  launcher.onclick = () => { thoi(); panel.classList.toggle("open"); fit(); };
   $("#neko-ai-close").onclick = () => { input.blur(); panel.classList.remove("open"); fit(); };
   $("#neko-ai-suggestions").querySelectorAll("button").forEach(b => b.onclick = () => { input.value = b.textContent; input.focus(); });
   // Nhắn Neko qua Messenger: chép sẵn nội dung đang gõ để dán vào tin nhắn
