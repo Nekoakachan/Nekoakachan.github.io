@@ -225,7 +225,7 @@ html.turn::view-transition-old(root){animation-name:slide-out}html.turn::view-tr
 #khac.tr{background:none;padding:12px 0 0}@media(max-width:700px){#khac.tr{padding-top:50px}}#khac.tr svg{display:block;width:100%;height:100%}#khac g{cursor:pointer}#khac text{font:600 13px 'Inter Tight',system-ui,sans-serif;text-anchor:middle;pointer-events:none}#khac .l{opacity:0;transition:opacity .25s;pointer-events:none}#khac .hit .l{opacity:.55;transition:none}
 @media(prefers-reduced-motion:reduce){#strings .s.hit{animation:none}}
 </style>
-<link rel="stylesheet" href="./neko.css?v=17"><link rel="stylesheet" href="./chon.css?v=1"><link rel="stylesheet" href="./mau-nhac.css?v=1">
+<link rel="stylesheet" href="./neko.css?v=18"><link rel="stylesheet" href="./chon.css?v=1"><link rel="stylesheet" href="./mau-nhac.css?v=1">
 </head><body>
 <section id="music" aria-label="Thế giới âm nhạc của Neko">
 <div class="mtop"><div class="mbar"><span class="brand">NEKOOKENAKACHAN</span><div class="khu" role="group" aria-label="Chuyển khu"><button id="to-pen" type="button" aria-pressed="false">Bút</button><button type="button" aria-pressed="true">Nhạc</button><a href="./moc-len.html">Len</a></div><button class="theme" type="button" data-theme-btn></button></div><h1><span style="white-space:nowrap">Thế giới âm nhạc</span> của Neko</h1><p id="m-cach">Quẹt dọc qua dây để gảy đàn.</p></div>
@@ -244,7 +244,7 @@ html.turn::view-transition-old(root){animation-name:slide-out}html.turn::view-tr
 <div class="doors"><section><h2>Chơi đàn</h2><a href="./guitar.html#thu-vien"><b>Thư viện hợp âm</b><small>Guitar, cơ bản đến nâng cao</small></a><a href="./guitar.html#la-va-hay"><b>Hợp âm lạ và hay</b><small>Hendrix, So What, Tristan…</small></a><a href="./tach-nhac.html"><b>Tách nhạc</b><small>Giọng hát, trống, bass, piano, guitar</small></a></section><section><h2>Sáng tác</h2><a href="./luyen-dan.html#vong-hoa-thanh"><b>Vòng hoà thanh</b><small>Nghe, đổi giọng, tự ghép</small></a><a href="./luyen-dan.html#dieu-dan"><b>Điệu đàn</b><small>Slow rock, bolero, valse…</small></a><a href="./noi-hop-am.html"><b>Nối hai hợp âm</b><small>Chèn gì ở giữa, solo nốt nào</small></a></section><section><h2>Kiến thức</h2><a href="./kien-thuc.html"><b>Nhạc lý chuyên sâu</b><small>Át phụ, tritone, dẫn bè, hợp âm alt…</small></a><a href="./luyen-dan.html#scale"><b>Scale</b><small>Kiểu hình trên cần đàn</small></a><a href="./luyen-dan.html#vong-bac-5"><b>Vòng tròn bậc 5</b><small>Giọng và hợp âm trong giọng</small></a></section></div>
 </section>
 <header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">NEKO<em>OKEN</em>AKACHAN</a><div class="khu" role="group" aria-label="Chuyển khu"><button type="button" aria-pressed="true" onclick="showHome()">Bút</button><button id="to-music" type="button" aria-pressed="false">Nhạc</button><a href="./moc-len.html">Len</a></div><button class="theme" type="button" data-theme-btn></button></div></header>
-<div class="finder"><input id="finder-q" type="search" placeholder="🔍 Tìm trick hoặc dán link YouTube" aria-label="Tìm video trong web hoặc dán link YouTube" autocomplete="off"><div id="finder-out" hidden></div></div>
+<div class="finder"><input id="finder-q" type="search" placeholder="🔍 Tìm trick hoặc dán link" aria-label="Tìm video trong web hoặc dán link YouTube" autocomplete="off"><div id="finder-out" hidden></div></div>
 
 <main class="wrap">
 <div id="home">
@@ -723,7 +723,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.finder'))o.hidden=t
  const c=[...document.querySelectorAll('.page .video-card')].find(x=>x.outerHTML.includes('/vi/'+id+'/'));if(!c)return;
  const b=document.createElement('button');b.type='button';b.textContent='▶ '+(c.querySelector('h3')?.textContent||c.dataset.videoTitle).trim();
  b.onclick=()=>{showPage(c.closest('.page').id);const panel=c.closest('[data-panel]');if(panel)document.querySelector('#linkage [data-tab="'+panel.dataset.panel+'"]').click();c.click()};box.append(b)})})})();</script>
-  <script src="./ai-assistant.js?v=42" defer></script>
+  <script src="./ai-assistant.js?v=43" defer></script>
 
 <script>(()=>{
 fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():null).then(data=>{if(!data||!data.sections)return;

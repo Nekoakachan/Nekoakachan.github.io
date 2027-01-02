@@ -18,6 +18,15 @@
     <div id="neko-ai-suggestions"><button type="button">Học trick nào đầu tiên?</button><button type="button">Tìm video ThumbAround</button><button type="button">Linkage là gì?</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
     <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Hỏi về Pen Spinning..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
   document.body.append(launcher, panel);
+  // nút thứ hai nằm cạnh ô tìm; còn thấy ô tìm thì cất nút nổi, cuộn qua rồi nút nổi mới hiện
+  const finder = $(".finder"), finderInput = $("#finder-q");
+  if (finder && finderInput && "IntersectionObserver" in window) {
+    const near = document.createElement("button");
+    near.id = "ai-canh-tim"; near.type = "button"; near.textContent = "✦ Hỏi AI";
+    near.onclick = () => launcher.click();
+    finderInput.after(near);
+    new IntersectionObserver(es => launcher.classList.toggle("cat", es[es.length - 1].isIntersecting), { rootMargin: "-66px 0px 0px" }).observe(finderInput);
+  }
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");
   let history = [];
   // Link video lấy từ neko-knowledge.json, không để AI tự nghĩ ra

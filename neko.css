@@ -195,3 +195,8 @@ html.dark .hub-group .tile .k{filter:brightness(.9)}html.dark .hub-group .tile{b
 @media(max-width:440px){.hero .hero-copy .actions .btn{padding-inline:14px}}
 /* ô tìm trôi dưới thanh đầu trang chứ không đè lên; mở thẳng một mục thì đứng ở đầu trang */
 body>header:has(.nav){z-index:21}.page{scroll-margin-top:300px}
+/* Hỏi AI cạnh ô tìm */
+.finder,body:not(:has(#home[style*=none])) .finder{display:flex;gap:8px;justify-content:center}.finder #finder-q,body:not(:has(#home[style*=none])) #finder-q{flex:1;min-width:0;margin:0}
+#ai-canh-tim{flex:none;min-height:48px;padding:0 13px;border:0;border-radius:var(--r);background:#14305c;color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation}.dark #ai-canh-tim{background:#2b62a8}
+@media(max-width:440px){.finder #finder-q{padding-inline:14px}}
+#neko-ai-launcher{transition:opacity .2s,visibility .2s}#neko-ai-launcher.cat{opacity:0;visibility:hidden}
