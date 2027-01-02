@@ -32,3 +32,4 @@ h1,h2,h3{margin:0;line-height:1.2}h2{font-size:26px}h3{font-size:19px}p{margin:6
 .thanh{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;gap:12px;margin-top:20px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.thanh .main{min-width:78px}.thanh label{display:flex;align-items:center;gap:10px;flex:1;max-width:360px;font-size:15px;white-space:nowrap}.thanh input{flex:1;width:60px;height:44px;accent-color:#2b5fa5}
 @media(max-width:700px){.res{grid-template-columns:minmax(0,1fr);align-content:start;min-height:216px}#alt{margin-top:6px}}
 @media(max-width:400px){.chips .b{min-width:43px;padding-inline:9px}}
+.san{position:relative}@media(max-width:800px){.san{padding-top:46px}}

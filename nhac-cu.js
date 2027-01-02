@@ -98,6 +98,13 @@ function thuVien(el,o){let root=0,cap=1,cur=null;
 function ketQua(el,l,mid,goiY){const c=l[0];el.querySelector('#name').textContent=c?c.name:'';el.querySelector('#name').classList.toggle('long',!!c&&c.name.length>7);el.querySelector('#vi').textContent=c?c.type.vi+(c.bass!=c.root?', nốt trầm là '+c.bassName:''):goiY;
   const pcs=[...new Set(mid.slice().sort((a,b)=>a-b).map(mod))];if(c)pcs.sort((a,b)=>mod(a-c.root)-mod(b-c.root));el.querySelector('#notes').innerHTML=pcs.map(p=>{const r=c?G.role(c,p):null;return`<span${c&&p==c.root?' class="r"':''}>${r?r.note:G.SHARP[p]}<small>${r?r.deg=='1'?'gốc':'bậc '+r.deg:''}</small></span>`}).join('');
   el.querySelector('#alt').innerHTML=l.length>1?'Cũng có thể gọi là '+l.slice(1,4).map(x=>`<b>${esc(x.name)}</b>`).join(', '):''}
-const api={LEN,goiTen,theUke,hinhUke,ngon,theDao,hinhPhim,DEN,piano,pianoBuf,trong,TRONG,DIEU,thuVien,ketQua,QUEN,esc};
+// bộ trống nhìn từ trên xuống, viewBox 0 0 400 330
+function boTrong(){const la=(k,x,y,r,t)=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#dong)" stroke="#8a6a1f"/>${[.82,.62,.42].map(q=>`<circle cx="${x}" cy="${y}" r="${r*q}" fill="none" stroke="#8a6a1f" stroke-opacity=".35"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r*.2}" fill="#e9c766" stroke="#8a6a1f" stroke-opacity=".6"/><circle class="l" cx="${x}" cy="${y}" r="${r}" fill="#fff"/></g><text x="${x}" y="${y+r*.72}" fill="#2b1d00">${t}</text></g>`;
+const mat=(k,x,y,r,t,vo='#1d4680')=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="${vo}"/><circle cx="${x}" cy="${y}" r="${r-7}" fill="url(#da)" stroke="#aeb6c4"/><circle class="l" cx="${x}" cy="${y}" r="${r-7}" fill="#6db6f7"/></g><text x="${x}" y="${y+5}" fill="#15171d">${t}</text></g>`;
+return `<defs><radialGradient id="dong"><stop stop-color="#f3d98a"/><stop offset=".55" stop-color="#d9b04c"/><stop offset="1" stop-color="#c2953a"/></radialGradient><radialGradient id="da"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3e7ee"/></radialGradient></defs>`
++mat('kick',205,262,62,'Kick')+mat('tom1',158,112,42,'Tom 1')+mat('tom2',248,112,45,'Tom 2')+mat('tom3',330,206,58,'Tom đứng')
++`<g data-k="rim"><circle cx="102" cy="200" r="54" fill="#c9d0db" stroke="#7d8799"/><circle class="l" cx="102" cy="200" r="54" fill="#6db6f7"/></g>`+mat('snare',102,200,46,'Snare','#8a93a5')
++la('crash',76,58,52,'Crash')+la('ride',336,64,58,'Ride')+la('hat',40,140,36,'Hi-hat')+la('mo',38,284,34,'Hat mở')}
+const api={LEN,goiTen,theUke,hinhUke,ngon,theDao,hinhPhim,DEN,piano,pianoBuf,trong,boTrong,TRONG,DIEU,thuVien,ketQua,QUEN,esc};
 if(node)module.exports=api;else window.NhacCu=api;
 })();
