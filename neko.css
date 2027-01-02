@@ -152,3 +152,15 @@ body:not(:has(#home[style*=none])) #finder-q{border-color:transparent}
 
 /* bút nằm trước quầng sáng */
 #spin{display:grid;place-items:center;filter:none}#spin canvas{display:block;will-change:transform}body{overflow-x:clip}.hero.brand-hero::before{--q:#e6f2ff 0,#c3defaf2 24%,#86b6eac4 46%,#4f88cf70 70%,#3a6fb524 87%,#3a6fb500;left:calc(50% - 50vw);top:0;width:100vw;max-height:none;height:calc(min(86vw,350px) + 24px);aspect-ratio:auto;transform:none;background:radial-gradient(min(58vw,300px) 50% at 50% 50%,var(--q))}.hero.brand-hero{padding-top:12px}@media(min-width:900px){.hero.brand-hero::before{height:100%;background:radial-gradient(330px 50% at calc(50% + min(23vw,290px)) 50%,var(--q))}}
+
+/* nền trắng: đầu trang xanh trời, chữ navy. Nền tối vẫn dùng khối navy ở trên */
+html:not(.dark) header:has(.nav){--ink:#0d2145;background:#cfe6ff}html:not(.dark) header:has(.nav) .brand,html:not(.dark) header .theme,html:not(.dark) #music .mbar .brand,html:not(.dark) #music .mtop h1,html:not(.dark) #music .theme{color:#0d2145}
+html:not(.dark) .khu{background:#14305c18!important}html:not(.dark) .khu button:not([aria-pressed=true]){color:#34517f!important}
+html:not(.dark) body:not(:has(#home[style*=none])) .finder{background:#cfe6ff}html:not(.dark) body:not(:has(#home[style*=none])) #finder-q{background:#ffffffb0;color:#0d2145;box-shadow:inset 0 0 0 1px #14305c40}html:not(.dark) body:not(:has(#home[style*=none])) #finder-q::placeholder{color:#45608c}
+html:not(.dark) .hero.brand-hero{border-image:linear-gradient(#cfe6ff,#a9d0ff) fill 0/0/0 100vmax}
+html:not(.dark) .hero.brand-hero::before{height:100%;background:radial-gradient(62vw 30% at 50% 27%,#fff 20%,#fff0),radial-gradient(80% 40% at 100% 62%,#7fb4ff,#7fb4ff00),radial-gradient(80% 40% at 0 90%,#b8c6ff,#b8c6ff00)}
+html:not(.dark) .hero .hero-copy h1{color:#0d2145}html:not(.dark) .hero .hero-copy h1 span{color:#1550c8!important}html:not(.dark) .hero .hero-copy p,html:not(.dark) #music .mtop p{color:#34517f}
+html:not(.dark) .hero .hero-copy .actions .btn:first-child{background:#14305c;color:#fff;box-shadow:0 10px 20px -8px #14305c90}html:not(.dark) .hero .hero-copy .actions .btn.outline{color:#0d2145;box-shadow:inset 0 0 0 1.5px #14305c55}
+@supports (-webkit-background-clip:text){html:not(.dark) .hero .hero-copy h1 span{background:linear-gradient(95deg,#0d3fae,#2675f5);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-bottom:.12em}}
+html:not(.dark) #music .mtop{--t:15,23,42;background:radial-gradient(60% 90% at 50% 60%,#fff,#fff0),linear-gradient(#cfe6ff,#a9d0ff)}
+@media(min-width:900px){html:not(.dark) .hero.brand-hero::before{background:radial-gradient(440px 52% at calc(50% + min(23vw,290px)) 50%,#fff 20%,#fff0),radial-gradient(40% 70% at 100% 90%,#7fb4ff,#7fb4ff00),radial-gradient(40% 70% at 0 100%,#b8c6ff,#b8c6ff00)}}
