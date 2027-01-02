@@ -3,8 +3,14 @@
 const $=i=>document.getElementById(i),C=LEN.C,giam=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const kho={doc(k,m){try{return JSON.parse(localStorage.getItem('len-'+k))??m}catch(e){return m}},ghi(k,v){try{localStorage.setItem('len-'+k,JSON.stringify(v))}catch(e){}}};
 const nut=(el,ds)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',ds(b)));
-const kyNho=s=>`<svg viewBox="-20 -17 40 34" aria-hidden="true"><g class="net">${s.map(x=>x.bo?VE.ky({...x,k:0}):VE.ky(x)).join('')}${s[0].bo?'<path d="M-1-10Q-9 0-1 10M1-10Q9 0 1 10"/>':''}</g></svg>`;
+const kyNho=(s,gon)=>`<svg viewBox="${gon&&s.length<3?'-12 -14 24 28':'-20 -17 40 34'}" aria-hidden="true"><g class="net">${s.map(x=>x.bo?VE.ky({...x,k:0}):VE.ky(x)).join('')}${s[0].bo?'<path d="M-1-10Q-9 0-1 10M1-10Q9 0 1 10"/>':''}</g></svg>`;
 const muiCua=id=>LEN.mui.find(m=>m.id===id);
+// Lời từng bước: {F} thành nút có hình ký hiệu và tên mũi
+const nutMui=id=>{const m=muiCua(id);return`<button type="button" class="mk" data-mui="${id}">${m.ky?kyNho(m.ky,1):''}${m.ten.toLowerCase()}</button>`};
+const loiBuoc=ds=>`<ol class="buoc lam-theo">${ds.map(t=>`<li><span>${t.replace(/\{([\w-]+)\}/g,(_,i)=>nutMui(i))}</span></li>`).join('')}</ol>`;
+// Chạm vào một ký hiệu trên chart: tô đậm và nói đó là mũi gì
+const chamKy=(khung,noi,ten)=>{khung.addEventListener('click',e=>{const svg=e.target.closest('svg');if(!svg)return;let gan=null,d=26;for(const g of svg.querySelectorAll('[data-t]')){if(g.parentNode.classList.contains('cho'))continue;const b=g.getBoundingClientRect(),k=Math.hypot(Math.max(b.left-e.clientX,0,e.clientX-b.right),Math.max(b.top-e.clientY,0,e.clientY-b.bottom))+Math.hypot((b.left+b.right)/2-e.clientX,(b.top+b.bottom)/2-e.clientY)*.3;if(k<d){d=k;gan=g}}
+  svg.querySelectorAll('.cham').forEach(g=>g.classList.remove('cham'));if(!gan)return;gan.classList.add('cham');const t=gan.dataset.t;noi.innerHTML=`<span>${ten(+gan.dataset.r)}:</span> ${nutMui(t==='cot'?'B':t)}${t==='cot'?'<span>cột 3 bính, tính là 1 mũi kép đơn</span>':''}`})};
 
 /* ---------- ảnh thật ---------- */
 const nguonAnh=a=>`Ảnh: <a href="${a.url}" target="_blank" rel="noopener">${a.ai==='Pexels'?'':a.ai+', '}${/unsplash/.test(a.url)?'Unsplash':'Pexels'}</a>`;
@@ -38,22 +44,26 @@ veMui();
 
 /* ---------- hộp xem nhanh một mũi, mở từ trang mẫu ---------- */
 let hopMay=null;const moHop=id=>{const m=muiCua(id);if(!m)return;hopMay??=mayVideo($('h-hinh'));$('h-buoc').innerHTML=cacBuoc(m);$('h-ten').textContent=m.ten;$('hop').showModal();hopMay.mo(m)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mui]');if(b)moHop(b.dataset.mui)});
 $('h-dong').onclick=()=>$('hop').close();$('hop').addEventListener('close',()=>hopMay?.dung());$('hop').onclick=e=>{if(e.target===$('hop'))$('hop').close()};
 
 /* ---------- chart ---------- */
-const tatCa=[...LEN.chart,...LEN.pixel];let chart=LEN.chart[2],cv=3,kieu='ky';
-const chuGiai=(vs,ngoai)=>{const co=new Set(vs.flat().map(s=>s.t));if(ngoai)co.add('MR');return[...co].filter(t=>t!=='MR').map(t=>{const m=muiCua(t);return`<a href="#mui-${m.id}">${kyNho(m.ky)}${m.ten} (${m.ma})</a>`}).join('')};
+const tatCa=[...LEN.chart,...LEN.pixel];let chart=LEN.chart[2],cv=0,kieu='ky';
+const nutVideo=ids=>ids.map(i=>{const m=muiCua(i);return`<button type="button" data-mui="${i}">${m.ky?kyNho(m.ky,1):''}${m.ten}</button>`}).join('');
+const muiCo=s=>[...new Set([...s.join(' ').matchAll(/\{([\w-]+)\}/g)].map(x=>x[1]))];
 $('chon-chart').innerHTML=tatCa.map(c=>`<button type="button" data-id="${c.id}">${c.ten}${c.luoi?'<small>ô màu</small>':''}</button>`).join('');
 const veO=(p,hang)=>{const W=p.luoi[0].length,Hh=p.luoi.length;let o='';p.luoi.forEach((r,i)=>[...r].forEach((c,j)=>{const m=LEN.mauO[c][1],h=Hh-i;o+=`<rect class="o" x="${j}" y="${i}" width="1" height="1" fill="${m}" opacity="${h<=hang?1:.28}"/>`}));
   {o+=`<rect x="0" y="${Hh-hang}" width="${W}" height="1" fill="none" stroke="#c2420a" stroke-width=".14"/>`;for(let h=1;h<=Hh;h++)o+=`<text x="${h%2?W+.9:-.9}" y="${Hh-h+.72}" font-size=".62" text-anchor="middle" fill="var(--chu)" font-weight="${h===hang?700:400}">${h}</text>`}
   return`<svg viewBox="-1.6 -.3 ${W+3.200} ${Hh+.6}" role="img" aria-label="Chart ô màu ${p.ten}">${o}</svg>`};
-const veChart=()=>{const c=chart,px=!!c.luoi,N=px?c.luoi.length:c.v.length,doi=document.querySelector('#chart .doi');doi.hidden=!c.anh;if(!c.anh)kieu='ky';$('c-keo').max=N-1;$('c-keo').value=cv;nut($('chon-chart'),b=>b.dataset.id===c.id);$('c-moc').innerHTML=!px&&c.v.ky&&kieu==='ky'?c.v.map((_,i)=>`<button type="button" aria-pressed="${i===cv}" data-v="${i}"><i style="--k:var(--k${i%4})"></i>Vòng ${i+1}</button>`).join(''):'';nut(doi,b=>b.dataset.kieu===kieu);$('c-ten').textContent=c.ten;
+const tenVong=(c,i)=>c.ngang?i?`Hàng ${i}`:'Dây bính':c.id==='la'?i?'Vòng quanh':'Dây bính':`Vòng ${i+1}`;
+const veChart=()=>{const c=chart,px=!!c.luoi,N=px?c.luoi.length:c.v.length,doi=document.querySelector('#chart .doi');doi.hidden=!c.anh;if(!c.anh)kieu='ky';$('c-keo').max=N-1;$('c-keo').value=cv;nut($('chon-chart'),b=>b.dataset.id===c.id);$('c-moc').innerHTML=!px&&kieu==='ky'?c.v.map((_,i)=>`<button type="button" aria-pressed="${i===cv}" data-v="${i}">${c.v.ky?`<i style="--k:var(--k${i%4})"></i>`:''}${tenVong(c,i)}</button>`).join(''):'';document.querySelector('#chart .keo input').hidden=!px;$('c-cham').textContent=px?'':(c.ngang||c.id==='la'?'':'Đọc ngược chiều kim đồng hồ. ')+'Chạm vào một ký hiệu để xem đó là mũi gì.';nut(doi,b=>b.dataset.kieu===kieu);$('c-ten').textContent=c.ten;
   const m=LEN.mau.find(m=>m.chart===c.id);$('c-mau').hidden=!m;if(m)$('c-mau').href='#mau-'+m.id;
-  if(px){const h=cv+1,r=[...c.luoi[N-h]];if(h%2)r.reverse();const g=[];for(const x of r)g.length&&g[g.length-1][0]===x?g[g.length-1][1]++:g.push([x,1]);$('c-hinh').innerHTML=veO(c,h);$('c-dung').textContent='Mỗi ô là 1 mũi đơn. Dùng cho túi, ví, áo, miếng lót.';$('c-vong').textContent=`Hàng ${h} trên ${N}, đọc từ ${h%2?'phải sang trái':'trái sang phải'}`;$('c-dong').textContent=g.map(([x,n])=>`${n} ${LEN.mauO[x][0]}`).join(', ');$('c-noi').textContent='';
-    $('c-chu').innerHTML=[...new Set(c.luoi.join(''))].map(x=>`<span><i style="background:${LEN.mauO[x][1]}"></i>${LEN.mauO[x][0]}</span>`).join('');$('c-meo').textContent=`Lên ${r.length+1} bính, móc từ bính thứ 2 tính từ kim. Đổi màu ở lần quấn len cuối của mũi trước đó. Sợi chưa dùng cho chạy trong lòng mũi.`;return}
-  const t=c.ngang?'Hàng':'Vòng',so=c.ngang?cv:cv+1,loi=c.loi[cv],ten=c.ngang&&!cv||c.id==='la'&&!cv?'Dây bính':c.id==='la'?'Vòng quanh':`${t} ${so}`;
-  $('c-hinh').innerHTML=kieu==='anh'?anhThat(c.anh,c.ten):VE.phang(c.v,{den:cv,mr:c.mr,nhan:`Chart ${c.ten}`});$('c-dung').textContent=c.dung;$('c-vong').textContent=`${ten}${c.so[cv]?`, hết ${t.toLowerCase()} có ${c.so[cv]} ${c.v[cv].every(s=>s.t==='B')?'bính':'mũi'}`:''}`;$('c-dong').textContent=c.mr&&!cv&&c.ds?loi+' vào vòng tròn ma thuật':loi;$('c-noi').textContent=c.ds&&c.ds[cv]&&cv?LEN.noi(c.ds[cv]):'';$('c-chu').innerHTML=chuGiai(c.v.slice(0,cv+1));$('c-meo').textContent=c.meo};
-const chonChart=id=>{const c=tatCa.find(c=>c.id===id);if(!c)return;chart=c;cv=(c.luoi||c.v).length-1;veChart();cuon($('chon-chart'))};
+  if(px){const h=cv+1,r=[...c.luoi[N-h]];if(h%2)r.reverse();const g=[];for(const x of r)g.length&&g[g.length-1][0]===x?g[g.length-1][1]++:g.push([x,1]);$('c-hinh').innerHTML=veO(c,h);$('c-dung').textContent='Mỗi ô là 1 mũi đơn. Dùng cho túi, ví, áo, miếng lót.';$('c-vong').textContent=`Hàng ${h} trên ${N}, đọc từ ${h%2?'phải sang trái':'trái sang phải'}`;$('c-dong').textContent=g.map(([x,n])=>`${n} ${LEN.mauO[x][0]}`).join(', ');$('c-noi').innerHTML=loiBuoc([...(cv?['Quay mặt miếng móc, lên 1 {B}.']:[`Lên ${r.length+1} {B}. Bỏ bính sát kim, móc từ bính thứ hai.`]),`Mỗi ô là 1 {X}. Đi từ ${h%2?'phải sang trái':'trái sang phải'}: ${g.map(([x,n])=>`${n} mũi ${LEN.mauO[x][0]}`).join(', ')}.`,...(g.length>1?['Sắp đổi màu: ở mũi cuối của màu cũ, lần quấn len cuối cùng thì quấn bằng màu mới.']:[])]);
+    $('c-chu').innerHTML=[...new Set(c.luoi.join(''))].map(x=>`<span><i style="background:${LEN.mauO[x][1]}"></i>${LEN.mauO[x][0]}</span>`).join('');$('c-meo').textContent='Sợi chưa dùng cho chạy trong lòng mũi.';return}
+  const ten=tenVong(c,cv),cach=c.cach[cv];
+  $('c-hinh').innerHTML=kieu==='anh'?anhThat(c.anh,c.ten):VE.phang(c.v,{den:cv,mr:c.mr,nhan:`Chart ${c.ten}`});$('c-dung').textContent=c.dung;$('c-vong').textContent=ten;$('c-dong').textContent='';$('c-noi').innerHTML=(c.so[cv]?`<p class="so">Móc xong có ${c.so[cv]} ${c.v[cv].every(s=>s.t==='B')?'bính':'mũi'}</p>`:'')+loiBuoc(cach)+`<p class="tat">Viết tắt: ${c.loi[cv]}</p>`;$('c-chu').innerHTML='<span class="nhan">Mũi trong vòng này, chạm để xem video</span>'+nutVideo(muiCo(cach));$('c-meo').textContent=c.meo};
+const chonChart=id=>{const c=tatCa.find(c=>c.id===id);if(!c)return;chart=c;cv=0;veChart();cuon($('chon-chart'))};
+chamKy($('c-hinh'),$('c-cham'),r=>tenVong(chart,r));
 $('chon-chart').onclick=e=>{const b=e.target.closest('button');if(b)chonChart(b.dataset.id)};$('c-moc').onclick=e=>{const b=e.target.closest('button');if(b){cv=+b.dataset.v;veChart()}};$('c-keo').oninput=e=>{kieu='ky';cv=+e.target.value;veChart()};document.querySelector('#chart .doi').onclick=e=>{const b=e.target.closest('button');if(b){kieu=b.dataset.kieu;veChart()}};veChart();
 // Chữ web nạp xong thì nút đổi bề rộng, nên kéo lại nút đang chọn vào khung
 document.fonts?.ready.then(()=>{cuon($('chon-mui'));cuon($('chon-chart'))});
@@ -64,23 +74,21 @@ const veThe=()=>{$('the').innerHTML=LEN.mau.map(m=>{const p=kho.doc('mau-'+m.id,
 
 /* ---------- trang từng mẫu ---------- */
 let bai=null,o=0,kieuB='ky';
-const MUI_VONG={K:0,MR:'mr',X:'X',V:'V',W:'V',A:'A',M:'A',S:'S',B:'B',T:'T',F:'F',E:'E',FV:'F',TV:'T'};
-const muiTrong=b=>{const r=new Set(b.mr?['mr']:[]);if(/\[5F\]/.test(b.s||''))r.add('vo-so');for(const t of(b.s||'').replace(/mũi nhọn|vào/g,'').match(/[A-Z]+/g)||[]){const i=MUI_VONG[t];if(i)r.add(i);if(/^[TF]V$/.test(t))r.add('V')}return[...r]};
 const veBai=()=>{const m=bai,ds=trai2(m),b=ds[o];kho.ghi('mau-'+m.id,o);{const t=trai2(m).length;if(o&&o<t-1)kho.ghi('dang',{id:m.id,ten:m.ten,buoc:o+1,tong:t});else if(o&&(kho.doc('dang',null)||{}).id===m.id)kho.ghi('dang',null)}
   const g=m.b.slice(0,b.i+1).reverse().find(x=>x.g)?.g||'';
-  $('nay').innerHTML=`<small>${b.xong?'Hoàn thành':g}</small><h3>${b.lap>1?`Vòng ${b.vong}`:b.ten}</h3>${b.s?`<p class="dong">${b.s}${b.mr?' vào vòng tròn ma thuật':''}</p>`:''}${b.n?`<p class="so">Đếm lại: ${b.n} ${/^\d+B$/.test(b.s)?'bính':'mũi'}${b.lap>1?`. Đây là vòng thẳng thứ ${b.vong-b.den+b.lap} trên ${b.lap}`:''}</p>`:''}${b.s&&!b.mr&&!b.tuDo&&LEN_noi(b)?`<p>${LEN_noi(b)}</p>`:''}${b.k?`<p>${b.k}</p>`:''}${muiTrong(b).length?`<div class="cach"><span>Xem cách móc</span>${muiTrong(b).map(i=>`<button type="button" data-mui="${i}">${muiCua(i).ten}</button>`).join('')}</div>`:''}`;
+  const cach=b.cach||(b.bp&&b.s?LEN.cach(b.s,b.vong-1,m.id==='mu',b.vong===m.bp.find(p=>p.id===b.bp).rows.length):null);
+  $('nay').innerHTML=`<small>${b.xong?'Hoàn thành':g}</small><h3>${b.lap>1?`Vòng ${b.vong}`:b.ten}</h3>${b.n?`<p class="so">Móc xong có ${b.n} ${/^\d+B$/.test(b.s)?'bính':'mũi'}${b.lap>1?`. Vòng này giống nhau ${b.lap} lần, đây là lần ${b.vong-b.den+b.lap}`:''}</p>`:''}${cach?loiBuoc(cach):''}${b.k?`<p>${b.k}</p>`:''}${b.s?`<p class="tat">Viết tắt: ${b.s}</p>`:''}${cach?`<div class="cach"><span>Mũi trong bước này, chạm để xem video</span>${nutVideo(muiCo(cach))}</div>`:''}`;
   $('b-so').textContent=`${o+1} / ${ds.length}`;$('b-lui').disabled=!o;$('b-toi').textContent=o===ds.length-1?'Chọn mẫu khác':'Xong, tiếp';
   $('b-ds').innerHTML=m.b.map((x,i)=>`${x.g?`<h3>${x.g}</h3>`:''}<button type="button" data-i="${i}" class="${i<b.i||b.xong?'roi':''}"${i===b.i?' aria-current="step"':''}><b>${x.ten}</b><span>${x.s||''}</span><em style="font-style:normal">${x.n?`(${x.n})`:''}</em></button>`).join('');
   // Mẫu phẳng có chart từng vòng. Thú bông và mũ móc xoắn ốc nên chỉ có ảnh thành phẩm
   const xem=document.querySelector('.xem'),anh=m.anh&&(m.d3||kieuB==='anh');xem.hidden=m.d3&&!m.anh;xem.classList.toggle('tinh',!!m.d3);$('b-doi').hidden=!!m.d3||!m.anh;nut($('b-doi'),x=>x.dataset.kieu===kieuB);$('b-chu').textContent='';
   if(anh)$('b-hinh').innerHTML=anhThat(m.anh,m.ten);else if(!m.d3){let den=-1,la=-1;for(const x of m.b.slice(0,b.i+1)){if(x.r!=null)den=x.r;if(x.la!=null)la=x.la}
-    const hoa=den>=0&&b.la==null?VE.phang(m.v,{den:b.xong?m.v.length-1:den,mr:m.id!=='khan',sang:!b.xong,nhan:`${m.ten}, ${b.ten}`}):'',l=la>=0?VE.phang(LEN.laV,{den:la,sang:!b.xong,nhan:'Chiếc lá'}):'';$('b-hinh').innerHTML=`<div class="hai-hinh">${hoa}${l}</div>`;if(!b.xong)$('b-chu').textContent='Phần màu đậm là vòng đang móc.'}else $('b-hinh').innerHTML=''};
-$('nay').onclick=e=>{const b=e.target.closest('[data-mui]');if(b)moHop(b.dataset.mui)};
-const LEN_noi=b=>{try{return/vào|[a-z]/.test(b.s)?'':LEN.noi(b.s)}catch(e){return''}};
+    const hoa=den>=0&&b.la==null?VE.phang(m.v,{den:b.xong?m.v.length-1:den,mr:m.id!=='khan',sang:!b.xong,nhan:`${m.ten}, ${b.ten}`}):'',l=la>=0?VE.phang(LEN.laV,{den:la,sang:!b.xong,nhan:'Chiếc lá'}):'';$('b-hinh').innerHTML=`<div class="hai-hinh">${hoa}${l}</div>`;if(!b.xong)$('b-chu').textContent='Chạm vào một ký hiệu để xem đó là mũi gì.'}else $('b-hinh').innerHTML=''};
 const moBai=m=>{bai=m;o=Math.min(kho.doc('mau-'+m.id,0),trai2(m).length-1);kieuB='ky';$('nha').hidden=true;$('bai').hidden=false;may.dung();$('b-hinh').innerHTML='';$('b-ten').textContent=m.ten;$('b-tom').textContent=`${m.cap} · ${m.gio} · ${m.co}`;$('b-do').innerHTML=m.can.map(x=>`<li>${x}</li>`).join('');$('b-mui').innerHTML='Mũi cần biết: '+m.mui.map(i=>muiCua(i)||muiCua({FV:'V'}[i])).map(x=>`<a href="#mui-${x.id}">${x.ten}</a>`).join('');$('b-can').open=!o;veBai();document.title=m.ten+' · Góc móc len';scrollTo({top:0,behavior:'instant'})};
 $('b-lui').onclick=()=>{o=Math.max(0,o-1);kieuB='ky';veBai()};$('b-toi').onclick=()=>{if(o===trai2(bai).length-1){location.hash='mau';return}o++;kieuB=bai.anh&&trai2(bai)[o].xong?'anh':'ky';veBai()};$('b-lai').onclick=()=>{o=0;veBai();scrollTo({top:0})};
 $('b-ds').onclick=e=>{const b=e.target.closest('button');if(!b)return;o=trai2(bai).findIndex(x=>x.i===+b.dataset.i);veBai()};$('b-doi').onclick=e=>{const b=e.target.closest('button');if(b){kieuB=b.dataset.kieu;veBai()}};
-addEventListener('keydown',e=>{if(!bai||$('bai').hidden||/INPUT|SUMMARY/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&o<trai2(bai).length-1)$('b-toi').click();if(e.key==='ArrowLeft')$('b-lui').click()});
+chamKy($('b-hinh'),$('b-chu'),r=>{const x=bai.b.find(x=>(trai2(bai)[o].la!=null?x.la:x.r)===r);return x?x.ten:'Hàng '+r});
+addEventListener('keydown',e=>{if(!bai||$('hop').open||$('bai').hidden||/INPUT|SUMMARY/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&o<trai2(bai).length-1)$('b-toi').click();if(e.key==='ArrowLeft')$('b-lui').click()});
 
 /* ---------- địa chỉ ---------- */
 const di=()=>{const h=location.hash.slice(1),[a,...r]=h.split('-'),id=r.join('-');if(a==='mau'&&id){const m=LEN.mau.find(m=>m.id===id);if(m)return moBai(m)}

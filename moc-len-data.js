@@ -121,6 +121,43 @@ LEN.chart=[
 ];
 for(const c of LEN.chart){if(KY[c.id]){KY[c.id].forEach((v,i)=>{if(bo(v).length!==bo(c.v[i]).length)throw Error('Ký hiệu lệch số mũi: '+c.id+' vòng '+(i+1))});c.v.ky=KY[c.id]}c.so=c.so||c.ds.map((s,i)=>s?LEN.dem(s)[1]:20);c.loi=c.v.map((_,i)=>c.ds&&c.ds[i]?c.ds[i]:c.loi[i])}
 
+/* ---------- lời từng bước của mỗi vòng ---------- */
+// Viết cho người chưa đọc được ký hiệu. {F} là chỗ hiện hình ký hiệu kèm tên mũi, bấm vào xem video
+const KHEP='Khép vòng: móc 1 {S} vào bính trên cùng của cột 3 bính lúc đầu.',
+  CHU_V='Nhìn từ trên xuống, mỗi mũi của vòng trước là một chữ V. Muốn móc vào mũi nào thì xuyên kim dưới cả hai sợi của chữ V đó.';
+// Vòng có quy luật (tròn, thú bông, mũ). s ký hiệu, i vòng thứ mấy từ 0, kep: vòng mũi kép mở bằng 3 bính và khép lại
+LEN.cach=(s,i,kep,cuoi)=>{const m=s.match(/^(?:\((\d+)([XF]), ([XF]?[VA])\)\*(\d+)|(\d+)([XF]?)([VA]?))$/);if(!m)return null;
+  const n=LEN.dem(s)[1],F=(m[2]||m[6])==='F'||/F/.test(m[3]||''),t=F?'{F}':'{X}',r=[],khep=kep&&!F?'Khép vòng: móc 1 {S} vào mũi đơn đầu tiên.':KHEP;
+  if(!i)return[`Quấn một {mr}.`,...(F?['Lên 3 {B}. Cột 3 bính này tính là mũi kép đơn đầu tiên.',`Móc thêm ${n-1} {F}, mũi nào cũng xuyên kim vào giữa vòng tròn.`]:[`Móc ${n} {X}, mũi nào cũng xuyên kim vào giữa vòng tròn.`]),'Kéo đầu len ngắn cho lỗ giữa khép lại.',kep?khep:'Kẹp đánh dấu vào mũi đầu tiên để biết chỗ bắt đầu vòng.'];
+  if(i===1)r.push(CHU_V);
+  if(kep)r.push(F?'Lên 3 {B}. Cột này tính là mũi kép đơn đầu tiên của vòng.':'Lên 1 {B}, bính này không tính là mũi.');
+  if(m[5]&&m[7]==='V')r.push(F?'Móc 1 {F} vào ngay chân cột 3 bính, vậy là chỗ đó có 2 mũi.':'',F?'Từ mũi kế, móc 2 {F} vào cùng một mũi. Làm vậy cho tới hết vòng.':'Móc 2 {X} vào cùng một mũi, gọi là {V}. Mũi nào của vòng trước cũng làm vậy, cho tới hết vòng.');
+  else if(m[5]&&m[7]==='A')r.push(`Móc 1 {A}: gộp 2 mũi liền nhau thành 1. Làm ${m[5]} lần là hết vòng.`);
+  else if(m[5])r.push(kep&&F?'Móc 1 {F} vào từng mũi còn lại, không tăng, không giảm.':`Móc 1 ${t} vào từng mũi của vòng trước, không tăng, không giảm.`);
+  else{const k=+m[1],moi=k===1?`Móc 1 ${t} vào mũi kế.`:`Móc 1 ${t} vào mỗi mũi, ${k} mũi liền nhau.`;r.push(kep&&F?(k===1?'Lần đầu: cột 3 bính đã là mũi thứ nhất, nên qua luôn bước sau. Các lần khác: móc 1 {F} vào mũi kế.':`Móc 1 {F} vào mỗi mũi cho đủ ${k} mũi liền nhau. Lần đầu, cột 3 bính đã là một trong ${k} mũi.`):moi,
+    /V/.test(m[3])?`Ở mũi tiếp theo, móc 2 ${t} vào cùng một chỗ. Đây là {V}.`:'Móc 1 {A}: gộp 2 mũi tiếp theo thành 1.',`Lặp lại hai bước trên, tất cả ${m[4]} lần là hết vòng.`)}
+  r.push(kep?khep:cuoi?'Đây là vòng cuối của phần này. Móc 1 {S} vào mũi kế rồi mới cắt len.':'Hết vòng thì móc tiếp luôn, không khép. Nhớ chuyển kẹp đánh dấu lên mũi đầu của vòng mới.');return r.filter(Boolean)};
+const nutGoc=(g,c)=>{const ben=`Móc ${c} {F}, 2 {B}, ${c} {F}, tất cả vào cùng lỗ góc đó.`,so=g-2;return Array.from({length:4},(_,i)=>!i?['Quấn một {mr}. Cả vòng này xuyên kim vào giữa vòng tròn.',`Lên 3 {B}, tính là 1 mũi kép đơn. Móc thêm ${c-1} {F}, rồi lên 2 {B}. Chỗ 2 bính là một góc.`,`Móc ${c} {F}, lên 2 {B}. Lặp lại ${g-1} lần, được ${g} cụm và ${g} góc.`,'Kéo đầu len ngắn cho lỗ giữa khép lại.',KHEP]:
+  [`Vòng này xuyên kim vào lỗ, không xuyên vào đầu mũi. Bắt đầu ở một lỗ góc (chỗ 2 bính): lên 3 {B}, móc thêm ${c-1} {F}.`,
+   i===1?'Lên 1 {B} để sang lỗ góc kế.':`Đi dọc cạnh: lên 1 {B}, móc ${c} {F} vào khe 1 bính kế. Cạnh này có ${i-1} khe. Hết khe thì lên 1 {B}.`,`Tới lỗ góc: móc ${c} {F}, 2 {B}, ${c} {F}, tất cả vào cùng lỗ đó.`,i===1?`Lặp lại hai bước trên cho ${so} góc nữa, rồi lên 1 {B}.`:`Lặp lại cạnh và góc như trên cho ${so} góc nữa, rồi đi nốt cạnh cuối.`,`Về lại lỗ góc đầu tiên: móc ${c} {F}, lên 2 {B} cho đủ góc.`,KHEP])};
+const soHang=n=>({bi:['Làm một {nut} trên kim.',`Lên ${6*n+2} {B}, giữ tay lỏng đều.`],
+  don:[`Bỏ bính sát kim. Từ bính thứ hai, móc 1 {X} vào mỗi bính, được ${6*n+1} mũi.`,'Quay mặt miếng móc để đi ngược lại.'],
+  day:['Lên 1 {B}, không tính là mũi. Móc 1 {X} vào mũi đầu tiên.','Bỏ qua 2 mũi. Móc 5 {F} vào cùng mũi thứ ba, chúng xoè ra thành một {vo-so}.','Bỏ qua 2 mũi. Móc 1 {X} vào mũi thứ ba để ghim vỏ sò xuống.',`Lặp lại hai bước trên, tất cả ${n} vỏ sò. Quay mặt.`],
+  so:['Lên 3 {B}, tính là 1 mũi kép đơn. Móc thêm 2 {F} vào chính mũi đầu tiên, thành nửa vỏ sò.','Bỏ qua 2 mũi. Móc 1 {X} vào mũi giữa của vỏ sò bên dưới.','Bỏ qua 2 mũi. Móc 5 {F} vào cùng mũi đơn kế tiếp.',`Lặp lại hai bước trên, tất cả ${n-1} vỏ sò.`,'Bỏ 2 mũi, móc 1 {X} vào giữa vỏ sò cuối. Bỏ 2 mũi, móc 3 {F} vào mũi cuối hàng. Quay mặt.']});
+const dacGoc=i=>i?['Bắt đầu ở một lỗ góc (chỗ 2 bính): lên 3 {B}, tính là 1 mũi kép đơn, rồi móc thêm 1 {F} vào cùng lỗ.',`Đi dọc cạnh: móc 1 {F} vào từng mũi kép của vòng trước, ${4*i-1} mũi.`,'Tới lỗ góc: móc 2 {F}, 2 {B}, 2 {F}, tất cả vào cùng lỗ đó.','Lặp lại cạnh và góc như trên cho 2 góc nữa, rồi đi nốt cạnh cuối.','Về lại lỗ góc đầu tiên: móc 2 {F}, lên 2 {B} cho đủ góc.',KHEP]:nutGoc(4,3)[0];
+const CACH={granny:nutGoc(4,3),'luc-giac':nutGoc(6,2),'vuong-dac':[0,1,2,3].map(dacGoc),
+ tim:[['Quấn một {mr}. Cả vòng này xuyên kim vào giữa vòng tròn.','Nửa bên trái: lên 3 {B}, móc 3 {E}, rồi 3 {F}.','Mũi nhọn dưới đáy: 1 {B}, 1 {E}, 1 {B}.','Nửa bên phải, làm ngược lại: 3 {F}, 3 {E}, 3 {B}.','Móc 1 {S} vào giữa vòng tròn, rồi kéo đầu len ngắn cho lỗ giữa khép lại.'],
+  ['Viền bên trái: móc 2 {X} lên cột 3 bính.','Móc 2 {X} vào cùng một chỗ trên mỗi mũi kép đôi. Có 3 mũi kép đôi, được 6 mũi.','Móc 1 {X} lên mỗi mũi kép đơn, có 3 mũi. Rồi 1 {X} vào bính.','Ở mũi kép đôi dưới đáy: móc 3 {X} vào cùng một chỗ để ra mũi nhọn.','Viền bên phải, làm ngược lại: 1 {X} vào bính, 1 {X} lên mỗi mũi kép đơn, 2 {X} lên mỗi mũi kép đôi, 2 {X} lên cột 3 bính.','Móc 1 {S} vào khe lõm giữa tim để kết thúc.']],
+ hoa:[['Quấn một {mr}. Lên 1 {B}, không tính là mũi.','Móc 10 {X}, mũi nào cũng xuyên kim vào giữa vòng tròn.','Kéo đầu len ngắn cho lỗ giữa khép lại.','Khép vòng: móc 1 {S} vào mũi đơn đầu tiên.'],
+  ['Lên 3 {B}.','Bỏ qua 1 mũi, móc 1 {S} vào mũi kế. Dây 3 bính cong lên thành một quai nhỏ.','Lặp lại hai bước trên, tất cả 5 lần, được 5 quai.'],
+  ['Xuyên kim vào lỗ của quai, không xuyên vào bính. Móc lần lượt 1 {X}, 1 {T}, 3 {F}, 1 {T}, 1 {X}. Bảy mũi này thành một cánh hoa.','Sang quai kế, móc y như vậy. Hết 5 quai được 5 cánh.','Khép vòng: móc 1 {S} vào mũi đơn đầu tiên.']],
+ la:[['Làm một {nut} trên kim.','Lên 10 {B}.'],['Bỏ bính sát kim. Từ bính thứ hai, mỗi bính móc một mũi theo thứ tự: 1 {X}, 1 {T}, 2 {F}, 1 {E}, 2 {F}, 1 {T}.','Ở bính cuối cùng: móc 3 {X} vào cùng một chỗ để vòng qua đầu lá.','Xoay miếng móc, đi ngược lại ở cạnh bên kia của dây bính: 1 {T}, 2 {F}, 1 {E}, 2 {F}, 1 {T}, 1 {X}.','Móc 1 {S} vào mũi đơn đầu tiên để kết thúc.']],
+ la1:['Quấn một {mr}. Lên 1 {B}, không tính là mũi.','Móc 6 {X}, mũi nào cũng xuyên kim vào giữa vòng tròn.','Kéo đầu len ngắn cho lỗ giữa khép lại, rồi móc 1 {S} vào mũi đơn đầu tiên.'],
+ la2:['Lên 4 {B}.','Bỏ bính sát kim, móc ngược lại trên dây bính: 1 {S} vào bính thứ hai, 1 {X} vào bính thứ ba, 1 {T} vào bính thứ tư. Được một lá nhỏ.','Móc 1 {S} vào mũi kế của vòng 1.','Lặp lại ba bước trên, tất cả 6 lá.']};
+{const a=soHang(3),b=soHang(4),s=LEN.chart.find(c=>c.id==='vo-so');s.cach=[a.bi,a.don,a.day,a.so,a.day,a.so];CACH.khan=[b.bi,b.don,b.day,b.so]}
+CACH.vien=['Lên 1 {B}, không tính là mũi. Móc 1 {X} vào mũi đầu tiên.','Bỏ qua 2 mũi. Móc 5 {F} vào cùng mũi thứ ba, chúng xoè ra thành một {vo-so}.','Bỏ qua 2 mũi. Móc 1 {X} vào mũi thứ ba.','Lặp lại hai bước trên cho tới khi đủ 8 vỏ sò. Sau vỏ sò cuối thì bỏ 2 mũi.','Khép vòng: móc 1 {S} vào mũi đơn đầu tiên.'];
+for(const c of LEN.chart)c.cach=c.cach||CACH[c.id]||c.ds.map((s,i)=>LEN.cach(s,i,c.id==='tron-kep'));
+
 /* chart ô màu: mỗi ô là một mũi đơn */
 LEN.mauO={n:['nền','#fff3dc'],c:['cam','#f0913a'],t:['trắng','#ffffff'],d:['đen','#1a2325'],h:['hồng','#f08aa5'],o:['đỏ','#cf4a2c'],x:['xanh lá','#4f9d4a'],v:['vàng','#f2b01e']};
 LEN.pixel=[
@@ -134,43 +171,43 @@ const lap=(a,b,s)=>({a,b,s}),C={berry:'#cf4a2c',vang:'#f2b01e',teal:'#1f8a8a',ke
 LEN.mau=[
 {id:'tim',ten:'Trái tim nhỏ',cap:'Dễ',gio:'15 phút',co:'khoảng 4 cm',chart:'tim',mau:[C.berry,C.hong],
  can:['Len cotton cỡ 3 (DK), khoảng 3 g','Kim móc 3,5 mm','Kim khâu len, kéo'],mui:['mr','B','E','F','X','S'],
- b:[{g:'Thân tim',r:0,ten:'Vòng 1',s:'3B, 3E, 3F, 1B, 1E, 1B, 3F, 3E, 3B, 1S',n:13,k:'Tạo vòng tròn ma thuật rồi móc hết dãy này vào trong vòng. 3B đầu đưa len lên đỉnh, mũi trượt cuối kéo nó xuống lại giữa tim.'},
+ b:[{g:'Thân tim',r:0,ten:'Vòng 1',s:'3B, 3E, 3F, 1B, 1E, 1B, 3F, 3E, 3B, 1S',n:13,k:'3 bính đầu đưa len lên đỉnh tim, mũi trượt cuối kéo len xuống lại giữa.'},
     {r:0,ten:'Rút vòng',k:'Kéo đầu len ngắn cho lỗ giữa khép kín. Trái tim hiện ra ngay. Nếu hai thùy lệch nhau thì nắn bằng tay.'},
-    {g:'Viền',r:1,ten:'Vòng 2',s:'2X, 3V, 4X, 3X vào mũi nhọn, 4X, 3V, 2X, 1S',n:27,k:'2X trên cột 3 bính, tăng ở cả 3 mũi kép đôi, 3X trên 3 mũi kép đơn và 1X vào bính. Ở mũi nhọn móc 3X vào cùng một chân, rồi làm ngược lại cho bên kia.'},
+    {g:'Viền',r:1,ten:'Vòng 2',s:'2X, 3V, 4X, 3X vào mũi nhọn, 4X, 3V, 2X, 1S',n:27},
     {ten:'Giấu đầu len',k:'Cắt len chừa 10 cm, kéo qua vòng cuối. Luồn đầu len vào mặt sau 4 đến 5 mũi, quay ngược lại 2 mũi rồi cắt sát.'},
     {xong:1,ten:'Thành phẩm',k:'Xỏ khoen làm móc khoá, hoặc đính lên thiệp. Nếu mép cong, đắp khăn ẩm lên 10 phút cho phẳng.'}]},
 {id:'lot-ly',ten:'Lót ly viền vỏ sò',cap:'Dễ',gio:'45 phút',co:'khoảng 13 cm',mau:[C.vang,C.berry,C.teal,C.kem,C.berry],
  can:['Len cotton cỡ 4 (worsted), khoảng 20 g','Kim móc 5 mm','Kim khâu len, kéo'],mui:['mr','B','F','FV','S','vo-so'],
  v:tron('F',['12F','12FV','(1F, FV)*12','(2F, FV)*12','(1X, 2K, [5F], 2K)*8'],1),
- b:[{g:'Mặt tròn',r:0,ten:'Vòng 1',s:'12F',n:12,mr:1,k:'3B đầu tính là 1F, móc thêm 11F vào vòng tròn ma thuật. Rút chặt, khép bằng mũi trượt vào bính thứ ba.'},
-    {r:1,ten:'Vòng 2',s:'12FV',n:24,k:'3B, 1F vào cùng chân, rồi 2F vào mỗi mũi cho đến hết vòng. Khép vòng.'},
-    {r:2,ten:'Vòng 3',s:'(1F, FV)*12',n:36},{r:3,ten:'Vòng 4',s:'(2F, FV)*12',n:48,k:'Móc 2 mũi kép đơn rồi tăng kép 1 lần, lặp 12 lần. Trải ra bàn: miếng phải nằm phẳng. Mép dợn sóng là thừa mũi, mép cong lên là thiếu mũi.'},
-    {g:'Viền',r:4,ten:'Vòng 5',s:'(1X, 2K, [5F], 2K)*8',n:48,k:'1B, 1X, bỏ 2 mũi, 5F vào cùng một chân, bỏ 2 mũi. Lặp 8 lần thành 8 vỏ sò, khép vào mũi đơn đầu.'},
+ b:[{g:'Mặt tròn',r:0,ten:'Vòng 1',s:'12F',n:12,mr:1},
+    {r:1,ten:'Vòng 2',s:'12FV',n:24},
+    {r:2,ten:'Vòng 3',s:'(1F, FV)*12',n:36},{r:3,ten:'Vòng 4',s:'(2F, FV)*12',n:48,k:'Trải ra bàn: miếng phải nằm phẳng. Mép dợn sóng là thừa mũi, mép cong lên là thiếu mũi.'},
+    {g:'Viền',r:4,ten:'Vòng 5',s:'(1X, 2K, [5F], 2K)*8',n:48},
     {ten:'Giấu đầu len',k:'Luồn các đầu len vào mặt sau, đi theo mũi cùng màu để không lộ.'},
     {xong:1,ten:'Thành phẩm',k:'Chỉnh 8 vỏ sò cho đều, ghim lên khăn, phun ẩm và để khô.'}]},
 {id:'hoa',ten:'Hoa năm cánh và lá',cap:'Dễ',gio:'25 phút',co:'khoảng 5 cm',chart:'hoa',mau:[C.vang,C.kem,C.hong],phu:'la',
  can:['Len cotton cỡ 3: vàng, cam đất, xanh, mỗi màu khoảng 3 g','Kim móc 3 mm','Kẹp tóc hoặc ghim cài nếu muốn'],mui:['mr','X','B','S','T','F','E'],
- b:[{g:'Bông hoa',r:0,ten:'Vòng 1',s:'10X',n:10,mr:1,k:'Len vàng. 10X vào vòng tròn ma thuật, rút chặt, khép bằng mũi trượt.'},
-    {r:1,ten:'Vòng 2',s:'(3B, 1K, 1S)*5',tuDo:1,k:'3 bính, bỏ 1 mũi, trượt vào mũi kế. Làm 5 lần được 5 quai nhỏ.'},
-    {r:2,ten:'Vòng 3',s:'(1X, 1T, 3F, 1T, 1X)*5',n:35,tuDo:1,k:'Đổi sang len cam đất. Cả cụm 7 mũi móc vào một quai 3 bính. Mỗi quai thành một cánh.'},
-    {g:'Chiếc lá',la:0,ten:'Dây bính',s:'10B',n:10,tuDo:1,k:'Len xanh, lên 10 mũi bính, đừng siết chặt vì sẽ móc cả hai cạnh.'},
-    {la:1,ten:'Vòng quanh',s:'X, T, 2F, E, 2F, T, 3X, T, 2F, E, 2F, T, X',n:19,tuDo:1,k:'Bắt đầu từ bính thứ 2 tính từ kim. Đến bính cuối móc 3X để quay đầu, rồi móc tiếp cạnh bên kia. Khép bằng mũi trượt.'},
+ b:[{g:'Bông hoa',r:0,ten:'Vòng 1',s:'10X',n:10,mr:1,k:'Dùng len vàng.'},
+    {r:1,ten:'Vòng 2',s:'(3B, 1K, 1S)*5',tuDo:1},
+    {r:2,ten:'Vòng 3',s:'(1X, 1T, 3F, 1T, 1X)*5',n:35,tuDo:1,k:'Đổi sang len cam đất.'},
+    {g:'Chiếc lá',la:0,ten:'Dây bính',s:'10B',n:10,tuDo:1,k:'Dùng len xanh. Đừng siết chặt vì sẽ móc cả hai cạnh của dây.'},
+    {la:1,ten:'Vòng quanh',s:'X, T, 2F, E, 2F, T, 3X, T, 2F, E, 2F, T, X',n:19,tuDo:1},
     {g:'Ráp',ten:'Đính lá',k:'Đặt lá sau hoa, khâu 3 đến 4 mũi ở gốc lá. Giấu hết đầu len.'},
     {xong:1,ten:'Thành phẩm',k:'Khâu lên kẹp tóc, túi vải hoặc mũ. Làm ba bông khác màu xếp cạnh nhau rất xinh.'}]},
 {id:'granny',ten:'Ô granny cổ điển',cap:'Dễ',gio:'40 phút',co:'khoảng 10 cm một ô',chart:'granny',mau:[C.vang,C.berry,C.teal,C.kem],
  can:['Len cỡ 4 (worsted), bốn màu, khoảng 15 g một ô','Kim móc 5 mm','Kim khâu len, kéo'],mui:['mr','B','F','S'],
- b:[{g:'Ô vuông',r:0,ten:'Vòng 1',s:'(3F, 2B)*4',n:12,mr:1,tuDo:1,k:'3B đầu tính là 1F. Móc 4 cụm 3F vào vòng ma thuật, giữa các cụm là 2B. Hai bính này chính là góc.'},
-    {r:1,ten:'Vòng 2',s:'(3F, 2B, 3F, 1B)*4',n:24,tuDo:1,k:'Đổi màu. Móc (3F, 2B, 3F) vào mỗi góc, rồi 1B để sang góc kế.'},
-    {r:2,ten:'Vòng 3',s:'(3F, 2B, 3F, 1B, 3F, 1B)*4',n:36,tuDo:1,k:'Góc vẫn là (3F, 2B, 3F). Khe 1B giữa cạnh móc 3F.'},
-    {r:3,ten:'Vòng 4',s:'(3F, 2B, 3F, 1B, 3F, 1B, 3F, 1B)*4',n:48,tuDo:1,k:'Thêm một cụm ở mỗi cạnh. Muốn ô lớn hơn cứ tiếp tục như vậy.'},
+ b:[{g:'Ô vuông',r:0,ten:'Vòng 1',s:'(3F, 2B)*4',n:12,mr:1,tuDo:1},
+    {r:1,ten:'Vòng 2',s:'(3F, 2B, 3F, 1B)*4',n:24,tuDo:1,k:'Đổi màu ở vòng này.'},
+    {r:2,ten:'Vòng 3',s:'(3F, 2B, 3F, 1B, 3F, 1B)*4',n:36,tuDo:1},
+    {r:3,ten:'Vòng 4',s:'(3F, 2B, 3F, 1B, 3F, 1B, 3F, 1B)*4',n:48,tuDo:1,k:'Muốn ô lớn hơn cứ tiếp tục như vậy.'},
     {ten:'Giấu đầu len',k:'Mỗi lần đổi màu để lại hai đầu len. Giấu ngay sau mỗi vòng thì cuối cùng đỡ ngán.'},
     {xong:1,ten:'Thành phẩm',k:'Một ô làm lót ly. Móc 4 ô ghép lại được vỏ gối nhỏ, khoảng 35 đến 40 ô ghép thành chăn em bé. Ghép bằng mũi trượt qua chân sau cho đường nối phẳng.'}]},
 {id:'khan',ten:'Khăn vỏ sò',cap:'Vừa',gio:'8 đến 12 giờ',co:'khoảng 20 × 150 cm',chart:'vo-so',mau:[C.teal,C.teal,C.kem,C.teal,C.kem,C.teal],
  can:['Len mềm cỡ 4 (worsted), khoảng 200 g','Kim móc 5,5 mm','Thước dây, kim khâu len'],mui:['B','X','F','vo-so'],
- b:[{g:'Gấu khăn',r:0,ten:'Dây bính',s:'26B',n:26,tuDo:1,k:'Khăn thật lên 26B, cho 4 vỏ sò. Hình bên vẽ bản 3 vỏ sò cho dễ nhìn. Muốn rộng hơn thì cộng thêm từng 6 bính.'},
-    {r:1,ten:'Hàng 1',s:'25X',n:25,k:'Móc từ bính thứ 2 tính từ kim, mỗi bính 1 mũi đơn. Quay mặt.'},
-    {g:'Thân khăn',r:2,ten:'Hàng 2',s:'1X, (2K, [5F], 2K, 1X)*4',n:25,k:'1B, 1X vào mũi đầu. Bỏ 2 mũi, 5F vào cùng một chân, bỏ 2 mũi, 1X. Làm 4 lần. Quay mặt.'},
-    {r:3,ten:'Hàng 3',s:'[3F], (2K, 1X, 2K, [5F])*3, 2K, 1X, 2K, [3F]',n:25,k:'3B tính là 1F, thêm 2F vào cùng chân thành nửa vỏ sò. Ghim 1X vào mũi giữa của vỏ sò dưới, 5F vào mũi đơn kế. Cuối hàng là nửa vỏ sò 3F.'},
+ b:[{g:'Gấu khăn',r:0,ten:'Dây bính',s:'26B',n:26,tuDo:1,k:'Khăn thật có 4 vỏ sò một hàng. Hình bên vẽ bản 3 vỏ sò cho dễ nhìn. Muốn rộng hơn thì cộng thêm từng 6 bính.'},
+    {r:1,ten:'Hàng 1',s:'25X',n:25},
+    {g:'Thân khăn',r:2,ten:'Hàng 2',s:'1X, (2K, [5F], 2K, 1X)*4',n:25},
+    {r:3,ten:'Hàng 3',s:'[3F], (2K, 1X, 2K, [5F])*3, 2K, 1X, 2K, [3F]',n:25},
     {r:5,ten:'Lặp lại',k:'Lặp hàng 2 và hàng 3 cho đến khi khăn dài khoảng 150 cm, kết thúc ở hàng 2. Cứ 10 hàng đếm lại một lần: luôn là 25 mũi.'},
     {ten:'Giấu đầu len',k:'Luồn đầu len vào mép. Có thể thắt tua: cắt từng bó 4 sợi dài 20 cm, gập đôi rồi luồn qua mỗi vỏ sò ở hai đầu khăn.'},
     {xong:1,ten:'Thành phẩm',k:'Giặt tay, vắt trong khăn bông, trải phẳng cho khô. Khăn sẽ rủ mềm hơn hẳn sau lần giặt đầu.'}]},
@@ -178,9 +215,9 @@ LEN.mau=[
  can:['Len cotton cỡ 3: đỏ, xanh lá, một ít vàng, khoảng 10 g','Kim móc 2,5 mm','Bông nhồi, khoen móc khoá, kim khâu len'],mui:['mr','X','V','A','B','S','T'],
  bp:[{id:'qua',ten:'Quả dâu',mau:C.berry,len:1,v:['6X','(1X, V)*3','(2X, V)*3','(3X, V)*3','(4X, V)*3','(5X, V)*3','(6X, V)*3',lap(8,9,'24X'),'(2X, A)*6','(1X, A)*6','6A'],
    k:{0:'Bắt đầu từ chóp nhọn phía dưới. Móc xoắn ốc, không khép vòng.',7:'Dừng lại thêu hạt: dùng len vàng, mỗi hạt là một mũi ngắn cao 1 hàng, đặt so le.',9:'Nhồi bông, nhồi chặt tay hơn bạn nghĩ một chút.',10:'Nhồi nốt. Cắt len chừa 15 cm, luồn qua 6 mũi cuối rồi rút kín.'}}],
- cuoi:[{them:'la',g:'Cuống lá',ten:'Vòng 1',s:'6X',n:6,k:'Len xanh, 6X vào vòng tròn ma thuật, khép vòng.'},
-   {them:'la',ten:'Vòng 2',s:'(4B, 1S, 1X, 1T, 1S)*6',tuDo:1,k:'4 bính, từ bính thứ 2 tính từ kim móc lại 1S, 1X, 1T, rồi 1S vào mũi kế của vòng 1. Làm 6 lần được 6 lá.'},
-   {them:'quai',g:'Ráp',ten:'Quai treo',k:'Từ giữa lá móc 15B, trượt về lại giữa để làm quai. Khâu lá lên đỉnh quả dâu.'},
+ cuoi:[{them:'la',g:'Cuống lá',ten:'Vòng 1',s:'6X',n:6,mr:1,cach:CACH.la1,k:'Dùng len xanh.'},
+   {them:'la',ten:'Vòng 2',s:'(4B, 1S, 1X, 1T, 1S)*6',cach:CACH.la2},
+   {them:'quai',g:'Ráp',ten:'Quai treo',cach:['Từ giữa chùm lá, lên 15 {B}.','Móc 1 {S} vào lại chỗ vừa bắt đầu, dây bính thành quai tròn.','Cắt len chừa 15 cm, khâu chùm lá lên đỉnh quả dâu.']},
    {them:'quai',xong:1,ten:'Thành phẩm',k:'Gắn khoen vào quai. Làm ba quả to nhỏ khác nhau treo chung một khoen cũng đẹp.'}]},
 {id:'meo',ten:'Mèo Neko nhồi bông',cap:'Vừa',gio:'5 đến 7 giờ',co:'cao khoảng 8 cm',d3:1,
  can:['Len cotton sữa cỡ 3: cam khoảng 25 g, trắng khoảng 5 g','Kim móc 2,5 mm','Mắt thú 6 mm, chỉ thêu cam đất và nâu','Bông nhồi, đánh dấu mũi, kim khâu len'],mui:['mr','X','V','A'],
@@ -196,12 +233,12 @@ LEN.mau=[
    {them:'rap2',ten:'Khâu tai',k:'Đặt tai từ vòng 3 đến vòng 6 của đầu, hơi nghiêng ra ngoài. Ghim cả hai rồi nhìn thẳng mặt trước khi khâu.'},
    {them:'rap3',ten:'Khâu tay, chân, đuôi',k:'Tay ngay dưới cổ, chân hướng ra trước để mèo ngồi được, đuôi ở vòng 5 phía sau.'},
    {them:'rap4',ten:'Thêu mặt',k:'Mũi cam đất hình tam giác giữa hai mắt, thấp hơn một vòng. Miệng hình chữ w ngược, mỗi bên 2 sợi ria.'},
-   {them:'rap4',xong:1,ten:'Thành phẩm',k:'Xong một bé Neko ngồi được. Kéo hình để xem từ mọi phía. Đổi len đen, xám hoặc tam thể để ra cả đàn.'}]},
+   {them:'rap4',xong:1,ten:'Thành phẩm',k:'Xong một bé Neko ngồi được. Đổi len đen, xám hoặc tam thể để ra cả đàn.'}]},
 {id:'mu',ten:'Mũ tai bèo',cap:'Vừa',gio:'4 đến 6 giờ',co:'vòng đầu khoảng 51 cm',d3:1,
  can:['Len cotton cỡ 4 (worsted), khoảng 140 g','Kim móc 5 mm','Đánh dấu mũi, thước dây, kim khâu len'],mui:['mr','B','F','FV','X','S'],
  bp:[{id:'mu',ten:'Mũ',mau:C.lam,F:1,v:['12F','12FV','(1F, FV)*12','(2F, FV)*12','(3F, FV)*12','(4F, FV)*12',lap(7,13,'72F'),'(5F, FV)*12',lap(15,15,'84F'),'(6F, FV)*12',{a:17,b:17,s:'96X'}],
    sec:{0:'Đỉnh mũ',6:'Thân mũ',7:'Vành mũ'},
-   k:{0:'Mỗi vòng mở bằng 3B (tính là 1F) và khép bằng mũi trượt.',5:'Đo đường kính: khoảng 16 cm là vừa vòng đầu 51 đến 54 cm. Cần rộng hơn, khoảng 55 cm, thì giữ nguyên số mũi và đổi sang kim 5,5 mm.',6:'Bảy vòng thẳng. Đội thử: mép phải chạm khoảng giữa trán.',7:'Bắt đầu xoè vành.',10:'Một vòng mũi đơn cho vành đứng dáng.'}}],
+   k:{5:'Đo đường kính: khoảng 16 cm là vừa vòng đầu 51 đến 54 cm. Cần rộng hơn, khoảng 55 cm, thì giữ nguyên số mũi và đổi sang kim 5,5 mm.',6:'Bảy vòng thẳng. Đội thử: mép phải chạm khoảng giữa trán.',7:'Bắt đầu xoè vành.',10:'Một vòng mũi đơn cho vành đứng dáng.'}}],
  cuoi:[{them:'mu',g:'Hoàn thiện',ten:'Giấu đầu len',k:'Luồn đầu len vào mặt trong. Muốn vành cứng hơn thì móc thêm một vòng mũi trượt quanh mép.'},
    {them:'mu',xong:1,ten:'Thành phẩm',k:'Đính bông hoa năm cánh lên một bên là có ngay chiếc mũ riêng. Trước khi móc, nên móc thử miếng 10 cm: 14 mũi kép đơn là đúng cỡ.'}]}
 ];
@@ -210,6 +247,9 @@ for(const m of LEN.mau)if(m.d3){m.b=[];for(const p of m.bp){p.rows=[];let r=0;p.
     m.b.push({g:i?p.sec&&p.sec[i]:p.sec?p.sec[0]:p.ten,bp:p.id,den:r,ten:o.a===o.b?`Vòng ${o.a}`:`Vòng ${o.a} đến ${o.b}`,s:o.s,n:LEN.dem(o.s)[1],mr:!i,k:p.k[i],lap:o.b-o.a+1})})}
   m.b.push(...m.cuoi)}else if(!m.v)m.v=LEN.chart.find(c=>c.id===m.chart).v;
 LEN.laV=la();
+// Gắn lời từng bước vào các vòng của mẫu
+for(const m of LEN.mau)for(const b of m.b){if(b.cach||!b.s)continue;
+  b.cach=b.bp?null:b.la!=null?CACH.la[b.la]:m.id==='lot-ly'?(b.r===4?CACH.vien:LEN.cach(b.s,b.r,1)):CACH[m.id][b.r]}
 
 /* ---------- ảnh chụp đồ móc thật ---------- */
 // Ảnh miễn phí trên Pexels và Unsplash, đã cắt lại. ghi: chỗ khác với chart hoặc mẫu trong trang

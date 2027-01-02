@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}th{text
 .hoc{display:grid;gap:22px}@media(min-width:900px){.hoc{grid-template-columns:1.15fr 1fr;gap:44px;align-items:start}}
 /* chart in: mỗi vòng một màu */
 html{--k0:#0b7078;--k1:#cc4f08;--k2:#1a2325;--k3:#2b62b8}html.dark{--k0:#5cc6c8;--k1:#ffa05c;--k2:#edf1f0;--k3:#8fb6f7}
-.in .net{stroke-width:1.700}.in .moi{stroke-width:2.300}.in .k0{--net:var(--k0);--do:var(--k0)}.in .k1{--net:var(--k1);--do:var(--k1)}.in .k2{--net:var(--k2);--do:var(--k2)}.in .k3{--net:var(--k3);--do:var(--k3)}html.dark .in .k0{--do:var(--k0)}html.dark .in .k1{--do:var(--k1)}html.dark .in .k2{--do:var(--k2)}html.dark .in .k3{--do:var(--k3)}.in .cho{opacity:.16}
+.in .net{stroke-width:1.700}.in .moi{stroke-width:2.300}.in .k0{--net:var(--k0);--do:var(--k0)}.in .k1{--net:var(--k1);--do:var(--k1)}.in .k2{--net:var(--k2);--do:var(--k2)}.in .k3{--net:var(--k3);--do:var(--k3)}html.dark .in .k0{--do:var(--k0)}html.dark .in .k1{--do:var(--k1)}html.dark .in .k2{--do:var(--k2)}html.dark .in .k3{--do:var(--k3)}.cho{opacity:.16}
 #c-moc{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:6px}#c-moc button{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 7px;border:0;border-radius:4px;background:none;font-weight:600;font-size:14px}#c-moc i{width:14px;height:14px;border-radius:50%;background:var(--k)}#c-moc [aria-pressed=true]{background:var(--phu)}
 .khung{border-radius:6px;background:var(--giay);color:var(--chu);padding:12px;overflow:hidden}.man{position:relative}.man svg{width:100%;height:auto;max-height:420px;margin-top:30px}.nguoc .man svg{transform:scaleX(-1)}.nguoc text{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}.man text{text-anchor:middle;font:600 15px 'Inter Tight',sans-serif;fill:var(--chu)}.man .dem{position:absolute;right:4px;top:-30px;padding:3px 12px;border-radius:16px;background:var(--phu);font-size:15px;font-variant-numeric:tabular-nums}.man .dem:empty{display:none}
 .dieu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dieu .b{padding:4px 6px}.dieu [aria-pressed=true]{background:var(--chu);color:var(--nen);border-color:var(--chu)}.mau-soi{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px}.mau-soi i{width:22px;height:8px;border-radius:4px;background:#1f8a8a}.mau-soi i+i,.mau-soi i:last-of-type{background:#d6336c;margin-left:10px}
@@ -65,3 +65,12 @@ footer{padding:26px max(16px,calc((100vw - 1180px)/2)) 34px;background:var(--hat
 .brand.ve{letter-spacing:0;min-height:44px;display:flex;align-items:center;gap:6px}
 
 .khung,.chip button{--nhanChu:#ad470a}html.dark .khung{--nhanChu:#ffa566}
+
+/* lời từng bước và chạm vào ký hiệu */
+.lam-theo{margin:12px 0 0!important;padding:0;list-style:none;counter-reset:b}.lam-theo li{line-height:1.6}.xanh .lam-theo li::before{border-color:#ffffff66}
+.mk{display:inline-flex;align-items:center;gap:3px;min-height:28px;margin:1px 0;padding:0 7px 0 3px;border:0;border-radius:4px;background:var(--mat);color:var(--chu);font-weight:600;line-height:1.2;vertical-align:middle}.mk svg{width:22px;height:26px;flex:none;--net:currentColor}.mk .net{stroke-width:2}.mk:not(:has(svg)){padding-left:7px}
+.xanh .mk{background:#ffffff1f;color:#fff;--net:#fff}
+#c-cham,#b-chu{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;min-height:32px;margin:6px auto 0;font-size:14px;color:var(--mo);text-align:center}#c-cham .mk,#b-chu .mk{background:var(--phu);color:var(--chu)}#c-cham:empty{display:none}
+#c-hinh svg,.hai-hinh svg{cursor:pointer}.cham{stroke:var(--chu);stroke-width:4}.cham .dac{fill:var(--chu)}
+.so{font-weight:600}.tat{font-size:14px;color:var(--mo)}.xanh .tat{color:#c9dcdd}#c-dong:empty{display:none}
+.chu-giai .nhan{width:100%;font-size:14px;min-height:0}.chu-giai button,.cach button{display:flex;align-items:center;gap:4px}.chu-giai button{min-height:44px;padding:4px 14px 4px 8px;border:0;border-radius:6px;background:#ffffff1f;color:#fff;font-weight:600;font-size:15px}.cach svg{width:28px;height:24px}.chu-giai:has(button){gap:8px}
