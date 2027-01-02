@@ -45,7 +45,7 @@ function veCrypto(){
   var c=D.crypto,b=hop.cr,m=c.rows.filter(function(r){return r.tt==='mua'||r.tt==='tham'}),w=c.rows.filter(function(r){return r.tt==='cho'}),x=c.rows.filter(function(r){return r.ma==='BTC'})[0],KY=['trước 2021','2021-2023','từ 2024'];
   var ten=function(a){return a.map(function(r){return E(r.ma)}).join(', ')};
   b.innerHTML='<div class="gd-top">'+H.van(96,8,18)+'<h2>'+(m.length?(c.manh?'Có điểm mua: ':'Chỉ nên mua thăm dò: ')+ten(m):w.length?'Chưa mua, đang chờ '+ten(w):'Crypto đang giảm, chưa nên mua')+'</h2><div class="cv-so" id="cv-btc"></div><p class="sub">Giá Bitcoin, đang '+(c.manh?'trên':'dưới')+' trung bình 50 ngày là '+u(x.ma50)+'.</p><p class="sub" id="cv-luc-cr" role="status">Đang lấy giá mới…</p></div>'+
-    '<div class="gd-sau"><h2>Cần biết ở Việt Nam</h2><ul>'+ds(c.chung,0)+ds(c.chung,-1)+ds(c.chung,1)+'</ul></div><div class="gd-sau"><h2>Lịch sắp tới</h2><dl class="cv-lich">'+c.lich.map(function(a){return'<div><dt>'+E(a[0])+'</dt><dd>'+E(a[1])+'</dd></div>'}).join('')+'</dl><p class="sub">Nguồn: '+src(c.nlich)+'</p></div>'+
+    '<div class="gd-sau" id="cv-tm"></div><div class="gd-sau"><h2>Cần biết ở Việt Nam</h2><ul>'+ds(c.chung,0)+ds(c.chung,-1)+ds(c.chung,1)+'</ul></div><div class="gd-sau"><h2>Lịch sắp tới</h2><dl class="cv-lich">'+c.lich.map(function(a){return'<div><dt>'+E(a[0])+'</dt><dd>'+E(a[1])+'</dd></div>'}).join('')+'</dl><p class="sub">Nguồn: '+src(c.nlich)+'</p></div>'+
     '<div class="gd-sau"><h2>Từng đồng</h2><div class="cv-ds">'+c.rows.map(the).join('')+'</div></div>'+
     '<div class="gd-sau"><h2>Tín hiệu này từng đúng bao nhiêu?</h2><table><tr><th>Cách mua</th><th>Số lệnh</th><th>Có lời</th><th>Lãi TB</th></tr>'+[['vuot','Vượt đỉnh 60 ngày'],['hoi','Hồi về trung bình 20 ngày'],['nen','Mua bất kỳ lúc nào']].map(function(a){return[2,1,0].map(function(i){var s=c.bt[a[0]][i];return'<tr><td>'+a[1]+', '+KY[i]+'</td><td>'+n(s.n)+'</td><td>'+(s.n?n(s.win,1)+'%':'')+'</td><td>'+(s.n?pc(s.avg):'')+'</td></tr>'}).join('')}).join('')+'</table><p class="sub">Thử trên '+c.sodong+' đồng lớn còn tồn tại tới nay, đã trừ phí và thuế ước tính 0,1% mỗi loại. Các đồng đã sập không có trong mẫu nên lãi thật thấp hơn. Đa số lệnh vẫn lỗ, lãi đến từ vài lệnh thắng rất lớn.</p><p>Khoảng giá dự báo đúng '+n(c.phu)+'% số lần khi thử từ 2024. Hướng tăng giảm thì không đoán được: từ 2024, sau 20 ngày giá tăng '+n(c.tang)+'% số lần.</p><p class="sub">Crypto có thể giảm vài chục phần trăm trong vài tuần. Phân tích chạy lúc '+E(D.luc)+', giá ngày từ Yahoo.</p></div>';
   [].forEach.call(b.querySelectorAll('[data-von]'),function(e){
@@ -95,6 +95,7 @@ function laNen(){
 }
 function hien(){return!document.hidden&&((hop.cr&&hop.cr.offsetParent)||(hop.va&&hop.va.offsetParent))}
 function capNhat(){
+  var tm=document.getElementById('cv-tm');if(tm&&window.TangManh)window.TangManh.open(tm);
   clearTimeout(hen);if(!D||!hien()||chay)return;chay=true;
   laGia().then(function(o){gia=o;lan=Date.now();D.crypto.rows.forEach(function(r){if(o[r.ma]){r.gia=o[r.ma][0];r.doi=o[r.ma][1]}});songCrypto();songVang();noi(true);laNen()},function(){noi(false)}).then(function(){chay=false;hen=setTimeout(capNhat,20000)});
 }
