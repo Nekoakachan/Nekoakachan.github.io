@@ -1,0 +1,23 @@
+/* Màu riêng của khu nhạc: đỏ rượu vang là màu chính, vàng đồng là màu nhấn. Nạp sau cùng.
+   html.music được đặt sẵn ở các trang nhạc, riêng index.html thì bật khi lật sang khu nhạc */
+html.music{--ruou:#6b1238;--ruou2:#530c2a;--vang:#ffc93c;--bg:#fbf6f8;--panel:#fff;--p2:#f4eaee;--hi:#fff;--line:#e6d6dd;--muted:#6f5661;--ink:#24101a;--well:#f2e5ea;--t:60,10,35;--acc:#8a1740;--cyan:#8a1740;--pink:#a81e50;--sun:#24101a;--pri:linear-gradient(#a81e50,#7d143b);--prit:#fff;--btn:#8a1740;--edge:#dcc8d1;--bar:#fffffff0;
+--up:0 0 0 1px #4a0b2614,0 1px 2px #4a0b2614,0 12px 22px -10px #4a0b2640;--in:inset 0 1px 3px #4a0b262b,0 1px 0 #fff;--face:linear-gradient(#fff,#fdf9fb);--wall:linear-gradient(#0000,#0000);--glow:#0000;--glow0:#0000;
+--khuong:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cg stroke='%23fff' stroke-opacity='.075' stroke-width='1.500' fill='none'%3E%3Cpath d='M0 30H240M0 42H240M0 54H240M0 66H240M0 78H240M62 74V40M152 50V84M206 61V28M206 28q12 6 8 18'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.075'%3E%3Cellipse cx='55' cy='75' rx='8' ry='6' transform='rotate(-20 55 75)'/%3E%3Cellipse cx='159' cy='49' rx='8' ry='6' transform='rotate(-20 159 49)'/%3E%3Cellipse cx='199' cy='62' rx='8' ry='6' transform='rotate(-20 199 62)'/%3E%3C/g%3E%3C/svg%3E")}
+html.music.dark{--ruou:#5a0f30;--ruou2:#430a23;--bg:#180b12;--panel:#2a1520;--p2:#351b29;--hi:#5d2340;--line:#553240;--muted:#c3aab4;--ink:#f8eff2;--well:#0e0509;--t:255,255,255;--acc:#ffc93c;--cyan:#ffc93c;--pink:#ffc93c;--sun:#f8eff2;--pri:linear-gradient(#ffd660,#f0b021);--prit:#2a0c18;--btn:#a81e50;--edge:#000;--bar:#2a1520f2;
+--up:inset 0 1px 0 #ffffff1a,0 0 0 1px #0004,0 2px 3px #0007,0 14px 26px -10px #000c;--in:inset 0 2px 5px #000a,0 1px 0 #ffffff14;--face:linear-gradient(170deg,#472337,#2d1622 62%);--hov:linear-gradient(170deg,#56293f,#361a29 62%)}
+/* phần đầu trang: nền rượu vang, chữ trắng, chi tiết vàng */
+html.music :is(body>header,.khu3,.res,.san,#music .mtop){--ink:#fff;--muted:#efcfda;--acc:#ffc93c;--pink:#ffc93c;--sun:#ffc93c;--bg:#2f0919;--well:#1f0410;--line:#ffffff2e;--prit:#2a0c18;--t:255,255,255;--panel:#ffffff1f;--face:linear-gradient(#ffffff26,#ffffff14);--hi:#ffc93c;--up:inset 0 0 0 1px #ffffff2b;color:#fff}
+html.music body>header{background:var(--ruou)}html.music body>header a{color:#ffc93c}html.music .theme{color:#fff!important}
+html.music .khu3{max-width:none;margin:0;padding:4px var(--g) 12px;border-radius:0;background:var(--ruou);box-shadow:none}html.music .khu3 a{color:#f4dbe4;background:#ffffff14}html.music .khu3 a[aria-current]{background:#ffc93c;color:#2a0c18;box-shadow:none}@media(min-width:800px){html.music .khu3{grid-template-columns:repeat(3,150px)}}
+html.music .res,html.music .in.san{background:var(--khuong) 50% 0/240px 120px,var(--ruou)}html.music .in.san{display:flow-root;padding-bottom:18px}
+html.music .chon summary{background:#ffc93c;color:#2a0c18;box-shadow:0 3px 10px #0005}html.music .chon summary::after{border-color:#2a0c18}
+html.music #notes .r small{color:inherit}
+/* trang khu nhạc trong index.html */
+html.music #music{background:var(--bg)}html.music #music .mtop{background:var(--khuong) 50% 0/240px 120px,var(--ruou)!important}html.music #music .mtop h1,html.music #music .mbar .brand{color:#fff!important}html.music #music .mtop p{color:#efcfda!important}
+html.music .mbar .khu{background:#ffffff24!important}html.music .mbar .khu :is(a,button):not([aria-pressed=true]){color:#f4dbe4!important}html.music .mbar .khu button[aria-pressed=true]{background:#fff;color:#6b1238}
+html.music #music .san{background:linear-gradient(var(--ruou),var(--ruou2));border-bottom:4px solid #ffc93c}html.music #music #khac:not(.tr){background:linear-gradient(var(--ruou),#1d0410 56px)}
+html.music #music .now b{color:var(--acc)}html.music #music .now #m-next{background:var(--pri);color:var(--prit)}html.music #music .doors h2{color:var(--acc)}
+html.music #music .doors h2+a{background:var(--ruou);color:#fff}html.music #music .doors h2+a small{color:#f1d3dd}
+html.music #music :focus-visible{outline-color:var(--pink)}html.music .mtop :focus-visible{outline-color:#ffc93c!important}
+/* cần đàn: nốt trong hợp âm màu vàng, nốt gốc màu trắng */
+html.music .res #name{color:#ffc93c}html.music #neck{--pink:#ffc93c;--cyan:#ffc93c;--acc:#ffc93c;--sun:#fff}html.music #neck .on span{color:#24101a}html.music input[type=range]{accent-color:var(--pink)!important}html.music.dark :is(.card,.b) svg text[fill="#fff"]{fill:#2a0c18}

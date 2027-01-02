@@ -35,7 +35,7 @@ function theDao(root,t){const up=t.degs.map(d=>({1:0,2:2,3:4,4:5,5:7,6:9,7:11,9:
   for(let k=0;k<up.length;k++){const m=up.slice(k).concat(up.slice(0,k).map(x=>x+12)).map(x=>x+base),f=fing(up.length);o.push({ten:k?'Đảo '+k:'Thế gốc',midi:m.map(x=>m[0]>=67&&k?x-12:x),ngon:f&&f[k]})}return o}
 /* hình bàn phím nhỏ, tô các phím của thế */
 function hinhPhim(midi,root,ngon){const a=Math.floor(Math.min(...midi)/12)*12,b=Math.max(a+23,Math.ceil((Math.max(...midi)+1)/12)*12-1),w=12,set=new Set(midi);let x=0,t='',d='';
-  for(let m=a;m<=b;m++){const on=set.has(m),k=midi.indexOf(m),c=on?(mod(m)==root?'#15171d':'#2b5fa5'):'';if(DEN.has(mod(m)))d+=`<rect x="${x-3.700}" y="1" width="7.400" height="31" fill="${c||'#1b2130'}" stroke="#1b2130"/>`+(on?`<circle cx="${x}" cy="25" r="2.600" fill="#fff"/>`:'');else{t+=`<rect x="${x}" y="1" width="${w}" height="50" fill="${c||'#fff'}" stroke="#8a93a5" stroke-width=".8"/>`+(on?`<circle cx="${x+w/2}" cy="43" r="3" fill="var(--panel)"/>`:'');x+=w}}
+  for(let m=a;m<=b;m++){const on=set.has(m),k=midi.indexOf(m),c=on?(mod(m)==root?'#15171d':'#a81e50'):'';if(DEN.has(mod(m)))d+=`<rect x="${x-3.700}" y="1" width="7.400" height="31" fill="${c||'#1b2130'}" stroke="#1b2130"/>`+(on?`<circle cx="${x}" cy="25" r="2.600" fill="#fff"/>`:'');else{t+=`<rect x="${x}" y="1" width="${w}" height="50" fill="${c||'#fff'}" stroke="#8a93a5" stroke-width=".8"/>`+(on?`<circle cx="${x+w/2}" cy="43" r="3" fill="var(--panel)"/>`:'');x+=w}}
   return`<svg viewBox="-1 0 ${x+2} 52" aria-hidden="true">${t}${d}</svg>`}
 
 // ===== Tiếng =====
@@ -100,10 +100,10 @@ function ketQua(el,l,mid,goiY){const c=l[0];el.querySelector('#name').textConten
   el.querySelector('#alt').innerHTML=l.length>1?'Cũng có thể gọi là '+l.slice(1,4).map(x=>`<b>${esc(x.name)}</b>`).join(', '):''}
 // bộ trống nhìn từ trên xuống, viewBox 0 0 400 330
 function boTrong(){const la=(k,x,y,r,t)=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#dong)" stroke="#8a6a1f"/>${[.82,.62,.42].map(q=>`<circle cx="${x}" cy="${y}" r="${r*q}" fill="none" stroke="#8a6a1f" stroke-opacity=".35"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r*.2}" fill="#e9c766" stroke="#8a6a1f" stroke-opacity=".6"/><circle class="l" cx="${x}" cy="${y}" r="${r}" fill="#fff"/></g><text x="${x}" y="${y+r*.72}" fill="#2b1d00">${t}</text></g>`;
-const mat=(k,x,y,r,t,vo='#1d4680')=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="${vo}"/><circle cx="${x}" cy="${y}" r="${r-7}" fill="url(#da)" stroke="#aeb6c4"/><circle class="l" cx="${x}" cy="${y}" r="${r-7}" fill="#6db6f7"/></g><text x="${x}" y="${y+5}" fill="#15171d">${t}</text></g>`;
+const mat=(k,x,y,r,t,vo='#2f0919')=>`<g data-k="${k}"><g class="p"><circle cx="${x}" cy="${y}" r="${r}" fill="${vo}"/><circle cx="${x}" cy="${y}" r="${r-7}" fill="url(#da)" stroke="#aeb6c4"/><circle class="l" cx="${x}" cy="${y}" r="${r-7}" fill="#ffc93c"/></g><text x="${x}" y="${y+5}" fill="#15171d">${t}</text></g>`;
 return `<defs><radialGradient id="dong"><stop stop-color="#f3d98a"/><stop offset=".55" stop-color="#d9b04c"/><stop offset="1" stop-color="#c2953a"/></radialGradient><radialGradient id="da"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3e7ee"/></radialGradient></defs>`
 +mat('kick',205,262,62,'Kick')+mat('tom1',158,112,42,'Tom 1')+mat('tom2',248,112,45,'Tom 2')+mat('tom3',330,206,58,'Tom đứng')
-+`<g data-k="rim"><circle cx="102" cy="200" r="54" fill="#c9d0db" stroke="#7d8799"/><circle class="l" cx="102" cy="200" r="54" fill="#6db6f7"/></g>`+mat('snare',102,200,46,'Snare','#8a93a5')
++`<g data-k="rim"><circle cx="102" cy="200" r="54" fill="#c9d0db" stroke="#7d8799"/><circle class="l" cx="102" cy="200" r="54" fill="#ffc93c"/></g>`+mat('snare',102,200,46,'Snare','#8a93a5')
 +la('crash',76,58,52,'Crash')+la('ride',336,64,58,'Ride')+la('hat',40,140,36,'Hi-hat')+la('mo',38,284,34,'Hat mở')}
 const api={LEN,goiTen,theUke,hinhUke,ngon,theDao,hinhPhim,DEN,piano,pianoBuf,trong,boTrong,TRONG,DIEU,thuVien,ketQua,QUEN,esc};
 if(node)module.exports=api;else window.NhacCu=api;
