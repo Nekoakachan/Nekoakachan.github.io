@@ -33,16 +33,16 @@ function attach(frame,opt={}){
   if(!document.getElementById('tap-css')){const s=document.createElement('style');s.id='tap-css';s.textContent=css;document.head.append(s)}
   const box=document.createElement('div');box.className='tap off';box.setAttribute('role','group');box.setAttribute('aria-label','Điều khiển tập trick');
   box.innerHTML=`<div class="tap-line"><span class="n">0:00.00</span><div class="tap-track" role="slider" tabindex="0" aria-label="Thời điểm"><div class="tap-fill"></div><div class="tap-dot"></div></div><span class="e">0:00.00</span></div>
-<div class="tap-jog" aria-label="Vuốt để rà từng khung hình"><div class="tap-ticks"></div></div>
+<div class="tap-jog" aria-label="Vuốt để xem từng khung hình"><div class="tap-ticks"></div></div>
 <div class="tap-row"><button class="tap-f hb" type="button" aria-label="Lùi nửa giây">−0.5</button><button class="tap-f bk" type="button" aria-label="Lùi một khung hình">${svg('back')}</button><button class="tap-play" type="button" aria-label="Phát">${svg('play')}</button><button class="tap-f fw" type="button" aria-label="Tới một khung hình">${svg('fwd')}</button><button class="tap-f hf" type="button" aria-label="Tới nửa giây">+0.5</button></div>
-<div class="tap-tools"><button class="tap-t mr" type="button" aria-pressed="false">${svg('flip')}<span>Lật gương</span></button><button class="tap-t rt" type="button" aria-expanded="false">${svg('speed')}<b>1×</b></button>${opt.noLink?'':`<button class="tap-t lk" type="button" aria-expanded="false">${svg('link')}<span>Dán link</span></button>`}</div>
+<div class="tap-tools"><button class="tap-t mr" type="button" aria-pressed="false">${svg('flip')}<span>Lật hình</span></button><button class="tap-t rt" type="button" aria-expanded="false">${svg('speed')}<b>1×</b></button>${opt.noLink?'':`<button class="tap-t lk" type="button" aria-expanded="false">${svg('link')}<span>Dán link</span></button>`}</div>
 <div class="tap-rates">${RATES.map(r=>`<button type="button" data-r="${r}">${r}×</button>`).join('')}</div><form class="tap-link"><input type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube khác" aria-label="Link YouTube khác"><button type="submit">Mở</button></form><div class="tap-tip" role="status"></div>`;
   // thu gọn sẵn cho đỡ chiếm chỗ, mở một lần thì lần sau vẫn mở. Trang Tập theo video luôn mở
   if(!opt.noLink){let o=false;try{o=localStorage.getItem('neko-tap')==='mo'}catch(e){}
-    const m=document.createElement('button');m.type='button';m.className='tap-more';const put=()=>{box.classList.toggle('mini',!o);m.setAttribute('aria-expanded',o);m.innerHTML=svg('speed')+'<span>'+(o?'Thu gọn':'Tập chậm, lật gương, rà từng khung')+'</span><i>'+(o?'−':'+')+'</i>'};
+    const m=document.createElement('button');m.type='button';m.className='tap-more';const put=()=>{box.classList.toggle('mini',!o);m.setAttribute('aria-expanded',o);m.innerHTML=svg('speed')+'<span>Công cụ luyện tập<small>Tốc độ, lật hình, từng khung hình</small></span><i>'+(o?'−':'+')+'</i>'};
     m.onclick=()=>{o=!o;put();try{localStorage.setItem('neko-tap',o?'mo':'gon')}catch(e){}};box.prepend(m);put()}
   const hold_=opt.after||frame.closest('.video-player,.playlist-frame')||frame,nx=hold_.nextElementSibling;(nx&&nx.matches('h2.playing-title,h3[id$="vtitle"]')?nx:hold_).after(box);
-  const $=s=>box.querySelector(s),TIP='Vuốt dải vạch để rà từng khung hình',tipEl=$('.tap-tip');let p=null,ready=false,pend=null,dur=0,rate=1,state=-1,hold=0,lv=0,la=0,cur=0,tt=0,sent=0,queued=0,busy=false,sim=0,hush=false;
+  const $=s=>box.querySelector(s),TIP='Vuốt thanh vạch để xem từng khung hình',tipEl=$('.tap-tip');let p=null,ready=false,pend=null,dur=0,rate=1,state=-1,hold=0,lv=0,la=0,cur=0,tt=0,sent=0,queued=0,busy=false,sim=0,hush=false;
   const tip=(t,ms)=>{clearTimeout(tt);tipEl.textContent=t;if(ms)tt=setTimeout(()=>tip(TIP),ms)};tip(TIP);
   const view=()=>[0,dur||1];
   // YouTube chỉ báo giờ vài lần mỗi giây, nên tự nội suy giữa hai lần báo

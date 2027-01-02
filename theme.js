@@ -1,5 +1,5 @@
-// Nền trắng ấm là mặc định, người xem bấm nút để sang nền đen. Nạp trong <head> để không chớp màu.
-(()=>{const H=document.documentElement,K='neko-nen',C={light:'#f6f2eb',dark:'#22252e'};
+// Nền trắng là mặc định, người xem bấm nút để sang nền đen. Nạp trong <head> để không chớp màu.
+(()=>{const H=document.documentElement,K='neko-nen',C={light:'#ffffff',dark:'#22252e'};
 const meta=document.createElement('meta');meta.name='theme-color';document.head.append(meta);
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400l1.400-1.400M17 7l1.400-1.400"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>';
 const isDark=()=>H.classList.contains('dark');

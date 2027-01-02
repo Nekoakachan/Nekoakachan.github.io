@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="./theme.js?v=1"></script>
+<script src="./theme.js?v=2"></script>
 <title>Tập theo video - Neko</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
@@ -8,12 +8,12 @@
 form{display:flex;gap:6px;padding:6px;background:var(--panel);border:1px solid rgba(var(--t),0.12);border-radius:16px}form:focus-within{border-color:var(--acc)}input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font-size:16px;padding:10px 12px}form button{border:0;border-radius:11px;background:#ff4f9f;color:var(--ink);font:700 15px 'Inter Tight',system-ui,sans-serif;padding:0 20px;min-height:44px;cursor:pointer}
 #err{color:var(--ink);font-size:14px;line-height:20px;min-height:20px;margin:8px 4px}
 .video-player{display:none;width:100%;max-width:max(320px,calc(56vh * 16 / 9));aspect-ratio:16/9;margin:0 auto 12px;background:#000;border-radius:18px;overflow:hidden}.video-player.tall{aspect-ratio:9/16;max-width:min(100%,calc(58vh * 9 / 16))}.video-player iframe{width:100%;height:100%;border:0;display:block}.tap{display:none}.go .video-player,.go .tap{display:block}
-</style><link rel="stylesheet" href="./neko.css?v=4"></head><body><main id="m">
-<a href="./">← Trang chủ</a><button class="theme" type="button" data-theme-btn></button><h1>Tập theo video</h1><p>Dán link YouTube bất kỳ để xem siêu chậm, rà từng khung hình và lật gương.</p>
+</style><link rel="stylesheet" href="./neko.css?v=5"></head><body><main id="m">
+<a href="./">← Trang chủ</a><button class="theme" type="button" data-theme-btn></button><h1>Tập theo video</h1><p>Dán link YouTube bất kỳ để xem chậm, xem từng khung hình và lật hình.</p>
 <form id="f"><input id="url" type="text" inputmode="url" autocomplete="off" placeholder="Dán link YouTube" aria-label="Link YouTube"><button>Mở</button></form><div id="err" role="status"></div>
 <div id="thu"><p>Chưa có link? Thử ngay:</p><div><button type="button" data-v="UTQ4OiArfbI"><img alt="" loading="lazy" src="https://img.youtube.com/vi/UTQ4OiArfbI/hqdefault.jpg"><b>ThumbAround</b></button><button type="button" data-v="nBqOjN72uUA"><img alt="" loading="lazy" src="https://img.youtube.com/vi/nBqOjN72uUA/hqdefault.jpg"><b>Charge</b></button><button type="button" data-v="hNhrnq2qGNU"><img alt="" loading="lazy" src="https://img.youtube.com/vi/hNhrnq2qGNU/hqdefault.jpg"><b>Sonic</b></button></div></div>
 <div class="video-player" id="box"><iframe id="v" title="Video đang tập" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-</main><script src="./tap.js?v=5"></script><script>
+</main><script src="./tap.js?v=6"></script><script>
 const $=s=>document.getElementById(s),idOf=Tap.linkId;let t=null;
 function open_(id,tall){$('err').textContent='';$('m').classList.add('go');$('box').classList.toggle('tall',!!tall);if(!t){$('v').setAttribute('src',Tap.embed(id));t=Tap.attach($('v'),{noLink:true,onError:m=>{$('err').textContent=m+', bạn thử video khác nhé.'}})}else t.load(id)}
 $('f').onsubmit=e=>{e.preventDefault();const s=$('url').value,id=idOf(s);if(!id){$('err').textContent=Tap.linkWhy(s)+', bạn kiểm tra lại nhé.';return}$('url').blur();open_(id,/\/shorts\//.test(s))};

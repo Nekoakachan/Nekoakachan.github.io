@@ -1,9 +1,9 @@
-/* Giao diện chung, hai bộ màu: trắng ấm màu gỗ (mặc định) và đen (html.dark, do theme.js đặt).
+/* Giao diện chung, hai bộ màu: trắng nhấn hồng (mặc định) và đen (html.dark, do theme.js đặt).
    Góc bo nhỏ, khối nổi có bóng đổ. Nạp sau cùng nên đè lên kiểu cũ trong từng trang. */
-html{color-scheme:light;--r:6px;--bg:#f3efe8;--panel:#fffdf9;--p2:#f0e9dd;--hi:#fffefb;--line:#ddd4c6;--muted:#6b6055;--ink:#2a1f17;--well:#e9e2d6;--t:60,35,15;
---acc:#8f4f22;--cyan:#8f4f22;--pink:#a4501f;--sun:#2a1f17;--pri:linear-gradient(#5a3422,#3d2115);--prit:#fff8ef;--btn:#8f4f22;--edge:#d8cebf;--bar:#f6f2ebe0;
---up:0 0 0 1px #5a30181a,0 1px 2px #5a30181f,0 12px 20px -10px #5a30184d;--in:inset 0 1px 3px #5a301830,0 1px 0 #fff;
---face:linear-gradient(#fffefb,#faf6ee);--hov:linear-gradient(#fff,#fffdf8);--wall:linear-gradient(#f6f2eb,#f3efe8 700px);--glow:#fffdf8;--glow0:#fffdf800;--penshadow:drop-shadow(0 10px 9px #2b1a1038) drop-shadow(0 0 1px #0009)}
+html{color-scheme:light;--r:6px;--bg:#f4f5f7;--panel:#fff;--p2:#eceef2;--hi:#fff;--line:#d9dce3;--muted:#5d6270;--ink:#15171d;--well:#e9ebf0;--t:15,23,42;
+--acc:#c21f6b;--cyan:#c21f6b;--pink:#d92a78;--sun:#15171d;--pri:linear-gradient(#df2f7c,#c21f6b);--prit:#fff;--btn:#c21f6b;--edge:#d3d7df;--bar:#ffffffe0;
+--up:0 0 0 1px #0f172a12,0 1px 2px #0f172a14,0 12px 22px -10px #0f172a38;--in:inset 0 1px 3px #0f172a26,0 1px 0 #fff;
+--face:linear-gradient(#fff,#f7f8fa);--hov:#fff;--wall:linear-gradient(#fff,#eceef2 700px,#f4f5f7 1200px);--glow:#fff;--glow0:#fff0;--penshadow:drop-shadow(0 10px 9px #0f172a38) drop-shadow(0 0 1px #0009)}
 html.dark{color-scheme:dark;--bg:#111217;--panel:#1d2028;--p2:#272a33;--hi:#323642;--line:#3a3e4a;--muted:#a9abb5;--ink:#f4f2ee;--well:#0b0c10;--t:255,255,255;
 --acc:#ff8cc0;--cyan:#ff8cc0;--pink:#ff4f9f;--sun:#f1efe9;--pri:linear-gradient(#ff5ca7,#d9407f);--prit:#180610;--btn:#c22f74;--edge:#000;--bar:#22252ed9;
 --up:inset 0 1px 0 #ffffff1f,inset 0 -1px 0 #0006,0 2px 3px #0007,0 14px 26px -10px #000c;--in:inset 0 2px 5px #000a,0 1px 0 #ffffff1a;
@@ -103,12 +103,12 @@ html,body{overscroll-behavior-x:none}
 main#m{position:relative}main#m>.theme{position:absolute;right:16px;top:12px}header>.theme{margin-left:auto}header>.theme{align-self:center}
 #spin{filter:var(--penshadow)}
 /* cần đàn luôn là gỗ sậm nên giữ màu chữ sáng ở cả hai nền */
-#neck{color:#f4f2ee;--t:255,255,255;--cyan:#ffb985;--acc:#ffb985;--ink:#f4f2ee;--bg:#1a0f0a;--line:#8b5a44}html:not(.dark) #neck{--pink:#e07a2f;--sun:#fff8ef}
+#neck{color:#f4f2ee;--t:255,255,255;--cyan:#ff8cc0;--acc:#ff8cc0;--ink:#f4f2ee;--bg:#1a0f0a;--line:#8b5a44}html:not(.dark) #neck{--pink:#ff4f9f;--sun:#f1efe9}
 .play{color:#fff}
 @media(max-width:380px){header .nav{gap:5px!important}header .btn,header #to-music{padding:0 7px!important}.nav .theme{width:40px}}
 header:not(:has(.nav)){padding-bottom:8px}
 /* bảng điều khiển video: dòng bấm để mở hay thu gọn */
-body .tap .tap-more{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;font-size:15px;font-weight:600}body .tap .tap-more span{flex:1}body .tap .tap-more i{font-style:normal;font-size:22px;color:var(--muted)}body .tap.mini{padding:2px 14px}body .tap.mini>*:not(.tap-more){display:none}
+body .tap .tap-more{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;font-size:15px;font-weight:600}body .tap .tap-more span{flex:1}body .tap .tap-more small{display:block;font-size:13px;font-weight:400;color:var(--muted)}body .tap:not(.mini) .tap-more small{display:none}body .tap .tap-more i{font-style:normal;font-size:22px;color:var(--muted)}body .tap.mini{padding:7px 14px}body .tap.mini>*:not(.tap-more){display:none}
 /* bài cơ bản theo lộ trình */
 .video-grid .nhom{grid-column:1/-1;margin:14px 0 2px;font-size:19px}.video-grid .nhom:first-child{margin-top:0}.video-meta .bai{color:var(--acc);font-weight:600}
 .playing-title{background:var(--panel);color:var(--ink)}
