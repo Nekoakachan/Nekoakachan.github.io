@@ -11,9 +11,6 @@ body{margin:0;font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 h1,h2,h3{margin:0;line-height:1.2}h1{font-size:19px}h2{font-size:30px}h3{font-size:19px}p{margin:6px 0 0;color:var(--muted);max-width:62ch}
 header{display:flex;align-items:center;gap:16px;padding:10px var(--g) 8px}header a{color:var(--acc);text-decoration:none;font-weight:600;padding:8px 0;white-space:nowrap}
-.tabs{display:flex;padding:0 var(--g);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20;gap:clamp(4px,3vw,34px);justify-content:space-between}
-.tabs button{min-height:48px;padding:0 2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;font-size:clamp(14px,3.9vw,17px);white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pink)}
-@media(min-width:800px){.tabs{justify-content:flex-start}}
 main>section{padding:24px 0 40px}.in{padding-inline:var(--g)}main.bar{padding-bottom:110px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.b{min-height:44px;padding:8px 15px;white-space:nowrap}#sc-roots .b,.roots .b{min-width:48px;padding-inline:10px}
 .line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}select{min-height:46px;max-width:100%;padding:8px 14px}
@@ -52,9 +49,10 @@ main>section{padding:24px 0 40px}.in{padding-inline:var(--g)}main.bar{padding-bo
 #bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px 14px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #go{flex:none;min-width:76px}#bar label{display:flex;align-items:center;gap:8px;flex:1;max-width:340px;font-size:14px;color:var(--muted);white-space:nowrap}#bar input{flex:1;width:60px;height:44px;accent-color:#2b5fa5}#bar select{width:132px;padding-inline:8px}#click{padding-inline:12px}
 @media(max-width:520px){#bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#bar label{max-width:none;grid-column:span 2}#bar select{order:3;grid-column:span 2;width:100%}#bar select+select{grid-column:span 2}main.bar{padding-bottom:150px}}
-</style><link rel="stylesheet" href="./neko.css?v=14"></head><body>
-<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Luyện đàn</h1><button class="theme" type="button" data-theme-btn></button></header>
-<nav class="tabs" role="tablist"><button role="tab" data-v="scale">Scale</button><button role="tab" data-v="vong-bac-5">Vòng bậc 5</button><button role="tab" data-v="vong-hoa-thanh">Hoà thanh</button><button role="tab" data-v="dieu-dan">Điệu đàn</button></nav>
+</style><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=2"></head><body>
+<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1 id="khu-t">Sáng tác</h1><button class="theme" type="button" data-theme-btn></button></header>
+<nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
+<nav class="tabs" role="tablist"><button role="tab" data-v="vong-hoa-thanh">Vòng hoà thanh</button><button role="tab" data-v="dieu-dan">Điệu đàn</button><a href="./noi-hop-am.html" data-v="noi">Nối hợp âm</a><a href="./kien-thuc.html">Bài học</a><button role="tab" data-v="scale">Scale</button><button role="tab" data-v="vong-bac-5">Vòng bậc 5</button></nav>
 <main id="main">
 <section id="v-scale"><div class="in"><h2 id="sc-h"></h2><p id="sc-say"></p><div class="chips" id="sc-roots"></div>
 <div class="line"><select id="sc-kind" aria-label="Loại scale"></select><select id="sc-way" aria-label="Cách chia kiểu"><option value="tay">Theo thế tay</option><option value="ba">3 nốt mỗi dây</option></select></div><div class="notes" id="sc-notes"></div></div>
@@ -71,7 +69,7 @@ main>section{padding:24px 0 40px}.in{padding-inline:var(--g)}main.bar{padding-bo
 <section id="v-dieu-dan" class="in" hidden><h2>Điệu đàn</h2><p>Mẫu cơ bản để bắt nhịp. Mỗi người đệm một kiểu, quen rồi thì thêm thắt theo ý mình.</p><div id="beat" aria-live="off"></div><div class="list" id="b-list"></div></section>
 </main>
 <div id="bar" hidden><button class="b main" id="go">Phát</button><select id="b-sel" aria-label="Điệu đàn"></select><select id="l-sel" aria-label="Vòng hoà thanh"></select><button class="b" id="click" aria-pressed="false">Gõ nhịp</button><label><span id="bpm-t"></span><input id="bpm" type="range" min="40" max="180" aria-label="Tốc độ"></label></div>
-<script src="./guitar.js?v=5"></script><script src="./nhac.js?v=1"></script>
+<script src="./guitar.js?v=5"></script><script src="./nhac.js?v=2"></script>
 <script>
 {
 const G=window.Guitar,M=window.Nhac,$=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],KEY='neko-luyen-dan',N=M.MAX,VIEWS=['scale','vong-bac-5','vong-hoa-thanh','dieu-dan'];
@@ -104,7 +102,7 @@ function shapePic(b){const lo=Math.max(1,b.lo),rows=Math.max(5,b.hi-lo+1),h=78/r
 function first(bs){let k=1,best=9;bs.forEach((b,i)=>{const j=b.notes.findIndex(q=>q.s==0&&G.mod(M.STD[0]+q.f)==S.root);if(j>=0&&j<best){best=j;k=i+1}});return k}
 function drawScale(go){
   const sc=kind(),ns=M.notes(S.root,sc),by=new Map(ns.map(n=>[n.pc,n])),bs=boxes();if(S.box>bs.length)S.box=-1;if(S.box<0)S.box=first(bs);const b=bs[S.box-1],on=new Set((b?b.notes:[]).map(q=>q.s+'-'+q.f)),nm=M.scaleRoot(S.root,sc);
-  $('sc-h').textContent=nm+' '+sc.name.replace(/ \(.*/,'').toLowerCase().replace(/dorian|phrygian|lydian|mixolydian|locrian|hirajoshi|hungary|oán|bắc/g,x=>x[0].toUpperCase()+x.slice(1));$('sc-say').textContent=sc.say;
+  $('sc-h').textContent=nm+' '+sc.name.replace(/ \(.*/,'').toLowerCase().replace(/dorian|phrygian|lydian|mixolydian|locrian|hirajoshi|hungary|oán|bắc|altered/g,x=>x[0].toUpperCase()+x.slice(1));$('sc-say').textContent=sc.say;
   roots('sc-roots',S.root,ns.some(n=>n.d.s=='b3'));$('sc-kind').value=S.kind;$('sc-way').value=S.way;$('sc-way').hidden=sc.degs.length!=7;
   $('sc-notes').innerHTML=ns.map((n,i)=>`<span${i?'':' class="r"'}>${n.name}<small>${i?n.d.s:'gốc'}</small></span>`).join('');
   for(const e of cells){const s=+e.dataset.s,f=+e.dataset.f,pc=G.mod(M.STD[s]+f),n=by.get(pc),sel=n&&(!b||on.has(s+'-'+f));e.classList.toggle('on',!!sel);e.classList.toggle('tone',!!n&&!sel);e.classList.toggle('r',pc==S.root);e.firstChild.textContent=n?(S.deg?n.d.s:n.name):G.SHARP[pc];e.setAttribute('aria-label',`Dây ${6-s} ${f?'ngăn '+f:'buông'}, nốt ${n?n.name:G.SHARP[pc]}`);e.tabIndex=n?0:-1}
@@ -201,7 +199,11 @@ function stop(){if(!timer)return;clearInterval(timer);timer=0;G.hush();all('#now
 $('go').onclick=()=>timer?stop():play();document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();stopRun()}});
 
 // ===== Chuyển mục =====
-function show(v,push){view=VIEWS.includes(v)?v:'scale';VIEWS.forEach(x=>$('v-'+x).hidden=x!=view);all('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==view));const bar=view=='vong-hoa-thanh'||view=='dieu-dan';$('bar').hidden=!bar;$('main').classList.toggle('bar',bar);if(!bar)stop();if(view=='scale')drawScale();if(view!='scale')stopRun();else reveal(boxes()[S.box-1]);
+// link dạng #scale/9/ngu-thu mở đúng scale, #vong-hoa-thanh/9/thu/18 và #vong-bac-5/9/thu mở đúng giọng
+function show(v,push){const[a,r,k,n]=String(v).split('/');view=VIEWS.includes(a)?a:'scale';
+  if(/^\d+$/.test(r||'')){if(view=='scale'){if(M.scale(k)){S.root=G.mod(+r);S.kind=k;S.box=-1}}else if(view!='dieu-dan'){S.key=G.mod(+r);const m=k=='thu';S.minor=m;if(M.LOOPS[n])pick=+n;drawLoops();drawRing()}}
+  const make=view=='vong-hoa-thanh'||view=='dieu-dan';$('khu-t').textContent=make?'Sáng tác':'Kiến thức';document.title=$('khu-t').textContent+' - Neko';all('.khu3 a').forEach((e,i)=>i==(make?1:2)?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));all('.tabs>*').forEach(e=>e.hidden=make!=(e.dataset.v=='vong-hoa-thanh'||e.dataset.v=='dieu-dan'||e.dataset.v=='noi'));
+  VIEWS.forEach(x=>$('v-'+x).hidden=x!=view);all('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==view));const bar=view=='vong-hoa-thanh'||view=='dieu-dan';$('bar').hidden=!bar;$('main').classList.toggle('bar',bar);if(!bar)stop();if(view=='scale')drawScale();if(view!='scale')stopRun();else reveal(boxes()[S.box-1]);
   if(push){try{history.replaceState(null,'','#'+view)}catch{}scrollTo({top:0,behavior:'instant'})}}
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v,true)};addEventListener('hashchange',()=>show(location.hash.slice(1)));
 drawScale();drawRing();drawLoops();drawBeat();show(location.hash.slice(1));

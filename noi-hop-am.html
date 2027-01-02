@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-title" content="Neko"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="./theme.js?v=4"></script>
+<title>Nối hai hợp âm - Neko</title>
+<meta name="description" content="Chọn hai hợp âm, nhận gợi ý hợp âm chèn giữa kèm lý do nhạc lý, và nốt solo theo phong cách Nhật Bản, Ấn Độ, Ai Cập, blues, jazz.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap');
+:root{--g:max(16px,calc((100vw - 1116px)/2))}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3{margin:0;line-height:1.2}h2{font-size:28px}h3{font-size:17px;margin-top:22px}p{margin:8px 0 0;max-width:65ch;color:var(--muted)}p b{color:var(--ink);font-weight:600}
+main{padding:24px var(--g) 70px}main>section+section{margin-top:44px;scroll-margin-top:60px}.b{min-height:44px;padding:8px 14px;white-space:nowrap}
+.hai{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:16px;max-width:640px}.hai fieldset{margin:0;padding:0;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px}.hai legend{padding:0 0 5px;font-size:14px;color:var(--muted)}.hai select{width:100%;min-height:48px;padding:8px 4px 8px 10px}#doi{width:44px;padding:0}
+.goi{display:grid;gap:8px;margin-top:10px}.goi button{display:grid;gap:1px;width:100%;padding:12px 16px;border:0;border-radius:8px;background:var(--face);box-shadow:var(--up);text-align:left}.goi b{font-size:18px;font-weight:600}.goi b small{margin-left:8px;font-size:14px;font-weight:400;color:var(--acc)}.goi span{font-size:15px;line-height:1.45;color:var(--muted)}.goi [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--pink),var(--up)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sc .b{display:grid;justify-items:start;text-align:left;white-space:normal;line-height:1.3;padding:9px 14px}.sc small{font-weight:400;font-size:14px;color:var(--muted)}
+.luu{padding-left:12px;border-left:2px solid var(--pink);font-size:15px}.chu-thich{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px;color:var(--muted)}.chu-thich i{display:inline-block;width:14px;height:14px;margin-right:6px;border-radius:50%;vertical-align:-2px;background:#6db6f7;border:1px solid #2b5fa5}.chu-thich .h{background:#bfe0ff}.chu-thich .s{background:#5c372c;border-color:#5c372c}.chu-thich .l{background:none;border:1.5px dashed var(--muted)}
+.cau{margin-top:16px;padding:12px 14px 16px;border-radius:8px;background:var(--panel);box-shadow:var(--up)}#nghe{min-width:96px}
+@media(max-width:560px){.hai fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.goi{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}#ngoai .vong{max-width:640px}}
+</style><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=2"></head><body>
+<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Sáng tác</h1><button class="theme" type="button" data-theme-btn></button></header>
+<nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh" aria-current="page">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
+<nav class="tabs" aria-label="Mục trong khu"><a href="./luyen-dan.html#vong-hoa-thanh">Vòng hoà thanh</a><a href="./luyen-dan.html#dieu-dan">Điệu đàn</a><a href="./noi-hop-am.html" aria-selected="true">Nối hợp âm</a></nav>
+<main>
+<section><h2>Nối hai hợp âm</h2><p>Chọn hai hợp âm đang có. Trang gợi ý hợp âm chèn vào giữa và nốt để solo từ cái này sang cái kia.</p>
+<div class="hai"><fieldset><legend>Từ</legend><select id="r0" aria-label="Nốt gốc hợp âm đầu"></select><select id="t0" aria-label="Loại hợp âm đầu"></select></fieldset><button class="b" id="doi" type="button" aria-label="Đổi chỗ hai hợp âm">⇄</button><fieldset><legend>Sang</legend><select id="r1" aria-label="Nốt gốc hợp âm sau"></select><select id="t1" aria-label="Loại hợp âm sau"></select></fieldset></div>
+<div id="ngoai"></div></section>
+<section><h2>Chèn vào giữa</h2><p>Bấm một gợi ý để nghe và ghép vào. Bấm lại để bỏ ra.</p><div id="chen"></div></section>
+<section id="solo"><h2>Solo từ <span id="so-t"></span></h2><div class="chips" id="phong"></div><p id="ph-say"></p><p class="luu" id="ph-luu"></p><div class="chips sc" id="sc"></div>
+<h3>Nốt nào khi đang ở hợp âm nào</h3><div class="chips" id="dung"></div><div id="can"></div><div class="chu-thich"><span><i></i>Đích, nên ngân</span><span><i class="h"></i>Nốt hợp âm</span><span><i class="s"></i>Nốt trong scale</span><span><i class="l"></i>Chỉ lướt qua</span></div><p id="khuyen"></p>
+<div class="cau"><div id="tab"></div><div class="chips"><button class="b main" id="nghe" type="button">Nghe câu</button><button class="b" id="khac" type="button">Câu khác</button><button class="b" id="cham" type="button">Chậm</button><button class="b" id="lap" type="button">Lặp lại</button></div></div>
+<p>Câu này máy tự ghép từ các nốt trên để gợi ý, không lấy từ bài nào.</p></section>
+</main>
+<script src="./guitar.js?v=5"></script><script src="./nhac.js?v=2"></script><script src="./choi.js?v=1"></script><script src="./noi.js?v=1"></script>
+<script>
+{
+const G=window.Guitar,M=window.Nhac,C=window.Choi,N=window.Noi,$=i=>document.getElementById(i),esc=C.esc,KEY='neko-noi';
+let S={a:[0,''],b:[9,'m'],ph:'nhat',sc:'',cham:false,lap:false};try{const m=JSON.parse(localStorage.getItem(KEY))||{},ok=x=>Array.isArray(x)&&x[0]>=0&&x[0]<12&&N.LOAI.includes(x[1]);if(ok(m.a))S.a=m.a;if(ok(m.b))S.b=m.b;if(N.PHONG.some(p=>p.id==m.ph))S.ph=m.ph;S.cham=m.cham===true;S.lap=m.lap===true}catch{}
+let pick=null,o=0,seed=1,ds=[],gy=[],q=[],the=[];
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},H=x=>N.H(x[0],x[1]),chuoi=()=>[H(S.a),...(pick?pick.c:[]),H(S.b)];
+for(const i of[0,1])$('t'+i).innerHTML=N.LOAI.map(t=>`<option value="${t}">${t||'trưởng'}</option>`).join('');
+function dau(){[S.a,S.b].forEach((x,i)=>{$('r'+i).innerHTML=G.BOTH.map((_,r)=>`<option value="${r}">${G.rootName(r,G.type(x[1]))}</option>`).join('');$('r'+i).value=x[0];$('t'+i).value=x[1]});ds=N.chen(H(S.a),H(S.b));pick=null}
+function ve(){const c=chuoi();the=N.theGan(c,pick&&pick.truot);$('ngoai').innerHTML=C.vong(c.map(N.ten).join(' → '),c.map((x,i)=>({ten:N.ten(x),the:the[i],ghi:i&&i<c.length-1?'chèn':''})));
+  $('chen').innerHTML=[...new Set(ds.map(d=>d.nhom))].map(n=>`<h3>${n}</h3><div class="goi">${ds.map((d,i)=>d.nhom!=n?'':`<button type="button" data-i="${i}" aria-pressed="${d==pick}"><b>${esc(d.c.map(N.ten).join(' '))}<small>${d.ten}</small></b><span>${esc(d.vi)}</span></button>`).join('')}</div>`).join('');o=Math.min(o,c.length-1);solo()}
+const ph=()=>N.PHONG.find(p=>p.id==S.ph),sc=()=>gy.find(x=>x.s.n==S.sc)||gy[0],tenSc=x=>N.tenScale(x)+' '+x.s.n;
+function solo(){const c=chuoi();gy=N.goiY(ph(),c);$('so-t').textContent=N.ten(c[0])+' sang '+N.ten(c[c.length-1]);
+  $('phong').innerHTML=N.PHONG.map(p=>`<button class="b" type="button" data-id="${p.id}" aria-pressed="${p.id==S.ph}">${p.name}</button>`).join('');$('ph-say').textContent=ph().say;$('ph-luu').hidden=!ph().luu;$('ph-luu').textContent=ph().luu||'';
+  const x=sc();$('sc').innerHTML=gy.map((g,i)=>`<button class="b" type="button" data-n="${esc(g.s.n)}" aria-pressed="${g==x}"><span>${esc(tenSc(g))}</span><small>${i?'':'Hợp nhất, '}${g.s.cam}</small></button>`).join('');
+  moi();can();store()}
+function moi(){const c=chuoi();q=N.cau(sc(),c,seed);$('tab').innerHTML=C.tab(c.map(N.ten),q);$('tab').firstChild.classList.toggle('rong',c.length>2);$('cham').setAttribute('aria-pressed',S.cham);$('lap').setAttribute('aria-pressed',S.lap)}
+function can(cuon=true){const c=chuoi(),x=sc(),h=c[o],v=N.vai(x,h),ns=new Map(N.notScale(x).map(n=>[n.pc,n.name])),d=[];
+  $('dung').innerHTML=c.map((y,i)=>`<button class="b" type="button" data-o="${i}" aria-pressed="${i==o}">${esc(N.ten(y))}</button>`).join('');
+  for(let s=0;s<6;s++)for(let f=0;f<=12;f++){const p=G.mod(C.STD[s]+f),r=v.get(p);if(r)d.push({s,f,t:N.pcs(h).has(p)?N.notTen(p,h):ns.get(p),c:r+(p==x.r?' chu':'')})}
+  const old=$('can').firstChild,l=old&&!cuon?old.scrollLeft:0;$('can').innerHTML=C.can(d,0,12);$('can').firstChild.scrollLeft=old&&!cuon?l:Math.max(0,44+(Math.min(...q.map(n=>n.f))-1)*46-30);
+  const nm=(y,f)=>[...N.pcs(y)].filter(f).map(p=>N.notTen(p,y)),dich=nm(h,p=>v.get(p)=='dich'),ngoai=nm(h,p=>!x.set.has(p)),lt=[...v].filter(([,r])=>r=='luot').map(([p])=>ns.get(p)),sau=c[o+1];
+  const dg=sau?N.duong(h,sau):[];
+  $('khuyen').innerHTML=`Trên <b>${esc(N.ten(h))}</b>${dich.length?` ngân vào <b>${dich.join(', ')}</b>.`:` ngân vào <b>${nm(h,()=>true).join(', ')}</b>.`}${lt.length?` Lướt nhanh qua ${lt.join(', ')}.`:''}${ngoai.length?` Nốt ${ngoai.join(', ')} nằm ngoài scale nhưng thuộc hợp âm, chạm vào vẫn hợp.`:''}${sau?dg.length?` Lúc sang <b>${esc(N.ten(sau))}</b>, đi nửa cung ${dg.map(([a,b])=>`<b>${N.notTen(a,h)} → ${N.notTen(b,sau)}</b>`).join(', ')}.`:` Hai hợp âm này không có nốt nào cách nhau nửa cung, khi sang <b>${esc(N.ten(sau))}</b> cứ nhắm vào ${nm(sau,p=>[3,4].includes(G.mod(p-sau.r))).join('')||nm(sau,()=>true)[0]}.`:''}`}
+for(const i of[0,1]){$('r'+i).onchange=e=>{S[i?'b':'a'][0]=+e.target.value;C.dung();dau();ve()};$('t'+i).onchange=e=>{S[i?'b':'a'][1]=e.target.value;C.dung();dau();ve()}}
+$('doi').onclick=()=>{[S.a,S.b]=[S.b,S.a];C.dung();dau();ve()};
+$('chen').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const d=ds[b.dataset.i];C.dung();pick=pick==d?null:d;o=0;ve();if(pick){const el=()=>$('chen').querySelector(`[data-i="${b.dataset.i}"]`);const ev=[];the.forEach((s,i)=>ev.push(...C.gay(s,i*1.1),{at:i*1.1,el:()=>$('ngoai').querySelectorAll('.card')[i],ms:1000}));C.phat(ev,the.length*1.1+.6);el().focus({preventScroll:true})}};
+$('phong').onclick=e=>{const b=e.target.closest('.b');if(b){C.dung();S.ph=b.dataset.id;S.sc='';solo()}};$('sc').onclick=e=>{const b=e.target.closest('.b');if(b){C.dung();S.sc=b.dataset.n;solo();choi()}};
+$('dung').onclick=e=>{const b=e.target.closest('.b');if(b){C.dung();o=+b.dataset.o;can(false);G.unlock();C.gay(the[o],0).forEach(n=>G.pluck(n.s,n.m,n.at,n.vel))}};
+function choi(){const[ev,n]=C.tabEv(the,q,S.cham?56:92,$('tab'),(ev,x,at,d)=>ev.push({at,el:()=>$('can').querySelector(`[data-n="${x.s}.${x.f}"]`),ms:d*850})),d=n/the.length;the.forEach((_,i)=>ev.push({at:i*d-.001,fn:()=>{if(o!=i){o=i;can(false)}}}));C.phat(ev,n,$('nghe'),{chu:1,lap:()=>S.lap})}
+$('nghe').onclick=choi;$('khac').onclick=()=>{C.dung();seed++;moi();choi()};$('cham').onclick=()=>{C.dung();S.cham=!S.cham;moi();store();choi()};$('lap').onclick=()=>{S.lap=!S.lap;$('lap').setAttribute('aria-pressed',S.lap);store()};
+dau();ve();if(location.hash=='#solo')requestAnimationFrame(()=>$('solo').scrollIntoView());
+}
+</script></body></html>

@@ -54,8 +54,10 @@ select{min-height:46px;max-width:100%;padding:8px 14px;border-radius:99px;border
 #pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;box-shadow:0 8px 24px #000a;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}#pill[hidden]{display:none}
 @media(max-width:700px){.res{grid-template-columns:minmax(0,1fr);min-height:240px;align-content:start}.tools{gap:8px}.b{padding-inline:14px}h1{font-size:19px}#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}}
 @media(prefers-reduced-motion:reduce){.f.buzz::before{animation:none}}
-</style><link rel="stylesheet" href="./neko.css?v=14"></head><body>
-<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Guitar tìm hợp âm</h1><button class="theme" type="button" data-theme-btn></button></header>
+#stage,#thu-vien{scroll-margin-top:50px}</style><link rel="stylesheet" href="./neko.css?v=14"><link rel="stylesheet" href="./nhac.css?v=2"></head><body>
+<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Chơi đàn</h1><button class="theme" type="button" data-theme-btn></button></header>
+<nav class="khu3" aria-label="Khu nhạc"><a href="./guitar.html" aria-current="page">Chơi đàn</a><a href="./luyen-dan.html#vong-hoa-thanh">Sáng tác</a><a href="./kien-thuc.html">Kiến thức</a></nav>
+<nav class="tabs" aria-label="Mục trong trang"><button type="button" data-to="stage" aria-selected="true">Cần đàn</button><button type="button" data-to="thu-vien" aria-selected="false">Thư viện hợp âm</button></nav>
 <section class="res" id="stage"><div aria-live="polite"><div id="name"></div><p id="vi"></p></div><div><div id="notes"></div><div id="alt"></div></div></section>
 <div class="neckwrap" id="nw"><div class="neckbox" id="box"><div id="neck" role="group" aria-label="Cần đàn, dây 1 ở trên, dây 6 ở dưới"></div></div><button id="far" type="button" aria-label="Xem các ngăn cao hơn"></button></div>
 <div class="where" id="where" aria-hidden="true"><span></span><i><b></b></i><span>15 ngăn</span></div>
@@ -67,7 +69,7 @@ select{min-height:46px;max-width:100%;padding:8px 14px;border-radius:99px;border
 <div id="say" role="status"></div></div>
 <section class="more"><div id="shapes"><h3 id="sh-t"></h3><p>Cùng hợp âm này, bấm ở chỗ khác trên cần. Số trong chấm là ngón tay, 1 là ngón trỏ.</p><div class="row" id="sh"></div></div>
 <div id="near"><h3>Đổi một dây, ra hợp âm khác</h3><p>Chỉ cần dời, thêm hoặc bỏ một nốt so với thế đang bấm.</p><div class="row" id="nr"></div></div></section>
-<section class="lib"><h2>Thư viện hợp âm</h2>
+<section class="lib" id="thu-vien"><h2>Thư viện hợp âm</h2>
 <form class="find" id="find"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ tên: Am7, F#m7b5, C/E" aria-label="Tìm hợp âm theo tên"></form>
 <div class="chips" id="levels" role="tablist"></div><div class="chips" id="roots"></div><p id="lead"></p><div id="grid"></div></section>
 <button class="b main" id="pill" hidden></button>
@@ -171,6 +173,9 @@ new IntersectionObserver(e=>{away=!e[0].isIntersecting&&e[0].boundingClientRect.
 // link dạng #x-3-2-0-0-0 mở sẵn một thế bấm, #la-va-hay mở sẵn mục hợp âm lạ
 const hash=location.hash.slice(1);if(/^(x|\d+)(-(x|\d+)){5}$/.test(hash)){const q=G.shape(hash);if(good(q)){cur=q;tun=G.TUNINGS[0];$('tuning').value=tun.id}}
 if(hash=='la-va-hay')level=4;
-makeNeck();draw();grid();reveal();if(hash=='la-va-hay')requestAnimationFrame(()=>document.querySelector('.lib').scrollIntoView());
+makeNeck();draw();grid();reveal();if(hash=='la-va-hay'||hash=='thu-vien')requestAnimationFrame(()=>$('thu-vien').scrollIntoView());
+// hai mục trên thanh: cuộn tới nơi, và tự đổi theo chỗ đang xem
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.to).scrollIntoView({behavior:'smooth'})};
+addEventListener('scroll',()=>{const on=$('thu-vien').getBoundingClientRect().top<innerHeight/2;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',(b.dataset.to=='thu-vien')==on))},{passive:true});
 }
 </script></body></html>

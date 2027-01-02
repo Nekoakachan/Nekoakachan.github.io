@@ -24,6 +24,7 @@ const SCALES=[
 ['phrygian-t','Phrygian trưởng','1 b2 3 4 5 b6 b7','Lạ và hay','Màu flamenco và Trung Đông, chơi trên hợp âm V7 của giọng thứ.',8],
 ['hung','Thứ Hungary','1 2 b3 #4 5 b6 7','Lạ và hay','Kịch tính, mang màu Digan.',3],
 ['lydian-t','Lydian trội','1 2 3 #4 5 6 b7','Lạ và hay','Hợp với hợp âm 7#11, sáng mà hơi lệch.',7],
+['alt','Altered (siêu Locrian)','1 b2 b3 3 b5 b6 b7','Lạ và hay','Chứa mọi nốt biến đổi của hợp âm 7, chơi trên V7 ngay trước khi về nhà.',1],
 ['toan-cung','Toàn cung','1 2 3 #4 #5 b7','Lạ và hay','Các nốt cách đều một cung, lơ lửng như trong mơ.'],
 ['giam','Giảm (nửa cung, một cung)','1 b2 b3 3 #4 5 6 b7','Lạ và hay','Tám nốt đối xứng, chơi trên hợp âm 7b9.'],
 ].map(([id,name,d,group,say,rel])=>({id,name,degs:d.split(' ').map(deg),group,say,rel}));

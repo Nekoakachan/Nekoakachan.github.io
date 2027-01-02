@@ -1,0 +1,222 @@
+/* Nội dung các bài kiến thức cho kien-thuc.html.
+   Mỗi bài là một dãy khối: chuỗi là một đoạn văn, {h} tiêu đề nhỏ, {v} vòng hợp âm có thế bấm, {vd} nút nghe, {tab} câu nhạc có tab, {bang} bảng, {w} phần tương tác, {nho} câu chốt, {di} link sang công cụ.
+   {v:[tên, 'Dm7=x5756x=ii', ...]}: tên hợp âm, thế bấm, ghi chú dưới hợp âm.
+   Tiếng của nút nghe: các thế bấm hoặc tên hợp âm cách nhau dấu cách thì gảy lần lượt, 'n:5.3 5.7' từng nốt dây.ngăn, 'd:0:dorian' scale trên nền nốt gốc.
+   Câu nhạc: dây.ngăn, mỗi bước một móc đơn, '-' để ngân */
+(()=>{
+const LD='./luyen-dan.html#',GT='./guitar.html#';
+const BAI=[
+{nhom:'Hoà thanh',bai:[
+{id:'at-phu',ten:'Hợp âm át phụ',tom:'Kéo tai vào bất kỳ hợp âm nào',k:[
+ 'Trong giọng C, G7 kéo mạnh về C. Hợp âm giữ vai đó gọi là <b>hợp âm át</b> (dominant). Lực kéo nằm ở hai nốt F và B trong G7: F muốn xuống E, B muốn lên C.',
+ 'Mẹo là lực đó dùng được cho mọi hợp âm khác. Muốn vào Am thì mượn hợp âm át của Am là E7, dù G# không thuộc giọng C. E7 lúc này là <b>át phụ</b>, ký hiệu V7/vi, đọc là "năm bảy của sáu".',
+ {v:['Vào Am','C=x32010=I','E7=020100=V7/vi','Am=x02210=vi','F=133211=IV']},
+ {v:['Vào F rồi vào G','C7=x32310=V7/IV','F=133211=IV','D7=xx0212=V7/V','G7=320001=V7','C=x32010=I']},
+ {h:'Tìm nhanh'},'Át phụ nằm cao hơn hợp âm đích một quãng 5, tức 7 ngăn. Chọn giọng rồi bấm từng ô để nghe cả cụm về đích.',
+ {w:'at'},
+ {h:'Nối thành dây chuyền'},'Để hợp âm át này kéo sang hợp âm át kế tiếp, chưa cho về nhà vội. Mỗi lần đều hụt một chút nên câu nhạc cứ trôi tới.',
+ {v:['Dây chuyền át','E7=020100=V7/vi','A7=x02020=V7/ii','D7=xx0212=V7/V','G7=320001=V7','C=x32010=I']},
+ {nho:'Chèn át phụ ở nửa sau ô nhịp, ngay trước hợp âm đích. Nốt lạ trong nó luôn đi nửa cung vào đích.'},
+ {di:[['Chèn vào giữa hai hợp âm','./noi-hop-am.html'],['Ghép thử vào vòng của mình',LD+'vong-hoa-thanh/0/truong']]}]},
+{id:'hai-nam-mot',ten:'ii V I và các biến thể',tom:'Câu nói thường gặp nhất của jazz',k:[
+ '<b>ii V I</b> là chuẩn bị, căng, về nhà. Ở giọng C là Dm7, G7, Cmaj7. Nốt gốc mỗi lần nhảy một quãng 4, còn các nốt trên gần như đứng yên.',
+ {v:['Giọng trưởng','Dm7=x5756x=ii','G7=3x343x=V','Cmaj7=x3545x=I']},
+ {h:'Bản giọng thứ'},'Hợp âm ii đổi thành <b>nửa giảm</b> (m7b5: hợp âm thứ 7 hạ bậc 5). V thêm b9 cho tối. Ở La thứ là Bm7b5, E7b9, Am6.',
+ {v:['Giọng thứ','Bm7b5=x2323x=iiø','E7b9=020131=V7b9','Am6=5x455x=i6']},
+ {h:'Gắn ii vào trước át phụ'},'Có V7 thì thêm được ii của nó. Trước E7 thả Bm7b5, trước A7 thả Em7b5. Một bước kéo thành hai bước, mềm hơn nhiều.',
+ {v:['Vào Dm bằng cửa riêng','Cmaj7=x3545x=I','Em7b5=x7878x=iiø/ii','A7b9=5x5656=V7/ii','Dm7=x5756x=ii']},
+ {h:'Về bằng cửa sau'},'Thay G7 bằng Bb7, thường đi sau Fm7. Cụm này mượn từ giọng C thứ nên về C nghe ấm và bất ngờ, không gắt như G7. Tên hay gọi là <b>backdoor</b>.',
+ {v:['Cửa sau','Cmaj7=x3545x=I','Fm7=131111=iv7','Bb7=x13131=bVII7','Cmaj7=x32000=I']},
+ {nho:'Nghe thấy gốc nhảy quãng 4 liên tiếp thì thử gọi tên ii V trước. Rất nhiều bài chỉ là các cụm ii V của những giọng khác nhau ghép lại.'},
+ {di:[['Nghe ii V I lặp theo điệu',LD+'vong-hoa-thanh/0/truong/8']]}]},
+{id:'tritone',ten:'Thay thế tritone',tom:'Đổi G7 thành Db7, bass trượt nửa cung',k:[
+ '<b>Tritone</b> là quãng 6 ngăn, chia đôi quãng tám. Trong G7, hai nốt F và B cách nhau đúng tritone, và đó là phần tạo lực kéo.',
+ 'Db7 cũng chứa F và B (viết là Cb). Cùng lực kéo, chỉ khác nốt gốc. Nên chỗ nào có G7 thì thử Db7 được: hai gốc cũng cách nhau tritone.',
+ {bang:[['G7','G <b>B</b> D <b>F</b>'],['Db7','Db <b>F</b> Ab <b>Cb</b> (B)']]},
+ {v:['Thường','Dm9=x5355x=ii','G13=3x345x=V','Cmaj9=x3243x=I']},
+ {v:['Thay tritone','Dm9=x5355x=ii','Db9=x4344x=subV','Cmaj9=x3243x=I']},
+ 'Nhìn tay trái ở vòng dưới: cả dáng gần như tụt thẳng từ ngăn 5 xuống 4 rồi 3. Bass đi D, Db, C.',
+ {h:'Dùng cho mọi hợp âm át'},'Át phụ cũng thay được. Cột cuối bảng là hợp âm thay tritone của từng đích.',{w:'at'},
+ {nho:'Giai điệu đang đứng ở F hoặc B thì thay gần như luôn an toàn. Đứng ở nốt khác thì nghe thử trước.'},{di:[['Chèn vào giữa hai hợp âm','./noi-hop-am.html']]}]},
+{id:'muon-song-song',ten:'Mượn từ giọng song song',tom:'Modal interchange, trộn C trưởng với C thứ',k:[
+ 'C trưởng và C thứ chung nốt gốc nên gọi là <b>cùng gốc</b> (parallel). Đang ở C trưởng vẫn lấy được hợp âm của C thứ mà không mất cảm giác nhà, vì nhà vẫn là C.',
+ {bang:[['iiø','Dm7b5','Buồn hơn Dm7, kéo về G7'],['bIII','Ebmaj7','Rộng, bất ngờ'],['iv','Fm6','Nghẹn, hợp trước khi về I'],['bVI','Abmaj7','Điện ảnh'],['bVII','Bb7','Phóng khoáng, về I không gắt']]},
+ {v:['iv làm câu kết','F=133211=IV','Fm6=1x011x=iv6','C=x32010=I']},
+ {v:['Lên từ bVI','C=x32010=I','Ab=466544=bVI','Bb=688766=bVII','C=8-10-10-9-8-8=I']},
+ {v:['Bốn màu maj7','Cmaj7=x3545x=I','Ebmaj7=x6878x=bIII','Abmaj7=4x554x=bVI','Dbmaj7=x4656x=bII']},
+ 'Dbmaj7 ở vòng cuối mượn từ C Phrygian, một scale thứ có bậc 2 hạ. Mượn được từ mọi mode cùng gốc C chứ không chỉ giọng thứ.',
+ {h:'Solo lúc mượn'},'Gặp hợp âm mượn từ C thứ thì đổi ba nốt E, A, B thành Eb, Ab, Bb. Hết hợp âm đó thì trả lại.',
+ {nho:'Nốt b6 (Ab trong giọng C) là linh hồn của hầu hết hợp âm mượn. Cho nó trượt về G và nghe chỗ đó.'},
+ {di:[['Vòng có iv sẵn',LD+'vong-hoa-thanh/0/truong/10']]}]},
+{id:'giam-cau-noi',ten:'Hợp âm giảm làm cầu nối',tom:'Lấp nửa cung giữa hai hợp âm',k:[
+ '<b>Dim7</b> gồm bốn nốt cách đều nhau 3 ngăn. Vì đều như vậy nên dời dáng tay lên 3 ngăn vẫn ra đúng bốn nốt cũ, chỉ đổi thứ tự.',
+ {vd:[['C#dim7','ngăn 3 đến 5','x4535x'],['Dời 3 ngăn','cùng bốn nốt','x7868x'],['Dời thêm 3','vẫn vậy','x-10-11-9-11-x']]},
+ {h:'Cầu đi lên'},'Hai hợp âm cách nhau một cung thì nhét dim7 vào giữa. Bass đi từng nửa cung.',
+ {v:['Từ I lên iii','Cmaj7=x3545x=I','C#dim7=x4535x=cầu','Dm7=x5756x=ii','D#dim7=x6757x=cầu','Em7=x7978x=iii']},
+ {h:'Vì sao hợp tai'},'C#dim7 gồm C#, E, G, Bb. Đặt thêm nốt A bên dưới là ra A7b9, tức hợp âm át của Dm. Vậy cầu giảm thật ra là <b>át phụ giấu nốt gốc</b>.',
+ {vd:[['A7b9 về Dm','có gốc A','5x5656 x5756x'],['C#dim7 về Dm','giấu gốc','x4535x x5756x']]},
+ {h:'Một cửa, bốn lối ra'},'Bốn nốt đều nhau nên nốt nào cũng làm nốt dẫn được. Cùng một dim7 đó đi lên nửa cung từ C#, E, G, Bb thì vào D, F, Ab, B. Đây là cách chuyển giọng rất nhanh.',
+ {nho:'Muốn vào hợp âm nào thì bấm dim7 thấp hơn nó một ngăn.'}]},
+{id:'chuyen-giong',ten:'Chuyển giọng',tom:'Bốn cách sang nhà mới',k:[
+ 'Chuyển giọng là đổi nốt được coi là nhà. Điều làm tai tin vào nhà mới là nghe <b>hợp âm át của giọng mới</b> rồi về nó.',
+ {h:'1. Hợp âm chung'},'Tìm hợp âm có trong cả hai giọng rồi đổi vai. Em là iii của C nhưng là ii của D, nên từ Em rẽ sang A7 là vào D rất êm.',
+ {v:['C sang D','C=x32010=I của C','Am=x02210=vi','Em7=022030=iii, thành ii','A7=x02020=V của D','D=xx0232=I của D']},
+ {h:'2. Nhảy thẳng qua hợp âm át'},'Không cần cầu, cứ thả V7 của giọng mới. Kiểu nâng nửa cung ở điệp khúc cuối thường làm vậy.',
+ {v:['C lên Db','F=133211=IV','C=x32010=I','Ab7=464544=V của Db','Db=x46664=I của Db']},
+ {h:'3. Hợp âm cách quãng 3'},'Nối hai hợp âm trưởng có gốc cách nhau 3 hoặc 4 ngăn. Chúng chỉ chung một nốt nên nghe như đổi cảnh phim. Tên gọi là <b>chromatic mediant</b>.',
+ {bang:[['C sang E','chung nốt E'],['C sang Ab','chung nốt C'],['C sang A','chung nốt E'],['C sang Eb','chung nốt G']]},
+ {v:['Đổi cảnh','C=x32010=I','Ab=466544=bVI','C=x32010=I','E=022100=III']},
+ {h:'4. Giữ nốt, đổi nền'},'Ngân một nốt giai điệu rồi đổi hợp âm bên dưới. Nốt G là bậc 5 của C, bậc 3 của Eb, bậc 7 của Abmaj7.',
+ {v:['Giữ nốt G trên cùng','C=x32013=5 của C','Eb=x65343=3 của Eb','Abmaj7=xx6543=7 của Ab']},
+ {nho:'Càng nhiều nốt chung càng êm, càng ít càng kịch tính. Chọn theo cảm xúc đoạn đó cần.'},
+ {di:[['Xem giọng nào gần giọng nào',LD+'vong-bac-5/0/truong']]}]},
+{id:'dan-be',ten:'Dẫn bè',tom:'Vì sao cùng vòng mà người khác đánh mượt hơn',k:[
+ 'Coi mỗi dây là một giọng hát. <b>Dẫn bè</b> (voice leading) là cho từng giọng đi quãng ngắn nhất sang hợp âm sau, nốt chung thì giữ nguyên.',
+ {h:'Hai nốt dẫn đường'},'Bậc 3 và bậc 7 cho biết loại hợp âm, gọi là <b>guide tone</b>. Trong ii V I, bậc 7 của hợp âm này tụt nửa cung thành bậc 3 của hợp âm sau.',
+ {bang:[['Dm7','F và <b>C</b>'],['G7','F và <b>B</b>'],['Cmaj7','<b>E</b> và B']]},
+ {vd:[['Chỉ hai nốt','dây 4 và 3','xx35xx xx34xx xx24xx']]},
+ {v:['Thêm bass','Dm7=x535xx=F C','G7=3x34xx=F B','Cmaj7=x324xx=E B']},
+ 'Ba nốt vậy đã đủ nghe ra cả vòng. Gốc có bass lo, bậc 5 bỏ được, các ngón dư để thêm màu.',
+ {h:'Bè chạy trên hợp âm đứng yên'},'Giữ nguyên Am, chỉ cho một nốt ở dây 4 đi xuống từng ngăn. Người ta gọi là <b>line cliché</b>.',
+ {v:['Một ngón đi xuống','Am=x07555=A','Am(maj7)=x06555=G#','Am7=x05555=G','Am6=x04555=F#','Fmaj7/A=x03555=F']},
+ {h:'Bass cũng là một giọng'},'Dùng thế đảo (nốt bass không phải nốt gốc) để bass đi liền bậc thay vì nhảy. Viết C/E nghĩa là hợp âm C, bass E.',
+ {v:['Bass đi xuống','C=x32010=C','G/B=x20003=B','Am=x02210=A','Em/G=322000=G','F=133211=F']},
+ {nho:'Chuyển hợp âm mà ngón nào cũng phải nhảy thì tìm thế khác. Mục tiêu là mỗi dây đi không quá hai ngăn.'},
+ {di:[['Tìm thế đảo trên cần đàn','./guitar.html']]}]},
+]},
+{nhom:'Màu hợp âm',bai:[
+{id:'mo-rong',ten:'Hợp âm mở rộng 9, 11, 13',tom:'Nên thêm gì, bỏ gì',k:[
+ 'Tiếp tục chồng quãng 3 lên trên bậc 7 thì ra 9, 11, 13. Chúng chính là bậc 2, 4, 6 ở quãng tám trên. Viết lớn hơn 7 là để báo hợp âm đã có bậc 7.',
+ {bang:[['9','bậc 2','Mềm, hầu như luôn hợp'],['11','bậc 4','Mở và trôi trên hợp âm thứ'],['13','bậc 6','Ấm, hay trên hợp âm át']]},
+ {v:['ii V I nhiều màu hơn','Dm9=x5355x=ii','G13=3x345x=V','Cmaj9=x3243x=I']},
+ {h:'Bỏ nốt nào'},'Đàn có 6 dây, tay có 4 ngón. Bỏ bậc 5 trước, rồi tới nốt gốc nếu có bass. Giữ bậc 3, bậc 7 và nốt màu.',
+ {h:'Nốt phải tránh'},'Trên hợp âm trưởng, bậc 11 nằm cao hơn bậc 3 đúng nửa cung nên chói. Cách xử lý là <b>thăng nó lên thành #11</b>, hoặc bỏ bậc 3 thành sus.',
+ {vd:[['Cmaj7#11','sáng, lơ lửng','x3445x'],['Dm11','11 trên thứ thì êm','x55565'],['C6/9','kết bài không cần maj7','x32233']]},
+ {nho:'Tên hợp âm là gợi ý. Thấy G7 trong bài vẫn đánh G9 hay G13 được, miễn không chọi với nốt giai điệu.'},
+ {di:[['Xem cách bấm trong thư viện',GT+'thu-vien']]}]},
+{id:'bien-doi',ten:'Hợp âm át biến đổi',tom:'b9, #9, b5, #5 và alt',k:[
+ 'Hợp âm át vốn đã căng, nên chịu được thêm độ căng. Người ta nâng hoặc hạ nửa cung bậc 9 và bậc 5 của nó. Viết <b>alt</b> nghĩa là tuỳ chọn trong bốn nốt đó.',
+ {bang:[['b9','Ab trên G7','Tối, kịch tính'],['#9','A# trên G7','Gắt, vừa trưởng vừa thứ'],['b5','Db trên G7','Lạ, giống thay tritone'],['#5','D# trên G7','Lửng, muốn lên E']]},
+ {vd:[['G7','để so','3x343x'],['G7b9','','x-10-9-10-9-x'],['G7#9','','x-10-9-10-11-x'],['G7#5','','3x344x']]},
+ {h:'Nghe nó giải quyết'},'Nốt biến đổi nào cũng cách nốt đích nửa cung, nên càng lệch thì lúc về càng đã.',
+ {v:['Về trưởng','Dm9=x5355x=ii','G7#5=3x344x=V7#5','Cmaj9=x3243x=I']},
+ {v:['Về thứ','Dm7b5=x5656x=iiø','G7#5b9=3x3444=Valt','Cm9=x3133x=i9']},
+ {h:'Solo trên alt'},'Dùng scale <b>Altered</b>: gốc, b9, #9, 3, b5, #5, b7. Mẹo nhớ là thứ giai điệu cao hơn gốc nửa cung: G altered chính là Ab thứ giai điệu.',
+ {vd:[['G altered','trên nền G','d:7:alt']]},
+ {nho:'Chỉ biến đổi khi hợp âm át sắp về đích. Hợp âm 7 đứng yên như trong blues hay funk thì để 9 và 13 thường.'},
+ {di:[['G altered trên cần đàn',LD+'scale/7/alt']]}]},
+{id:'tam-am-chong',ten:'Hợp âm ba chồng lên bass',tom:'Ra hợp âm lạ từ dáng quen',k:[
+ 'Muốn màu phức tạp mà không phải nhớ dáng mới: bấm một hợp âm ba nốt quen thuộc, đổi nốt bass bên dưới. Dân jazz gọi phần trên là <b>upper structure</b>.',
+ 'Giữ bass C rồi thay phần trên. Để ý mỗi lần đổi là một màu khác hẳn.',
+ {vd:[['G/C','như Cmaj9 trống','x30003'],['D/C','Lydian, bay','x30232'],['Bb/C','C9sus4, soul','x3333x'],['E/C','Cmaj7#5, lạ','x32100']]},
+ {bang:[['G trên C','7 và 9'],['D trên C','9, #11, 13'],['Bb trên C','b7, 9, 11'],['E trên C','3, #5, 7']]},
+ {h:'Trong một vòng'},'Bb/C đóng vai hợp âm át mềm, không có bậc 3 nên không gắt. Thử thay C7 bằng nó trước khi về F.',
+ {v:['Át kiểu soul','Gm7=353333=ii của F','Bb/C=x3333x=V9sus4','Fmaj7=1x221x=I của F']},
+ {nho:'Mở cây guitar trên web, bấm một dáng ba nốt ở dây cao rồi lần lượt đổi nốt dây trầm. Đó là cách nhanh nhất để nhặt hợp âm lạ.'},
+ {di:[['Thử đổi bass trên cần đàn',GT+'x-3-0-2-3-2'],['Nghe thư viện hợp âm lạ',GT+'la-va-hay']]}]},
+{id:'quang-4',ten:'Hoà âm quãng 4',tom:'Quartal, tiếng mở của jazz hiện đại',k:[
+ 'Hợp âm thường chồng bằng quãng 3. Chồng bằng <b>quãng 4</b> thì không rõ trưởng hay thứ, nghe rộng và trung tính. Dây guitar vốn lên cách nhau quãng 4 nên chặn thẳng là gần ra ngay.',
+ {vd:[['D G C F','bốn nốt, ba quãng 4','x5556x'],['So What','thêm quãng 3 trên cùng','x55565']]},
+ {h:'Đi song song'},'Một hợp âm đứng lâu thì dời dáng quãng 4 theo scale. Dưới đây là D Dorian, mọi dáng đều nằm trong scale.',
+ {v:['Trên nền Dm7','D G C F=x5556x=từ D','E A D G=x7778x=từ E','F B E A=x-8-9-9-10-x=từ F','E A D G=x7778x=từ E']},
+ {h:'Dùng cho hợp âm nào'},'Cùng chồng E A D đặt lên bass C là C6/9, lên bass D là Dsus2, lên bass A là Asus4. Tai hiểu nó theo bass.',
+ {vd:[['Trên C','C6/9 trống','x3223x'],['Trên A','Asus4','x02230']]},
+ {nho:'Hoà âm quãng 4 không tự đi đâu cả. Muốn có hướng thì để bass hoặc giai điệu dẫn.'},
+ {di:[['D Dorian trên cần đàn',LD+'scale/2/dorian']]}]},
+]},
+{nhom:'Scale và solo',bai:[
+{id:'mode',ten:'Mode và nốt đặc trưng',tom:'Bảy màu, mỗi màu nằm ở một nốt',k:[
+ 'Lấy bảy nốt của C trưởng nhưng coi D là nhà thì ra D Dorian. Cách nhớ dễ dùng hơn là so với trưởng hoặc thứ cùng gốc: mỗi mode chỉ lệch một nốt, và <b>nốt lệch đó mang màu</b>.',
+ {vd:[['Lydian','trưởng, #4','d:0:lydian'],['Trưởng','để so','d:0:truong'],['Mixolydian','trưởng, b7','d:0:mixolydian'],['Dorian','thứ, 6 trưởng','d:0:dorian'],['Thứ tự nhiên','để so','d:0:thu'],['Phrygian','thứ, b2','d:0:phrygian'],['Locrian','thứ, b2 và b5','d:0:locrian']]},
+ {h:'Viết vòng cho mode'},'Mode dễ bị tai kéo về giọng trưởng gốc. Cách giữ là lặp hai hợp âm, trong đó một cái <b>chứa nốt đặc trưng</b>, và tránh hợp âm át của giọng trưởng gốc.',
+ {v:['D Dorian','Dm7=x5756x=i','G=355433=IV, có B']},
+ {v:['C Lydian','C=x32010=I','D/C=x30232=II, có F#']},
+ {v:['D Mixolydian','D=xx0232=I','C=x32010=bVII','G=320003=IV']},
+ {v:['E Phrygian','Em=022000=i','F=133211=bII, có F']},
+ {h:'Từ tối tới sáng'},{bang:[['Tối nhất','Locrian, Phrygian, Thứ tự nhiên'],['Ở giữa','Dorian, Mixolydian'],['Sáng nhất','Trưởng, Lydian']]},
+ {nho:'Ngân vào nốt đặc trưng ở phách mạnh. Lướt qua thì nghe như scale thường.'},
+ {di:[['D Dorian',LD+'scale/2/dorian'],['C Lydian',LD+'scale/0/lydian'],['E Phrygian',LD+'scale/4/phrygian']]}]},
+{id:'thu-giai-dieu',ten:'Giọng thứ giai điệu',tom:'Một scale, bốn cách dùng',k:[
+ 'Lấy thứ tự nhiên rồi nâng bậc 6 và 7 là ra <b>thứ giai điệu</b>. Nhạc cổ điển thường chỉ dùng khi đi lên, còn jazz dùng cả hai chiều. Nói cách khác, nó là scale trưởng hạ mỗi bậc 3.',
+ {vd:[['C thứ giai điệu','trên nền C','d:0:giai-dieu']]},
+ {h:'Bắt đầu từ bậc khác, ra công cụ khác'},'Cùng bảy nốt, đặt lên hợp âm khác thì ra tên khác. Bảng dưới viết cho C thứ giai điệu.',
+ {bang:[['Từ C','Cm(maj7), Cm6','Thứ giai điệu'],['Từ F (bậc 4)','F7#11','Lydian trội'],['Từ A (bậc 6)','Am7b5','Locrian có bậc 2 trưởng'],['Từ B (bậc 7)','B7alt','Altered']]},
+ {vd:[['Cm(maj7)','thứ mà có 7 trưởng','x3544x'],['F Lydian trội','trên nền F','d:5:lydian-t'],['B altered','trên nền B','d:11:alt']]},
+ {h:'Chọn nhanh khi gặp hợp âm'},
+ {bang:[['7 sắp về nhà, muốn căng','Thứ giai điệu cao hơn gốc nửa cung'],['7 không về nhà, hoặc là thay tritone','Thứ giai điệu cao hơn gốc quãng 5'],['m7b5','Thứ giai điệu cao hơn gốc quãng 3 thứ'],['m6, m(maj7)','Thứ giai điệu cùng gốc']]},
+ {nho:'Chỉ cần thuộc một scale rồi dời. G7alt về C thì nghĩ Ab thứ giai điệu, Db7 về C cũng vẫn là Ab thứ giai điệu.'},
+ {di:[['C thứ giai điệu trên cần đàn',LD+'scale/0/giai-dieu'],['F Lydian trội',LD+'scale/5/lydian-t']]}]},
+{id:'doi-xung',ten:'Hoà âm đối xứng',tom:'Chia đều quãng tám, mất cảm giác nhà',k:[
+ 'Quãng tám có 12 nửa cung, chia đều được thành 2, 3, 4 hoặc 6 phần. Khoảng cách đều nhau thì không nốt nào nổi lên làm nhà, nên nghe lơ lửng hoặc bất an.',
+ {bang:[['Chia 2','6 ngăn','Tritone'],['Chia 3','4 ngăn','Hợp âm tăng'],['Chia 4','3 ngăn','Dim7'],['Chia 6','2 ngăn','Scale toàn cung']]},
+ {vd:[['Toàn cung','chỉ có 2 bộ khác nhau','d:0:toan-cung'],['Giảm','nửa cung rồi một cung','d:0:giam'],['C tăng','dời 4 ngăn vẫn vậy','x32110']]},
+ {h:'Dùng trên hợp âm át'},'Toàn cung hợp với 7#5, cho cảm giác mơ. Scale giảm nửa cung trước hợp với 13b9: vừa có b9, #9, vừa giữ bậc 13.',
+ {h:'Dời câu nhạc theo đối xứng'},'Một mẫu giai điệu trong scale giảm dời lên 3 ngăn thì vẫn trong scale. Tập một mẫu là có bốn chỗ chơi.',
+ {tab:{ten:'Mẫu bốn nốt, dời 3 ngăn',bpm:88,hop:'C7 C7',cau:'2.5 2.8 1.5 1.6 2.8 2.11 1.8 1.9|2.11 2.14 1.11 1.12 1.15 - - -'}},
+ {h:'Ba nhà cách đều'},'Chia quãng tám làm ba, lấy C, Ab, E làm ba nhà rồi nối bằng hợp âm át của từng nhà. John Coltrane nổi tiếng với kiểu đi này.',
+ {v:['Vòng quãng 3 trưởng','Cmaj7=x3545x=nhà 1','Eb7=x6868x=V của Ab','Abmaj7=4x554x=nhà 2','B7=x2424x=V của E','Emaj7=x7989x=nhà 3','G7=3x343x=V của C','Cmaj7=x3545x=nhà 1']},
+ {nho:'Dùng một chút rồi giải quyết về hợp âm rõ ràng. Cái hay nằm ở lúc thoát ra.'},
+ {di:[['Scale giảm trên cần đàn',LD+'scale/0/giam'],['Toàn cung trên cần đàn',LD+'scale/0/toan-cung']]}]},
+{id:'solo-theo-hop-am',ten:'Solo đi theo hợp âm',tom:'Guide tone, bao vây, nốt ngoài',k:[
+ 'Chạy đúng scale thì không sai nhưng chưa chắc có ý. Câu solo nghe ra hợp âm khi <b>nốt rơi đúng lúc đổi hợp âm là bậc 3</b> của hợp âm mới.',
+ {tab:{ten:'Bậc 3 ở đầu mỗi ô',bpm:92,hop:'Dm7 G7 Cmaj7 Cmaj7',cau:'2.6 - 2.8 1.5 - 2.6 3.7 3.5|3.4 - 3.7 2.6 - 2.8 2.6 2.4|2.5 - 3.5 - 3.4 - - -|2.5 - - - - - - -'}},
+ 'Nốt đầu các ô là F, B, E. Từ C cuối ô một sang B chỉ nửa cung, đúng đường đi của guide tone trong bài Dẫn bè.',
+ {h:'Bao vây'},'Trước nốt đích, chơi một nốt ngay trên và một nốt ngay dưới. Cuối ô hai là F, D#, rồi mới rơi vào E. Tên gọi là <b>enclosure</b>. Nốt ngoài scale nghe có lý vì nó dẫn đi đâu đó.',
+ {h:'Thêm nốt biến đổi ở V'},{tab:{ten:'Ô hai dùng altered',bpm:92,hop:'Dm7 G7#5 Cmaj7 Cmaj7',cau:'2.6 - 2.8 1.5 - 2.6 3.7 3.5|3.4 - 3.8 2.6 - 2.9 - 2.6|2.5 - 3.5 - 3.4 - - -|2.5 - - - - - - -'}},
+ {h:'Cách tập'},'Mỗi ô chỉ chơi một nốt bậc 3. Quen rồi thì nối hai bậc 3 bằng nốt ở giữa, sau cùng mới thêm bao vây. Chậm cũng được, đừng trượt phách một.',
+ {nho:'Nghĩ tới nốt đích của hợp âm sau trước khi nghĩ tới nốt đang chơi.'},
+ {di:[['Xem nốt solo giữa hai hợp âm','./noi-hop-am.html#solo'],['Phát ii V I làm nền',LD+'vong-hoa-thanh/0/truong/8']]}]},
+]},
+{nhom:'Gom lại',bai:[
+{id:'mo-xe',ten:'Mổ xẻ một vòng',tom:'Một vòng dùng gần hết các ý ở trên',k:[
+ 'Vòng này viết riêng cho bài, ở giọng C. Nghe trước, thử đoán mỗi hợp âm đang làm gì rồi đọc tiếp.',
+ {v:['Cả vòng','Cmaj7=x3545x=I','Em7b5=x7878x=iiø/ii','A7b9=5x5656=V7/ii','Dm9=x5355x=ii','Fm6=1x011x=iv6','Db9=x4344x=subV','Cmaj9=x3243x=I']},
+ {bang:[['Cmaj7','Nhà.'],['Em7b5, A7b9','Cụm ii V của giọng Rê thứ, dẫn vào Dm. Át phụ có ii đi trước.'],['Dm9','Hợp âm ii, bắt đầu cụm về nhà.'],['Fm6','Mượn từ C thứ. Nốt Ab xuất hiện.'],['Db9','Thay tritone của G7, bass chuẩn bị trượt nửa cung xuống C.'],['Cmaj9','Về nhà, dáng tay tụt gần như nguyên vẹn một ngăn.']]},
+ {h:'Bỏ hết màu ra'},'Xoá các lớp trang trí thì vòng này chỉ là I, ii, V, I.',
+ {v:['Bộ xương','C=x32010=I','Dm=xx0231=ii','G=320003=V','C=x32010=I']},
+ {h:'Tự làm một vòng'},'Bắt đầu từ bộ xương. Thêm át phụ trước ii, thêm ii cho át phụ, mượn một hợp âm từ giọng thứ, rồi thử đổi V thành thay tritone. Mỗi bước nghe lại, không thích thì bỏ.',
+ {nho:'Phân tích là hỏi hai câu: hợp âm này kéo về đâu, và nốt lạ trong nó đi tới nốt nào.'},
+ {di:[['Ghép vòng của mình',LD+'vong-hoa-thanh/0/truong']]}]},
+]},
+{nhom:'Ôn nhanh khi cần',phu:true,bai:[
+{id:'quang',ten:'Quãng',tom:'Khoảng cách giữa hai nốt',k:[
+ 'Quãng là khoảng cách giữa hai nốt, đếm bằng số ngăn. Mỗi quãng có một màu riêng, và giai điệu hay hợp âm đều ghép từ quãng mà ra.',
+ {w:'quang'},
+ {h:'Ba quãng nên thuộc trước'},
+ {bang:[['Quãng 3 thứ','3 ngăn','Làm hợp âm buồn'],['Quãng 3 trưởng','4 ngăn','Làm hợp âm sáng'],['Quãng 5 đúng','7 ngăn','Chắc và trung tính, là power chord của rock']]},
+ {nho:'Trưởng hay thứ chỉ khác nhau một ngăn ở nốt bậc 3.'}]},
+{id:'tao-hop-am',ten:'Hợp âm được tạo ra thế nào',tom:'Chồng bậc 1, 3, 5 rồi thêm màu',k:[
+ 'Lấy scale trưởng của nốt gốc, đánh số 1 đến 7. Nhặt bậc <b>1, 3, 5</b> là ra hợp âm trưởng. Hạ bậc 3 xuống một ngăn là ra hợp âm thứ. Mọi loại khác đều là biến tấu từ đó.',
+ {w:'tao'},
+ 'Một thế bấm có thể lặp lại nốt nhiều lần trên các dây. C bấm 5 dây nhưng chỉ có ba nốt C, E, G.',
+ {nho:'Đọc tên hợp âm là đọc công thức: chữ cái là nốt gốc, phần sau cho biết thêm hay đổi bậc nào.'},{di:[['Tự ghép nốt trên cần đàn','./guitar.html'],['Mở thư viện hợp âm',GT+'thu-vien']]}]},
+{id:'hop-am-mau',ten:'Hợp âm màu',tom:'sus, 7, maj7, 9 nghe ra sao',k:[
+ 'Hợp âm ba nốt cho biết vui hay buồn. Thêm một nốt nữa là có thêm sắc thái. Nghe từng cặp để thấy một nốt đổi được bao nhiêu.',
+ {h:'Lơ lửng: sus'},'Thay bậc 3 bằng bậc 2 hoặc bậc 4 nên không rõ vui hay buồn, nghe như đang chờ về D.',
+ {vd:[['Dsus4','','xx0233'],['Dsus2','','xx0230'],['D','đáp về','xx0232']]},
+ {h:'Mơ màng: maj7, add9'},{vd:[['C','','x32010'],['Cmaj7','thêm bậc 7','x32000'],['Cadd9','thêm bậc 9','x32030']]},
+ {h:'Muốn đi tiếp: 7 và 9'},'Hợp âm 7 có độ căng, tai cứ đợi nó về hợp âm khác. C7 kéo về F.',
+ {vd:[['C7','căng','x32310'],['C9','căng mà mềm','x3233x'],['F','đáp về','133211']]},
+ {h:'Buồn mà êm: m7, m9'},{vd:[['Am','','x02210'],['Am7','dịu hơn','x02010'],['Am9','thêm bậc 9','x02413']]},
+ {nho:'Trong giọng trưởng thử đổi I và IV thành maj7, V thành 7, các hợp âm thứ thành m7. Gần như luôn hợp.'},{di:[['Nghe các hợp âm lạ',GT+'la-va-hay']]}]},
+{id:'hop-am-trong-giong',ten:'Hợp âm trong giọng',tom:'Nhà, rời nhà và chỗ căng',k:[
+ 'Từ bảy nốt của một giọng dựng được bảy hợp âm, đánh số La Mã. Chữ hoa là trưởng, chữ thường là thứ, dấu ° là giảm. Mỗi hợp âm giữ một trong ba vai.',
+ {w:'giong'},
+ {h:'Ghép vai thành câu'},'Đi từ nhà, ra ngoài, lên căng rồi về. Dừng ở chỗ căng thì câu nghe như dấu phẩy, về nhà thì như dấu chấm.',
+ {vd:[['Dấu phẩy','dừng ở G','C Am F G'],['Dấu chấm','về C','F G C'],['Lừa tai','G không về C mà sang Am','F G Am']]},
+ {nho:'Hai hợp âm cùng vai đổi chỗ cho nhau được. Chán C thì thử Am, chán F thì thử Dm.'},{di:[['Mở các vòng hoà thanh',LD+'vong-hoa-thanh'],['Xem trên vòng tròn bậc 5',LD+'vong-bac-5']]}]},
+{id:'scale-luc-nao',ten:'Scale dùng lúc nào',tom:'Ngũ cung, đủ 7 nốt hay blues',k:[
+ 'Scale là bộ nốt hợp với một giọng, dùng để solo và viết giai điệu. Tìm giọng của bài trước: hợp âm nào nghe như <b>về nhà</b>, thường là hợp âm cuối bài, thì đó là giọng.',
+ {h:'Chọn giọng, nghe thử'},{w:'scale'},
+ {h:'Muốn nghe đủ nốt thì chọn cái nào'},'Ngũ cung chỉ có 5 nốt, bỏ sẵn những nốt dễ chói. Muốn đủ 7 nốt thì chọn <b>Trưởng</b> cho bài giọng trưởng, <b>Thứ tự nhiên</b> cho bài giọng thứ. Trong trang Scale chọn "Cả cần" để thấy mọi nốt.',
+ {h:'Khi nào đổi sang cái khác'},
+ {bang:[['Giọng thứ gặp hợp âm V7','Thứ hoà thanh'],['Blues, rock toàn hợp âm 7','Blues'],['Giọng thứ mà có hợp âm IV trưởng','Dorian'],['Giọng trưởng mà có bVII','Mixolydian']]},
+ {nho:'C trưởng và A thứ dùng chung bảy nốt. Khác nhau ở chỗ câu nhạc kết về C hay về A.'},{di:[['Mở trang Scale',LD+'scale']]}]}
+]}];
+/* đọc câu nhạc thành nốt: {bar, k: bước trong ô, s: dây tính từ dây 6, f} */
+const cau=x=>x.cau.split('|').flatMap((b,bar)=>b.split(' ').map((w,k)=>{const m=w.match(/^(\d)\.(\d+)$/);return m&&{bar,k,s:6-m[1],f:+m[2]}}).filter(Boolean));
+// 'Dm7=x5756x=ii' thành {ten,the,ghi}
+const hop=x=>{const[ten,the,ghi]=x.split('=');return{ten,the,ghi}};
+const api={BAI,cau,hop,LIST:BAI.flatMap(g=>g.bai)};
+if(typeof module!='undefined')module.exports=api;else window.Bai=api;
+})();
