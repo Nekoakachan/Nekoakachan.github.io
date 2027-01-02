@@ -7,7 +7,7 @@ const kyNho=(s,gon)=>`<svg viewBox="${gon&&s.length<3?'-12 -14 24 28':'-20 -17 4
 const muiCua=id=>LEN.mui.find(m=>m.id===id);
 // Lời từng bước: {F} thành nút có hình ký hiệu và tên mũi
 const nutMui=id=>{const m=muiCua(id);return`<button type="button" class="mk" data-mui="${id}">${m.ky?kyNho(m.ky,1):''}${m.ten.toLowerCase()}</button>`};
-const loiBuoc=ds=>`<ol class="buoc lam-theo">${ds.map(t=>`<li><span>${t.replace(/\{([\w-]+)\}/g,(_,i)=>nutMui(i))}</span></li>`).join('')}</ol>`;
+const loiBuoc=ds=>`<ol class="buoc lam-theo">${ds.map(t=>`<li><span>${t.replace(/\{([\w-]+)\}([.,:]?)/g,(_,i,d)=>`<span class="lien">${nutMui(i)}${d}</span>`)}</span></li>`).join('')}</ol>`;
 // Chạm vào một ký hiệu trên chart: tô đậm và nói đó là mũi gì
 const chamKy=(khung,noi,ten)=>{khung.addEventListener('click',e=>{const svg=e.target.closest('svg');if(!svg)return;let gan=null,d=26;for(const g of svg.querySelectorAll('[data-t]')){if(g.parentNode.classList.contains('cho'))continue;const b=g.getBoundingClientRect(),k=Math.hypot(Math.max(b.left-e.clientX,0,e.clientX-b.right),Math.max(b.top-e.clientY,0,e.clientY-b.bottom))+Math.hypot((b.left+b.right)/2-e.clientX,(b.top+b.bottom)/2-e.clientY)*.3;if(k<d){d=k;gan=g}}
   svg.querySelectorAll('.cham').forEach(g=>g.classList.remove('cham'));if(!gan)return;gan.classList.add('cham');const t=gan.dataset.t;noi.innerHTML=`<span>${ten(+gan.dataset.r)}:</span> ${nutMui(t==='cot'?'B':t)}${t==='cot'?'<span>cột 3 bính, tính là 1 mũi kép đơn</span>':''}`})};
