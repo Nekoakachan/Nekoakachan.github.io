@@ -213,8 +213,8 @@ const STRANGE=[
 ].map(([s,nick,say])=>({s:shape(s),nick,say}));
 
 // ===== Tiếng đàn (Karplus-Strong), chỉ chạy trong trình duyệt =====
-let ac,out;const bufs={},live=[];
-function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=1;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{});return ac}
+let ac,out,comp;const bufs={},live=[];
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=1;comp=ac.createDynamicsCompressor();out.connect(comp);comp.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{});return ac}
 /* Mở tiếng, gọi trong lúc nhấc tay hoặc bấm vì iPhone chỉ cho phép lúc đó.
    iPhone gạt im lặng thì tắt tiếng web, trừ khi trang báo là đang phát nhạc: máy mới có audioSession, máy cũ phải phát kèm một đoạn lặng */
 let quiet=null;
@@ -232,14 +232,28 @@ function tone(m){if(bufs[m])return bufs[m];
   const k=Math.pow(.001,1/(hz*(m<52?5:m<64?4:3)));let a=0,prev=0,mx=0;
   for(let i=0;i<len;i++){const p=(a+1)%(n+1),y=ring[a]*fr+ring[p]*(1-fr),v=k*.5*(y+prev);prev=y;d[i]=y;ring[a]=v;a=p;if(Math.abs(y)>mx)mx=Math.abs(y)}
   for(let i=0;i<len;i++)d[i]*=.75/mx*Math.min(1,(len-i)/(sr*.3));return bufs[m]=b}
-function pluck(i,m,at=0){audio();const t=ac.currentTime+at,o=live[i];if(o){o.g.gain.setTargetAtTime(0,t,.012);o.s.stop(t+.1)}
-  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=.8;s.start(t);live[i]={s,g}}
+/* vel: độ mạnh, len: tắt tiếng sau ngần ấy giây (0 là để ngân) */
+function pluck(i,m,at=0,vel=.8,len=0){audio();const t=ac.currentTime+at,o=live[i];if(o){o.g.gain.setTargetAtTime(0,t,.012);o.s.stop(t+.1)}
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=tone(m);s.connect(g);g.connect(out);g.gain.value=vel;if(len){g.gain.setTargetAtTime(0,t+len,.02);s.stop(t+len+.2)}s.start(t);live[i]={s,g}}
+// tiếng gõ đếm nhịp
+function tick(at=0,strong){audio();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=strong?1760:1175;g.gain.setValueAtTime(strong?.35:.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(out);o.start(t);o.stop(t+.06)}
+const now=()=>audio().currentTime;
+// tắt hết, kể cả nốt đã hẹn mà chưa kêu
+function hush(){if(!ac)return;const g=out;out=ac.createGain();out.connect(comp);g.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>g.disconnect(),300);live.length=0}
 
 // chỉ mở tiếng ở mặt âm nhạc và trang guitar, để trang quay bút không ngắt nhạc đang nghe
 if(typeof document!='undefined'){
   const here=()=>document.getElementById('neck')||document.documentElement.classList.contains('music');
   for(const n of['touchend','click','keydown'])document.addEventListener(n,()=>{if(here()&&(!ac||ac.state!='running'||quiet&&quiet.paused))unlock()},true);
   document.addEventListener('visibilitychange',()=>{if(quiet&&document.hidden)quiet.pause()})}
-const api={unlock,pluck,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
+// hình thế bấm nhỏ
+function pic(s,left){const fg=fingers(s),pr=s.filter(f=>f>0),hi=Math.max(0,...pr),lo=pr.length?Math.min(...pr):1,b=hi<=5?1:lo,rows=Math.max(5,hi-b+1),h=88/rows,X=i=>14+(left?5-i:i)*14,Y=f=>20+(f-b+.5)*h;let o='';
+  for(let r=0;r<=rows;r++)o+=`<path d="M14 ${20+r*h}H84" stroke="${r==0&&b==1?'var(--ink)':'var(--muted)'}" stroke-width="${r==0&&b==1?4:1}"/>`;
+  for(let i=0;i<6;i++){o+=`<path d="M${X(i)} 20V108" stroke="var(--muted)"/>`;if(s[i]<=0)o+=`<text x="${X(i)}" y="13" text-anchor="middle" font-size="11" fill="${s[i]<0?'var(--muted)':'var(--ink)'}">${s[i]<0?'×':'○'}</text>`}
+  if(fg&&fg.barre)o+=`<path d="M${X(fg.barre.from)} ${Y(fg.barre.fret)}H${X(fg.barre.to)}" stroke="var(--pink)" stroke-width="13" stroke-linecap="round"/>`;
+  s.forEach((f,i)=>{if(f>0)o+=`<circle cx="${X(i)}" cy="${Y(f)}" r="6.5" fill="var(--pink)"/>`+(fg?`<text x="${X(i)}" y="${Y(f)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${fg.f[i]}</text>`:'')});
+  if(b>1)o+=`<text x="${left?4:94}" text-anchor="${left?'end':'start'}" y="${Y(b)+4}" font-size="11" fill="var(--ink)">${b}</text>`;
+  return`<svg viewBox="${left?-10:0} 0 108 112" aria-hidden="true">${o}</svg>`}
+const api={unlock,pluck,tick,now,hush,pic,deg,spell,pcOf,mod,TYPES,TUNINGS,STRANGE,KNOWN,MOVE,BOTH,SHARP,GAPS,type,detect,read,role,fingers,voicings,parse,shape,text,rootName};
 if(typeof module!='undefined')module.exports=api;else window.Guitar=api;
 })();
