@@ -43,3 +43,4 @@
 #p-gd .cv-lich{margin:8px 0}#p-gd .cv-lich div{display:flex;padding:9px 0;border-top:1px solid var(--line)}#p-gd .cv-lich dt{flex:none;width:64px;font-weight:600;color:var(--acc)}#p-gd .cv-lich dd{margin:0}
 .cv-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-gap:14px}
 .cv-so span{white-space:nowrap}#p-gd .gd-sau h2{margin-bottom:12px}
+.cv-von{margin:12px 0;padding:12px 0;border-top:1px solid var(--line)}.cv-von label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}.cv-von input{width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;font:600 16px/1.4 inherit;font-family:inherit;color:var(--text);background:transparent;border:1px solid var(--acc);border-radius:4px}#p-gd .cv-von p{margin:8px 0 0}

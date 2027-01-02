@@ -4,9 +4,9 @@
 'use strict';
 var H=window.GiaoDich.h,E=H.E,n=H.n,pc=H.pc,src=H.src,li=H.li,D=null,at=0,tai=null,hop={},gia={},lan=0,hen=null,chay=false,nenLuc=0;
 var TT={mua:'Mua được',tham:'Mua thăm dò',cho:'Chờ',tranh:'Tránh mua mới'},K={vuot:'vượt đỉnh 60 ngày',hoi:'hồi về trung bình 20 ngày'};
-var CG={BTC:'bitcoin',ETH:'ethereum',BNB:'binancecoin',SOL:'solana',XRP:'ripple',PAXG:'pax-gold'},BN='https://data-api.binance.vision/api/v3/';
+var CG={BTC:'bitcoin',ETH:'ethereum',BNB:'binancecoin',SOL:'solana',XRP:'ripple',ARB:'arbitrum',MANTA:'manta-network',PAXG:'pax-gold'},BN='https://data-api.binance.vision/api/v3/';
 var LUONG=37.5/31.1034768; // 1 lượng = 37,5 gram, 1 ounce = 31,1034768 gram
-function u(x){return n(x,x>=1000?0:x>=1?2:4)+' USD'}
+function u(x){return n(x,x>=1000?0:x>=1?2:x>=.1?4:5)+' USD'}
 function d(a,b,c){return'<div><dt>'+a+'</dt><dd'+(c?' class="'+c+'"':'')+'>'+b+'</dd></div>'}
 function mau(x){return x<0?'dn':'up'}
 function ds(a,c,them){return a.filter(function(x){return x.c===c}).map(function(x){return li(c,E(x.t)+' '+src(x.n))}).join('')+(them||[]).map(function(s){return li(c,E(s))}).join('')}
@@ -17,12 +17,18 @@ function thay(r){
   var k=r.thay.filter(function(a){return a[1]}).length;
   return'<details><summary>Các bậc thầy: '+k+'/'+r.thay.length+' ủng hộ</summary><ul>'+r.thay.map(function(a){return li(a[1]?1:-1,'<b>'+E(a[0])+':</b> '+(a[1]?'ủng hộ. ':'chưa ủng hộ. ')+E(a[2]))}).join('')+'</ul><dl>'+r.cb.map(function(a){return d(E(a[0]),E(a[1])+', '+E(a[2]))}).join('')+'</dl></details>';
 }
+// Giá vốn chỉ lưu trên máy của người dùng
+function von(ma){try{var v=parseFloat((localStorage.getItem('neko-von-'+ma)||'').replace(',','.'));return v>0?v:0}catch(e){return 0}}
+function loi(r){
+  var v=von(r.ma);if(!v)return'Nhập giá bạn đã mua để xem lãi lỗ. Số này chỉ lưu trên máy bạn.';
+  var x=(r.gia/v-1)*100;return'Bạn đang '+(x<0?'lỗ':'lãi')+' <b class="'+mau(x)+'">'+n(Math.abs(x),1)+'%</b>.'+(x<0?' Giá phải tăng '+n((v/r.gia-1)*100,1)+'% nữa mới về vốn.':'');
+}
 /* Crypto */
 function dau(r){return'<b>'+u(r.gia)+'</b> <span class="'+mau(r.doi)+'">'+pc(r.doi)+'</span><div class="sub">khoảng '+(r.gia*D.fx>=1e9?n(r.gia*D.fx/1e9,2)+' tỷ đồng':r.gia*D.fx>=1e6?n(r.gia*D.fx/1e6,1)+' triệu đồng':n(r.gia*D.fx)+' đồng')+'</div>'}
 function song(r){
   var p=r.gia,m=r.tt==='mua'||r.tt==='tham';
   if(m&&p<=r.stop)return'<b class="dn">Giá đã chạm mức cắt lỗ.</b>';
-  if(p<r.ma20)return'<b class="dn">Nếu đang giữ: giá dưới mốc bán, nên thoát khi hết ngày vẫn vậy.</b>';
+  if(p<r.ma20)return'<b class="dn">Nếu đang giữ: giá dưới mốc bán '+u(r.ma20)+', nên thoát khi hết ngày vẫn vậy.</b>';
   if(r.tt==='tranh')return'Nếu đang giữ: chưa chạm mốc bán.';
   if(p>=r.lo&&p<=r.hi)return m?'<b class="up">Giá đang trong vùng mua.</b>':'<b>Giá đã vào vùng mua, chờ hết ngày để xác nhận.</b>';
   return p>r.hi?'Giá đã cao hơn vùng mua, đừng mua đuổi.':'Giá còn dưới vùng mua '+n((r.lo/p-1)*100,1)+'%.';
@@ -32,8 +38,8 @@ function the(r,i){
   if(r.tt==='tranh'&&r.gia<r.ma50)t='Bắt đầu để ý lại khi giá cuối ngày vượt trung bình 50 ngày ('+u(r.ma50)+'). Tín hiệu mua chỉ có khi vượt '+u(r.lo)+'.';
   if(r.tt==='tham')t+=' Bitcoin còn yếu nên chỉ mua nửa khối lượng.';
   var ty=Math.min(100,1/((r.hi-r.stop)/r.hi))*(D.crypto.manh?1:.5);
-  return'<article class="gd-ma"><div class="gd-h"><h3>'+E(r.ma)+'<small>'+E(r.ten===r.ma?'':r.ten)+'</small><small class="'+(r.tt==='tranh'?'dn':r.tt==='cho'?'':'up')+'">'+TT[r.tt]+'</small></h3><div data-cg="'+i+'">'+dau(r)+'</div></div><svg data-c="'+i+'" role="img" aria-label="Biểu đồ nến 60 ngày của '+E(r.ten)+'"></svg><div class="gd-tip"></div><p data-cs="'+i+'">'+song(r)+'</p><p>'+t+(r.why.length?' Tool loại vì '+r.why.map(E).join('; ')+'.':'')+'</p><dl>'+
-    d('Vùng mua',u(r.lo).replace(' USD','')+'-'+u(r.hi))+d('Cắt lỗ',u(r.stop),'dn')+d('Bán khi giá cuối ngày dưới',u(r.ma20))+(r.tt==='tranh'?'':d('Nên bỏ tối đa',n(ty)+'% vốn, để lỗ không quá '+(D.crypto.manh?'1':'0,5')+'%'))+d('Dự báo 20 ngày tới',u(r.db[0]).replace(' USD','')+'-'+u(r.db[1]))+'</dl>'+lydo(r.tin,r.tot,r.xau)+thay(r)+'</article>';
+  return'<article class="gd-ma"><div class="gd-h"><h3>'+E(r.ma)+'<small>'+E(r.ten===r.ma?'':r.ten)+'</small><small class="'+(r.tt==='tranh'?'dn':r.tt==='cho'?'':'up')+'">'+TT[r.tt]+'</small></h3><div data-cg="'+i+'">'+dau(r)+'</div></div><svg data-c="'+i+'" role="img" aria-label="Biểu đồ nến 60 ngày của '+E(r.ten)+'"></svg><div class="gd-tip"></div><p data-cs="'+i+'">'+song(r)+'</p><div class="cv-von"><label for="von-'+E(r.ma)+'">Giá bạn mua (USD)</label><input id="von-'+E(r.ma)+'" data-von="'+i+'" inputmode="decimal" autocomplete="off"><p class="sub" data-loi="'+i+'">'+loi(r)+'</p></div><p>'+t+(r.why.length?' Tool loại vì '+r.why.map(E).join('; ')+'.':'')+'</p><dl>'+
+    (r.tt==='tranh'?'':d('Vùng mua',u(r.lo).replace(' USD','')+'-'+u(r.hi))+d('Cắt lỗ',u(r.stop),'dn'))+d('Bán khi giá cuối ngày dưới',u(r.ma20))+(r.tt==='tranh'?'':d('Nên bỏ tối đa',n(ty)+'% vốn, để lỗ không quá '+(D.crypto.manh?'1':'0,5')+'%'))+d('Dự báo 20 ngày tới',u(r.db[0]).replace(' USD','')+'-'+u(r.db[1]))+'</dl>'+lydo(r.tin,r.tot,r.xau)+thay(r)+'</article>';
 }
 function veCrypto(){
   var c=D.crypto,b=hop.cr,m=c.rows.filter(function(r){return r.tt==='mua'||r.tt==='tham'}),w=c.rows.filter(function(r){return r.tt==='cho'}),x=c.rows.filter(function(r){return r.ma==='BTC'})[0],KY=['trước 2021','2021-2023','từ 2024'];
@@ -42,11 +48,15 @@ function veCrypto(){
     '<div class="gd-sau"><h2>Cần biết ở Việt Nam</h2><ul>'+ds(c.chung,0)+ds(c.chung,-1)+ds(c.chung,1)+'</ul></div><div class="gd-sau"><h2>Lịch sắp tới</h2><dl class="cv-lich">'+c.lich.map(function(a){return'<div><dt>'+E(a[0])+'</dt><dd>'+E(a[1])+'</dd></div>'}).join('')+'</dl><p class="sub">Nguồn: '+src(c.nlich)+'</p></div>'+
     '<div class="gd-sau"><h2>Từng đồng</h2><div class="cv-ds">'+c.rows.map(the).join('')+'</div></div>'+
     '<div class="gd-sau"><h2>Tín hiệu này từng đúng bao nhiêu?</h2><table><tr><th>Cách mua</th><th>Số lệnh</th><th>Có lời</th><th>Lãi TB</th></tr>'+[['vuot','Vượt đỉnh 60 ngày'],['hoi','Hồi về trung bình 20 ngày'],['nen','Mua bất kỳ lúc nào']].map(function(a){return[2,1,0].map(function(i){var s=c.bt[a[0]][i];return'<tr><td>'+a[1]+', '+KY[i]+'</td><td>'+n(s.n)+'</td><td>'+(s.n?n(s.win,1)+'%':'')+'</td><td>'+(s.n?pc(s.avg):'')+'</td></tr>'}).join('')}).join('')+'</table><p class="sub">Thử trên '+c.sodong+' đồng lớn còn tồn tại tới nay, đã trừ phí và thuế ước tính 0,1% mỗi loại. Các đồng đã sập không có trong mẫu nên lãi thật thấp hơn. Đa số lệnh vẫn lỗ, lãi đến từ vài lệnh thắng rất lớn.</p><p>Khoảng giá dự báo đúng '+n(c.phu)+'% số lần khi thử từ 2024. Hướng tăng giảm thì không đoán được: từ 2024, sau 20 ngày giá tăng '+n(c.tang)+'% số lần.</p><p class="sub">Crypto có thể giảm vài chục phần trăm trong vài tuần. Phân tích chạy lúc '+E(D.luc)+', giá ngày từ Yahoo.</p></div>';
+  [].forEach.call(b.querySelectorAll('[data-von]'),function(e){
+    var r=c.rows[e.getAttribute('data-von')],k='neko-von-'+r.ma;try{e.value=localStorage.getItem(k)||''}catch(x){}
+    e.oninput=function(){try{if(e.value)localStorage.setItem(k,e.value);else localStorage.removeItem(k)}catch(x){}songCrypto()};
+  });
   songCrypto();bieu();
 }
 function songCrypto(){
   if(!D||!hop.cr||!hop.cr.firstChild||!document.getElementById('cv-btc'))return;
-  D.crypto.rows.forEach(function(r,i){hop.cr.querySelector('[data-cg="'+i+'"]').innerHTML=dau(r);hop.cr.querySelector('[data-cs="'+i+'"]').innerHTML=song(r);if(r.ma==='BTC')document.getElementById('cv-btc').innerHTML='<strong>'+u(r.gia)+'</strong><span class="'+mau(r.doi)+'">'+pc(r.doi)+'</span>'});
+  D.crypto.rows.forEach(function(r,i){hop.cr.querySelector('[data-cg="'+i+'"]').innerHTML=dau(r);hop.cr.querySelector('[data-cs="'+i+'"]').innerHTML=song(r);hop.cr.querySelector('[data-loi="'+i+'"]').innerHTML=loi(r);if(r.ma==='BTC')document.getElementById('cv-btc').innerHTML='<strong>'+u(r.gia)+'</strong><span class="'+mau(r.doi)+'">'+pc(r.doi)+'</span>'});
 }
 /* Vàng */
 function veVang(){
@@ -65,7 +75,7 @@ function songVang(){
 /* Giá trực tiếp */
 function bieu(){
   if(!D)return;
-  if(hop.cr&&hop.cr.offsetParent)[].forEach.call(hop.cr.querySelectorAll('svg[data-c]'),function(s){H.chart(s,D.crypto.rows[s.getAttribute('data-c')],u)});
+  if(hop.cr&&hop.cr.offsetParent)[].forEach.call(hop.cr.querySelectorAll('svg[data-c]'),function(s){var r=D.crypto.rows[s.getAttribute('data-c')];H.chart(s,r.tt==='tranh'?{ck:r.ck}:r,u)});
   if(hop.va&&hop.va.offsetParent)[].forEach.call(hop.va.querySelectorAll('svg[data-v]'),function(s){H.chart(s,D.vang.gc,u)});
 }
 function lay(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
