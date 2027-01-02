@@ -13,8 +13,10 @@ const chamKy=(khung,noi,ten)=>{khung.addEventListener('click',e=>{const svg=e.ta
   svg.querySelectorAll('.cham').forEach(g=>g.classList.remove('cham'));if(!gan)return;gan.classList.add('cham');const t=gan.dataset.t;noi.innerHTML=`<span>${ten(+gan.dataset.r)}:</span> ${nutMui(t==='cot'?'B':t)}${t==='cot'?'<span>cột 3 bính, tính là 1 mũi kép đơn</span>':''}`})};
 
 /* ---------- ảnh thật ---------- */
-const nguonAnh=a=>`Ảnh: <a href="${a.url}" target="_blank" rel="noopener">${a.ai==='Pexels'?'':a.ai+', '}${/unsplash/.test(a.url)?'Unsplash':'Pexels'}</a>`;
-const anhThat=(id,ten)=>{const a=LEN.anh[id];return`<figure class="anh-that"><img src="./anh-len/${id}.jpg" alt="Ảnh chụp thật: ${ten}"><figcaption>${a.ghi} ${nguonAnh(a)}</figcaption></figure>`};
+const khungYt=(id,k)=>`https://img.youtube.com/vi/${id}/maxres${k}.jpg`;
+const srcAnh=id=>LEN.anh[id].yt?khungYt(LEN.anh[id].yt,LEN.anh[id].k):`./anh-len/${id}.jpg`;
+const nguonAnh=a=>a.yt?`Ảnh trong <a href="https://www.youtube.com/watch?v=${a.yt}" target="_blank" rel="noopener">video của ${a.ai}</a>`:`Ảnh: <a href="${a.url}" target="_blank" rel="noopener">${a.ai==='Pexels'?'':a.ai+', '}${/unsplash/.test(a.url)?'Unsplash':'Pexels'}</a>`;
+const anhThat=(id,ten)=>{const a=LEN.anh[id];return`<figure class="anh-that"><img src="${srcAnh(id)}" alt="Ảnh chụp thật: ${ten}"><figcaption>${a.ghi} ${nguonAnh(a)}</figcaption></figure>`};
 $('mo-nguon').innerHTML=nguonAnh(LEN.anh.mo);
 
 /* ---------- cần biết ---------- */
@@ -28,7 +30,7 @@ $('chon-mui').innerHTML=LEN.mui.map(m=>`<button type="button" data-id="${m.id}">
 // Video tay thật trên YouTube. Bấm vào ảnh mới nạp trình phát.
 const phut=g=>`${Math.floor(g/60)}:${String(g%60).padStart(2,'0')}`;
 const mayVideo=goc=>{let m,i=0;
-  const ve=()=>{const v=m.video[i],url='https://www.youtube.com/watch?v='+v.id,trong=`<img src="https://img.youtube.com/vi/${v.id}/hq2.jpg" alt="" width="480" height="360"><span class="nut-phat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>`,ten=`Xem video ${m.ten}, kênh ${v.kenh}`;
+  const ve=()=>{const v=m.video[i],url='https://www.youtube.com/watch?v='+v.id,trong=`<img src="${khungYt(v.id,v.k||2)}" alt="" width="1280" height="720"><span class="nut-phat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>`,ten=`Xem video ${m.ten}, kênh ${v.kenh}`;
     goc.innerHTML=`<div class="video"><button type="button" aria-label="${ten}">${trong}</button></div><div class="nguon"><p>Video của <a href="${url}" target="_blank" rel="noopener">${v.kenh}</a><small>${phut(v.giay)}, ${v.en?'nói tiếng Anh':'kênh Việt Nam'}</small></p>${m.video.length>1?'<button type="button" class="b nho" data-khac>Video khác</button>':''}</div>`;
     goc.querySelector('.video button').onclick=()=>{goc.querySelector('.video').innerHTML=`<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0" title="${m.ten}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
     const k=goc.querySelector('[data-khac]');if(k)k.onclick=()=>{i=(i+1)%m.video.length;ve();goc.querySelector('[data-khac]').focus({preventScroll:true})}};
@@ -56,7 +58,7 @@ const veO=(p,hang)=>{const W=p.luoi[0].length,Hh=p.luoi.length;let o='';p.luoi.f
   {o+=`<rect x="0" y="${Hh-hang}" width="${W}" height="1" fill="none" stroke="#c2420a" stroke-width=".14"/>`;for(let h=1;h<=Hh;h++)o+=`<text x="${h%2?W+.9:-.9}" y="${Hh-h+.72}" font-size=".62" text-anchor="middle" fill="var(--chu)" font-weight="${h===hang?700:400}">${h}</text>`}
   return`<svg viewBox="-1.6 -.3 ${W+3.200} ${Hh+.6}" role="img" aria-label="Chart ô màu ${p.ten}">${o}</svg>`};
 const tenVong=(c,i)=>c.ngang?i?`Hàng ${i}`:'Dây bính':c.id==='la'?i?'Vòng quanh':'Dây bính':`Vòng ${i+1}`;
-const veChart=()=>{const c=chart,px=!!c.luoi,N=px?c.luoi.length:c.v.length,doi=document.querySelector('#chart .doi');doi.hidden=!c.anh;if(!c.anh)kieu='ky';$('c-keo').max=N-1;$('c-keo').value=cv;nut($('chon-chart'),b=>b.dataset.id===c.id);$('c-moc').innerHTML=!px&&kieu==='ky'?c.v.map((_,i)=>`<button type="button" aria-pressed="${i===cv}" data-v="${i}">${c.v.ky?`<i style="--k:var(--k${i%4})"></i>`:''}${tenVong(c,i)}</button>`).join(''):'';document.querySelector('#chart .keo input').hidden=!px;$('c-cham').textContent=px?'':(c.ngang||c.id==='la'?'':'Đọc ngược chiều kim đồng hồ. ')+'Chạm vào một ký hiệu để xem đó là mũi gì.';nut(doi,b=>b.dataset.kieu===kieu);$('c-ten').textContent=c.ten;
+const veChart=()=>{const c=chart,px=!!c.luoi,N=px?c.luoi.length:c.v.length,doi=document.querySelector('#chart .doi');doi.hidden=!c.anh;if(!c.anh)kieu='ky';$('c-keo').max=N-1;$('c-keo').value=cv;nut($('chon-chart'),b=>b.dataset.id===c.id);$('c-moc').innerHTML=!px&&kieu==='ky'?c.v.map((_,i)=>`<button type="button" aria-pressed="${i===cv}" data-v="${i}">${c.v.ky?`<i style="--k:var(--k${i%4})"></i>`:''}${tenVong(c,i)}</button>`).join(''):'';document.querySelector('#chart .keo input').hidden=!px;$('c-cham').textContent=px||kieu==='anh'?'':(c.ngang||c.id==='la'?'':'Đọc ngược chiều kim đồng hồ. ')+'Chạm vào một ký hiệu để xem đó là mũi gì.';nut(doi,b=>b.dataset.kieu===kieu);$('c-ten').textContent=c.ten;
   const m=LEN.mau.find(m=>m.chart===c.id);$('c-mau').hidden=!m;if(m)$('c-mau').href='#mau-'+m.id;
   if(px){const h=cv+1,r=[...c.luoi[N-h]];if(h%2)r.reverse();const g=[];for(const x of r)g.length&&g[g.length-1][0]===x?g[g.length-1][1]++:g.push([x,1]);$('c-hinh').innerHTML=veO(c,h);$('c-dung').textContent='Mỗi ô là 1 mũi đơn. Dùng cho túi, ví, áo, miếng lót.';$('c-vong').textContent=`Hàng ${h} trên ${N}, đọc từ ${h%2?'phải sang trái':'trái sang phải'}`;$('c-dong').textContent=g.map(([x,n])=>`${n} ${LEN.mauO[x][0]}`).join(', ');$('c-noi').innerHTML=loiBuoc([...(cv?['Quay mặt miếng móc, lên 1 {B}.']:[`Lên ${r.length+1} {B}. Bỏ bính sát kim, móc từ bính thứ hai.`]),`Mỗi ô là 1 {X}. Đi từ ${h%2?'phải sang trái':'trái sang phải'}: ${g.map(([x,n])=>`${n} mũi ${LEN.mauO[x][0]}`).join(', ')}.`,...(g.length>1?['Sắp đổi màu: ở mũi cuối của màu cũ, lần quấn len cuối cùng thì quấn bằng màu mới.']:[])]);
     $('c-chu').innerHTML=[...new Set(c.luoi.join(''))].map(x=>`<span><i style="background:${LEN.mauO[x][1]}"></i>${LEN.mauO[x][0]}</span>`).join('');$('c-meo').textContent='Sợi chưa dùng cho chạy trong lòng mũi.';return}
@@ -70,7 +72,7 @@ document.fonts?.ready.then(()=>{cuon($('chon-mui'));cuon($('chon-chart'))});
 
 /* ---------- thẻ mẫu ---------- */
 const trai2=m=>m.ds||(m.ds=m.b.flatMap((b,i)=>b.lap>1?Array.from({length:b.lap},(_,k)=>({...b,i,vong:b.den-b.lap+1+k})):[{...b,i,vong:b.den}]));
-const veThe=()=>{$('the').innerHTML=LEN.mau.map(m=>{const p=kho.doc('mau-'+m.id,0),N=trai2(m).length;return`<a href="#mau-${m.id}">${m.anh?`<img src="./anh-len/${m.anh}.jpg" alt="" loading="lazy">`:'<span class="trong">Chưa có ảnh thật</span>'}<span class="chu"><h3>${m.ten}</h3><small>${m.cap} · ${m.gio}</small>${p?`<small class="dang">${p>=N-1?'Đã xong':`Đang ở bước ${p+1} trên ${N}`}</small>`:''}</span></a>`}).join('')};
+const veThe=()=>{$('the').innerHTML=LEN.mau.map(m=>{const p=kho.doc('mau-'+m.id,0),N=trai2(m).length;return`<a href="#mau-${m.id}">${m.anh?`<img src="${srcAnh(m.anh)}" alt="" loading="lazy">`:'<span class="trong">Chưa có ảnh thật</span>'}<span class="chu"><h3>${m.ten}</h3><small>${m.cap} · ${m.gio}</small>${p?`<small class="dang">${p>=N-1?'Đã xong':`Đang ở bước ${p+1} trên ${N}`}</small>`:''}</span></a>`}).join('')};
 
 /* ---------- trang từng mẫu ---------- */
 let bai=null,o=0,kieuB='ky';

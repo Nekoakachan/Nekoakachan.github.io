@@ -252,22 +252,25 @@ for(const m of LEN.mau)for(const b of m.b){if(b.cach||!b.s)continue;
   b.cach=b.bp?null:b.la!=null?CACH.la[b.la]:m.id==='lot-ly'?(b.r===4?CACH.vien:LEN.cach(b.s,b.r,1)):CACH[m.id][b.r]}
 
 /* ---------- ảnh chụp đồ móc thật ---------- */
-// Ảnh miễn phí trên Pexels và Unsplash, đã cắt lại. ghi: chỗ khác với chart hoặc mẫu trong trang
+// Ảnh miễn phí trên Pexels và Unsplash, đã cắt lại, và khung hình từ video YouTube. ghi: chỗ khác với chart hoặc mẫu trong trang
 const PX='https://www.pexels.com/photo/',US='https://unsplash.com/photos/';
 LEN.anh={
-mo:{ai:'Cary Bates',url:US+'colorful-crochet-granny-squares-in-cool-and-warm-tones-9gCcWRQMyIo',ghi:'Hai ô granny móc bằng len nhiều màu'},
+mo:{ai:'wal_',url:PX+'close-up-of-hands-crocheting-with-blue-yarn-36238478/',ghi:''},
 tim:{ai:'presetspix',url:PX+'crocheted-argentine-flag-coasters-and-heart-design-36644650/',ghi:'Trái tim trong ảnh có ba màu và dày hơn mẫu này.'},
-tron:{ai:'presetspix',url:PX+'crocheted-argentine-flag-coasters-and-heart-design-36644650/',ghi:'Miếng tròn trong ảnh đổi màu theo vòng.'},
+tron:{ai:'presetspix',url:PX+'blue-and-white-crocheted-circle-on-light-background-36644647/',ghi:'Miếng tròn nhỏ, đổi màu theo vòng.'},
 'tron-kep':{ai:'Miriam Alonso',url:PX+'hands-of-woman-with-a-crocheted-item-7585570/',ghi:'Miếng tròn trong ảnh có nhiều vòng hơn chart.'},
-granny:{ai:'Cary Bates',url:US+'a-blue-and-teal-crocheted-granny-square-NDva9KhDuiA',ghi:'Cùng kiểu ô granny, khác màu và viền ngoài.'},
-'luc-giac':{ai:'Magda Ehlers',url:PX+'colorful-vintage-crochet-blankets-in-stack-35285968/',ghi:'Chăn ghép từ nhiều ô lục giác.'},
-hoa:{ai:'Anya Chernykh',url:US+'a-group-of-crocheted-flowers-sitting-on-top-of-a-carpet-jq0B9v_rYtg',ghi:'Hoa trong ảnh nhỏ và ít vòng hơn mẫu này.'},
-la:{ai:'Pexels',url:PX+'handmade-wool-flowers-in-vase-19558765/',ghi:'Chiếc lá nằm dưới bông hướng dương.'},
-'vo-so':{ai:'Joy Ru',url:US+'three-balls-of-yarn-and-a-crochet-hook-on-a-blanket-P72cSc3M0cM',ghi:'Chăn trong ảnh có hoạ tiết xoè rẻ quạt gần giống vỏ sò, không phải đúng mẫu này.'},
-'lot-ly':{ai:'Marija Zaric',url:US+'a-handmade-light-yellow-crocheted-doily-on-a-striped-blanket-St_CYDS8WFg',ghi:'Miếng lót trong ảnh là kiểu ren, nhiều lỗ hơn mẫu này.'},
-meo:{ai:'Valentin Ivantsov',url:PX+'handmade-amigurumi-cat-plush-toy-on-white-background-38724016/',ghi:'Mèo trong ảnh cùng kiểu nhồi bông, dáng khác mẫu này.'},
-mu:{ai:'Paige Thompson',url:PX+'a-knitted-hat-covering-half-face-of-the-woman-13580535/',ghi:'Mũ trong ảnh cùng dáng tai bèo, hoạ tiết ô cờ khác mẫu này.'}};
-const gan={'tron-don':'tron','tron-kep':'tron-kep',granny:'granny','luc-giac':'luc-giac',hoa:'hoa',tim:'tim',la:'la','vo-so':'vo-so'};
+granny:{ai:'Annie Spratt',url:US+'a-granny-granny-granny-granny-granny-granny-granny-granny-granny-granny-granny-granny-granny-granny-granny-kDT-gRJanKw',ghi:'Chăn ghép từ nhiều ô granny, mỗi vòng một màu.'},
+'luc-giac':{ai:'tamchec',url:PX+'close-up-of-woman-crocheting-outdoors-30076574/',ghi:'Một ô lục giác đang móc dở, mũi khít hơn chart này.'},
+'vuong-dac':{ai:'Bogdan Nesterenko',url:US+'a-person-holding-a-crocheted-blanket-on-top-of-a-bed-sNNwu62NujQ',ghi:'Ô đỏ là hình vuông đặc, móc từ giữa ra.'},
+hoa:{ai:'Waad Abdulaziz',url:PX+'red-and-yellow-floral-crochet-and-hook-on-white-table-12999714/',ghi:'Hoa trong ảnh cũng năm cánh, nhuỵ nhiều vòng hơn mẫu này.'},
+la:{ai:'Muhammad Haris',url:PX+'handmade-wool-flowers-in-vase-19558765/',ghi:'Chiếc lá móc quanh một dây bính.'},
+meo:{ai:'Pexels',url:PX+'colorful-display-of-handcrafted-crochet-toys-39018328/',ghi:'Mèo trong ảnh là mèo tam thể, cũng ngồi và có đầu to, chi tiết khác mẫu này.'},
+mu:{ai:'Paige Thompson',url:PX+'a-knitted-hat-covering-half-face-of-the-woman-13580535/',ghi:'Mũ trong ảnh cùng dáng tai bèo, hoạ tiết ô cờ khác mẫu này.'},
+// yt: khung hình lấy từ video, k là số khung
+'lot-ly':{ai:'Hitch a Stitch',yt:'jQQe1OK2DSA',k:1,ghi:'Lót ly viền vỏ sò, số vòng khác mẫu này.'},
+'vo-so':{ai:'Amanda Crochets',yt:'vgy3OlO49bg',k:1,ghi:'Khăn móc toàn mũi vỏ sò, khổ khăn khác mẫu này.'},
+dau:{ai:'Moc Mien Crochet',yt:'TPbpqfY91jg',k:1,ghi:'Dâu tây móc bằng len, lá khác mẫu này.'}};
+const gan={'tron-don':'tron','tron-kep':'tron-kep',granny:'granny','luc-giac':'luc-giac','vuong-dac':'vuong-dac',hoa:'hoa',tim:'tim',la:'la','vo-so':'vo-so'};
 for(const c of LEN.chart)c.anh=gan[c.id];
 for(const m of LEN.mau)m.anh=m.id==='khan'?'vo-so':LEN.anh[m.id]?m.id:'';
 })();
