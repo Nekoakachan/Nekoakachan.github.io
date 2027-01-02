@@ -1,7 +1,7 @@
 // Cho web chạy như app. Có mạng thì luôn lấy bản mới, mất mạng hoặc mạng quá chậm mới dùng bản đã lưu.
 // Gỡ bỏ: thay cả file này bằng một sw.js chỉ gọi registration.unregister(), đừng chỉ xoá file.
 const KHO='neko-1',CHU='neko-chu-1',HAN=6000;
-const SAN=['/index.html','/guitar.html','/luyen-dan.html','/kien-thuc.html','/noi-hop-am.html','/ukulele.html','/piano.html','/trong.html','/tach-nhac.html','/tap-trick.html'];
+const SAN=['/index.html','/guitar.html','/luyen-dan.html','/kien-thuc.html','/noi-hop-am.html','/ukulele.html','/piano.html','/trong.html','/tach-nhac.html','/tap-trick.html','/moc-len.html'];
 const khoa=u=>u.pathname==='/'?'/index.html':u.pathname;
 async function luu(u,r){const k=await caches.open(KHO);await k.put(khoa(u),r)}
 // Lưu các trang chính và mọi file css, js, ảnh mà trang đó gọi tới. File nào lỗi thì bỏ qua.

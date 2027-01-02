@@ -82,15 +82,11 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 #tabs button+button{border-left:1px solid var(--line)}
 #tabs button[aria-selected=true]{background:var(--fill);color:var(--on)}
 /* Khu Công việc: giấy kẻ ô của bản vẽ kỹ thuật. Khu Giao dịch có màu riêng trong giao-dich.css */
-:root:not(.money):not(.len) body{background-image:linear-gradient(#8cc8ff14 1px,transparent 1px),linear-gradient(90deg,#8cc8ff14 1px,transparent 1px),linear-gradient(#8cc8ff0a 1px,transparent 1px),linear-gradient(90deg,#8cc8ff0a 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+:root:not(.money) body{background-image:linear-gradient(#8cc8ff14 1px,transparent 1px),linear-gradient(90deg,#8cc8ff14 1px,transparent 1px),linear-gradient(#8cc8ff0a 1px,transparent 1px),linear-gradient(90deg,#8cc8ff0a 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 #p-viec h2{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;letter-spacing:-.02em}
 #p-viec .tool{border-color:var(--acc);border-radius:0;position:relative}
 #p-viec .tool:before,#p-viec .tool:after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--acc)}
 #p-viec .tool:before{left:-3px;top:-3px;border-right:0;border-bottom:0}#p-viec .tool:after{right:-3px;bottom:-3px;border-left:0;border-top:0}
-/* Khu Móc len: nền xanh cổ vịt dệt mũi len, nút cam như trang Góc móc len */
-:root.len{--bg:#0b3238;--panel:#124a51;--line:#2f6b72;--field:#7aa5a9;--text:#fff;--muted:#bcd3d5;--acc:#ffa566;--fill:#ff8b3d;--on:#1a2325}
-.len body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.04' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M5 5L16 23M31 5L20 23'/%3E%3C/g%3E%3C/svg%3E") 0 0/36px 30px var(--bg)}
-#p-len .tool{margin:0 0 12px;min-height:72px;padding:12px 20px}#p-len h2{margin:0 0 12px;font-size:22px}#p-len .tiep{background:var(--fill);border-color:var(--fill);color:var(--on)}#p-len .tiep small,#p-len .tiep em{color:inherit}
 #tabs button:focus-visible{outline-offset:-4px}
 </style><link rel="stylesheet" href="./giao-dich.css?v=6"></head><body>
 
@@ -106,7 +102,7 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 <div id="work" hidden>
   <header><div class="wrap"><h1>Khu làm việc</h1><div class="row"><a class="btn text" href="./index.html">Trang chủ</a><button class="btn text" id="relock" type="button">Khoá</button></div></div></header>
   <main class="wrap">
-    <div id="tabs" role="tablist" aria-label="Khu làm việc"><button type="button" role="tab" id="t-viec" aria-controls="p-viec">Công việc</button><button type="button" role="tab" id="t-gd" aria-controls="p-gd">Giao dịch</button><button type="button" role="tab" id="t-len" aria-controls="p-len">Móc len</button></div>
+    <div id="tabs" role="tablist" aria-label="Khu làm việc"><button type="button" role="tab" id="t-viec" aria-controls="p-viec">Công việc</button><button type="button" role="tab" id="t-gd" aria-controls="p-gd">Giao dịch</button></div>
     <p id="say" role="status"></p>
     <div id="p-viec" role="tabpanel" aria-labelledby="t-viec">
     <h2>Công cụ</h2>
@@ -149,14 +145,6 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
     <p class="where" id="where"></p>
     </div>
     <div id="p-gd" role="tabpanel" aria-labelledby="t-gd" hidden></div>
-    <div id="p-len" role="tabpanel" aria-labelledby="t-len" hidden>
-    <h2>Góc móc len</h2>
-    <a class="tool tiep" id="len-tiep" href="./moc-len.html" hidden><span><b></b><small></small></span><em>Móc tiếp</em></a>
-    <a class="tool" href="./moc-len.html#mau"><span><b>Mẫu từng bước</b><small>8 mẫu, từ móc khoá dâu tây tới mèo Neko nhồi bông</small></span><em>Mở</em></a>
-    <a class="tool" href="./moc-len.html#mui"><span><b>Các mũi</b><small>14 mũi, mỗi mũi có video và lời từng bước</small></span><em>Mở</em></a>
-    <a class="tool" href="./moc-len.html#chart"><span><b>Chart các hình</b><small>Chart ký hiệu và chart ô màu</small></span><em>Mở</em></a>
-    <a class="tool" href="./moc-len.html#can-biet"><span><b>Cần biết trước khi móc</b><small>Kim, len, cách đọc hướng dẫn và lỗi hay gặp</small></span><em>Mở</em></a>
-    </div>
   </main>
 </div>
 
@@ -177,15 +165,12 @@ var API='AIzaSyADy3qAcZobm64FBWI7ea1QoDwh5MvozKY',PROJECT='neko-web-dd822',AUTH=
 var typed='',docs=[],editing=null,opened={};
 
 /* Các tab lớn, nhớ tab mở lần trước */
-var TAB='neko-workspace-tab',TABS=['viec','gd','len'],tab='viec';try{var cu=localStorage.getItem(TAB);if(TABS.indexOf(cu)>=0)tab=cu}catch(e){}
-function nen(t){document.documentElement.classList.toggle('money',t==='gd');document.documentElement.classList.toggle('len',t==='len');document.querySelector('meta[name=theme-color]').content=t==='gd'?'#06170f':t==='len'?'#124a51':'#0d1626'}
-// Mẫu đang móc dở, do moc-len.js ghi lại
-function lenTiep(){var d=null;try{d=JSON.parse(localStorage.getItem('len-dang'))}catch(e){}var a=$('len-tiep');a.hidden=!(d&&/^[a-z-]+$/.test(d.id));if(a.hidden)return;a.href='./moc-len.html#mau-'+d.id;a.querySelector('b').textContent=d.ten;a.querySelector('small').textContent='Đang ở bước '+d.buoc+' trên '+d.tong}
+var TAB='neko-workspace-tab',TABS=['viec','gd'],tab='viec';try{var cu=localStorage.getItem(TAB);if(TABS.indexOf(cu)>=0)tab=cu}catch(e){}
+function nen(t){document.documentElement.classList.toggle('money',t==='gd');document.querySelector('meta[name=theme-color]').content=t==='gd'?'#06170f':'#0d1626'}
 function setTab(t){
   tab=t;nen(t);try{localStorage.setItem(TAB,t)}catch(e){}
   TABS.forEach(function(k){var on=k===t;$('t-'+k).setAttribute('aria-selected',String(on));$('t-'+k).tabIndex=on?0:-1;$('p-'+k).hidden=!on});
   if(t==='gd'&&window.GiaoDich)GiaoDich.open($('p-gd'));
-  if(t==='len')lenTiep();
 }
 TABS.forEach(function(k){$('t-'+k).onclick=function(){setTab(k)}});
 $('tabs').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setTab(TABS[(TABS.indexOf(tab)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length]);$('t-'+tab).focus()}});
@@ -578,7 +563,6 @@ $('c-form').onsubmit=function(e){
       /USER_DISABLED/.test(m)?'Tài khoản này đang bị khoá trong Firebase.':'Chưa đăng nhập được, kiểm tra mạng rồi thử lại.');
   }).then(function(){$('c-go').disabled=false});
 };
-window.addEventListener('pageshow',lenTiep);
 window.addEventListener('online',function(){if(!$('work').hidden)sync()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('work').hidden)sync()});
 

@@ -183,3 +183,8 @@ html.dark .hub-group .tile .k{filter:brightness(.9)}html.dark .hub-group .tile{b
 /* bốn lối đi phụ gom thành hai hàng */
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.links .akai{align-items:flex-start;padding:14px}.links .akai b{display:block;font-size:16px;line-height:1.25}.links .akai small{margin-top:4px;font-size:13px;line-height:1.35}.links .akai span{display:flex;flex-direction:column-reverse}
 @media(min-width:900px){.links{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* khu Len là trang riêng nên là liên kết, trông như hai nút bên cạnh */
+.khu a{position:relative;display:grid;place-items:center;min-width:54px;height:38px;padding:0 11px;color:#d3e0f3;font:600 15px 'Inter Tight',system-ui,sans-serif;text-decoration:none}.khu a::after{content:'';position:absolute;inset:-6px 0}html:not(.dark) .khu a{color:#34517f}
+@media(max-width:400px){.khu a,.khu button,header .khu #to-music,.mbar .khu #to-pen{min-width:46px;padding:0 8px!important}}
+@media(max-width:350px){.khu a,.khu button,header .khu #to-music,.mbar .khu #to-pen{min-width:38px;padding:0 5px!important;font-size:14px}header .brand,.mbar .brand{font-size:10px!important;padding-inline:0!important}}
