@@ -13,3 +13,6 @@
 .gd-ma dt{color:var(--muted);font-size:14px;margin-right:12px}.gd-ma dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 #p-gd .gd-sau{margin-top:36px}#p-gd table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
 #p-gd th,#p-gd td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line)}#p-gd th:first-child,#p-gd td:first-child{text-align:left}
+#p-gd h4{font-size:15px;font-weight:600;margin:16px 0 4px}#p-gd ul{margin:0;padding:0;list-style:none}
+#p-gd li{position:relative;padding:5px 0 5px 20px;font-size:15px}#p-gd li:before{content:"\2022";position:absolute;left:4px}#p-gd li.up:before{content:"+";font-weight:700}#p-gd li.dn:before{content:"\2212";font-weight:700}#p-gd li span{color:var(--text)}
+#p-gd details{margin-top:14px;border-top:1px solid var(--line)}#p-gd summary{min-height:44px;padding:10px 0;font-weight:600;color:var(--acc);cursor:pointer}
