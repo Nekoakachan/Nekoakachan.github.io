@@ -3,7 +3,7 @@
 (()=>{
 const box0=document.getElementById('spin'),q=s=>box0.querySelector(s),canh=q('.bh-canh'),xoay=q('.bh-xoay'),[vet,but]=xoay.querySelectorAll('canvas'),[dan,kim]=xoay.querySelectorAll('img'),sang=q('.bh-sang'),cuon=q('.bh-cuon'),soi=q('.bh-soi path'),nut=box0.querySelectorAll('.bh-nut');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,toiKo=()=>document.documentElement.classList.contains('dark');
-const R=110,VONG=2600,GOC=-54,NGHI=[GOC,115,50];let i=0,w=0,h=0,L=0,dai=1,A=[],nhanh=1,raf=0,x0=null;
+const R=110,VONG=2600,GOC=-54,NGHI=[GOC,115,50];let i=0,w=0,h=0,L=0,dai=1,A=[],x0=null;
 // vẽ theo cây mod thật của Neko: thân navy, hai ống nối trắng, hai đầu cao su đen loe ra
 function pen(g){
  const lg=(h,cs)=>{const m=g.createLinearGradient(0,-h/2,0,h/2);cs.forEach((c,i)=>m.addColorStop(i/(cs.length-1),c));return m};
@@ -36,16 +36,13 @@ const quay=tu=>{A=[xoay.animate([{transform:`rotate(${tu}deg)`},{transform:`rota
 // vòng đầu tăng tốc đều, sau đó quay đều mãi; tốc độ cuối vòng đầu khớp tốc độ quay đều nên không giật
 A=[xoay.animate([{transform:`rotate(${GOC}deg)`},{transform:`rotate(${GOC+360}deg)`}],{duration:VONG*2,easing:'cubic-bezier(.3333,0,.6667,.3333)',fill:'backwards'}),
  xoay.animate([{transform:`rotate(${GOC}deg)`},{transform:`rotate(${GOC+360}deg)`}],{duration:VONG,delay:VONG*2,iterations:Infinity})];
-const tocDo=v=>A.forEach(a=>{if(a.playState!=='finished')a.updatePlaybackRate(v)});
-// vuốt thì quay nhanh rồi chậm dần về bình thường
-function giam(){raf=0;nhanh=1+(nhanh-1)*.97;if(nhanh<1.04)nhanh=1;tocDo(nhanh);if(nhanh>1)raf=requestAnimationFrame(giam)}
-const day=v=>{if(i||ban)return;nhanh=Math.min(6,Math.max(nhanh,v));if(!raf)raf=requestAnimationFrame(giam)};
-const cho=()=>{clearTimeout(hen);if(thay&&san&&!ban)hen=setTimeout(bien,LAU[i])};
+const cho=()=>{clearTimeout(hen);if(thay&&san&&!ban)hen=setTimeout(()=>bien(),LAU[i])};
 const chay=(e,k,o)=>e.animate(k,{fill:'both',...o});
 // biến sang hình kế: quay nhanh lên, hình mới quét dọc thân hình cũ, rồi dừng (bút thì quay tiếp)
-async function bien(){
- if(ban||!san||!L)return;ban=true;clearTimeout(hen);cancelAnimationFrame(raf);raf=0;nhanh=1;
- const k=(i+1)%3,D=k?1700:1900,tu=goc();let den=NGHI[k];while(den-tu<(k?430:500))den+=360;
+// k: hình muốn tới (bỏ trống là hình kế), tay: chỗ ngón tay chạm, tính từ tâm
+async function bien(k=(i+1)%3,tay){
+ if(ban||!san||!L)return;ban=true;clearTimeout(hen);
+ const D=tay?1350:k?1700:1900,tu=goc();let den=NGHI[k];while(den-tu<(k?430:500))den+=360;
  const v=360/VONG*D/(den-tu),e1=i?[.4,0]:[.3,.3*v],e2=k?[.25,1]:[.7,1-.3*v];
  A.forEach(a=>a.cancel());if(lac)lac.cancel();nut.forEach(n=>n.classList.remove('dang'));
  const H=HINH[k],C=HINH[i],tre=D*.24,lau=D*.38,o={duration:lau,delay:tre,easing:'ease-in-out'};
@@ -54,8 +51,8 @@ async function bien(){
   chay(sang,[{transform:'translateX(0)',opacity:0},{opacity:.95,offset:.25},{opacity:.95,offset:.75},{transform:`translateX(${L}px)`,opacity:0}],o)];
  chay(vet,k?[{opacity:1},{opacity:1,offset:.5},{opacity:0}]:[{opacity:0},{opacity:1,offset:.5},{opacity:1}],{duration:D});
  if(!i)chay(canh,[{transform:'none'},{transform:NHO}],{duration:D,easing:'ease-in-out'});if(!k)chay(canh,[{transform:NHO},{transform:'none'}],{duration:D,easing:'ease-in-out'});
- const xa={transform:`translate(${-L*1.1}px,${L*.29}px) rotate(-300deg)`},gan={transform:`translate(${-L*.27}px,${L*.29}px) rotate(0deg)`};
- if(k===2){cuon.style.visibility='visible';chay(cuon,[xa,gan],{duration:D*.5,delay:D*.6,easing:'cubic-bezier(.2,.7,.3,1)'});soi.style.visibility='visible';chay(soi,[{strokeDashoffset:dai},{strokeDashoffset:0}],{duration:700,delay:D*.95,easing:'ease-in-out'})}
+ const xa={transform:tay&&k===2?`translate(${tay[0]}px,${tay[1]}px) rotate(-420deg) scale(.15)`:`translate(${-L*1.1}px,${L*.29}px) rotate(-300deg)`},gan={transform:`translate(${-L*.27}px,${L*.29}px) rotate(0deg) scale(1)`};
+ if(k===2){cuon.style.visibility='visible';chay(cuon,[xa,gan],tay?{duration:D*.95,easing:'cubic-bezier(.3,.6,.3,1)'}:{duration:D*.5,delay:D*.6,easing:'cubic-bezier(.2,.7,.3,1)'});soi.style.visibility='visible';chay(soi,[{strokeDashoffset:dai},{strokeDashoffset:0}],{duration:700,delay:D*.95,easing:'ease-in-out'})}
  if(i===2){chay(soi,[{strokeDashoffset:0},{strokeDashoffset:dai}],{duration:300,easing:'ease-in'});chay(cuon,[gan,xa],{duration:600,delay:150,easing:'ease-in'}).finished.then(()=>{cuon.style.visibility=soi.style.visibility='hidden'},()=>{})}
  const r=xoay.animate([{transform:`rotate(${tu}deg)`},{transform:`rotate(${den}deg)`}],{duration:D,easing:`cubic-bezier(${[...e1,...e2]})`,fill:'forwards'});A=[r];
  await r.finished.catch(()=>{});
@@ -66,11 +63,13 @@ async function bien(){
 }
 const NHO='translateY(-24px) scale(.82)';
 const sangTrang=()=>nut[i-1].click();
-// chạm: đang là bút thì biến hình ngay, đang là đàn/kim thì sang trang; vuốt: bút quay nhanh, hình khác thì đổi tiếp
-let di=0;
-canh.addEventListener('pointerdown',e=>{x0=e.clientX;di=0;day(2)});
-canh.addEventListener('pointermove',e=>{if(x0===null)return;const d=Math.abs(e.clientX-x0);di+=d;day(2+d/8);x0=e.clientX});
-canh.addEventListener('pointerup',()=>{if(x0===null)return;x0=null;if(ban)return;if(di<8)i?sangTrang():bien();else if(i&&di>30)bien()});
+// Bút: chạm hay di tay vào thân thì thành đàn, vào vùng hai đầu bút thì thành len (bút đang quay nên tính theo khoảng cách tới tâm).
+// Đàn/kim: chạm là sang trang, di tay thì đổi tiếp.
+let y0=0;
+const doi=()=>{const b=box0.getBoundingClientRect(),p=[x0-b.left-w/2,y0-b.top-h/2];x0=null;i?bien():bien(Math.hypot(...p)>L*.3?2:1,p)};
+canh.addEventListener('pointerdown',e=>{if(ban||!e.isPrimary)return;x0=e.clientX;y0=e.clientY});
+canh.addEventListener('pointermove',e=>{if(x0===null||ban)return;const dx=Math.abs(e.clientX-x0),dy=Math.abs(e.clientY-y0);if(dx>16&&dx>dy*1.5)doi();else if(dy>16)x0=null /* đang cuộn trang */});
+canh.addEventListener('pointerup',()=>{if(x0===null||ban)return;if(i){x0=null;sangTrang()}else doi()});
 ['pointercancel','pointerleave'].forEach(n=>canh.addEventListener(n,()=>x0=null));
 new IntersectionObserver(e=>{thay=e[e.length-1].isIntersecting;if(thay)size();[...A,lac].forEach(a=>{if(!a||ban)return;if(thay){if(a.playState==='paused')a.play()}else if(a.playState==='running')a.pause()});thay?cho():clearTimeout(hen)}).observe(box0);
 // hình đàn, kim, len tải sau khi trang đã xong
