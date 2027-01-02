@@ -715,12 +715,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('.finder'))o.hidden=t
   <script src="./ai-assistant.js?v=43" defer></script>
 
 <script>(()=>{
+// bài cơ bản cũ Neko đã bỏ, nhưng vẫn còn trong playlist YouTube nên máy chủ vẫn gửi về
+const CU=/KaxGsTxJ69E|YlxHB3YgFqo|pHISEQ4LIYs|Gbml-v4Jwf0|zeCtehRf04w|yNyVu7vL9Iw|vLtjMJw6vzc|nXKpK4bkioQ|\b\d\/8\b/;
 fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():null).then(data=>{if(!data||!data.sections)return;
  for(const [key,list] of Object.entries(data.sections)){
   const page=document.getElementById(key==='linkage_easy'?'linkage':key);if(!page)return;
   const scope=key==='linkage_easy'?page.querySelector('[data-panel="easy"]'):page.querySelector('[data-panel="all"]')||page;
   const grid=scope&&scope.querySelector('.video-grid');if(!grid)continue;
-  const have=grid.innerHTML,fresh=list.filter(v=>/^[\w-]{11}$/.test(v.id)&&!have.includes('/vi/'+v.id+'/'));
+  const have=grid.innerHTML,fresh=list.filter(v=>/^[\w-]{11}$/.test(v.id)&&!(key==='basic'&&CU.test(v.id+' '+v.title))&&!have.includes('/vi/'+v.id+'/'));
   grid.prepend(...fresh.map(v=>{const b=document.createElement('button');b.type='button';b.className='video-card';
    const t=document.createElement('div');t.className='thumb';const img=document.createElement('img');img.loading='lazy';img.alt=v.title;img.src='https://img.youtube.com/vi/'+v.id+'/hqdefault.jpg';
    const p=document.createElement('span');p.className='play';p.textContent='▶';t.append(img,p);
