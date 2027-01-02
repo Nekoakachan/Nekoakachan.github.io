@@ -5,11 +5,9 @@ let xem=new Set;try{xem=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch
 const luu=()=>{try{localStorage.setItem(K,JSON.stringify([...xem]))}catch(e){}};
 const ma=c=>((c.querySelector('.thumb img')?.getAttribute('src')||'').match(/\/vi\/([\w-]{11})\//)||[])[1];
 const ten=c=>(c.querySelector('h3')?.textContent||c.dataset.videoTitle||'').trim();
-const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 
-// Độ khó Linkage: chỉ dựa vào điều Neko đã ghi ở tên video, không tự đoán. Muốn chỉnh tay thì thêm mã video vào hai danh sách này.
-const DE=[],KHO=[];
-const lk=$('#linkage'),muc=c=>DE.includes(ma(c))?'de':KHO.includes(ma(c))?'kho':c.closest('[data-panel="easy"]')||/de lam/.test(norm(ten(c)))?'de':/hoi kho|(nang cao|gia tang) trinh do/.test(norm(ten(c)))?'kho':'';
+// Độ khó Linkage theo đúng hai playlist của Neko: "Linkage đơn giản" là dễ, "Các linkage" là nâng cao.
+const lk=$('#linkage'),muc=c=>c.closest('[data-panel="easy"]')?'de':'kho';
 let loc='all';
 function locLai(){if(!lk)return;const dem={all:0,easy:0,kho:0};
  lk.querySelectorAll('.video-card').forEach(c=>{const m=muc(c);dem.all++;if(m==='de')dem.easy++;if(m==='kho')dem.kho++;c.hidden=loc==='easy'?m!=='de':loc==='kho'?m!=='kho':false;
