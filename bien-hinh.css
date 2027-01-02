@@ -7,8 +7,6 @@
 .bh-sang{position:absolute;left:calc(50% - var(--l)/2);top:33%;width:22px;height:34%;margin-left:-11px;opacity:0;background:radial-gradient(closest-side,#fff,#bfe0ff99 45%,#bfe0ff00)}
 .bh-cuon{grid-area:1/1;width:calc(var(--l)*.36);visibility:hidden;-webkit-user-drag:none}
 .bh-soi{position:absolute;inset:0;width:100%;height:100%}.bh-soi path{fill:none;stroke:#6aaceb;stroke-width:4;stroke-linecap:round;visibility:hidden}
-/* hai lối vào thẳng, nằm ở hai góc trống dưới vòng quay */
-.bh-nut{position:absolute;bottom:-4px;display:flex;align-items:center;min-height:44px;padding:0 2px;border:0;background:none;color:#14305c;font:600 15px 'Inter Tight',system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#vao-nhac{left:max(0px,calc(50% - 210px))}#vao-len{right:max(0px,calc(50% - 210px))}html.dark .bh-nut{color:#dbe8ff}
-.bh-nut::after{content:'';position:absolute;left:2px;right:2px;bottom:9px;height:2px;border-radius:2px;background:currentColor;opacity:.3;transition:opacity .3s}.bh-nut.dang::after{opacity:1}
-.bh-nut:focus-visible{outline:3px solid #2b6fc4;outline-offset:2px}
+/* hai lối vào không hiện chữ, chỉ để bàn phím và trình đọc màn hình dùng; bấm vào đàn/kim cũng gọi hai nút này */
+.bh-nut{position:absolute;bottom:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bh-nut:focus-visible{width:auto;height:auto;padding:10px 14px;clip-path:none;border-radius:6px;background:#14305c;color:#fff;font:600 16px 'Inter Tight',system-ui,sans-serif}#vao-len{right:0}#vao-nhac{left:0}
