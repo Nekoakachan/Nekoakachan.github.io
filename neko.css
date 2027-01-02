@@ -3,13 +3,13 @@
 :root{--bg:#111217;--panel:#1d2028;--hi:#323642;--line:#3a3e4a;--muted:#a9abb5;--ink:#f4f2ee;--pink:#ff4f9f;--cyan:#ff8cc0;--sun:#f1efe9;
 --r:6px;--up:inset 0 1px 0 #ffffff1f,inset 0 -1px 0 #0006,0 2px 3px #0007,0 14px 26px -10px #000c;--in:inset 0 2px 5px #000a,0 1px 0 #ffffff1a;--face:linear-gradient(170deg,var(--hi),var(--panel) 62%)}
 html,html.music,html.music body{background:#111217}
-body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 620px at 100% 300px,#e0a05a1f,#e0a05a00 62%) no-repeat,radial-gradient(90% 520px at 0 120px,#ffffff0d,#fff0 60%) no-repeat,#111217}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:radial-gradient(75% 300px at 50% 300px,#e0a05a2e,#e0a05a00 100%) no-repeat,linear-gradient(#22252e,#15171d 520px,#111217 1100px) no-repeat,#111217}
 button,input,select,textarea{font-family:inherit}
 h1,h2,h3,.group-head h3,.tile h3,.akai b{font-family:inherit;font-weight:600;letter-spacing:-.015em}
 :focus-visible{outline:2px solid #ff8cc0;outline-offset:2px}
 
 /* đầu trang, tìm kiếm */
-header{background:#111217e6;border-bottom:1px solid #ffffff14}
+header{background:#22252ed9;border-bottom:1px solid #ffffff14}
 .brand{font-family:inherit;font-weight:600}
 header .btn,header #to-music{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;height:44px;padding:0 14px!important;border:0;border-radius:var(--r);background:var(--face);color:var(--ink);box-shadow:var(--up);font:600 15px 'Inter Tight',system-ui,sans-serif}
 header .btn svg{display:block}#to-music svg{width:18px;height:18px;color:#ff8cc0}
@@ -28,8 +28,6 @@ header .btn svg{display:block}#to-music svg{width:18px;height:18px;color:#ff8cc0
 
 /* phần chào */
 main,#home{position:relative}
-#day{position:absolute;z-index:0;left:50%;top:0;width:100vw;height:620px;margin-left:-50vw;pointer-events:none;stroke:#d9b98a;stroke-opacity:.55;-webkit-mask:linear-gradient(90deg,transparent 62%,#000);mask:linear-gradient(90deg,transparent 62%,#000)}
-#home>*:not(#day){position:relative;z-index:1}
 .hero.brand-hero{min-height:0;padding:0 0 8px}#spin{height:200px}
 .hero-copy h1{font-weight:600;font-size:clamp(38px,5vw,56px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}.hero-copy h1 span{color:inherit!important}
 .hero-copy p{margin-bottom:20px;text-wrap:balance}
@@ -63,7 +61,7 @@ body .tap{border:0;border-radius:8px;background:var(--face);box-shadow:var(--up)
 #faq .qa-chips button{border-radius:var(--r)}#faq details,.info details{border-radius:8px}#faq details.more{border-radius:0}.specs em{border-radius:4px}.av{border-radius:8px;background:#272a33}#qa-pop{border:0;border-radius:8px;background:var(--panel);box-shadow:var(--up)}#faq #qa-pop .qa-x{border-radius:var(--r)}
 
 /* khu đàn */
-#music{font-family:inherit;color:var(--ink);background:radial-gradient(120% 620px at 0 300px,#e0a05a1f,#e0a05a00 62%) no-repeat,radial-gradient(130% 380px at 65% 330px,#e0a05a33,#e0a05a00 70%) no-repeat,#111217}
+#music{font-family:inherit;color:var(--ink);background:radial-gradient(95% 400px at 50% 340px,#e0a05a3d,#e0a05a00 100%) no-repeat,linear-gradient(#22252e,#15171d 520px,#111217 1100px) no-repeat,#111217}
 #music h1{color:var(--ink);font-size:clamp(32px,5vw,52px);letter-spacing:-.03em}#music .mtop p,#to-pen{color:var(--muted);font-family:inherit}#music .now b{color:var(--ink);font-weight:600}
 #strings svg>path:first-of-type{fill:#0008}
 #music .doors{background:none}#music .doors a,#music .doors a+a{border-radius:8px;background:var(--face);box-shadow:var(--up);color:var(--ink)}#music .doors b{font-weight:600}#music .doors small{color:var(--muted);font-weight:400}#music .doors i{color:var(--muted)}
@@ -90,3 +88,5 @@ footer,.pageintro,.channel-copy p,.latest p,.detail p,.brand-link small{color:va
 #neko-ai-input{background:#0b0c10;border-color:#3a3e4a;color:var(--ink)}
 /* vuốt ngang là để đổi khu, đừng để trình duyệt hiểu thành quay lại trang trước */
 html,body{overscroll-behavior-x:none}
+/* máy tính: cây bút nằm bên trái nên đèn rọi theo */
+@media(min-width:900px){body{background:radial-gradient(520px 340px at 27% 330px,#e0a05a2b,#e0a05a00 100%) no-repeat,linear-gradient(#22252e,#15171d 520px,#111217 1100px) no-repeat,#111217}}

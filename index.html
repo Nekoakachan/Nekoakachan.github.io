@@ -208,14 +208,14 @@ html.music,html.music body{background:#4a1030}html.music body>*:not(#music){disp
 #music .doors{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start;padding:26px max(44px,calc((100vw - 1060px)/2)) 50px;background:#360a22}
 #music .doors a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:22px;text-decoration:none;background:var(--sun);color:#3b0c27}#music .doors a+a{background:#ff7d5c}#music .doors b{display:block;font-size:22px;line-height:1.25}#music .doors small{font-size:14px;font-weight:600}#music .doors i{font-style:normal;font-size:26px}
 @media(max-width:700px){#music .now b{flex-basis:100%}#music .now{padding-block:12px 20px;gap:10px 12px}#music .doors{grid-template-columns:minmax(0,1fr)}#strings{height:clamp(280px,44vh,420px)}}
-/* hai khu nằm cạnh nhau: trượt ngang, dây đàn chạy liền qua chỗ nối */
+/* hai khu nằm cạnh nhau: trượt ngang */
 html.turn::view-transition{background:#111217}html.turn::view-transition-group(root){animation:none}
 html.turn::view-transition-old(root),html.turn::view-transition-new(root){mix-blend-mode:normal;animation:.42s cubic-bezier(.3,.7,.2,1) both}
 html.turn::view-transition-old(root){animation-name:slide-out}html.turn::view-transition-new(root){animation-name:slide-in}
 @keyframes slide-out{to{transform:translateX(calc(var(--way)*-100%))}}@keyframes slide-in{from{transform:translateX(calc(var(--way)*100%))}}
 @media(prefers-reduced-motion:reduce){#strings .s.hit{animation:none}}
 </style>
-<link rel="stylesheet" href="./neko.css?v=1">
+<link rel="stylesheet" href="./neko.css?v=2">
 </head><body>
 <section id="music" aria-label="Thế giới âm nhạc của Neko">
 <div class="mtop"><button id="to-pen" type="button">← Quay bút</button><h1><span style="white-space:nowrap">Thế giới âm nhạc</span> của Neko</h1><p>Quẹt dọc qua dây để gảy đàn.</p></div>
@@ -236,7 +236,6 @@ html.turn::view-transition-old(root){animation-name:slide-out}html.turn::view-tr
 
 <main class="wrap">
 <div id="home">
-<svg id="day" aria-hidden="true"></svg>
 <nav class="quick" aria-label="Lối tắt"><a href="#basic" onclick="showPage('basic');return false">Cơ bản</a><a href="#advanced" onclick="showPage('advanced');return false">Nâng cao</a><a href="#linkage" onclick="showPage('linkage');return false">Linkage</a><a href="#mods" onclick="showPage('mods');return false">Làm bút</a><a href="#review" onclick="showPage('review');return false">Review</a></nav>
 <section class="hero brand-hero">
 <canvas id="spin" aria-label="Cây bút đang xoay, vuốt để xoay nhanh hơn"></canvas>
@@ -732,7 +731,7 @@ fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():n
 <script>(()=>{
 const G=window.Guitar,$=i=>document.getElementById(i),H=document.documentElement,isOn=()=>H.classList.contains('music'),home=()=>$('home').style.display!=='none',title=document.title,HASH='#am-nhac';
 let keep=0,mine=false,moving=false;
-function put(on){if(on===isOn())return;if(on)keep=scrollY;H.classList.toggle('music',on);document.title=on?'Thế giới âm nhạc của Neko':title;scrollTo({top:on?0:keep,behavior:'instant'});if(!on)fit()}
+function put(on){if(on===isOn())return;if(on)keep=scrollY;H.classList.toggle('music',on);document.title=on?'Thế giới âm nhạc của Neko':title;scrollTo({top:on?0:keep,behavior:'instant'})}
 // trượt: trình duyệt chụp hai khu rồi kéo ngang, máy cũ không có thì đổi mặt luôn
 function turn(on){if(on===isOn()||moving)return;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return put(on);
  moving=true;H.style.setProperty('--way',on?1:-1);H.classList.add('turn');const end=()=>{moving=false;H.classList.remove('turn')};document.startViewTransition(()=>put(on)).finished.then(end,end)}
@@ -749,11 +748,6 @@ addEventListener('touchcancel',()=>{t0=null});
 // đang vuốt ngang thì giữ lại, kẻo trình duyệt cũng tự lùi trang và thành lùi hai lần
 addEventListener('touchmove',e=>{if(!t0||!e.cancelable)return;const t=e.touches[0],x=Math.abs(t.clientX-t0.x);if(x>8&&x>Math.abs(t.clientY-t0.y)*1.8)e.preventDefault()},{passive:false});
 addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],d=(t.clientX-t0.x)*(isOn()?1:-1),dy=Math.abs(t.clientY-t0.y),q=e.timeStamp-t0.at;t0=null;if(d>60&&d>dy*1.8&&q<900)isOn()?toPen():toMusic();else if(!isOn()&&-d>innerWidth*.45&&-d>dy*1.8&&q<900)location.href='./quan-tri.html'});
-// dây đàn ló ra ở mép phải trang chủ, đúng độ cao của dây ở khu đàn
-function strings(){if(isOn()){wide=0;return}const m=$('music'),top=document.querySelector('main').getBoundingClientRect().top+scrollY;m.style.cssText='display:flex;position:absolute;left:0;right:0;top:0;visibility:hidden';
- const t=m.getBoundingClientRect().top,y=[...document.querySelectorAll('#strings .s')].map(l=>{const b=l.getBoundingClientRect();return b.top+b.height/2-t-top});m.style.cssText='';
- $('day').innerHTML=y.map((v,i)=>`<path d="M0 ${v.toFixed(1)}H4000" stroke-width="${2.6-i*.35}"/>`).join('')}
-let wide=0;const fit=()=>{if(innerWidth!==wide){wide=innerWidth;strings()}};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(strings);
 // số video thật của từng mục
 document.querySelectorAll('.tile[data-k]').forEach(t=>{const n=document.querySelectorAll('#'+t.dataset.k+' .video-card').length;if(n)t.querySelector('.arrow').textContent=n+' video →'});
 // ===== Gảy đàn =====
