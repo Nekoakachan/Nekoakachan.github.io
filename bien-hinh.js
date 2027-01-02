@@ -1,7 +1,7 @@
 // Cây bút ở đầu trang: quay đều, lâu lâu biến thành cây đàn rồi kim móc len. Chạm vào hình nào thì sang trang đó.
 // Mọi thứ vẽ sẵn, chỉ đổi transform/opacity/clip-path bằng Web Animations nên iPhone không lag.
 (()=>{
-const box0=document.getElementById('spin'),q=s=>box0.querySelector(s),canh=q('.bh-canh'),xoay=q('.bh-xoay'),[vet,but]=xoay.querySelectorAll('canvas'),[dan,kim]=xoay.querySelectorAll('img'),sang=q('.bh-sang'),cuon=q('.bh-cuon'),soi=q('.bh-soi path'),nut=q('.bh-nut');
+const box0=document.getElementById('spin'),q=s=>box0.querySelector(s),canh=q('.bh-canh'),xoay=q('.bh-xoay'),[vet,but]=xoay.querySelectorAll('canvas'),[dan,kim]=xoay.querySelectorAll('img'),sang=q('.bh-sang'),cuon=q('.bh-cuon'),soi=q('.bh-soi path'),nut=box0.querySelectorAll('.bh-nut');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,toiKo=()=>document.documentElement.classList.contains('dark');
 const R=110,VONG=2600,GOC=-54,NGHI=[GOC,115,50];let i=0,w=0,h=0,L=0,dai=1,A=[],nhanh=1,raf=0,x0=null;
 // vẽ theo cây mod thật của Neko: thân navy, hai ống nối trắng, hai đầu cao su đen loe ra
@@ -25,7 +25,7 @@ function size(){const nw=box0.clientWidth,nh=box0.clientHeight;if(!nw||(nw===w&&
  L=2*R*K/.948;canh.style.setProperty('--l',L+'px');
  const cx=w/2,cy=h/2,a=NGHI[2]*Math.PI/180,x=-.835,m=[cx+L/2*x*Math.cos(a),cy+L/2*x*Math.sin(a)],b=[cx-L*.27,cy+L*.29];
  soi.setAttribute('d',`M${b[0]} ${b[1]-L*.14}C${b[0]-L*.1} ${b[1]-L*.34} ${m[0]-L*.2} ${m[1]+L*.16} ${m[0]} ${m[1]}S${m[0]+L*.3} ${m[1]-L*.02} ${m[0]+L*.27} ${m[1]+L*.13}`);dai=soi.getTotalLength();soi.style.strokeDasharray=dai;if(i!==2)soi.style.strokeDashoffset=dai}
-const LAU=[7000,3800,4200],HINH=[but,dan,kim],CHU=['','Chơi đàn →','Móc len →'];
+const LAU=[7000,3800,4200],HINH=[but,dan,kim];
 let ban=false,thay=true,hen=0,san=false,lac=null;
 new ResizeObserver(size).observe(box0);size();
 // đổi nền thì vẽ lại vệt xoay cho hợp màu
@@ -47,7 +47,7 @@ async function bien(){
  if(ban||!san||!L)return;ban=true;clearTimeout(hen);cancelAnimationFrame(raf);raf=0;nhanh=1;
  const k=(i+1)%3,D=k?1700:1900,tu=goc();let den=NGHI[k];while(den-tu<(k?430:500))den+=360;
  const v=360/VONG*D/(den-tu),e1=i?[.4,0]:[.3,.3*v],e2=k?[.25,1]:[.7,1-.3*v];
- A.forEach(a=>a.cancel());if(lac)lac.cancel();nut.classList.remove('hien');
+ A.forEach(a=>a.cancel());if(lac)lac.cancel();nut.forEach(n=>n.classList.remove('dang'));
  const H=HINH[k],C=HINH[i],tre=D*.24,lau=D*.38,o={duration:lau,delay:tre,easing:'ease-in-out'};
  H.style.visibility='visible';
  const q0=[chay(H,[{clipPath:'inset(-5% 100% -5% 0%)'},{clipPath:'inset(-5% 0% -5% 0%)'}],o),chay(C,[{clipPath:'inset(-5% 0% -5% 0%)'},{clipPath:'inset(-5% 0% -5% 100%)'}],o),
@@ -60,13 +60,12 @@ async function bien(){
  const r=xoay.animate([{transform:`rotate(${tu}deg)`},{transform:`rotate(${den}deg)`}],{duration:D,easing:`cubic-bezier(${[...e1,...e2]})`,fill:'forwards'});A=[r];
  await r.finished.catch(()=>{});
  C.style.visibility='hidden';q0.forEach(a=>a.cancel());i=k;ban=false;
- if(k){lac=xoay.animate([{transform:`rotate(${den}deg)`},{transform:`rotate(${den-3}deg)`},{transform:`rotate(${den}deg)`},{transform:`rotate(${den+2}deg)`},{transform:`rotate(${den}deg)`}],{duration:5200,iterations:Infinity,easing:'ease-in-out'});nut.hidden=false;nut.textContent=CHU[k];void nut.offsetWidth;nut.classList.add('hien')}
- else{quay(den);nut.hidden=true}
+ if(k){lac=xoay.animate([{transform:`rotate(${den}deg)`},{transform:`rotate(${den-3}deg)`},{transform:`rotate(${den}deg)`},{transform:`rotate(${den+2}deg)`},{transform:`rotate(${den}deg)`}],{duration:5200,iterations:Infinity,easing:'ease-in-out'});nut[k-1].classList.add('dang')}
+ else quay(den);
  r.cancel();cho();
 }
 const NHO='translateY(-24px) scale(.82)';
-const sangTrang=()=>document.getElementById(i===1?'vao-nhac':'vao-len').click();
-nut.onclick=()=>{if(i&&!ban)sangTrang()};
+const sangTrang=()=>nut[i-1].click();
 // chạm: đang là bút thì biến hình ngay, đang là đàn/kim thì sang trang; vuốt: bút quay nhanh, hình khác thì đổi tiếp
 let di=0;
 canh.addEventListener('pointerdown',e=>{x0=e.clientX;di=0;day(2)});
