@@ -197,6 +197,10 @@ html.dark .hub-group .tile .k{filter:brightness(.9)}html.dark .hub-group .tile{b
 body>header:has(.nav){z-index:21}.page{scroll-margin-top:300px}
 /* Hỏi AI cạnh ô tìm */
 .finder,body:not(:has(#home[style*=none])) .finder{display:flex;gap:8px;justify-content:center}.finder #finder-q,body:not(:has(#home[style*=none])) #finder-q{flex:1;min-width:0;margin:0}
-#ai-canh-tim{flex:none;min-height:48px;padding:0 13px;border:0;border-radius:var(--r);background:#14305c;color:#fff;font:600 15px 'Inter Tight',system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation}.dark #ai-canh-tim{background:#2b62a8}
+#ai-canh-tim{flex:none;min-height:48px;padding:0 13px;border:0;border-radius:var(--r);background:#ffffff80;box-shadow:inset 0 0 0 1.5px #14305c55;color:#14305c;font:600 15px 'Inter Tight',system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation}.dark #ai-canh-tim{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff40;color:#fff}
 @media(max-width:440px){.finder #finder-q{padding-inline:14px}}
 #neko-ai-launcher{transition:opacity .2s,visibility .2s}#neko-ai-launcher.cat{opacity:0;visibility:hidden}
+/* dưới video bài học: hỏi AI đúng lúc đang bí */
+.ai-bi{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:10px 0 18px;padding:0 14px;border:0;border-radius:8px;background:rgba(var(--t),.05);color:var(--muted);font:400 15px 'Inter Tight',system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation}.ai-bi b{color:var(--acc);font-weight:600;white-space:nowrap}
+#neko-ai-launcher{background:var(--face);color:var(--ink);box-shadow:var(--up)}
+@media(min-width:760px){.ai-bi{width:min(100%,720px);margin-inline:auto}}#neko-ai-input[rows="3"]{height:auto;max-height:none}

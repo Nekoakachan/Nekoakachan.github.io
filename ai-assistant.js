@@ -18,15 +18,29 @@
     <div id="neko-ai-suggestions"><button type="button">Học trick nào đầu tiên?</button><button type="button">Tìm video ThumbAround</button><button type="button">Linkage là gì?</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
     <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Hỏi về Pen Spinning..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
   document.body.append(launcher, panel);
-  // nút thứ hai nằm cạnh ô tìm; còn thấy ô tìm thì cất nút nổi, cuộn qua rồi nút nổi mới hiện
-  const finder = $(".finder"), finderInput = $("#finder-q");
-  if (finder && finderInput && "IntersectionObserver" in window) {
+  // Mỗi lúc chỉ có một lối vào AI: cạnh ô tìm, hoặc dòng hỏi dưới video bài học; không thấy cả hai thì nút nổi mới hiện
+  const seen = new Set(), watch = el => io && io.observe(el);
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target)); launcher.classList.toggle("cat", seen.size > 0); }, { rootMargin: "-66px 0px 0px" }) : null;
+  const finderInput = $(".finder #finder-q");
+  if (finderInput) {
     const near = document.createElement("button");
     near.id = "ai-canh-tim"; near.type = "button"; near.textContent = "✦ Hỏi AI";
     near.onclick = () => launcher.click();
-    finderInput.after(near);
-    new IntersectionObserver(es => launcher.classList.toggle("cat", es[es.length - 1].isIntersecting), { rootMargin: "-66px 0px 0px" }).observe(finderInput);
+    finderInput.after(near); watch(near);
   }
+  ["basic", "advanced", "linkage"].forEach(k => {
+    const box = $("#" + k + " .tap"), title = $(k === "basic" ? "#playing-title" : "#" + k + "-playing-title");
+    if (!box || !title) return;
+    const row = document.createElement("button");
+    row.className = "ai-bi"; row.type = "button"; row.innerHTML = "<span>Tập mãi chưa được?</span><b>✦ Hỏi AI</b>";
+    row.onclick = () => {
+      const name = title.textContent.replace(/^Đang phát:\s*/, "").replace(/["“”]/g, "").trim();
+      // điền sẵn câu hỏi theo bài đang xem, người dùng sửa rồi tự bấm Gửi; đang gõ dở thì giữ nguyên
+      if (!input.value.trim()) { input.value = "Mình tập bài " + name + " mãi chưa được, hay sai chỗ nào?"; input.rows = 3; }
+      panel.classList.add("open"); fit();
+    };
+    box.after(row); watch(row);
+  });
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");
   let history = [];
   // Link video lấy từ neko-knowledge.json, không để AI tự nghĩ ra
@@ -131,7 +145,7 @@
       history = history.slice(-8);
       return;
     }
-    add(text, "user"); input.value = ""; send.disabled = true; send.textContent = "…";
+    add(text, "user"); input.value = ""; input.rows = 1; send.disabled = true; send.textContent = "…";
     const waiting = add("Đang suy nghĩ…", "bot");
     try {
       if (!AI_ENDPOINT.startsWith("https://") || AI_ENDPOINT.includes("PASTE_YOUR")) throw new Error("Chưa cấu hình địa chỉ AI server.");
