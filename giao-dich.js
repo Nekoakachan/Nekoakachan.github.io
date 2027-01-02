@@ -74,7 +74,7 @@ function gop(r,a){
 }
 var chay=false,hen=null,lan=0;
 function capNhat(){
-  clearTimeout(hen);if(!D||!box||box.hidden||document.hidden||chay)return;
+  clearTimeout(hen);if(!D||!box||!box.offsetParent||document.hidden||chay)return;
   chay=true;var d=D,q=d.rows.filter(function(r){return r.ck&&r.ck.length}),ok=0,k=0;
   function tiep(){
     if(k>=q.length||d!==D)return Promise.resolve();
@@ -110,13 +110,16 @@ function bang(){
   return'<div>'+a+'</div><div aria-hidden="true">'+a+'</div>';
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lan>60000)capNhat()});
-function chart(s){
-  var r=D.rows[s.getAttribute('data-i')],W=s.clientWidth,H=170,R=40,c=r.ck,w=(W-R)/c.length,lo=r.stop,hi=r.hi,h='',p='';if(!W)return;
+// g: cách viết giá. Mã không có vùng mua (vàng) thì bỏ dải Mua và vạch Cắt
+function chart(s,r,g){
+  var W=s.clientWidth,H=170,co=r.lo!=null,R=co?40:0,c=r.ck,w=(W-R)/c.length,lo=co?r.stop:1e18,hi=co?r.hi:0,h='',p='';if(!W)return;
   c.forEach(function(x){hi=Math.max(hi,x[2]);lo=Math.min(lo,x[3])});
   function y(v){return 10+(hi-v)/(hi-lo)*(H-20)}
-  h+='<rect x="0" y="'+y(r.hi)+'" width="'+(W-R)+'" height="'+Math.max(3,y(r.lo)-y(r.hi))+'" fill="var(--text)" opacity=".14"/><line x1="0" x2="'+(W-R)+'" y1="'+y(r.stop)+'" y2="'+y(r.stop)+'" stroke="var(--warn)" stroke-dasharray="4 4"/>';
-  var ym=y((r.lo+r.hi)/2)+4,yc=Math.max(y(r.stop)+4,ym+15);if(yc>H-3){yc=H-3;ym=Math.min(ym,yc-15)}
-  h+='<text x="'+(W-R+6)+'" y="'+ym+'">Mua</text><text x="'+(W-R+6)+'" y="'+yc+'">Cắt</text>';
+  if(co){
+    h+='<rect x="0" y="'+y(r.hi)+'" width="'+(W-R)+'" height="'+Math.max(3,y(r.lo)-y(r.hi))+'" fill="var(--text)" opacity=".14"/><line x1="0" x2="'+(W-R)+'" y1="'+y(r.stop)+'" y2="'+y(r.stop)+'" stroke="var(--warn)" stroke-dasharray="4 4"/>';
+    var ym=y((r.lo+r.hi)/2)+4,yc=Math.max(y(r.stop)+4,ym+15);if(yc>H-3){yc=H-3;ym=Math.min(ym,yc-15)}
+    h+='<text x="'+(W-R+6)+'" y="'+ym+'">Mua</text><text x="'+(W-R+6)+'" y="'+yc+'">Cắt</text>';
+  }
   c.forEach(function(x,i){
     var m=i*w+w/2,u=x[4]>=x[1],col='var(--'+(u?'up':'warn')+')';
     h+='<line x1="'+m+'" x2="'+m+'" y1="'+y(x[2])+'" y2="'+y(x[3])+'" stroke="'+col+'"/><rect x="'+(m-w*.35)+'" width="'+w*.7+'" y="'+y(Math.max(x[1],x[4]))+'" height="'+Math.max(1,Math.abs(y(x[1])-y(x[4])))+'" fill="'+(u?'var(--panel)':col)+'" stroke="'+col+'"/>';
@@ -129,7 +132,7 @@ function chart(s){
   function move(e){var b=s.getBoundingClientRect();show(Math.max(0,Math.min(end,Math.floor((e.clientX-b.left)/w))))}
   show(end);s.onpointermove=s.onpointerdown=move;s.onpointerleave=function(){show(end)};
 }
-function charts(){if(D&&box&&!box.hidden)[].forEach.call(box.querySelectorAll('svg[data-i]'),chart)}
+function charts(){if(D&&box&&box.offsetParent)[].forEach.call(box.querySelectorAll('svg[data-i]'),function(s){chart(s,D.rows[s.getAttribute('data-i')],g)})}
 function list(){
   var f=[rows('mua').length?['mua',TT.mua]:['tham',TT.tham],['cho',TT.cho],['tranh','Tránh'],['','Tất cả']];
   $('gd-loc').innerHTML=f.map(function(a){return'<button class="btn" type="button" data-f="'+a[0]+'" aria-pressed="'+(loc===a[0])+'">'+a[1]+' '+rows(a[0]).length+'</button>'}).join('');
@@ -163,5 +166,20 @@ function open(b){
   }).then(function(){busy=false});
 }
 var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;charts()}});
-window.GiaoDich={open:open};
+/* Ba mục nhỏ trong tab Giao dịch. Crypto và vàng nằm trong crypto-vang.js */
+var MUC=[['cp','Cổ phiếu'],['cr','Crypto'],['va','Vàng']],muc='cp';try{var mm=localStorage.getItem('neko-gd-muc');if(mm==='cr'||mm==='va')muc=mm}catch(e){}
+function chon(m,goc){
+  muc=m;try{localStorage.setItem('neko-gd-muc',m)}catch(e){}
+  MUC.forEach(function(a){var b=$('gm-'+a[0]);b.setAttribute('aria-selected',String(a[0]===m));b.tabIndex=a[0]===m?0:-1;$('gp-'+a[0]).hidden=a[0]!==m});
+  if(m==='cp')open($('gp-cp'));else if(window.CryptoVang)CryptoVang.open(m,$('gp-'+m));
+}
+function mo(goc){
+  if(!$('gp-cp')){
+    goc.innerHTML='<div class="gd-muc" role="tablist" aria-label="Loại tài sản">'+MUC.map(function(a){return'<button type="button" role="tab" id="gm-'+a[0]+'" aria-controls="gp-'+a[0]+'">'+a[1]+'</button>'}).join('')+'</div>'+MUC.map(function(a){return'<div id="gp-'+a[0]+'" role="tabpanel" aria-labelledby="gm-'+a[0]+'" hidden></div>'}).join('');
+    MUC.forEach(function(a){$('gm-'+a[0]).onclick=function(){chon(a[0])}});
+    goc.firstChild.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?2:0;if(!d)return;var i=0;MUC.forEach(function(a,k){if(a[0]===muc)i=k});chon(MUC[(i+d)%3][0]);$('gm-'+muc).focus()});
+  }
+  chon(muc);
+}
+window.GiaoDich={open:mo,h:{E:E,n:n,pc:pc,src:src,li:li,van:van,chart:chart}};
 })();

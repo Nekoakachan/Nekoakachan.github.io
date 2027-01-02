@@ -36,3 +36,10 @@
 #p-gd .gd-ma{border-color:var(--line);border-top:4px double var(--acc);border-radius:4px}
 .gd-h h3{font:800 34px/1 'Noto Serif Display',Georgia,serif}.gd-h h3 small{font-family:'Inter Tight',system-ui,sans-serif}.gd-h b{font:800 26px/1.1 'Noto Serif Display',Georgia,serif;color:var(--acc);display:block}
 #p-gd .gd-sau h2{font:800 24px/1.2 'Noto Serif Display',Georgia,serif;color:var(--acc)}
+/* Ba mục Cổ phiếu, Crypto, Vàng */
+.gd-muc{display:flex;margin:-8px 0 20px;border-bottom:1px solid var(--line)}.gd-muc button{flex:1;min-height:48px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-weight:600;font-size:16px}.gd-muc button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+.cv-so{margin:14px 0 8px;font-variant-numeric:tabular-nums}.cv-so strong{font:800 44px/1.1 'Noto Serif Display',Georgia,serif;color:var(--acc);margin-right:10px}.cv-so span{font-size:18px;font-weight:600}
+#p-gd .gd-top dl{margin:12px 0 0}#p-gd .gd-top dl div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #edc75a40}#p-gd .gd-top dt{color:#c9dbc8;margin-right:12px}#p-gd .gd-top dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#p-gd .cv-lich{margin:8px 0}#p-gd .cv-lich div{display:flex;padding:9px 0;border-top:1px solid var(--line)}#p-gd .cv-lich dt{flex:none;width:64px;font-weight:600;color:var(--acc)}#p-gd .cv-lich dd{margin:0}
+.cv-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-gap:14px}
+.cv-so span{white-space:nowrap}#p-gd .gd-sau h2{margin-bottom:12px}
