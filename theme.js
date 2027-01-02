@@ -10,4 +10,6 @@ set(saved==='den');
 document.addEventListener('DOMContentLoaded',paint);
 document.addEventListener('click',e=>{if(!e.target.closest('[data-theme-btn]'))return;const d=!isDark();set(d);try{localStorage.setItem(K,d?'den':'trang')}catch(x){}});
 addEventListener('storage',e=>{if(e.key===K)set(e.newValue==='den')});
+// Lưu sẵn trang để mất mạng vẫn mở được khi cài thành app.
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{}));
 })();
