@@ -7,7 +7,8 @@
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Chat với trợ lí Neko");
   launcher.title = "Hỏi trợ lí Pen Spinning";
-  launcher.textContent = "✦ Hỏi AI";
+  launcher.innerHTML = "✦<span>Hỏi AI</span>";
+  launcher.setAttribute("aria-label", "Hỏi AI");
   const panel = document.createElement("section");
   panel.id = "neko-ai-panel";
   panel.setAttribute("aria-label", "Trợ lí AI Neko");
@@ -17,7 +18,7 @@
     <div id="neko-ai-suggestions"><button type="button">Học trick nào đầu tiên?</button><button type="button">Tìm video ThumbAround</button><button type="button">Linkage là gì?</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
     <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Hỏi về Pen Spinning..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
   document.body.append(launcher, panel);
-  // cuộn xuống thì nút lùi đi cho khỏi che bài, cuộn lên thì hiện lại
+  // nút luôn hiện; cuộn xuống thì thu còn ngôi sao cho khỏi che bài, cuộn lên thì mở lại
   let lastY = scrollY;
   addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - lastY) < 12) return; launcher.classList.toggle("away", y > lastY && y > 200); lastY = y; }, { passive: true });
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");

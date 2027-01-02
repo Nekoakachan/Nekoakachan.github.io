@@ -85,7 +85,7 @@ form#f{border:0;border-radius:8px;background:var(--face);box-shadow:var(--up)}fo
 #thu p{margin:14px 0 8px;color:var(--ink);font-weight:600}#thu div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#thu button{padding:0 0 10px;border:0;border-radius:8px;overflow:hidden;background:var(--face);box-shadow:var(--up);color:var(--ink);cursor:pointer}#thu img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--well);margin-bottom:8px}#thu b{font-weight:600;font-size:14px}.go #thu{display:none}
 
 /* trợ lí AI */
-#neko-ai-launcher{width:auto;height:46px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:0 16px;border-radius:var(--r);background:var(--face);color:var(--ink);box-shadow:var(--up);font:600 15px 'Inter Tight',system-ui,sans-serif;transition:transform .25s}#neko-ai-launcher.away{transform:translateY(90px)}
+#neko-ai-launcher{width:auto;height:46px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:0 16px;border-radius:var(--r);background:var(--face);color:var(--ink);box-shadow:var(--up);font:600 15px 'Inter Tight',system-ui,sans-serif;transition:transform .25s}#neko-ai-launcher span{margin-left:6px}#neko-ai-launcher.away{width:46px;padding:0}#neko-ai-launcher.away span{display:none}
 #neko-ai-panel{border-radius:8px}footer{padding-bottom:70px}
 @media(max-width:440px){header .nav{justify-content:space-between}header .btn,header #to-music{padding:0 11px!important}}
 @media(prefers-reduced-motion:reduce){#neko-ai-launcher,.tile,.akai{transition:none}}
@@ -113,3 +113,12 @@ body .tap .tap-more{display:flex;align-items:center;gap:10px;width:100%;min-heig
 .video-grid .nhom{grid-column:1/-1;margin:14px 0 2px;font-size:19px}.video-grid .nhom:first-child{margin-top:0}.video-meta .bai{color:var(--acc);font-weight:600}
 .playing-title{background:var(--panel);color:var(--ink)}
 .hub .latest{padding:6px 0 40px}
+
+/* đầu trang: biểu tượng phẳng, hàng mục kiểu tab gạch chân thay cho dãy ô nổi */
+header .nav{gap:4px!important}header #to-music,header .nav .theme{background:none;box-shadow:none;border-radius:var(--r)}header #to-music{padding:0 10px!important}header .nav .theme{width:44px;margin-right:-10px}
+.quick{gap:0;justify-content:space-between;margin:0 0 14px;padding:0;overflow:visible;border-bottom:1px solid rgba(var(--t),.12)}
+.quick a{padding:10px 0;margin-bottom:-1px;border-radius:0;background:none;box-shadow:none;color:var(--ink);font-size:clamp(14px,3.9vw,16px);white-space:nowrap;border-bottom:2px solid transparent}.quick a:active{transform:none;color:var(--acc)}
+@media(min-width:900px){.quick{justify-content:center;gap:38px}}
+html,body,#spin{touch-action:pan-y pinch-zoom}
+.channel-intro{padding:30px 0 44px}
+header .nav{width:100%}header .brand{margin-right:auto}@media(max-width:440px){header .nav{padding:0 18px}}main#m>.theme,#music .theme{background:none;box-shadow:none}
