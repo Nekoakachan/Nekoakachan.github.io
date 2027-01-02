@@ -210,4 +210,24 @@ for(const m of LEN.mau)if(m.d3){m.b=[];for(const p of m.bp){p.rows=[];let r=0;p.
     m.b.push({g:i?p.sec&&p.sec[i]:p.sec?p.sec[0]:p.ten,bp:p.id,den:r,ten:o.a===o.b?`Vòng ${o.a}`:`Vòng ${o.a} đến ${o.b}`,s:o.s,n:LEN.dem(o.s)[1],mr:!i,k:p.k[i],lap:o.b-o.a+1})})}
   m.b.push(...m.cuoi)}else if(!m.v)m.v=LEN.chart.find(c=>c.id===m.chart).v;
 LEN.laV=la();
+
+/* ---------- ảnh chụp đồ móc thật ---------- */
+// Ảnh miễn phí trên Pexels và Unsplash, đã cắt lại. ghi: chỗ khác với chart hoặc mẫu trong trang
+const PX='https://www.pexels.com/photo/',US='https://unsplash.com/photos/';
+LEN.anh={
+mo:{ai:'Cary Bates',url:US+'colorful-crochet-granny-squares-in-cool-and-warm-tones-9gCcWRQMyIo',ghi:'Hai ô granny móc bằng len nhiều màu'},
+tim:{ai:'presetspix',url:PX+'crocheted-argentine-flag-coasters-and-heart-design-36644650/',ghi:'Trái tim trong ảnh có ba màu và dày hơn mẫu này.'},
+tron:{ai:'presetspix',url:PX+'crocheted-argentine-flag-coasters-and-heart-design-36644650/',ghi:'Miếng tròn trong ảnh đổi màu theo vòng.'},
+'tron-kep':{ai:'Miriam Alonso',url:PX+'hands-of-woman-with-a-crocheted-item-7585570/',ghi:'Miếng tròn trong ảnh có nhiều vòng hơn chart.'},
+granny:{ai:'Cary Bates',url:US+'a-blue-and-teal-crocheted-granny-square-NDva9KhDuiA',ghi:'Cùng kiểu ô granny, khác màu và viền ngoài.'},
+'luc-giac':{ai:'Magda Ehlers',url:PX+'colorful-vintage-crochet-blankets-in-stack-35285968/',ghi:'Chăn ghép từ nhiều ô lục giác.'},
+hoa:{ai:'Anya Chernykh',url:US+'a-group-of-crocheted-flowers-sitting-on-top-of-a-carpet-jq0B9v_rYtg',ghi:'Hoa trong ảnh nhỏ và ít vòng hơn mẫu này.'},
+la:{ai:'Pexels',url:PX+'handmade-wool-flowers-in-vase-19558765/',ghi:'Chiếc lá nằm dưới bông hướng dương.'},
+'vo-so':{ai:'Joy Ru',url:US+'three-balls-of-yarn-and-a-crochet-hook-on-a-blanket-P72cSc3M0cM',ghi:'Chăn trong ảnh có hoạ tiết xoè rẻ quạt gần giống vỏ sò, không phải đúng mẫu này.'},
+'lot-ly':{ai:'Marija Zaric',url:US+'a-handmade-light-yellow-crocheted-doily-on-a-striped-blanket-St_CYDS8WFg',ghi:'Miếng lót trong ảnh là kiểu ren, nhiều lỗ hơn mẫu này.'},
+meo:{ai:'Valentin Ivantsov',url:PX+'handmade-amigurumi-cat-plush-toy-on-white-background-38724016/',ghi:'Mèo trong ảnh cùng kiểu nhồi bông, dáng khác mẫu này.'},
+mu:{ai:'Paige Thompson',url:PX+'a-knitted-hat-covering-half-face-of-the-woman-13580535/',ghi:'Mũ trong ảnh cùng dáng tai bèo, hoạ tiết ô cờ khác mẫu này.'}};
+const gan={'tron-don':'tron','tron-kep':'tron-kep',granny:'granny','luc-giac':'luc-giac',hoa:'hoa',tim:'tim',la:'la','vo-so':'vo-so'};
+for(const c of LEN.chart)c.anh=gan[c.id];
+for(const m of LEN.mau)m.anh=m.id==='khan'?'vo-so':LEN.anh[m.id]?m.id:'';
 })();
