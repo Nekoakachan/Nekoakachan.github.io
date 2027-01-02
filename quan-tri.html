@@ -78,15 +78,19 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 #say{position:fixed;z-index:9;bottom:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:11px 16px;border-radius:4px;background:var(--text);color:var(--bg);font-weight:500;font-size:15px}
 #say:empty{display:none}
 #tabs{display:flex;margin:0 0 28px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
-#tabs button{flex:1;min-height:60px;border:0;background:none;color:var(--muted);font-size:18px;font-weight:600}
+#tabs button{flex:1;min-width:0;padding:0 4px;min-height:60px;border:0;background:none;color:var(--muted);font-size:18px;font-weight:600}
 #tabs button+button{border-left:1px solid var(--line)}
 #tabs button[aria-selected=true]{background:var(--fill);color:var(--on)}
 /* Khu Công việc: giấy kẻ ô của bản vẽ kỹ thuật. Khu Giao dịch có màu riêng trong giao-dich.css */
-:root:not(.money) body{background-image:linear-gradient(#8cc8ff14 1px,transparent 1px),linear-gradient(90deg,#8cc8ff14 1px,transparent 1px),linear-gradient(#8cc8ff0a 1px,transparent 1px),linear-gradient(90deg,#8cc8ff0a 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+:root:not(.money):not(.len) body{background-image:linear-gradient(#8cc8ff14 1px,transparent 1px),linear-gradient(90deg,#8cc8ff14 1px,transparent 1px),linear-gradient(#8cc8ff0a 1px,transparent 1px),linear-gradient(90deg,#8cc8ff0a 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 #p-viec h2{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;letter-spacing:-.02em}
 #p-viec .tool{border-color:var(--acc);border-radius:0;position:relative}
 #p-viec .tool:before,#p-viec .tool:after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--acc)}
 #p-viec .tool:before{left:-3px;top:-3px;border-right:0;border-bottom:0}#p-viec .tool:after{right:-3px;bottom:-3px;border-left:0;border-top:0}
+/* Khu Móc len: nền mận, chữ vàng len, mép viền vỏ sò như trang Góc móc len */
+:root.len{--bg:#241020;--panel:#3d1b35;--line:#6a3b5d;--field:#a67a98;--text:#fff0dc;--muted:#d9b7c9;--acc:#ffcf5c;--fill:#ffcf5c;--on:#3a1633}
+.len header{border-bottom:0;position:relative}.len header:after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:radial-gradient(circle at 12px 0,var(--panel) 11px,transparent 12px) 0 0/24px 12px repeat-x}
+#p-len .tool{border-radius:20px;margin:0 0 12px;min-height:72px;padding:12px 20px}#p-len h2{margin:0 0 12px;font-size:22px}#p-len .tiep{background:var(--fill);border-color:var(--fill);color:var(--on)}#p-len .tiep small,#p-len .tiep em{color:inherit}
 #tabs button:focus-visible{outline-offset:-4px}
 </style><link rel="stylesheet" href="./giao-dich.css?v=6"></head><body>
 
@@ -102,7 +106,7 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 <div id="work" hidden>
   <header><div class="wrap"><h1>Khu làm việc</h1><div class="row"><a class="btn text" href="./index.html">Trang chủ</a><button class="btn text" id="relock" type="button">Khoá</button></div></div></header>
   <main class="wrap">
-    <div id="tabs" role="tablist" aria-label="Khu làm việc"><button type="button" role="tab" id="t-viec" aria-controls="p-viec">Công việc</button><button type="button" role="tab" id="t-gd" aria-controls="p-gd">Giao dịch</button></div>
+    <div id="tabs" role="tablist" aria-label="Khu làm việc"><button type="button" role="tab" id="t-viec" aria-controls="p-viec">Công việc</button><button type="button" role="tab" id="t-gd" aria-controls="p-gd">Giao dịch</button><button type="button" role="tab" id="t-len" aria-controls="p-len">Móc len</button></div>
     <p id="say" role="status"></p>
     <div id="p-viec" role="tabpanel" aria-labelledby="t-viec">
     <h2>Công cụ</h2>
@@ -145,6 +149,14 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
     <p class="where" id="where"></p>
     </div>
     <div id="p-gd" role="tabpanel" aria-labelledby="t-gd" hidden></div>
+    <div id="p-len" role="tabpanel" aria-labelledby="t-len" hidden>
+    <h2>Góc móc len</h2>
+    <a class="tool tiep" id="len-tiep" href="./moc-len.html" hidden><span><b></b><small></small></span><em>Móc tiếp</em></a>
+    <a class="tool" href="./moc-len.html#mau"><span><b>Mẫu từng bước</b><small>8 mẫu, từ móc khoá dâu tây tới mèo Neko nhồi bông</small></span><em>Mở</em></a>
+    <a class="tool" href="./moc-len.html#mui"><span><b>Các mũi</b><small>14 mũi, mỗi mũi có video và lời từng bước</small></span><em>Mở</em></a>
+    <a class="tool" href="./moc-len.html#chart"><span><b>Chart các hình</b><small>Chart ký hiệu và chart ô màu</small></span><em>Mở</em></a>
+    <a class="tool" href="./moc-len.html#can-biet"><span><b>Cần biết trước khi móc</b><small>Kim, len, cách đọc hướng dẫn và lỗi hay gặp</small></span><em>Mở</em></a>
+    </div>
   </main>
 </div>
 
@@ -164,22 +176,25 @@ var $=function(id){return document.getElementById(id)};
 var API='AIzaSyADy3qAcZobm64FBWI7ea1QoDwh5MvozKY',PROJECT='neko-web-dd822',AUTH='neko-workspace-auth',MAX=300000;
 var typed='',docs=[],editing=null,opened={};
 
-/* Hai tab lớn, nhớ tab mở lần trước */
-var TAB='neko-workspace-tab',tab='viec';try{if(localStorage.getItem(TAB)==='gd')tab='gd'}catch(e){}
-function nen(tien){document.documentElement.classList.toggle('money',tien);document.querySelector('meta[name=theme-color]').content=tien?'#06170f':'#0d1626'}
+/* Các tab lớn, nhớ tab mở lần trước */
+var TAB='neko-workspace-tab',TABS=['viec','gd','len'],tab='viec';try{var cu=localStorage.getItem(TAB);if(TABS.indexOf(cu)>=0)tab=cu}catch(e){}
+function nen(t){document.documentElement.classList.toggle('money',t==='gd');document.documentElement.classList.toggle('len',t==='len');document.querySelector('meta[name=theme-color]').content=t==='gd'?'#06170f':t==='len'?'#3d1b35':'#0d1626'}
+// Mẫu đang móc dở, do moc-len.js ghi lại
+function lenTiep(){var d=null;try{d=JSON.parse(localStorage.getItem('len-dang'))}catch(e){}var a=$('len-tiep');a.hidden=!(d&&/^[a-z-]+$/.test(d.id));if(a.hidden)return;a.href='./moc-len.html#mau-'+d.id;a.querySelector('b').textContent=d.ten;a.querySelector('small').textContent='Đang ở bước '+d.buoc+' trên '+d.tong}
 function setTab(t){
-  tab=t;nen(t==='gd');try{localStorage.setItem(TAB,t)}catch(e){}
-  ['viec','gd'].forEach(function(k){var on=k===t;$('t-'+k).setAttribute('aria-selected',String(on));$('t-'+k).tabIndex=on?0:-1;$('p-'+k).hidden=!on});
+  tab=t;nen(t);try{localStorage.setItem(TAB,t)}catch(e){}
+  TABS.forEach(function(k){var on=k===t;$('t-'+k).setAttribute('aria-selected',String(on));$('t-'+k).tabIndex=on?0:-1;$('p-'+k).hidden=!on});
   if(t==='gd'&&window.GiaoDich)GiaoDich.open($('p-gd'));
+  if(t==='len')lenTiep();
 }
-['viec','gd'].forEach(function(k){$('t-'+k).onclick=function(){setTab(k)}});
-$('tabs').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setTab(tab==='gd'?'viec':'gd');$('t-'+tab).focus()}});
+TABS.forEach(function(k){$('t-'+k).onclick=function(){setTab(k)}});
+$('tabs').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){setTab(TABS[(TABS.indexOf(tab)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length]);$('t-'+tab).focus()}});
 
 /* Khoá */
 function setOpen(v){try{v?sessionStorage.setItem(OPEN,'1'):sessionStorage.removeItem(OPEN)}catch(e){}}
 function isOpen(){try{return sessionStorage.getItem(OPEN)==='1'}catch(e){return false}}
 function dots(){var d=$('dots').children;for(var i=0;i<4;i++)d[i].className=i<typed.length?'on':''}
-function show(open){if(!open)nen(false);$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){setTab(tab);load();draw();cloudUi();loadFiles().then(draw,function(){say('Trình duyệt này không cho lưu file.')}).then(sync)}window.scrollTo(0,0)}
+function show(open){if(!open)nen('');$('lock').hidden=open;$('work').hidden=!open;typed='';dots();if(open){setTab(tab);load();draw();cloudUi();loadFiles().then(draw,function(){say('Trình duyệt này không cho lưu file.')}).then(sync)}window.scrollTo(0,0)}
 function press(k){
   if(k==='back')typed=typed.slice(0,-1);
   else if(typed.length<4){typed+=k;$('pin-msg').textContent=''}
@@ -563,6 +578,7 @@ $('c-form').onsubmit=function(e){
       /USER_DISABLED/.test(m)?'Tài khoản này đang bị khoá trong Firebase.':'Chưa đăng nhập được, kiểm tra mạng rồi thử lại.');
   }).then(function(){$('c-go').disabled=false});
 };
+window.addEventListener('pageshow',lenTiep);
 window.addEventListener('online',function(){if(!$('work').hidden)sync()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('work').hidden)sync()});
 
