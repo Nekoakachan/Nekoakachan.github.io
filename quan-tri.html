@@ -87,10 +87,10 @@ textarea{min-height:150px;resize:vertical;font-family:'IBM Plex Mono',ui-monospa
 #p-viec .tool{border-color:var(--acc);border-radius:0;position:relative}
 #p-viec .tool:before,#p-viec .tool:after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--acc)}
 #p-viec .tool:before{left:-3px;top:-3px;border-right:0;border-bottom:0}#p-viec .tool:after{right:-3px;bottom:-3px;border-left:0;border-top:0}
-/* Khu Móc len: nền mận, chữ vàng len, mép viền vỏ sò như trang Góc móc len */
-:root.len{--bg:#241020;--panel:#3d1b35;--line:#6a3b5d;--field:#a67a98;--text:#fff0dc;--muted:#d9b7c9;--acc:#ffcf5c;--fill:#ffcf5c;--on:#3a1633}
-.len header{border-bottom:0;position:relative}.len header:after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:radial-gradient(circle at 12px 0,var(--panel) 11px,transparent 12px) 0 0/24px 12px repeat-x}
-#p-len .tool{border-radius:20px;margin:0 0 12px;min-height:72px;padding:12px 20px}#p-len h2{margin:0 0 12px;font-size:22px}#p-len .tiep{background:var(--fill);border-color:var(--fill);color:var(--on)}#p-len .tiep small,#p-len .tiep em{color:inherit}
+/* Khu Móc len: nền xanh cổ vịt dệt mũi len, nút cam như trang Góc móc len */
+:root.len{--bg:#0b3238;--panel:#124a51;--line:#2f6b72;--field:#7aa5a9;--text:#fff;--muted:#bcd3d5;--acc:#ffa566;--fill:#ff8b3d;--on:#1a2325}
+.len body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.04' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M5 5L16 23M31 5L20 23'/%3E%3C/g%3E%3C/svg%3E") 0 0/36px 30px var(--bg)}
+#p-len .tool{margin:0 0 12px;min-height:72px;padding:12px 20px}#p-len h2{margin:0 0 12px;font-size:22px}#p-len .tiep{background:var(--fill);border-color:var(--fill);color:var(--on)}#p-len .tiep small,#p-len .tiep em{color:inherit}
 #tabs button:focus-visible{outline-offset:-4px}
 </style><link rel="stylesheet" href="./giao-dich.css?v=6"></head><body>
 
@@ -178,7 +178,7 @@ var typed='',docs=[],editing=null,opened={};
 
 /* Các tab lớn, nhớ tab mở lần trước */
 var TAB='neko-workspace-tab',TABS=['viec','gd','len'],tab='viec';try{var cu=localStorage.getItem(TAB);if(TABS.indexOf(cu)>=0)tab=cu}catch(e){}
-function nen(t){document.documentElement.classList.toggle('money',t==='gd');document.documentElement.classList.toggle('len',t==='len');document.querySelector('meta[name=theme-color]').content=t==='gd'?'#06170f':t==='len'?'#3d1b35':'#0d1626'}
+function nen(t){document.documentElement.classList.toggle('money',t==='gd');document.documentElement.classList.toggle('len',t==='len');document.querySelector('meta[name=theme-color]').content=t==='gd'?'#06170f':t==='len'?'#124a51':'#0d1626'}
 // Mẫu đang móc dở, do moc-len.js ghi lại
 function lenTiep(){var d=null;try{d=JSON.parse(localStorage.getItem('len-dang'))}catch(e){}var a=$('len-tiep');a.hidden=!(d&&/^[a-z-]+$/.test(d.id));if(a.hidden)return;a.href='./moc-len.html#mau-'+d.id;a.querySelector('b').textContent=d.ten;a.querySelector('small').textContent='Đang ở bước '+d.buoc+' trên '+d.tong}
 function setTab(t){

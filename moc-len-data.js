@@ -102,7 +102,7 @@ LEN.chart=[
 for(const c of LEN.chart){c.so=c.so||c.ds.map((s,i)=>s?LEN.dem(s)[1]:20);c.loi=c.v.map((_,i)=>c.ds&&c.ds[i]?c.ds[i]:c.loi[i])}
 
 /* chart ô màu: mỗi ô là một mũi đơn */
-LEN.mauO={n:['nền','#fff3dc'],c:['cam','#f0913a'],t:['trắng','#ffffff'],d:['đen','#3a1633'],h:['hồng','#f08aa5'],o:['đỏ','#d6336c'],x:['xanh lá','#4f9d4a'],v:['vàng','#f2b01e']};
+LEN.mauO={n:['nền','#fff3dc'],c:['cam','#f0913a'],t:['trắng','#ffffff'],d:['đen','#1a2325'],h:['hồng','#f08aa5'],o:['đỏ','#cf4a2c'],x:['xanh lá','#4f9d4a'],v:['vàng','#f2b01e']};
 LEN.pixel=[
 {id:'o-meo',ten:'Mặt mèo',luoi:['nnnnnnnnnnnnnnnn','ncnnnnnnnnnnnncn','nccnnnnnnnnnnccn','nchcccccccccchcn','nccccccddccccccn','nccccccccccccccn','nccccccccccccccn','ncccdccccccdcccn','ncccdccccccdcccn','ncccccthhtcccccn','nchcttttttttchcn','ncccttdttdttcccn','nncctttddtttccnn','nnnccccccccccnnn','nnnnnnnnnnnnnnnn']},
 {id:'o-tim',ten:'Tim có ánh sáng',luoi:['nnnnnnnnnnnnn','nnooonnnooonn','nooooonooooon','nohhoooooooon','nohooooooooon','nooooooooooon','nnooooooooonn','nnnooooooonnn','nnnnooooonnnn','nnnnnooonnnnn','nnnnnnonnnnnn','nnnnnnnnnnnnn']},
@@ -110,7 +110,7 @@ LEN.pixel=[
 ];
 
 /* ---------- mẫu ---------- */
-const lap=(a,b,s)=>({a,b,s}),C={berry:'#d6336c',vang:'#f2b01e',teal:'#1f8a8a',kem:'#fff0d2',cam:'#f0913a',la:'#4f9d4a',lam:'#5b8fd6',tim:'#9b7bd0',hong:'#f4a3b5'};LEN.C=C;
+const lap=(a,b,s)=>({a,b,s}),C={berry:'#cf4a2c',vang:'#f2b01e',teal:'#1f8a8a',kem:'#fff0d2',cam:'#f0913a',la:'#4f9d4a',lam:'#5b8fd6',tim:'#9b7bd0',hong:'#eb8a5e'};LEN.C=C;
 LEN.mau=[
 {id:'tim',ten:'Trái tim nhỏ',cap:'Dễ',gio:'15 phút',co:'khoảng 4 cm',chart:'tim',mau:[C.berry,C.hong],
  can:['Len cotton cỡ 3 (DK), khoảng 3 g','Kim móc 3,5 mm','Kim khâu len, kéo'],mui:['mr','B','E','F','X','S'],
@@ -129,10 +129,10 @@ LEN.mau=[
     {ten:'Giấu đầu len',k:'Luồn các đầu len vào mặt sau, đi theo mũi cùng màu để không lộ.'},
     {xong:1,ten:'Thành phẩm',k:'Chỉnh 8 vỏ sò cho đều, ghim lên khăn, phun ẩm và để khô.'}]},
 {id:'hoa',ten:'Hoa năm cánh và lá',cap:'Dễ',gio:'25 phút',co:'khoảng 5 cm',chart:'hoa',mau:[C.vang,C.kem,C.hong],phu:'la',
- can:['Len cotton cỡ 3: vàng, hồng, xanh, mỗi màu khoảng 3 g','Kim móc 3 mm','Kẹp tóc hoặc ghim cài nếu muốn'],mui:['mr','X','B','S','T','F','E'],
+ can:['Len cotton cỡ 3: vàng, cam đất, xanh, mỗi màu khoảng 3 g','Kim móc 3 mm','Kẹp tóc hoặc ghim cài nếu muốn'],mui:['mr','X','B','S','T','F','E'],
  b:[{g:'Bông hoa',r:0,ten:'Vòng 1',s:'10X',n:10,mr:1,k:'Len vàng. 10X vào vòng tròn ma thuật, rút chặt, khép bằng mũi trượt.'},
     {r:1,ten:'Vòng 2',s:'(3B, 1K, 1S)*5',tuDo:1,k:'3 bính, bỏ 1 mũi, trượt vào mũi kế. Làm 5 lần được 5 quai nhỏ.'},
-    {r:2,ten:'Vòng 3',s:'(1X, 1T, 3F, 1T, 1X)*5',n:35,tuDo:1,k:'Đổi sang len hồng. Cả cụm 7 mũi móc vào một quai 3 bính. Mỗi quai thành một cánh.'},
+    {r:2,ten:'Vòng 3',s:'(1X, 1T, 3F, 1T, 1X)*5',n:35,tuDo:1,k:'Đổi sang len cam đất. Cả cụm 7 mũi móc vào một quai 3 bính. Mỗi quai thành một cánh.'},
     {g:'Chiếc lá',la:0,ten:'Dây bính',s:'10B',n:10,tuDo:1,k:'Len xanh, lên 10 mũi bính, đừng siết chặt vì sẽ móc cả hai cạnh.'},
     {la:1,ten:'Vòng quanh',s:'X, T, 2F, E, 2F, T, 3X, T, 2F, E, 2F, T, X',n:19,tuDo:1,k:'Bắt đầu từ bính thứ 2 tính từ kim. Đến bính cuối móc 3X để quay đầu, rồi móc tiếp cạnh bên kia. Khép bằng mũi trượt.'},
     {g:'Ráp',ten:'Đính lá',k:'Đặt lá sau hoa, khâu 3 đến 4 mũi ở gốc lá. Giấu hết đầu len.'},
@@ -163,7 +163,7 @@ LEN.mau=[
    {them:'quai',g:'Ráp',ten:'Quai treo',k:'Từ giữa lá móc 15B, trượt về lại giữa để làm quai. Khâu lá lên đỉnh quả dâu.'},
    {them:'quai',xong:1,ten:'Thành phẩm',k:'Gắn khoen vào quai. Làm ba quả to nhỏ khác nhau treo chung một khoen cũng đẹp.'}]},
 {id:'meo',ten:'Mèo Neko nhồi bông',cap:'Vừa',gio:'5 đến 7 giờ',co:'cao khoảng 8 cm',d3:1,
- can:['Len cotton sữa cỡ 3: cam khoảng 25 g, trắng khoảng 5 g','Kim móc 2,5 mm','Mắt thú 6 mm, chỉ thêu hồng và nâu','Bông nhồi, đánh dấu mũi, kim khâu len'],mui:['mr','X','V','A'],
+ can:['Len cotton sữa cỡ 3: cam khoảng 25 g, trắng khoảng 5 g','Kim móc 2,5 mm','Mắt thú 6 mm, chỉ thêu cam đất và nâu','Bông nhồi, đánh dấu mũi, kim khâu len'],mui:['mr','X','V','A'],
  bp:[{id:'dau',ten:'Đầu',mau:C.cam,v:['6X','6V','(1X, V)*6','(2X, V)*6','(3X, V)*6',lap(6,10,'30X'),'(3X, A)*6','(2X, A)*6','(1X, A)*6'],
    k:{0:'Bắt đầu từ đỉnh đầu, móc xoắn ốc. Kẹp đánh dấu ở mũi đầu mỗi vòng.',5:'Năm vòng thẳng, không tăng giảm. Xong thì gắn mắt giữa vòng 8 và 9, cách nhau 6 mũi.',6:'Dùng giảm ẩn để mặt mịn, không lỗ.',8:'Nhồi bông thật chắc. Kết thúc, không cần chừa len dài.'}},
   {id:'than',ten:'Thân',mau:C.cam,len:1,v:['6X','6V','(1X, V)*6','(2X, V)*6',lap(5,8,'24X'),'(2X, A)*6',lap(10,11,'18X'),'(1X, A)*6'],
@@ -175,7 +175,7 @@ LEN.mau=[
  cuoi:[{them:'rap1',g:'Ráp và làm mặt',ten:'Khâu đầu vào thân',k:'Ghim đầu lên cổ, khâu mũi đối mũi quanh 12 mũi. Nhồi thêm bông trước khi khép kín.'},
    {them:'rap2',ten:'Khâu tai',k:'Đặt tai từ vòng 3 đến vòng 6 của đầu, hơi nghiêng ra ngoài. Ghim cả hai rồi nhìn thẳng mặt trước khi khâu.'},
    {them:'rap3',ten:'Khâu tay, chân, đuôi',k:'Tay ngay dưới cổ, chân hướng ra trước để mèo ngồi được, đuôi ở vòng 5 phía sau.'},
-   {them:'rap4',ten:'Thêu mặt',k:'Mũi hồng hình tam giác giữa hai mắt, thấp hơn một vòng. Miệng hình chữ w ngược, mỗi bên 2 sợi ria.'},
+   {them:'rap4',ten:'Thêu mặt',k:'Mũi cam đất hình tam giác giữa hai mắt, thấp hơn một vòng. Miệng hình chữ w ngược, mỗi bên 2 sợi ria.'},
    {them:'rap4',xong:1,ten:'Thành phẩm',k:'Xong một bé Neko ngồi được. Kéo hình để xem từ mọi phía. Đổi len đen, xám hoặc tam thể để ra cả đàn.'}]},
 {id:'mu',ten:'Mũ tai bèo',cap:'Vừa',gio:'4 đến 6 giờ',co:'vòng đầu khoảng 51 cm',d3:1,
  can:['Len cotton cỡ 4 (worsted), khoảng 140 g','Kim móc 5 mm','Đánh dấu mũi, thước dây, kim khâu len'],mui:['mr','B','F','FV','X','S'],

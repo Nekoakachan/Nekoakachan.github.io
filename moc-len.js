@@ -9,8 +9,8 @@ const muiCua=id=>LEN.mui.find(m=>m.id===id);
 /* ---------- mở đầu: chạm để móc ---------- */
 {const ds=['12F','12FV','(1F, FV)*12','(2F, FV)*12','(1X, 2K, [5F], 2K)*8'],vs=[];let t;
  {const k=(s)=>LEN.doc(s);t=LEN.mau.find(m=>m.id==='lot-ly').v;vs.push(...t.map(v=>v.filter(s=>!s.phu).map(s=>({...s,k:0}))))}
- const het=vs.flatMap((v,i)=>v.map((s,j)=>({s,i,j,n:v.length}))),mac=[C.vang,C.berry,C.kem,C.teal,C.berry],mauCo=[C.berry,C.vang,C.teal,C.kem,C.lam,C.cam];let n=0,tay=null,hen=0;
- $('tham').innerHTML=`<svg viewBox="-140 -128 280 262" aria-hidden="true"><ellipse cx="6" cy="14" rx="106" ry="106" fill="#3a1633" opacity="0" id="bong"/><path id="soi" fill="none"/><g id="ball"></g><g id="len"></g><g id="kim"></g></svg>`;
+ const het=vs.flatMap((v,i)=>v.map((s,j)=>({s,i,j,n:v.length}))),mac=[C.vang,C.berry,C.kem,C.lam,C.cam],mauCo=[C.berry,C.vang,C.teal,C.kem,C.lam,C.cam];let n=0,tay=null,hen=0;
+ $('tham').innerHTML=`<svg viewBox="-140 -128 280 262" aria-hidden="true"><ellipse cx="6" cy="14" rx="106" ry="106" fill="#1a2325" opacity="0" id="bong"/><path id="soi" fill="none"/><g id="ball"></g><g id="len"></g><g id="kim"></g></svg>`;
  const cuonLen=(c,r)=>`<circle r="${r}" fill="${c}" stroke="${VE.pha(c,-.38)}" stroke-width="${r*.09}"/>`+[-.55,-.2,.15,.5].map(k=>`<path d="M${-r*Math.sqrt(1-k*k)*.94} ${k*r}Q${r*.1} ${k*r-r*.55} ${r*Math.sqrt(1-k*k)*.94} ${k*r}" fill="none" stroke="${VE.pha(c,-.25)}" stroke-width="${r*.09}" stroke-linecap="round"/>`).join('')+`<path d="M${-r*.5}${-r*.6}Q${-r*.1} ${r*.2} ${-r*.25} ${r*.85}M${-r*.1} ${-r*.85}Q${r*.35} ${r*.1} ${r*.2} ${r*.9}" fill="none" stroke="${VE.pha(c,.35)}" stroke-width="${r*.09}" stroke-linecap="round"/>`;
  const mau=i=>tay||mac[i],dem=()=>{const e=het[Math.min(n,het.length-1)];$('dem').textContent=n>=het.length?`Xong một chiếc lót ly, ${het.length} mũi`:`Vòng ${e.i+1}, mũi ${e.j+1} trên ${e.n}. Chạm vào len để móc tiếp`;
    const s=(het[n-1]||het[0]).s,c=mau(e.i);$('kim').innerHTML=n>=het.length?'':`<g transform="translate(${s.X-3} ${s.Y+2}) scale(.34)">${VE.moc(0,0,-28)}</g>`;$('ball').innerHTML=`<g transform="translate(108 104)">${cuonLen(c,24)}</g>`;
@@ -21,7 +21,7 @@ const muiCua=id=>LEN.mui.find(m=>m.id===id);
  const dung=()=>clearInterval(hen);let giu=0;$('tham').onclick=()=>{dung();them(3)};$('tham').onpointerdown=()=>{clearInterval(giu);giu=setInterval(()=>{dung();them(2)},90)};for(const e of['pointerup','pointercancel','pointerleave'])$('tham').addEventListener(e,()=>clearInterval(giu));
  $('tham').oncontextmenu=e=>e.preventDefault();
  $('thao').onclick=()=>{dung();lai();them(1)};
- $('cuon').innerHTML=mauCo.map((c,i)=>`<button type="button" aria-pressed="false" aria-label="Len ${['hồng dâu','vàng','xanh cổ vịt','kem','xanh lam','cam'][i]}"><svg viewBox="-26 -26 52 52">${cuonLen(c,23)}</svg></button>`).join('');
+ $('cuon').innerHTML=mauCo.map((c,i)=>`<button type="button" aria-pressed="false" aria-label="Len ${['đỏ gạch','vàng','xanh cổ vịt','kem','xanh lam','cam'][i]}"><svg viewBox="-26 -26 52 52">${cuonLen(c,23)}</svg></button>`).join('');
  $('cuon').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tay=mauCo[i];nut($('cuon'),x=>x===b);dung();if(n>=het.length){lai()}them(3)})}
 
 /* ---------- cần biết ---------- */
@@ -66,7 +66,7 @@ const BANG=[C.vang,C.berry,C.kem,C.teal,C.hong,C.berry],tatCa=[...LEN.chart,...L
 const chuGiai=(vs,ngoai)=>{const co=new Set(vs.flat().map(s=>s.t));if(ngoai)co.add('MR');return[...co].filter(t=>t!=='MR').map(t=>{const m=muiCua(t);return`<a href="#mui-${m.id}">${kyNho(m.ky)}${m.ten} (${m.ma})</a>`}).join('')};
 $('chon-chart').innerHTML=tatCa.map(c=>`<button type="button" data-id="${c.id}">${c.ten}${c.luoi?'<small>ô màu</small>':''}</button>`).join('');
 const veO=(p,hang,k)=>{const W=p.luoi[0].length,Hh=p.luoi.length;let o='';p.luoi.forEach((r,i)=>[...r].forEach((c,j)=>{const m=LEN.mauO[c][1],h=Hh-i;if(k==='len'){if(h<=hang)o+=`<g transform="translate(${j+.5} ${i+.5})"><rect x="-.5" y="-.5" width="1.02" height="1.02" fill="${VE.pha(m,-.22)}"/><path d="M-.3-.34L0 .26L.3-.34" fill="none" stroke="${m}" stroke-width=".36" stroke-linecap="round" stroke-linejoin="round"/></g>`}else o+=`<rect class="o" x="${j}" y="${i}" width="1" height="1" fill="${m}" opacity="${h<=hang?1:.28}"/>`}));
-  if(k!=='len'){o+=`<rect x="0" y="${Hh-hang}" width="${W}" height="1" fill="none" stroke="#c2255c" stroke-width=".14"/>`;for(let h=1;h<=Hh;h++)o+=`<text x="${h%2?W+.9:-.9}" y="${Hh-h+.72}" font-size=".62" text-anchor="middle" fill="var(--chu)" font-weight="${h===hang?700:400}">${h}</text>`}
+  if(k!=='len'){o+=`<rect x="0" y="${Hh-hang}" width="${W}" height="1" fill="none" stroke="#c2420a" stroke-width=".14"/>`;for(let h=1;h<=Hh;h++)o+=`<text x="${h%2?W+.9:-.9}" y="${Hh-h+.72}" font-size=".62" text-anchor="middle" fill="var(--chu)" font-weight="${h===hang?700:400}">${h}</text>`}
   return`<svg viewBox="-1.6 -.3 ${W+3.200} ${Hh+.6}" role="img" aria-label="Chart ô màu ${p.ten}">${o}</svg>`};
 const chuC=()=>veChart(1),veChart=chiChu=>{const c=chart,px=!!c.luoi,N=px?c.luoi.length:c.v.length;$('c-keo').max=N-1;$('c-keo').value=cv;nut($('chon-chart'),b=>b.dataset.id===c.id);nut(document.querySelector('#chart .doi'),b=>b.dataset.kieu===kieu);$('c-ten').textContent=c.ten;
   const m=LEN.mau.find(m=>m.chart===c.id);$('c-mau').hidden=!m;if(m)$('c-mau').href='#mau-'+m.id;
@@ -98,7 +98,7 @@ const canh3=(m,b,nhap)=>{ // trả về {ms, them, chu}
   if(k>=3){for(const s of[-1,1]){ms.push({...mp('tay'),p:tay2(P('tay')),...R([[s*5.700,hT-5.600,2.200],[-.35,0,s*.62],[1.25,1,1.25]])});ms.push({...mp('chan'),p:tay2(P('chan')),...R([[s*2.900,1.300,6.400],[-1.5,s*.3,0],[1.3,1.1,1.3]])})}
     ms.push({...mp('duoi'),...R([[6.400,6.600,-5],[-.3,0,-.8],[1.25,.85,1.25]])})}
   if(k>=4||k===1){const f=(i,a,z)=>VE.diem(dau,i,a,z),m6=2*Math.PI/30,nh=(i,a)=>{const p=f(i,a,0);return[p[0],0,p[2]]};
-    for(const s of[-1,1]){them.push({ps:[f(7.400,s*3*m6,.15)],tron:.72,bong:1,c:'#2a0f24',z:1.4,n:nh(7,s*3*m6)});if(k>=4){them.push({ps:[f(8.300,s*5*m6,.2),f(8.300,s*5.700*m6,.2)],c:C.hong,w:.7,z:1,vien:0,n:nh(8,s*5*m6)});for(const q of[0,1])them.push({ps:[f(8.300+q*.9,s*6.300*m6,.15),f(8.100+q*1.300,s*7.600*m6,.9),f(8+q*1.500,s*8.300*m6,1.500)],c:'#6b2f4f',w:.14,z:1.2,vien:0,n:nh(8,s*6*m6)})
+    for(const s of[-1,1]){them.push({ps:[f(7.400,s*3*m6,.15)],tron:.72,bong:1,c:'#1a1a1a',z:1.4,n:nh(7,s*3*m6)});if(k>=4){them.push({ps:[f(8.300,s*5*m6,.2),f(8.300,s*5.700*m6,.2)],c:C.hong,w:.7,z:1,vien:0,n:nh(8,s*5*m6)});for(const q of[0,1])them.push({ps:[f(8.300+q*.9,s*6.300*m6,.15),f(8.100+q*1.300,s*7.600*m6,.9),f(8+q*1.500,s*8.300*m6,1.500)],c:'#6b2f4f',w:.14,z:1.2,vien:0,n:nh(8,s*6*m6)})
       them.push({ps:[f(8.600,0,.3),f(9.300,s*.35*m6,.3),f(9.500,s*1*m6,.3),f(9.100,s*1.600*m6,.3)],c:'#6b2f4f',w:.22,z:1.5,vien:0,n:nh(9,0)})}}
     if(k>=4)them.push({ps:[f(8,-.6*m6,.35),f(8,.6*m6,.35),f(8.550,0,.4)],kin:1,c:'#e8537f',w:.3,z:1.8,vien:0,n:nh(8,0)})}
   return{ms,them}};
