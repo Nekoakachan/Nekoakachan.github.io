@@ -75,3 +75,5 @@ footer{padding:26px max(16px,calc((100vw - 1180px)/2)) 34px;background:var(--hat
 .so{font-weight:600}.tat{font-size:14px;color:var(--mo)}.xanh .tat{color:#c9dcdd}#c-dong:empty{display:none}
 .chu-giai .nhan{width:100%;font-size:14px;min-height:0}.chu-giai button,.cach button{display:flex;align-items:center;gap:4px}.chu-giai button{min-height:44px;padding:4px 14px 4px 8px;border:0;border-radius:6px;background:#ffffff1f;color:#fff;font-weight:600;font-size:15px}.cach svg{width:28px;height:24px}.chu-giai:has(button){gap:8px}
 .lien{white-space:nowrap}
+.co-video .video{max-width:520px;margin:auto}.co-video p{margin:6px 4px 0;font-size:14px;color:var(--mo);text-align:left}.xem .co-video{height:auto!important}#b-hinh:has(.co-video){height:auto}
+#c-hinh .nut-phat svg{width:36px;height:36px}

@@ -252,7 +252,7 @@ for(const m of LEN.mau)for(const b of m.b){if(b.cach||!b.s)continue;
   b.cach=b.bp?null:b.la!=null?CACH.la[b.la]:m.id==='lot-ly'?(b.r===4?CACH.vien:LEN.cach(b.s,b.r,1)):CACH[m.id][b.r]}
 
 /* ---------- ảnh chụp đồ móc thật ---------- */
-// Ảnh miễn phí trên Pexels và Unsplash, đã cắt lại, và khung hình từ video YouTube. ghi: chỗ khác với chart hoặc mẫu trong trang
+// Ảnh miễn phí trên Pexels và Unsplash, đã cắt lại, mẫu nào không có thì nhúng video YouTube. ghi: chỗ khác với chart hoặc mẫu trong trang
 const PX='https://www.pexels.com/photo/',US='https://unsplash.com/photos/';
 LEN.anh={
 mo:{ai:'wal_',url:PX+'close-up-of-hands-crocheting-with-blue-yarn-36238478/',ghi:''},
@@ -266,11 +266,10 @@ hoa:{ai:'Waad Abdulaziz',url:PX+'red-and-yellow-floral-crochet-and-hook-on-white
 la:{ai:'Muhammad Haris',url:PX+'handmade-wool-flowers-in-vase-19558765/',ghi:'Chiếc lá móc quanh một dây bính.'},
 meo:{ai:'Pexels',url:PX+'colorful-display-of-handcrafted-crochet-toys-39018328/',ghi:'Mèo trong ảnh là mèo tam thể, cũng ngồi và có đầu to, chi tiết khác mẫu này.'},
 mu:{ai:'Paige Thompson',url:PX+'a-knitted-hat-covering-half-face-of-the-woman-13580535/',ghi:'Mũ trong ảnh cùng dáng tai bèo, hoạ tiết ô cờ khác mẫu này.'},
-// yt: khung hình lấy từ video, k là số khung
-'lot-ly':{ai:'Hitch a Stitch',yt:'jQQe1OK2DSA',k:1,ghi:'Lót ly viền vỏ sò, số vòng khác mẫu này.'},
-'vo-so':{ai:'Amanda Crochets',yt:'vgy3OlO49bg',k:1,ghi:'Khăn móc toàn mũi vỏ sò, khổ khăn khác mẫu này.'},
-dau:{ai:'Moc Mien Crochet',yt:'TPbpqfY91jg',k:1,ghi:'Dâu tây móc bằng len, lá khác mẫu này.'}};
+// yt: không có ảnh dùng lại được, nên đặt trình phát YouTube. Không lưu hay dùng khung hình của video làm ảnh của trang
+'vo-so':{yt:{id:'vgy3OlO49bg',k:1,kenh:'Amanda Crochets',en:1},ghi:'Khăn trong video móc toàn mũi vỏ sò, khổ khăn khác mẫu này.'},
+dau:{yt:{id:'TPbpqfY91jg',k:1,kenh:'Moc Mien Crochet'},ghi:'Video móc dâu tây kiểu khác, số mũi và lá không giống mẫu này.'}};
 const gan={'tron-don':'tron','tron-kep':'tron-kep',granny:'granny','luc-giac':'luc-giac','vuong-dac':'vuong-dac',hoa:'hoa',tim:'tim',la:'la','vo-so':'vo-so'};
 for(const c of LEN.chart)c.anh=gan[c.id];
-for(const m of LEN.mau)m.anh=m.id==='khan'?'vo-so':LEN.anh[m.id]?m.id:'';
+for(const m of LEN.mau)m.anh=m.id==='khan'?'vo-so':m.id==='lot-ly'?'tron-kep':LEN.anh[m.id]?m.id:'';
 })();
