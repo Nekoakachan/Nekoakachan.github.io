@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="./theme.js?v=1"></script>
 <title>Guitar tìm hợp âm - Neko</title>
 <meta name="description" content="Cần đàn guitar ảo: bấm nốt bất kỳ để biết đang tạo ra hợp âm gì, kèm thư viện hợp âm và thế bấm từ cơ bản đến nâng cao.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap');
-:root{--bg:#111217;--panel:#1d2028;--line:#3a3e4a;--cyan:#ff8cc0;--pink:#ff4f9f;--sun:#f1efe9;--ink:#f4f2ee;--muted:#a9abb5;--g:max(16px,calc((100vw - 1160px)/2))}
+:root{--g:max(16px,calc((100vw - 1160px)/2))}
 *{box-sizing:border-box;min-width:0}html{color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
@@ -16,7 +17,7 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:800}h2{font-size:26px;lin
 .res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;align-items:center;padding-block:10px 18px;min-height:178px}
 #name{font-size:clamp(44px,8vw,84px);line-height:1.1;font-weight:800;color:var(--sun);overflow-wrap:anywhere}#name.long{font-size:clamp(30px,5vw,50px)}#name.hint{font-size:clamp(24px,3.4vw,34px);color:var(--ink)}
 #vi{color:var(--muted);margin:2px 0 0}
-#notes{display:flex;flex-wrap:wrap;gap:8px}#notes span{display:grid;justify-items:center;min-width:52px;padding:6px 10px;border-radius:12px;background:var(--panel);font-weight:800;font-size:18px;line-height:1.3}#notes small{font-weight:400;font-size:13px;color:var(--muted)}#notes .r{background:var(--sun);color:#111217}#notes .r small{color:#111217}
+#notes{display:flex;flex-wrap:wrap;gap:8px}#notes span{display:grid;justify-items:center;min-width:52px;padding:6px 10px;border-radius:12px;background:var(--panel);font-weight:800;font-size:18px;line-height:1.3}#notes small{font-weight:400;font-size:13px;color:var(--muted)}#notes .r{background:var(--sun);color:var(--bg)}#notes .r small{color:var(--bg)}
 #alt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:10px;font-size:15px;color:var(--muted)}#alt b{color:var(--ink);font-weight:600}
 /* cần đàn */
 .neckbox{background:#2a1210;border-block:6px solid #120708;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#8b5a44 #2a1210}
@@ -24,20 +25,20 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:800}h2{font-size:26px;lin
 #neck.left{direction:rtl}
 #neck button{position:relative;border:0;border-radius:0;background:none;padding:0;height:44px;border-inline-end:3px solid #c9c4b8}
 #neck .nut{position:sticky;inset-inline-start:0;z-index:3;background:#1a0b0a;border-inline-end:8px solid #efe6cf;display:flex;align-items:center;justify-content:space-around;font-weight:800;font-size:16px}
-#neck .nut i{font-style:normal;font-size:15px;width:24px;height:24px;line-height:20px;border:2px solid #ffffff3d;border-radius:50%;color:#d9c8bd;text-align:center}#neck .nut.o i{border-color:var(--pink);background:var(--pink);color:#fff}#neck .nut.o.r i{border-color:var(--sun);background:var(--sun);color:#111217}#neck .nut.x{color:#b59c90}
+#neck .nut i{font-style:normal;font-size:15px;width:24px;height:24px;line-height:20px;border:2px solid rgba(var(--t),0.24);border-radius:50%;color:#d9c8bd;text-align:center}#neck .nut.o i{border-color:var(--pink);background:var(--pink);color:#fff}#neck .nut.o.r i{border-color:var(--sun);background:var(--sun);color:var(--bg)}#neck .nut.x{color:#b59c90}
 .f::before{content:"";position:absolute;inset-inline:0 -3px;top:calc(50% - var(--w)/2);height:var(--w);background:linear-gradient(#fff6dc,#b08b55);box-shadow:0 2px 2px #0008;z-index:1}
 .f.wound::before{background:repeating-linear-gradient(90deg,#d9b27a 0 2px,#8d6637 2px 4px)}
 .f.buzz::before{animation:bz .09s 7 alternate}@keyframes bz{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
 .f span{position:relative;z-index:2;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:13px;font-weight:600;color:#e5cfc2;direction:ltr}
 .f span::before{content:"";position:absolute;inset:6px 4px;border-radius:9px;background:#3d1c16;z-index:-1}
-#neck.quiet .f:not(.on) span{opacity:0}#neck .f:hover span{opacity:1;color:#fff}
+#neck.quiet .f:not(.on) span{opacity:0}#neck .f:hover span{opacity:1;color:var(--ink)}
 .f.tone span{color:var(--cyan)}
-.f.on span{background:var(--pink);color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 8px #0009}.f.on.r span{background:var(--sun);color:#111217}.f.on span::before{display:none}
+.f.on span{background:var(--pink);color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 8px #0009}.f.on.r span{background:var(--sun);color:var(--bg)}.f.on span::before{display:none}
 .inlay{position:relative;pointer-events:none;align-self:center;justify-self:center;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd8d6 60%,#9fb3b5);opacity:.5;z-index:0}
 .num{text-align:center;font-size:13px;line-height:26px;color:#d9c8bd;background:#1a0b0a}.num.nn{position:sticky;inset-inline-start:0;z-index:3}
 /* nút */
 .tip{margin:0;padding:12px var(--g) 0;color:var(--muted);font-size:15px}.tools{display:flex;flex-wrap:wrap;gap:10px;padding-block:16px 8px;align-items:center}
-.b{min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:none;font-weight:600;white-space:nowrap}.b:hover{border-color:var(--cyan)}.b.main{background:var(--pink);border-color:var(--pink);color:#fff}.b[aria-pressed=true],.b[aria-selected=true]{background:var(--cyan);border-color:var(--cyan);color:#111217}.b:disabled{opacity:.4;cursor:default}
+.b{min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid var(--line);background:none;font-weight:600;white-space:nowrap}.b:hover{border-color:var(--cyan)}.b.main{background:var(--pink);border-color:var(--pink);color:#fff}.b[aria-pressed=true],.b[aria-selected=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}.b:disabled{opacity:.4;cursor:default}
 select{min-height:46px;max-width:100%;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--panel)}
 #say{flex-basis:100%;min-height:24px;color:var(--muted);font-size:15px}
 /* thẻ thế bấm */
@@ -45,7 +46,7 @@ select{min-height:46px;max-width:100%;padding:8px 14px;border-radius:99px;border
 .row{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin-inline:-4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .card{flex:none;width:118px;display:grid;justify-items:center;align-content:start;gap:2px;padding:10px 6px 8px;border:2px solid transparent;border-radius:16px;background:var(--panel);text-align:center}.card:hover{border-color:var(--line)}.card.cur{border-color:var(--sun)}
 .card svg{width:96px;height:112px;display:block}.card small{font-size:13px;color:var(--muted);line-height:1.35}.card b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
-.lib{background:#15171d;padding-block:36px 90px}.lib .card{background:#272a33;width:auto}
+.lib{background:var(--bg);padding-block:36px 90px}.lib .card{background:var(--p2);width:auto}
 .find{display:flex;gap:10px;margin:14px 0}.find input{flex:1;max-width:440px;min-height:48px;padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#roots .b{min-width:50px;padding-inline:12px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}#grid.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#grid.wide .card{grid-template-columns:96px minmax(0,1fr);text-align:start;justify-items:start;column-gap:10px;padding:12px}#grid.wide svg{grid-row:1/4}
@@ -53,8 +54,8 @@ select{min-height:46px;max-width:100%;padding:8px 14px;border-radius:99px;border
 #pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;box-shadow:0 8px 24px #000a;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}#pill[hidden]{display:none}
 @media(max-width:700px){.res{grid-template-columns:minmax(0,1fr);min-height:240px;align-content:start}.tools{gap:8px}.b{padding-inline:14px}h1{font-size:19px}#grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}}
 @media(prefers-reduced-motion:reduce){.f.buzz::before{animation:none}}
-</style><link rel="stylesheet" href="./neko.css?v=2"></head><body>
-<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Guitar tìm hợp âm</h1></header>
+</style><link rel="stylesheet" href="./neko.css?v=3"></head><body>
+<header><a href="./index.html#am-nhac">← Âm nhạc</a><h1>Guitar tìm hợp âm</h1><button class="theme" type="button" data-theme-btn></button></header>
 <section class="res" id="stage"><div aria-live="polite"><div id="name"></div><p id="vi"></p></div><div><div id="notes"></div><div id="alt"></div></div></section>
 <div class="neckwrap" id="nw"><div class="neckbox" id="box"><div id="neck" role="group" aria-label="Cần đàn, dây 1 ở trên, dây 6 ở dưới"></div></div><button id="far" type="button" aria-label="Xem các ngăn cao hơn"></button></div>
 <div class="where" id="where" aria-hidden="true"><span></span><i><b></b></i><span>15 ngăn</span></div>
@@ -92,11 +93,11 @@ const play=(gap=.028)=>{let k=0;midi(cur).forEach((m,i)=>{if(m>=0)pluck(i,m,k++*
 
 // ===== Hình thế bấm nhỏ =====
 function pic(s){const fg=G.fingers(s),pr=s.filter(f=>f>0),hi=Math.max(0,...pr),lo=pr.length?Math.min(...pr):1,b=hi<=5?1:lo,rows=Math.max(5,hi-b+1),h=88/rows,X=i=>14+(left?5-i:i)*14,Y=f=>20+(f-b+.5)*h;let o='';
-  for(let r=0;r<=rows;r++)o+=`<path d="M14 ${20+r*h}H84" stroke="${r==0&&b==1?'#efe6cf':'#6b6f7d'}" stroke-width="${r==0&&b==1?4:1}"/>`;
-  for(let i=0;i<6;i++){o+=`<path d="M${X(i)} 20V108" stroke="#a9abb5"/>`;if(s[i]<=0)o+=`<text x="${X(i)}" y="13" text-anchor="middle" font-size="11" fill="${s[i]<0?'#8d909c':'#fff'}">${s[i]<0?'×':'○'}</text>`}
-  if(fg&&fg.barre)o+=`<path d="M${X(fg.barre.from)} ${Y(fg.barre.fret)}H${X(fg.barre.to)}" stroke="#ff4f9f" stroke-width="13" stroke-linecap="round"/>`;
-  s.forEach((f,i)=>{if(f>0)o+=`<circle cx="${X(i)}" cy="${Y(f)}" r="6.5" fill="#ff4f9f"/>`+(fg?`<text x="${X(i)}" y="${Y(f)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${fg.f[i]}</text>`:'')});
-  if(b>1)o+=`<text x="${left?4:94}" text-anchor="${left?'end':'start'}" y="${Y(b)+4}" font-size="11" fill="#f1efe9">${b}</text>`;
+  for(let r=0;r<=rows;r++)o+=`<path d="M14 ${20+r*h}H84" stroke="${r==0&&b==1?'var(--ink)':'var(--muted)'}" stroke-width="${r==0&&b==1?4:1}"/>`;
+  for(let i=0;i<6;i++){o+=`<path d="M${X(i)} 20V108" stroke="var(--muted)"/>`;if(s[i]<=0)o+=`<text x="${X(i)}" y="13" text-anchor="middle" font-size="11" fill="${s[i]<0?'var(--muted)':'var(--ink)'}">${s[i]<0?'×':'○'}</text>`}
+  if(fg&&fg.barre)o+=`<path d="M${X(fg.barre.from)} ${Y(fg.barre.fret)}H${X(fg.barre.to)}" stroke="var(--pink)" stroke-width="13" stroke-linecap="round"/>`;
+  s.forEach((f,i)=>{if(f>0)o+=`<circle cx="${X(i)}" cy="${Y(f)}" r="6.5" fill="var(--pink)"/>`+(fg?`<text x="${X(i)}" y="${Y(f)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${fg.f[i]}</text>`:'')});
+  if(b>1)o+=`<text x="${left?4:94}" text-anchor="${left?'end':'start'}" y="${Y(b)+4}" font-size="11" fill="var(--ink)">${b}</text>`;
   return`<svg viewBox="${left?-10:0} 0 108 112" aria-hidden="true">${o}</svg>`}
 const card=(s,t,sub,top)=>`<button class="card" data-g="${G.text(s)}" aria-label="${esc((t||'Thế')+' '+G.text(s))}">${pic(s)}${t?`<b>${esc(t)}</b>`:''}<small>${esc(sub)}</small>${top?`<small>${esc(top)}</small>`:''}</button>`;
 const mark=()=>document.querySelectorAll('.card').forEach(c=>c.classList.toggle('cur',c.dataset.g==G.text(cur)));
