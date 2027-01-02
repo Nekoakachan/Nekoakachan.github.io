@@ -1,4 +1,4 @@
-Mô hình tách nhạc (hat.onnx, trong.onnx, bass.onnx, con-lai.onnx): Spleeter 4 stems của Deezer,
+Mô hình tách nhạc (5-hat.onnx, 5-trong.onnx, 5-bass.onnx, 5-piano.onnx, 5-guitar.onnx): Spleeter 5 stems của Deezer,
 https://github.com/deezer/spleeter, đổi sang ONNX với trọng số 8 bit.
 ONNX Runtime Web 1.31.1 (ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm): Microsoft,
 https://github.com/microsoft/onnxruntime. Cả hai theo giấy phép MIT:

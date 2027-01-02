@@ -1,9 +1,9 @@
-/* Tách một bài thành 4 phần, chạy trong worker của tach-nhac.html.
-   Cắt bài thành khung phổ, mỗi lượt cho 4 mạng Spleeter nghe 256 khung, chia phổ theo tỉ lệ từng phần rồi ráp lại thành tiếng.
+/* Tách một bài thành 5 phần, chạy trong worker của tach-nhac.html.
+   Cắt bài thành khung phổ, mỗi lượt cho 5 mạng Spleeter nghe 256 khung, chia phổ theo tỉ lệ từng phần rồi ráp lại thành tiếng.
    Xong lượt nào gửi lượt đó về dạng Blob 16 bit, nên bộ nhớ không phình theo độ dài bài. */
 import * as ort from './ort.wasm.bundle.min.mjs';
-const N=4096,H=1024,F=1024,T=256,LE=16,S=T-2*LE,KHO='tach-nhac-1',TEN=['hat','trong','bass','con-lai'];
-const NANG=[9856132,9856130,9856128,9856130,14848852],TONG=NANG.reduce((a,b)=>a+b);
+const N=4096,H=1024,F=1024,T=256,LE=16,S=T-2*LE,KHO='tach-nhac-1',TEN=['5-hat','5-trong','5-bass','5-piano','5-guitar'],P=TEN.length;
+const NANG=[9856109,9856105,9856107,9856107,9856107,14848852],TONG=NANG.reduce((a,b)=>a+b);
 ort.env.wasm.numThreads=1;
 
 /* FFT phức 4096 điểm tại chỗ */
@@ -28,6 +28,8 @@ async function tai(ten,bao){
 async function dungMay(){
   if(may)return may;let da=0;const bao=n=>{da+=n;postMessage({loai:'tai',p:Math.min(1,da/TONG)})};
   ort.env.wasm.wasmBinary=await tai('ort-wasm-simd-threaded.wasm',bao);
+  /* dọn bộ tách 4 phần cũ đã lưu trong máy */
+  try{const k=await caches.open(KHO);for(const t of['hat','trong','bass','con-lai'])await k.delete(new URL(t+'.onnx',import.meta.url).href)}catch(x){}
   const m=[];for(const t of TEN)m.push(await ort.InferenceSession.create(new Uint8Array(await tai(t+'.onnx',bao)),{executionProviders:['wasm']}));
   return may=m;
 }
@@ -44,13 +46,14 @@ async function tach(L,R){
       for(let k=0;k<K;k++){const z=(N-k)%N,x=(a[k]+a[z])/2,y=(b[k]-b[z])/2,u=(b[k]+b[z])/2,v=(a[z]-a[k])/2;
         Lr[o+k]=x;Li[o+k]=y;Rr[o+k]=u;Ri[o+k]=v;if(k<F){mag[t*F+k]=Math.hypot(x,y);mag[(T+t)*F+k]=Math.hypot(u,v)}}}
     const nghe=[];for(const x of m){const d=await x.run({mag:new ort.Tensor('float32',mag,[1,2,T,F])}),y=d[x.outputNames[0]];nghe.push(y.data);}
-    /* chia phổ: mỗi phần nhận tỉ lệ bình phương độ lớn, cộng cả bốn phần lại đúng bằng bài gốc */
+    /* chia phổ: mạng cho ra điểm từng phần, softmax rồi bình phương thành tỉ lệ (tức e mũ 2 lần điểm), cộng cả năm phần lại đúng bằng bài gốc */
     for(let t=LE;t<LE+S;t++){const o=t*K,cho=(t-LE)*H;
-      for(let c=0;c<2;c++){const g=(c*T+t)*F,tb=[0,0,0,0];
-        for(let k=0;k<F;k++){let tong=1e-10;for(let i=0;i<4;i++){const v=nghe[i][g+k];tong+=v*v}
-          for(let i=0;i<4;i++){const v=nghe[i][g+k],w=(v*v+2.5e-11)/tong;mat[i][c][k]=w;if(k>=F-128)tb[i]+=w/128}}
-        for(let i=0;i<4;i++)mat[i][c].fill(tb[i],F)}
-      for(let i=0;i<4;i++){const[A,B]=mat[i];
+      for(let c=0;c<2;c++){const g=(c*T+t)*F,tb=new Float32Array(P),w=new Float32Array(P);
+        for(let k=0;k<F;k++){let cao=-Infinity,tong=0;for(let i=0;i<P;i++)cao=Math.max(cao,nghe[i][g+k]);
+          for(let i=0;i<P;i++)tong+=w[i]=Math.exp(2*(nghe[i][g+k]-cao));
+          for(let i=0;i<P;i++){const v=w[i]/tong;mat[i][c][k]=v;if(k>=F-128)tb[i]+=v/128}}
+        for(let i=0;i<P;i++)mat[i][c].fill(tb[i],F)}
+      for(let i=0;i<P;i++){const[A,B]=mat[i];
         /* ghép hai kênh thành một phổ phức rồi đổi ngược bằng FFT xuôi trên số liên hợp */
         for(let k=0;k<K;k++){const x=Lr[o+k]*A[k],y=Li[o+k]*A[k],u=Rr[o+k]*B[k],v=Ri[o+k]*B[k];
           a[k]=x-v;b[k]=-(y+u);if(k&&k<N/2){a[N-k]=x+v;b[N-k]=y-u}}
@@ -59,7 +62,7 @@ async function tach(L,R){
     /* phần đã ráp đủ thì gửi đi, phần đuôi giữ lại cho lượt sau */
     const dau=q*S*H-N,tu=Math.max(0,-dau),den=Math.min(S*H,n-dau);
     if(den>tu){const phan=[],dinh=[];
-      for(let i=0;i<4;i++){const[X,Y]=ra[i],d=new Int16Array(2*(den-tu)),p=[];let lon=0;
+      for(let i=0;i<P;i++){const[X,Y]=ra[i],d=new Int16Array(2*(den-tu)),p=[];let lon=0;
         for(let j=tu,z=0;j<den;j++){const x=X[j],y=Y[j];d[z++]=Math.max(-1,Math.min(1,x))*32767;d[z++]=Math.max(-1,Math.min(1,y))*32767;
           lon=Math.max(lon,Math.abs(x),Math.abs(y));if((dau+j)%4096===4095||j===den-1&&dau+den===n){p.push(lon);lon=0}}
         phan.push(new Blob([d]));dinh.push(p)}
