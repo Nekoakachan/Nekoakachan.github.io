@@ -6,17 +6,15 @@ const luu=()=>{try{localStorage.setItem(K,JSON.stringify([...xem]))}catch(e){}};
 const ma=c=>((c.querySelector('.thumb img')?.getAttribute('src')||'').match(/\/vi\/([\w-]{11})\//)||[])[1];
 const ten=c=>(c.querySelector('h3')?.textContent||c.dataset.videoTitle||'').trim();
 
-// Độ khó Linkage theo đúng hai playlist của Neko: "Linkage đơn giản" là dễ, "Các linkage" là nâng cao.
-const lk=$('#linkage'),muc=c=>c.closest('[data-panel="easy"]')?'de':'kho';
-let loc='all';
-function locLai(){if(!lk)return;const dem={all:0,easy:0,kho:0};
- lk.querySelectorAll('.video-card').forEach(c=>{const m=muc(c);dem.all++;if(m==='de')dem.easy++;if(m==='kho')dem.kho++;c.hidden=loc==='easy'?m!=='de':loc==='kho'?m!=='kho':false;
-  const s=c.querySelector('.video-meta span');if(s&&!s.dataset.goc)s.dataset.goc=s.textContent;const gio=(s?.dataset.goc.match(/(\d+:)?\d\d:\d\d$/)||[''])[0].replace(/^00:/,'').replace(/^0/,''),moi=s?.dataset.goc==='Mới thêm'?'Mới thêm':'';
-  const chu=[moi,{de:'Dễ',kho:'Nâng cao'}[m],gio].filter(Boolean).join(' · ');if(chu){const e=s||c.querySelector('.video-meta').appendChild(document.createElement('span'));if(!e.dataset.goc)e.dataset.goc=chu;if(e.textContent!==chu)e.textContent=chu}});
- lk.querySelectorAll('[data-panel]').forEach(p=>p.hidden=![...p.querySelectorAll('.video-card')].some(c=>!c.hidden));
- lk.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===loc);b.querySelector('small').textContent=dem[b.dataset.tab]})}
-if(lk){lk.querySelector('.lk-tabs').innerHTML=[['all','Tất cả'],['easy','Dễ'],['kho','Nâng cao']].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}">${t} <small></small></button>`).join('');
- lk.querySelector('.lk-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){loc=b.dataset.tab;ve()}})}
+// Linkage chia theo đúng hai playlist của Neko: "Linkage đơn giản" (data-panel easy) là dễ, "Các linkage" (data-panel all) là nâng cao.
+const lk=$('#linkage');
+let loc='easy';
+function locLai(){if(!lk)return;
+ lk.querySelectorAll('[data-panel]').forEach(p=>{const mo=p.dataset.panel===loc;p.hidden=!mo;p.querySelectorAll('.video-card').forEach(c=>c.hidden=!mo)});
+ lk.querySelectorAll('.video-meta span').forEach(s=>{const g=s.textContent.match(/(?:\d+:)?\d\d:\d\d$/);if(g&&s.textContent!==g[0])s.textContent=g[0].replace(/^00:/,'').replace(/^0/,'')});
+ lk.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===loc);b.querySelector('small').textContent=lk.querySelectorAll('[data-panel="'+b.dataset.tab+'"] .video-card').length})}
+if(lk){lk.querySelector('.lk-tabs').innerHTML=[['easy','Linkage dễ'],['all','Linkage nâng cao']].map(([k,t])=>`<button type="button" role="tab" data-tab="${k}">${t} <small></small></button>`).join('');
+ lk.querySelector('.lk-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){loc=b.dataset.tab;locLai();ve()}})}
 
 // Bài tiếp theo: bài chưa xem gần nhất phía sau bài đang mở
 const MUC={basic:'basic-iframe',advanced:'advanced-iframe',linkage:'linkage-iframe',mods:'mod-iframe'},dang={};
