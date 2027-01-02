@@ -87,7 +87,7 @@ function capNhat(){
       var a=box.querySelector('[data-gia="'+i+'"]');if(!a)return;a.innerHTML=gia(r);box.querySelector('[data-live="'+i+'"]').innerHTML=live(r);
       // Mốc có thể đã co theo cổ tức nên viết lại
       var dd=box.querySelector('[data-ma="'+r.ma+'"] dl').querySelectorAll('dd');dd[0].textContent=g(r.lo)+'-'+g(r.hi);dd[1].textContent=g(r.stop);dd[2].textContent=g(r.ma20);
-    });$('gd-idx').innerHTML=chiSo();charts()}
+    });$('gd-idx').innerHTML=chiSo();$('gd-bang').firstChild.innerHTML=bang();charts()}
     $('gd-luc').textContent=trangThai(ok,q.length);
     if(trongPhien())hen=setTimeout(capNhat,60000);else hen=setTimeout(capNhat,600000);
   });
@@ -97,7 +97,18 @@ function trangThai(ok,all){
   var d=new Date(lan),m=d.getMinutes();
   return'Giá lấy lúc '+d.getHours()+':'+(m<10?'0':'')+m+(ok<all?' cho '+ok+'/'+all+' mã':'')+(trongPhien()?', tự làm mới mỗi phút.':'. Ngoài giờ giao dịch nên giá đứng yên.');
 }
-function chiSo(){var x=D.idx,tot=x.gia>x.ma50;return'VN-Index '+n(x.gia,2)+' <span class="'+(x.doi<0?'dn':'up')+'">'+pc(x.doi)+'</span>, đang '+(tot?'trên':'dưới')+' trung bình 50 phiên là '+n(x.ma50,2)+'.'}
+function chiSo(){var x=D.idx,tot=x.gia>x.ma50;return'<span class="gd-nhan">VN-Index</span><strong>'+n(x.gia,2)+'</strong><span class="'+(x.doi<0?'dn':'up')+'">'+pc(x.doi)+'</span><span class="gd-nhan">Đang '+(tot?'trên':'dưới')+' trung bình 50 phiên là '+n(x.ma50,2)+'</span>'}
+/* Hoa văn vân lưới như trên tờ tiền: nhiều đường cong lệch pha quấn quanh một tâm */
+function van(R,song,lop){
+  var h='',a,k,i;
+  for(k=0;k<lop;k++){h+='<path d="';for(i=0;i<=240;i++){a=i/240*2*Math.PI;var q=R*(.68+.3*Math.sin(song*a+k*2*Math.PI/lop)*Math.cos(k*Math.PI/lop));h+=(i?'L':'M')+(q*Math.cos(a)).toFixed(1)+' '+(q*Math.sin(a)).toFixed(1)}h+='Z"/>'}
+  return'<svg class="gd-van" viewBox="-100 -100 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".5">'+h+'</svg>';
+}
+/* Dải giá chạy, bấm vào mã để tới thẻ của mã đó */
+function bang(){
+  var a=D.rows.filter(function(r){return r.ck&&r.ck.length}).map(function(r){return'<span data-toi="'+E(r.ma)+'"><b>'+E(r.ma)+'</b> '+g(r.gia)+' <i class="'+(r.doi<0?'dn':'up')+'">'+(r.doi<0?'▼':'▲')+n(Math.abs(r.doi),2)+'%</i></span>'}).join('');
+  return'<div>'+a+'</div><div aria-hidden="true">'+a+'</div>';
+}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lan>60000)capNhat()});
 function chart(s){
   var r=D.rows[s.getAttribute('data-i')],W=s.clientWidth,H=170,R=40,c=r.ck,w=(W-R)/c.length,lo=r.stop,hi=r.hi,h='',p='';if(!W)return;
@@ -128,7 +139,7 @@ function draw(){
   var m=rows('mua').map(function(r){return r.ma}),KY=['trước 2021','2021-2023','từ 2024'],B=D.bt;
   loc=m.length?'mua':rows('tham').length?'tham':'cho';var th=rows('tham').map(function(r){return r.ma});
   var good=['vuot','hoi'].filter(function(k){return B[k].dat}).map(function(k){return'"'+K[k]+'"'});
-  box.innerHTML='<div class="gd-top"><h2>'+(m.length?(m.length<6?'Có điểm mua: '+m.map(E).join(', '):m.length+' mã có điểm mua'):th.length?'Chỉ nên mua thăm dò: '+th.map(E).join(', '):'Chưa có mã nào đủ điều kiện mua')+'</h2><p id="gd-idx">'+chiSo()+'</p><p class="sub" id="gd-luc" role="status">Đang lấy giá mới…</p><p>'+E(D.chung.tin)+' '+src(D.chung.nguon)+'</p></div>'+
+  box.innerHTML='<div class="gd-bang" id="gd-bang"><div class="gd-chay">'+bang()+'</div></div><div class="gd-top">'+van(96,12,16)+'<h2>'+(m.length?(m.length<6?'Có điểm mua: '+m.map(E).join(', '):m.length+' mã có điểm mua'):th.length?'Chỉ nên mua thăm dò: '+th.map(E).join(', '):'Chưa có mã nào đủ điều kiện mua')+'</h2><div id="gd-idx">'+chiSo()+'</div><p class="sub" id="gd-luc" role="status">Đang lấy giá mới…</p><p>'+E(D.chung.tin)+' '+src(D.chung.nguon)+'</p></div>'+
     '<div class="gd-von"><label>Vốn (triệu đồng)<input id="gd-von" inputmode="decimal" autocomplete="off" value="100"></label><label>Lỗ tối đa mỗi lệnh (%)<input id="gd-rui" inputmode="decimal" autocomplete="off" value="1"></label></div><div class="row gd-loc" id="gd-loc"></div><div id="gd-ds"></div>'+
     '<div class="gd-sau"><h2>Tín hiệu này từng đúng bao nhiêu?</h2><p>'+(good.length?'Kiểu '+good.join(' và ')+' có lãi trung bình và hơn cách mua bất kỳ lúc nào ở cả ba giai đoạn. Phần lớn lệnh vẫn lỗ nhỏ, lãi đến từ số ít lệnh thắng lớn.':'Chưa kiểu tín hiệu nào có lãi ở cả ba giai đoạn, nên tool không báo mua.')+'</p>'+
     '<table><tr><th>Cách mua</th><th>Số lệnh</th><th>Có lời</th><th>Lãi TB</th></tr>'+[['vuot',K.vuot],['hoi',K.hoi],['nen','Mua bất kỳ lúc nào']].map(function(a){return[2,1,0].map(function(i){var s=B[a[0]].ky[i];return'<tr><td>'+a[1]+', '+KY[i]+'</td><td>'+n(s.n)+'</td><td>'+(s.n?n(s.win,1)+'%':'')+'</td><td>'+(s.n?pc(s.avg):'')+'</td></tr>'}).join('')}).join('')+'</table>'+
@@ -139,6 +150,7 @@ function draw(){
     $(i).oninput=function(){try{localStorage.setItem('neko-'+i,$(i).value)}catch(e){}[].forEach.call(box.querySelectorAll('[data-q]'),function(q){q.textContent=size(D.rows[q.getAttribute('data-q')])})};
   });
   $('gd-loc').onclick=function(e){var b=e.target.closest('button');if(!b)return;loc=b.getAttribute('data-f');list();$('gd-loc').querySelector('[aria-pressed=true]').focus()};
+  $('gd-bang').onclick=function(e){var s=e.target.closest('[data-toi]');if(!s)return;var ma=s.getAttribute('data-toi');loc=D.rows.filter(function(r){return r.ma===ma})[0].tt;if(loc==='thieu')loc='';list();box.querySelector('[data-ma="'+ma+'"]').scrollIntoView()};
   list();
 }
 function open(b){
