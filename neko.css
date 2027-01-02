@@ -119,6 +119,10 @@ header .nav{gap:4px!important}header #to-music,header .nav .theme{background:non
 .quick{gap:0;justify-content:space-between;margin:0 0 14px;padding:0;overflow:visible;border-bottom:1px solid rgba(var(--t),.12)}
 .quick a{padding:10px 0;margin-bottom:-1px;border-radius:0;background:none;box-shadow:none;color:var(--ink);font-size:clamp(14px,3.9vw,16px);white-space:nowrap;border-bottom:2px solid transparent}.quick a:active{transform:none;color:var(--acc)}
 @media(min-width:900px){.quick{justify-content:center;gap:38px}}
-html,body,#spin{touch-action:pan-y pinch-zoom}
 .channel-intro{padding:30px 0 44px}
 header .nav{width:100%}header .brand{margin-right:auto}@media(max-width:440px){header .nav{padding:0 18px}}main#m>.theme,#music .theme{background:none;box-shadow:none}
+/* nút chuyển hai khu, nằm cùng một chỗ ở cả hai */
+.khu{display:flex;flex:none;padding:3px;border-radius:var(--r);background:rgba(var(--t),.07)}.khu button,header .khu #to-music,.mbar .khu #to-pen{position:relative;display:block;width:auto;min-width:54px;height:38px;min-height:0;margin:0;padding:0 11px!important;border:0;border-radius:calc(var(--r) - 2px);background:none;box-shadow:none;color:var(--muted);font:600 15px 'Inter Tight',system-ui,sans-serif;cursor:pointer}.khu button::after{content:'';position:absolute;inset:-6px 0}.khu button[aria-pressed=true]{background:var(--face);box-shadow:var(--up);color:var(--acc)}
+.brand{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.mbar{max-width:1116px;gap:4px;margin:-7px auto 16px}.mbar .theme{margin-right:-10px}.mbar .brand{margin-right:auto;color:var(--ink);letter-spacing:1px}@media(max-width:440px){.mbar .brand{letter-spacing:0;font-size:clamp(11.5px,3.5vw,14px)}}
+#spin{height:226px}@media(min-width:900px){#spin{height:280px}}

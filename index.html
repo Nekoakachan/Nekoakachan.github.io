@@ -216,10 +216,10 @@ html.turn::view-transition-old(root){animation-name:slide-out}html.turn::view-tr
 @keyframes slide-out{to{transform:translateX(calc(var(--way)*-100%))}}@keyframes slide-in{from{transform:translateX(calc(var(--way)*100%))}}
 @media(prefers-reduced-motion:reduce){#strings .s.hit{animation:none}}
 </style>
-<link rel="stylesheet" href="./neko.css?v=6">
+<link rel="stylesheet" href="./neko.css?v=7">
 </head><body>
 <section id="music" aria-label="Thế giới âm nhạc của Neko">
-<div class="mtop"><div class="mbar"><button id="to-pen" type="button">← Quay bút</button><button class="theme" type="button" data-theme-btn></button></div><h1><span style="white-space:nowrap">Thế giới âm nhạc</span> của Neko</h1><p>Quẹt dọc qua dây để gảy đàn.</p></div>
+<div class="mtop"><div class="mbar"><span class="brand">NEKOOKENAKACHAN</span><div class="khu" role="group" aria-label="Chuyển khu"><button id="to-pen" type="button" aria-pressed="false">Bút</button><button type="button" aria-pressed="true">Nhạc</button></div><button class="theme" type="button" data-theme-btn></button></div><h1><span style="white-space:nowrap">Thế giới âm nhạc</span> của Neko</h1><p>Quẹt dọc qua dây để gảy đàn.</p></div>
 <div id="strings" role="button" tabindex="0" aria-label="Gảy đàn"><svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="mw" x2="0" y2="1"><stop stop-color="#c9985a"/><stop offset="1" stop-color="#a96a3e"/></linearGradient><linearGradient id="mn" x2="0" y2="1"><stop stop-color="#5a2a22"/><stop offset="1" stop-color="#35130f"/></linearGradient></defs>
 <path d="M176 268C176 66 330-4 440 26 530 51 560 56 640 26 760-54 1100-54 1180 126 1230 246 1230 286 1180 406 1100 586 760 586 640 506 560 476 530 481 440 506 330 536 176 466 176 268Z" fill="#2a071a"/>
@@ -232,7 +232,7 @@ html.turn::view-transition-old(root){animation-name:slide-out}html.turn::view-tr
 <div class="now"><b id="m-name" aria-live="polite"></b><button id="m-next" type="button">Đổi hợp âm</button><a id="m-open" href="./guitar.html">Xem thế bấm</a></div>
 <div class="doors"><a href="./guitar.html"><span><small>Bấm nốt, ra tên hợp âm</small><b>Guitar tìm hợp âm</b></span><i>→</i></a><a href="./guitar.html#la-va-hay"><span><small>Hendrix, So What, Tristan…</small><b>Hợp âm lạ và hay</b></span><i>→</i></a></div>
 </section>
-<header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">NEKO<em>OKEN</em>AKACHAN</a><button id="to-music" type="button" title="Sang thế giới âm nhạc của Neko"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="15" r="3"/></svg>Nhạc</button><button class="theme" type="button" data-theme-btn></button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#" onclick="showHome();return false">NEKO<em>OKEN</em>AKACHAN</a><div class="khu" role="group" aria-label="Chuyển khu"><button type="button" aria-pressed="true" onclick="showHome()">Bút</button><button id="to-music" type="button" aria-pressed="false">Nhạc</button></div><button class="theme" type="button" data-theme-btn></button></div></header>
 <div class="finder"><input id="finder-q" type="search" placeholder="🔍 Tìm trick hoặc dán link YouTube" aria-label="Tìm video trong web hoặc dán link YouTube" autocomplete="off"><div id="finder-out" hidden></div></div>
 
 <main class="wrap">
@@ -656,8 +656,8 @@ document.addEventListener('click',function(e){
 const c=document.getElementById('spin'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BASE=still?0:.07,R=110,LIFE=430;
 let a=-.6,v=0,w=0,h=0,K=1,last=null,trail=[],sp=null,raf=0,prev=0,seen=true,go=false;
-function size(){const nw=c.clientWidth,nh=c.clientHeight;if(!nw||(nw===w&&nh===h))return;w=nw;h=nh;const d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);K=Math.max(.6,Math.min(w*.44,h*.44,170)/R);trail=[];
- sp=document.createElement('canvas');sp.width=(R*2+8)*K*d;sp.height=24*K*d;const s=sp.getContext('2d');s.scale(K*d,K*d);s.translate(R+4,12);pen(s);draw()}
+function size(){const nw=c.clientWidth,nh=c.clientHeight;if(!nw||(nw===w&&nh===h))return;w=nw;h=nh;const d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);K=Math.max(.6,Math.min(w*.44,h*.47,170)/R);trail=[];
+ sp=document.createElement('canvas');sp.width=(R*2+8)*K*d;sp.height=24*K*d;const s=sp.getContext('2d');s.scale(K*d,K*d);s.translate(R+4,12);s.scale(1,.66);pen(s);draw()}
 function pen(g){
  const box=(x,wd,ht,col,r)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,-ht/2,wd,ht,r);g.fill()};
  box(-R*.56,R*1.12,12,'#f7f7f5',3);box(-R*.54,R*1.08,3,'#d9dbe2',1);
@@ -670,7 +670,7 @@ function pen(g){
   g.fillStyle=m;g.beginPath();g.moveTo(R*.9,-5.5);g.lineTo(R*.94,-4);g.lineTo(R,-1);g.lineTo(R,1);g.lineTo(R*.94,4);g.lineTo(R*.9,5.5);g.fill();g.restore()});
 }
 function draw(){
- if(!w)return;g.clearRect(0,0,w,h);g.lineWidth=4*K;
+ if(!w)return;g.clearRect(0,0,w,h);g.lineWidth=2.6*K;
  for(let i=1;i<trail.length;i++){const q=trail[i-1],t=trail[i];g.globalAlpha=Math.max(0,1-(prev-t[0])/LIFE)*.8;
   for(const[o,col]of[[0,'#38e1ff'],[Math.PI,'#ff3d9a']]){g.strokeStyle=col;g.beginPath();g.arc(w/2,h/2,R*K,q[1]+o,t[1]+o,t[1]<q[1]);g.stroke()}}
  g.globalAlpha=1;g.save();g.translate(w/2,h/2);g.rotate(a);g.drawImage(sp,-(R+4)*K,-12*K,(R*2+8)*K,24*K);g.restore()}
@@ -737,31 +737,22 @@ fetch('https://neko-ai.neko-kuro026.workers.dev/videos').then(r=>r.ok?r.json():n
 <script src="./guitar.js?v=4"></script>
 <script>(()=>{
 const G=window.Guitar,$=i=>document.getElementById(i),H=document.documentElement,isOn=()=>H.classList.contains('music'),home=()=>$('home').style.display!=='none',title=document.title,HASH='#am-nhac';
-let keep=0,moving=false;
+let keep=0,mine=false,moving=false;
 function put(on){if(on===isOn())return;if(on)keep=scrollY;H.classList.toggle('music',on);document.title=on?'Thế giới âm nhạc của Neko':title;scrollTo({top:on?0:keep,behavior:'instant'})}
 // trượt: trình duyệt chụp hai khu rồi kéo ngang, máy cũ không có thì đổi mặt luôn
 function turn(on){if(on===isOn()||moving)return;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return put(on);
  moving=true;H.style.setProperty('--way',on?1:-1);H.classList.add('turn');const end=()=>{moving=false;H.classList.remove('turn')};document.startViewTransition(()=>put(on)).finished.then(end,end)}
-function toMusic(){if(isOn()||moving)return;G.unlock();turn(true);try{history.replaceState({},'',HASH)}catch(e){}}
-function toPen(){if(!isOn()||moving)return;turn(false);try{history.replaceState({},'','#home')}catch(e){}}
-addEventListener('popstate',()=>{const on=location.hash===HASH;const was=isOn()||moving;if(!moving)put(on);if(was&&!on)setTimeout(()=>scrollTo({top:keep,behavior:'instant'}),30)});
+function toMusic(){if(isOn()||moving)return;G.unlock();turn(true);try{history.pushState({},'',HASH);mine=true}catch(e){}}
+function toPen(){if(!isOn()||moving)return;turn(false);if(mine){mine=false;history.back()}else try{history.replaceState({},'','#home')}catch(e){}}
+addEventListener('popstate',()=>{const on=location.hash===HASH;if(!on)mine=false;const was=isOn()||moving;if(!moving)put(on);if(was&&!on)setTimeout(()=>scrollTo({top:keep,behavior:'instant'}),30)});
 if(location.hash===HASH)put(true);
 $('to-music').onclick=toMusic;$('to-pen').onclick=toPen;
-// vuốt trái sang khu đàn, vuốt phải thật dài (gần nửa màn hình) vào Quản trị. Chừa cây bút xoay, ô nhập, khung trượt ngang và mép màn hình (cử chỉ lùi trang của điện thoại)
-let t0=null;
-function free(el){if(el.closest('#spin,input,textarea,select,iframe,dialog,.tap,.finder,#neko-ai-panel'))return false;for(;el&&el!==document.body;el=el.parentElement)if(el.scrollWidth>el.clientWidth+4&&/auto|scroll/.test(getComputedStyle(el).overflowX))return false;return true}
-// Mép màn hình là chỗ điện thoại bắt cử chỉ lùi/tới trang. Khi có trang để lùi hoặc tới thì giữ mép lại cho web, và tự cuộn dọc thay trình duyệt
-const MEP=18,nav=window.navigation;
-addEventListener('touchstart',e=>{t0=null;if(e.touches.length!==1||!(isOn()||home()))return;const t=e.touches[0],L=t.clientX<MEP,P=t.clientX>innerWidth-MEP,o=e.target,
- giu=(L&&(!nav||nav.canGoBack)||P&&(!nav||nav.canGoForward))&&e.cancelable&&!o.closest('a,button,input,dialog,#neko-ai-panel');
- if(giu)e.preventDefault();else if(!free(o))return;
- t0={x:t.clientX,y:t.clientY,at:e.timeStamp,giu,cu:t.clientY,ngang:null}},{passive:false});
-addEventListener('touchcancel',()=>{t0=null});
-// quyết định ngang hay dọc ngay vài điểm ảnh đầu, trễ hơn thì trình duyệt đã kịp nhận cử chỉ của nó
-addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],x=Math.abs(t.clientX-t0.x),y=Math.abs(t.clientY-t0.y);
- if(t0.ngang===null&&Math.max(x,y)>3)t0.ngang=x>y*1.3;
- if(t0.ngang){if(e.cancelable)e.preventDefault()}else if(t0.giu){scrollBy({top:t0.cu-t.clientY,behavior:'instant'});t0.cu=t.clientY}},{passive:false});
-addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0],d=(t.clientX-t0.x)*(isOn()?1:-1),dy=Math.abs(t.clientY-t0.y),q=e.timeStamp-t0.at;t0=null;if(d>60&&d>dy*1.8&&q<900)isOn()?toPen():toMusic();else if(!isOn()&&-d>innerWidth*.45&&-d>dy*1.8&&q<900)location.href='./quan-tri.html'});
+// nhấn giữ tên trang gần một giây để vào Quản trị
+document.querySelectorAll('.brand').forEach(b=>{let h=0,xong=false;const bo=()=>{clearTimeout(h)};
+ b.addEventListener('pointerdown',()=>{xong=false;bo();h=setTimeout(()=>{xong=true;location.href='./quan-tri.html'},800)});
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,bo));
+ b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('dragstart',e=>e.preventDefault());
+ b.addEventListener('click',e=>{if(xong){e.preventDefault();e.stopImmediatePropagation()}},true)});
 // số video thật của từng mục
 document.querySelectorAll('.tile[data-k]').forEach(t=>{const n=document.querySelectorAll('#'+t.dataset.k+' .video-card').length;if(n)t.querySelector('.arrow').textContent=n+' video →'});
 // ===== Gảy đàn =====
