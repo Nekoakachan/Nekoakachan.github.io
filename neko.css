@@ -149,3 +149,7 @@ body:not(:has(#home[style*=none])) #finder-q{border-color:transparent}
 .cong-dong .actions.social{gap:4px 20px}.cong-dong .actions.social .btn{min-width:0;padding:10px 0;background:none;box-shadow:none;color:var(--muted);font-size:15px;text-decoration:underline;text-decoration-color:rgba(var(--t),.25);text-underline-offset:5px}
 @media(min-width:900px){#spin{height:400px}.hero.brand-hero::before{left:73%;width:760px}}
 .hero.brand-hero::before{max-height:100%}@media(min-width:900px){.hero.brand-hero::before{background:radial-gradient(closest-side,#4d87cf70,#4d87cf00)}}
+
+/* logo cạnh tên; bút nằm trước quầng sáng cho nổi khỏi khối navy */
+.brand{display:flex;align-items:center;gap:9px}.brand .logo{flex:none;width:30px;height:30px;border-radius:7px;pointer-events:none}@media(max-width:440px){.nav .brand,.mbar .brand{gap:6px;font-size:clamp(11px,3.25vw,14px)!important}.brand .logo{width:28px;height:28px}}
+#spin{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 12px 14px #07142b70)}body{overflow-x:clip}.hero.brand-hero::before{--q:#e6f2ff 0,#c3defaf2 24%,#86b6eac4 46%,#4f88cf70 70%,#3a6fb524 87%,#3a6fb500;left:calc(50% - 50vw);top:0;width:100vw;max-height:none;height:calc(min(86vw,350px) + 24px);aspect-ratio:auto;transform:none;background:radial-gradient(min(58vw,300px) 50% at 50% 50%,var(--q))}.hero.brand-hero{padding-top:12px}@media(min-width:900px){.hero.brand-hero::before{height:100%;background:radial-gradient(330px 50% at calc(50% + min(23vw,290px)) 50%,var(--q))}}
