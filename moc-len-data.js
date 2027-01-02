@@ -66,9 +66,10 @@ const tim=()=>{const L=[['E',-15,-33],['E',-28,-38],['E',-40,-31],['F',-44,-17],
   const cot=(s)=>[0,1,2].map(i=>B(s*(3+i*2.500),-12-i*8,s*18+90));
   a.push(...cot(-1));L.forEach(([t,X,Y])=>a.push({t,x:X*.16,y:Y*.16,X,Y}));a.push(B(-16,20,40));a.push({t:'E',x:0,y:7,X:0,Y:33});a.push(B(16,20,-40));
   [...L].reverse().forEach(([t,X,Y])=>a.push({t,x:-X*.16,y:Y*.16,X:-X,Y}));a.push(...cot(1).reverse());
-  const nua=[[-5,-25],[-8,-32],[-13,-35],[-19,-37],[-26,-39],[-32,-37],[-38,-33],[-43,-27],[-45,-17],[-40,-3],[-30,9],[-16,22]],duoi=[[-6,34],[0,37],[6,34]];
-  const b=[],them=([x,y],g=0)=>{const d=Math.hypot(x,y+4),u=x/d,w=(y+4)/d;b.push({t:'X',x,y,X:x+u*9,Y:y+w*9})};
-  nua.forEach(p=>them(p));duoi.forEach(([x,y])=>b.push({t:'X',x:x*.4,y:35,X:x*1.300,Y:y+9}));[...nua].reverse().forEach(([x,y])=>them([-x,y]));
+  // 27 mũi đơn rải đều theo mép tim
+  const m=[[0,-14],[-15,-33],[-28,-38],[-40,-31],[-44,-17],[-39,-3],[-29,9],[0,34]],mep=[...m,...m.slice(0,-1).reverse().map(([x,y])=>[-x,y])],b=[],dai=mep.slice(1).map((p,i)=>Math.hypot(p[0]-mep[i][0],p[1]-mep[i][1])),tong=dai.reduce((a,x)=>a+x,0);
+  const o=s=>{let i=0;s=Math.max(0,Math.min(tong,s));while(i<dai.length-1&&s>dai[i])s-=dai[i++];const k=s/dai[i];return[0,1].map(t=>mep[i][t]*(1-k)+mep[i+1][t]*k)};
+  for(let i=0;i<27;i++){const s=(i+.5)*tong/27,[x,y]=o(s),[p,q]=o(s-7),[u,w]=o(s+7),l=Math.hypot(u-p,w-q)||1;b.push({t:'X',x,y,X:x-(w-q)/l*-9*-1,Y:y+(u-p)/l*-9*-1})}
   b.push({t:'S',x:0,y:-20,X:0,Y:-20,phu:1});kq.push(b);kq.nen='M0-14L-15-33-28-38-40-31-44-17-39-3-29 9 0 34 29 9 39-3 44-17 40-31 28-38 15-33Z';return kq};
 // Chiếc lá
 const la=()=>{const c=[],b=[],s=['X','T','F','F','E','F','F','T'],w=12,x0=-48;for(let i=0;i<10;i++)c.push(B(x0+i*w-6,0,0));
@@ -80,6 +81,25 @@ const hang=(k,ds)=>{const w=11,N=6*k+1,nen=Array.from({length:N},(_,i)=>B(i*w,0,
   ds.forEach((s,r)=>{const ops=LEN.doc(s),v=[];let p=0,q=0;const lat=r%2===0;for(const o of ops){for(let j=0;j<o.make;j++){const i=lat?N-1-q:q,b=tr[lat?N-1-p:p];q++;
       let f=0;if(o.cum&&o.make===5)f=(1-((j-2)/2)**2)*5-5;if(o.cum&&o.make===3)f=-(p?2-j:j)*2.500;v.push({t:o.t,x:b.X,y:b.Y,X:i*w,Y:b.Y-H[o.t]-f})}p+=o.use}
     kq.push(v);tr=[...v].sort((a,b)=>a.X-b.X)});return kq};
+
+/* ---------- hình cho kiểu xem ký hiệu ---------- */
+// Chart in thường để hàng này cách hàng kia và các mũi chung chân xoè như nan quạt. Thứ tự mũi giống hệt bản len ở trên.
+const xoayDiem=q=>(x,y)=>[x*Math.cos(q)-y*Math.sin(q),x*Math.sin(q)+y*Math.cos(q)];
+const dongVong=(v,ra)=>{const c=v[0],L=Math.hypot(c.X-c.x,c.Y-c.y);v[0]={...c,k:3};v.push({t:'S',x:c.X+(c.X-c.x)/L*ra,y:c.Y+(c.Y-c.y)/L*ra,phu:1});return v};
+const kyGranny=(n,m)=>{const A=r=>6+30*r;return Array.from({length:n},(_,i)=>{const r=i+1,v=[];
+  for(let c=0;c<4;c++){const q=-Math.PI/2*c,xo=xoayDiem(q);for(let j=0;j<r;j++){const o=((r-1)/2-j)*60;
+      for(let p=0;p<m;p++){const f=(m-1)/2-p,[x,y]=r===1?xo(f*4,-11):xo(o+f*4,-A(r-1)-7),[X,Y]=xo(o+f*14,-A(r));v.push({t:'F',x,y,X,Y})}
+      if(j<r-1){const [x,y]=xo(o-30,-A(r)+1);v.push(B(x,y,q/D))}}
+    for(const [a,b,g] of[[-A(r)+10,-A(r)+2,-25],[-A(r)+2,-A(r)+10,-65]]){const [x,y]=xo(a,b);v.push(B(x,y,q/D+g))}}
+  return dongVong(v,5.5)})};
+const kyTron=ds=>{let tr=null;return ds.map((s,i)=>{const ops=LEN.doc(s),n=ops.reduce((a,o)=>a+o.make,0),r0=i?5+33*i+6:11,r1=5+33*(i+1),v=[];let p=0,k=0;
+  for(const o of ops){const q=tr?tr[p]:null;for(let j=0;j<o.make;j++){const a=-k++/n*2*Math.PI;v.push({a,g:q?q.a+(o.make>1?(.5-j)*.03:0):a})}p+=o.use}
+  const lech=v.reduce((a,s)=>a+s.g-s.a,0)/n,w=v.map(s=>{const a=s.a+lech,[x,y]=P(TOP+s.g,r0),[X,Y]=P(TOP+a,r1);return{t:'F',x,y,X,Y,a}});tr=w.slice();return dongVong(w,5.5)})};
+const kyTim=()=>{const Z=1.45,L=[['E',-33,-51],['E',-51,-39],['E',-59,-19],['F',-55,3],['F',-45,21],['F',-31,36]],cot=s=>[[-3.500,-13],[-6.500,-21],[-9.500,-29]].map(([x,y])=>B(x*-s*Z,y*Z,-s*70)),
+  cm=([t,X,Y],s)=>{const l=Math.hypot(X,Y);return{t,x:X/l*12*-s,y:Y/l*12,X:X*-s*Z,Y:Y*Z}},a=[...cot(-1),...L.map(l=>cm(l,-1)),B(-15*Z,46*Z,40),{t:'E',x:0,y:12,X:0,Y:62*Z},B(15*Z,46*Z,-40),...[...L].reverse().map(l=>cm(l,1)),...cot(1).reverse(),{t:'S',x:0,y:-13,phu:1}];
+  const nua=[[-5,-38],[-14,-48],[-26,-61],[-39,-61],[-52,-54],[-62,-45],[-70,-30],[-72,-16],[-68,4],[-57,25],[-42,43],[-28,57]],X=([x,y])=>({t:'X',x:x*Z,y:y*Z});
+  return[a,[...nua.map(X),...[[-13,69],[0,75],[13,69]].map(X),...[...nua].reverse().map(([x,y])=>X([-x,y])),{t:'S',x:0,y:-28*Z,phu:1}]]};
+const KY={granny:kyGranny(4,3),tim:kyTim(),'tron-kep':kyTron(['12F','12FV','(1F, FV)*12','(2F, FV)*12'])};
 
 /* ---------- các chart ---------- */
 const VS1='1X, (2K, [5F], 2K, 1X)*3',VS2='[3F], (2K, 1X, 2K, [5F])*2, 2K, 1X, 2K, [3F]';
@@ -99,7 +119,7 @@ LEN.chart=[
 {id:'la',ten:'Chiếc lá',dung:'Đi kèm hoa, dâu, đánh dấu sách',v:la(),loi:['Lên 10B.','Từ bính thứ 2 tính từ kim: X, T, F, F, E, F, F, T, rồi 3X vào bính cuối. Xoay sang cạnh kia: T, F, F, E, F, F, T, X. Khép bằng mũi trượt.'],so:[10,19],meo:'Móc cả hai cạnh của dây bính. Mũi cao dần rồi thấp dần sẽ tự thành hình lá.'},
 {id:'vo-so',ten:'Vỏ sò',dung:'Khăn, viền chăn, viền áo',ngang:1,v:hang(3,['19X',VS1,VS2,VS1,VS2]),ds:[null,'19X',VS1,VS2,VS1,VS2],loi:['Lên 20B (bội số của 6, cộng 2).'],meo:'Mỗi vỏ sò gồm 5 mũi kép chung một chân, được ghim xuống bằng 1 mũi đơn. Vòng sau vỏ sò mọc lên từ mũi đơn của vòng trước.'}
 ];
-for(const c of LEN.chart){c.so=c.so||c.ds.map((s,i)=>s?LEN.dem(s)[1]:20);c.loi=c.v.map((_,i)=>c.ds&&c.ds[i]?c.ds[i]:c.loi[i])}
+for(const c of LEN.chart){if(KY[c.id]){KY[c.id].forEach((v,i)=>{if(bo(v).length!==bo(c.v[i]).length)throw Error('Ký hiệu lệch số mũi: '+c.id+' vòng '+(i+1))});c.v.ky=KY[c.id]}c.so=c.so||c.ds.map((s,i)=>s?LEN.dem(s)[1]:20);c.loi=c.v.map((_,i)=>c.ds&&c.ds[i]?c.ds[i]:c.loi[i])}
 
 /* chart ô màu: mỗi ô là một mũi đơn */
 LEN.mauO={n:['nền','#fff3dc'],c:['cam','#f0913a'],t:['trắng','#ffffff'],d:['đen','#1a2325'],h:['hồng','#f08aa5'],o:['đỏ','#cf4a2c'],x:['xanh lá','#4f9d4a'],v:['vàng','#f2b01e']};

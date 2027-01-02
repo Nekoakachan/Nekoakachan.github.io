@@ -9,12 +9,14 @@ const mat=(x,y,g,c,r=6.300)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${
 V.len=(s,c)=>{const dx=s.X-s.x,dy=s.Y-s.y,g=Math.atan2(dy,dx)*180/Math.PI;
   if(s.t==='B')return mat(s.x,s.y,s.g||0,c,6);
   if(s.t==='S')return mat(s.x,s.y,0,c,3.500);
-  let o=soi(`M${f(s.x)} ${f(s.y)}L${f(s.X)} ${f(s.Y)}`,c,s.t==='X'?Math.max(6.500,(s.rong||0)*1.250):5.200);
+  if(s.t==='X'){const L=Math.hypot(dx,dy)||1,u=dx/L,v=dy/L,w=(s.rong||6.300)*.52; // mũi đơn: hai chân chữ V ngược, đầu mũi nằm ngang phía trên
+    return[-1,1].map(k=>soi(`M${f(s.x-v*k*1.800)} ${f(s.y+u*k*1.800)}L${f(s.X-v*k*w)} ${f(s.Y+u*k*w)}`,c,Math.max(5,w*.95))).join('')+mat(s.X,s.Y,g+90,c,s.rong)}
+  let o=soi(`M${f(s.x)} ${f(s.y)}L${f(s.X)} ${f(s.Y)}`,c,5.200);
   const n={T:1,F:2,E:3}[s.t]||0,L=Math.hypot(dx,dy)||1,u=dx/L,v=dy/L;
   for(let i=0;i<n;i++){const k=(i+.9)/(n+.9),x=s.x+dx*k,y=s.y+dy*k;o+=`<path d="M${f(x-v*3.600-u*2)} ${f(y+u*3.600-v*2)}L${f(x+v*3.600+u*2)} ${f(y-u*3.600+v*2)}" stroke="${pha(c,-.38)}" stroke-width="3.400" stroke-linecap="round"/><path d="M${f(x-v*3.200-u*1.800)} ${f(y+u*3.200-v*1.800)}L${f(x+v*3.200+u*1.800)} ${f(y-u*3.200+v*1.800)}" stroke="${pha(c,.18)}" stroke-width="2" stroke-linecap="round"/>`}
   return o+mat(s.X,s.Y,g+90,c,s.rong)};
 // Mũi thưa thì đầu mũi nở rộng ra cho kín như len thật
-const no=v=>v.map(s=>{if(s.t==='B'||s.t==='S')return s;let d=99;for(const q of v)if(q!==s&&q.t!=='S')d=Math.min(d,Math.hypot((q.X??q.x)-s.X,(q.Y??q.y)-s.Y));return{...s,rong:f(Math.max(6.300,Math.min(9.500,d*.56)))}});
+const no=v=>v.map(s=>{if(s.t==='B'||s.t==='S')return s;let d=99;for(const q of v)if(q!==s&&q.t!=='S')d=Math.min(d,Math.hypot((q.X??q.x)-s.X,(q.Y??q.y)-s.Y));return{...s,rong:f(Math.max(6.300,Math.min(s.t==='X'?12:9.500,d*.56)))}});
 /* ---------- ký hiệu quốc tế ---------- */
 V.ky=s=>{const dx=s.X-s.x,dy=s.Y-s.y,L=Math.hypot(dx,dy)||1,u=dx/L,v=dy/L,l=(x,y,a,b)=>`M${f(x)} ${f(y)}L${f(a)} ${f(b)}`;
   if(s.t==='B')return`<ellipse cx="${f(s.x)}" cy="${f(s.y)}" rx="5" ry="2.700" transform="rotate(${f(s.g||0)} ${f(s.x)} ${f(s.y)})"/>`;
@@ -24,9 +26,20 @@ V.ky=s=>{const dx=s.X-s.x,dy=s.Y-s.y,L=Math.hypot(dx,dy)||1,u=dx/L,v=dy/L,l=(x,y
   const n={T:0,F:1,E:2}[s.t],ax=s.x+u*2,ay=s.y+v*2,bx=s.X-u*1.500,by=s.Y-v*1.500;let d=l(ax,ay,bx,by)+l(bx-v*3.800,by+u*3.800,bx+v*3.800,by-u*3.800);
   for(let i=0;i<n;i++){const k=.42+i*.2-(n-1)*.02,x=ax+(bx-ax)*k,y=ay+(by-ay)*k;d+=l(x-v*3-u*1.800,y+u*3-v*1.800,x+v*3+u*1.800,y-u*3+v*1.800)}
   return`<path d="${d}"/>`};
+// Ký hiệu cỡ chart in: đầu chữ T thẳng góc với thân, gạch chéo nằm giữa thân
+V.kyIn=s=>{const dx=(s.X??s.x)-s.x,dy=(s.Y??s.y)-s.y,L=Math.hypot(dx,dy)||1,u=dx/L,v=dy/L,l=(x,y,a,b)=>`M${f(x)} ${f(y)}L${f(a)} ${f(b)}`,ov=(x,y,g,a=5.800,b=3)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${a}" ry="${b}" transform="rotate(${f(g)} ${f(x)} ${f(y)})"/>`;
+  if(s.t==='B')return ov(s.x,s.y,s.g||0,s.k||5.400);
+  if(s.t==='S')return`<circle cx="${f(s.x)}" cy="${f(s.y)}" r="2.600" class="dac"/>`;
+  if(s.t==='X')return`<path d="${l(s.x-4,s.y-4,s.x+4,s.y+4)}${l(s.x-4,s.y+4,s.x+4,s.y-4)}"/>`;
+  if(s.k===3)return[1,3,5].map(k=>ov(s.x+dx*k/6,s.y+dy*k/6,Math.atan2(dy,dx)*180/Math.PI,f(L/6-.3),2.500)).join('');
+  let d=l(s.x,s.y,s.X,s.Y)+l(s.X-v*4.800,s.Y+u*4.800,s.X+v*4.800,s.Y-u*4.800);const n={T:0,F:1,E:2}[s.t];
+  for(let i=0;i<n;i++){const k=.56+(i-(n-1)/2)*(5/L),x=s.x+dx*k,y=s.y+dy*k;d+=l(x-v*3.400-u*2,y+u*3.400-v*2,x+v*3.400+u*2,y-u*3.400+v*2)}
+  return`<path d="${d}"/>`};
+// Mỗi vòng một màu. Vòng đang xem nét đậm, vòng chưa móc tới chỉ hiện mờ
+const chartIn=(vs,den,sang,cls,nhan)=>`<svg viewBox="${V.khung(vs,11)}" class="in ${cls}" role="img" aria-label="${nhan}"><circle r="7.500" class="net k0"/>${vs.map((v,i)=>`<g class="net k${i%4}${i>den?' cho':sang&&i===den?' moi':''}">${v.map(s=>`<g${i>den?'':' class="m"'}>${V.kyIn(s)}</g>`).join('')}</g>`).join('')}</svg>`;
 V.khung=(vs,le=12)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const v of vs)for(const s of v){const X=s.X??s.x,Y=s.Y??s.y;a=Math.min(a,s.x,X);b=Math.min(b,s.y,Y);c=Math.max(c,s.x,X);d=Math.max(d,s.y,Y)}return[a-le,b-le,c-a+2*le,d-b+2*le].map(f).join(' ')};
 // Vẽ miếng móc phẳng tới vòng den (tính từ 0). kieu: 'len' | 'ky'
-V.phang=(vs,{den=vs.length-1,kieu='len',mau,cls='',mr=0,nhan='',sang=true}={})=>{let o='';
+V.phang=(vs,{den=vs.length-1,kieu='len',mau,cls='',mr=0,nhan='',sang=true}={})=>{if(kieu==='ky'&&vs.ky)return chartIn(vs.ky,den,sang,cls,nhan);let o='';
   if(vs.nen&&kieu==='len')o+=`<path d="${vs.nen}" fill="${pha(mau[0],-.3)}"/>`;if(mr)o+=kieu==='len'?soi('M8 0A8 8 0 1 1 7.900-.1Z',mau[0],4.500):'<circle r="7" class="net"/>';
   vs.forEach((v,i)=>{if(i>den)return;const c=mau[i%mau.length];o+=kieu==='len'?`<g>${no(v).map(s=>`<g class="m">${V.len(s,c)}</g>`).join('')}</g>`:`<g class="net${sang&&i===den?' moi':''}">${v.map(s=>`<g class="m">${V.ky(s)}</g>`).join('')}</g>`});
   return`<svg viewBox="${V.khung(vs)}" class="${cls}" role="img" aria-label="${nhan}">${o}</svg>`};
