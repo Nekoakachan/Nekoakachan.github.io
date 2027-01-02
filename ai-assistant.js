@@ -15,10 +15,10 @@
   panel.innerHTML = `
     <header id="neko-ai-head"><div><strong>✦ Neko AI Assistant</strong><small>Trợ lí Pen Spinning · Tiếng Việt</small></div><button id="neko-ai-close" aria-label="Đóng">×</button></header>
     <div id="neko-ai-messages" aria-live="polite"></div>
-    <div id="neko-ai-suggestions"><button type="button" id="ai-bai-nay" hidden>Bài này tập mãi chưa được</button><button type="button">Mới chơi thì học gì trước?</button><button type="button">Nên chọn bút nào?</button><button type="button">Tám chuyện chút đi</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
-    <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Hỏi gì cũng được..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
+    <div id="neko-ai-suggestions"><button type="button" id="ai-bai-nay" hidden>Mình tập bài này mãi chưa được</button><button type="button">Mình mới chơi, nên học gì trước?</button><button type="button">Chọn giúp mình một cây bút với</button><button type="button">Tám chuyện với mình chút đi</button><a id="neko-ai-contact" href="https://m.me/nekookenakachan" target="_blank" rel="noopener">💬 Nhắn trực tiếp cho Neko</a></div>
+    <form id="neko-ai-form"><textarea id="neko-ai-input" rows="1" maxlength="1000" placeholder="Nhắn cho mình nha..." aria-label="Nhập câu hỏi"></textarea><button id="neko-ai-send" type="submit">Gửi</button></form>`;
   document.body.append(launcher, panel);
-  // Mỗi lúc chỉ có một lối vào AI: cạnh ô tìm, hoặc dòng hỏi dưới video bài học; không thấy cả hai thì nút nổi mới hiện
+  // Mỗi lúc chỉ có một lối vào AI: cạnh ô tìm, cuộn qua rồi thì nút nổi mới hiện
   const seen = new Set(), watch = el => io && io.observe(el);
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target)); launcher.classList.toggle("cat", seen.size > 0); }, { rootMargin: "-66px 0px 0px" }) : null;
   const finderInput = $(".finder #finder-q");
@@ -28,14 +28,6 @@
     near.onclick = () => launcher.click();
     finderInput.after(near); watch(near);
   }
-  ["basic", "advanced", "linkage"].forEach(k => {
-    const box = $("#" + k + " .tap"), title = $(k === "basic" ? "#playing-title" : "#" + k + "-playing-title");
-    if (!box || !title) return;
-    const row = document.createElement("button");
-    row.className = "ai-bi"; row.type = "button"; row.innerHTML = "<span>Có gì muốn hỏi không?</span><b>✦ Hỏi AI</b>";
-    row.onclick = () => launcher.click();
-    box.after(row); watch(row);
-  });
   const messages = $("#neko-ai-messages"), input = $("#neko-ai-input"), send = $("#neko-ai-send");
   let history = [];
   // Link video lấy từ neko-knowledge.json, không để AI tự nghĩ ra
@@ -85,7 +77,7 @@
     messages.scrollTop = messages.scrollHeight;
     return div;
   }
-  add("Chào bạn! Mình là trợ lí của Neko. Hỏi trick, chọn bút, tìm video hay hỏi linh tinh đều được nha.", "bot");
+  add("Chào bạn, mình là trợ lí của Neko nè 👋 Bạn đang tập trick nào, cần chọn bút, hay chỉ muốn tám chuyện một chút? Cứ nhắn thoải mái, mình nghe đây.", "bot");
   // Khi bàn phím bật, ép khung chat nằm gọn trong phần màn hình còn nhìn thấy
   const vv = window.visualViewport, phone = matchMedia("(max-width:600px)"), touch = matchMedia("(pointer:coarse)");
   function fit() {
@@ -112,7 +104,7 @@
   const baiNay = $("#ai-bai-nay"), dangXem = () => { const t = $(".page.active [id$=playing-title]"); return t ? t.textContent.replace(/^Đang phát:\s*/, "").replace(/["“”]/g, "").trim() : ""; };
   launcher.onclick = () => { baiNay.hidden = !dangXem(); panel.classList.toggle("open"); fit(); };
   $("#neko-ai-close").onclick = () => { input.blur(); panel.classList.remove("open"); fit(); };
-  $("#neko-ai-suggestions").querySelectorAll("button").forEach(b => b.onclick = () => { const bai = b === baiNay; input.value = bai ? "Mình tập bài " + dangXem() + " mãi chưa được, hay sai chỗ nào?" : b.textContent; input.rows = bai ? 3 : 1; input.focus(); });
+  $("#neko-ai-suggestions").querySelectorAll("button").forEach(b => b.onclick = () => { const bai = b === baiNay; input.value = bai ? "Mình tập bài " + dangXem() + " mãi chưa được, bạn xem giúp mình hay sai ở đâu với" : b.textContent; input.rows = bai ? 3 : 1; input.focus(); });
   // Nhắn Neko qua Messenger: chép sẵn nội dung đang gõ để dán vào tin nhắn
   $("#neko-ai-contact").onclick = () => {
     const draft = input.value.trim();
